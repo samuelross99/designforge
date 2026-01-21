@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DesignForge Test Fixture</title>
+  <meta name="description" content="A test page for DesignForge baseline testing.">
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #ffffff;
+      color: #333333;
+    }
+    header {
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    nav {
+      margin-top: 10px;
+    }
+    nav a {
+      margin-right: 15px;
+      color: #0066cc;
+    }
+    main {
+      padding: 40px 20px;
+    }
+    h1 {
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+    /* Intentional accessibility issue: low contrast text */
+    .low-contrast {
+      color: #999999;
+      background: #cccccc;
+      padding: 10px;
+      margin: 20px 0;
+    }
+    /* Intentional issue: small touch target */
+    .small-button {
+      display: inline-block;
+      padding: 2px 4px;
+      font-size: 10px;
+      background: #0066cc;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    footer {
+      padding: 20px;
+      background: #f5f5f5;
+      margin-top: 40px;
+    }
+    .cta {
+      display: inline-block;
+      padding: 15px 30px;
+      background: #0066cc;
+      color: white;
+      text-decoration: none;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>DesignForge Test Page</h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <h2>Welcome</h2>
+      <p>This is a deterministic test page for DesignForge visual regression testing.</p>
+
+      <!-- Low contrast issue -->
+      <div class="low-contrast">
+        This text has low contrast and should trigger an accessibility issue.
+      </div>
+
+      <!-- Small touch target -->
+      <button class="small-button">Tiny</button>
+
+      <p>
+        <a href="/demo" class="cta">Get Started</a>
+      </p>
+    </section>
+  </main>
+  <footer>
+    <p>&copy; 2026 DesignForge Test</p>
+  </footer>
+</body>
+</html>

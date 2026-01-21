@@ -1,0 +1,40 @@
+# DesignForge Gitignore
+
+# Dependencies
+node_modules/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Next.js build output
+.next/
+out/
+
+# Build output
+dist/
+
+# Temporary artifacts generated during runs
+artifacts/temp/
+artifacts/runs/
+
+# Cache directories
+.cache/
+
+# Local config overrides (not committed)
+config/local.config.ts
+config/local.config.js
+
+# QA output (generated, not committed)
+qa/
+
+# Debug and log files
+*.log
+debug/
+nul
+
+# Playwright
+.playwright-mcp/
+playwright-report/
+test-results/

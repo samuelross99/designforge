@@ -1,0 +1,11 @@
+# DesignForge Git LFS Configuration
+# Track baseline screenshots with Git LFS
+
+# Baseline screenshots - binary artifacts that should be tracked with LFS
+artifacts/baseline/**/*.png filter=lfs diff=lfs merge=lfs -text
+artifacts/baseline/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+artifacts/baseline/**/*.jpeg filter=lfs diff=lfs merge=lfs -text
+
+# Diff images generated during comparisons
+artifacts/runs/**/*.png filter=lfs diff=lfs merge=lfs -text
+artifacts/runs/**/*.jpg filter=lfs diff=lfs merge=lfs -text
