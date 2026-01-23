@@ -1,0 +1,119 @@
+{
+  "pageId": "projects-desktop",
+  "url": "http://localhost:4000/projects",
+  "breakpoint": "desktop",
+  "screenshotPath": "C:/Users/samro/GitHub/designforge/qa/run-2026-01-23T11-20-59-179Z-sl2yd5/evidence/pack-462f0a81/projects-desktop.png",
+  "timestamp": "2026-01-23T11:20:59.179Z",
+  "content": {
+    "headings": [
+      {
+        "level": 1,
+        "text": "Projects"
+      },
+      {
+        "level": 2,
+        "text": "Corica"
+      }
+    ],
+    "paragraphCount": 3,
+    "estimatedWordCount": 35,
+    "images": [],
+    "links": [
+      {
+        "text": "Dashboard",
+        "href": "/",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Runs",
+        "href": "/runs",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Settings",
+        "href": "/settings",
+        "purpose": "navigation"
+      },
+      {
+        "text": "+ New Project",
+        "href": "/projects/new",
+        "purpose": "cta"
+      },
+      {
+        "text": "Corica",
+        "href": "/projects/corica",
+        "purpose": "inline"
+      },
+      {
+        "text": "Brand Kit",
+        "href": "/projects/corica/brand-kit",
+        "purpose": "inline"
+      }
+    ],
+    "forms": [
+      {
+        "purpose": "Search projects",
+        "fieldCount": 1,
+        "fieldTypes": [
+          "search"
+        ],
+        "hasValidation": false,
+        "hasSubmitCta": false
+      }
+    ],
+    "media": []
+  },
+  "ui": {
+    "layoutType": "Dashboard layout with top navigation bar, page header with search, and grid-based project cards below",
+    "visualHierarchy": "Navigation bar at top → Page title and description → Search bar → Project cards → Statistics cards at bottom. Clear top-to-bottom flow with prominent CTA button in top right.",
+    "colorUsage": [
+      "#0F172A",
+      "#1E293B",
+      "#6366F1",
+      "#EF4444",
+      "#6B7280",
+      "#94A3B8",
+      "#F1F5F9"
+    ],
+    "typography": {
+      "headingFont": "Sans-serif, clean and modern (appears to be Inter or similar)",
+      "bodyFont": "Sans-serif matching heading font",
+      "fontSizes": [
+        "32px",
+        "16px",
+        "14px",
+        "12px",
+        "48px"
+      ],
+      "readability": "excellent"
+    },
+    "spacing": "Consistent spacing with generous padding. Top nav has ~16px vertical padding, page header has ~48px top margin, ~32px between sections, project cards have ~24px padding internally",
+    "navigationType": "Horizontal header navigation with logo/brand on left, navigation links on right",
+    "footerType": "Minimal footer with version number and tagline centered at bottom"
+  },
+  "quality": {
+    "strengths": [
+      "Excellent visual hierarchy with clear separation between navigation, content, and statistics",
+      "Strong brand identity with purple accent color (#6366F1) used consistently for primary actions and branding",
+      "Clean, modern dark theme with good contrast ratios between text and background",
+      "Well-designed project card with clear visual representation (color dots) of brand colors",
+      "Clear call-to-action with prominent '+ New Project' button in purple"
+    ],
+    "concerns": [
+      "Empty state: Only one project visible, making it hard to assess how the grid scales with multiple projects",
+      "Zero inspirations stat suggests incomplete onboarding or missing functionality",
+      "Search bar may be unnecessary with only one project - consider progressive disclosure",
+      "Project card chevron/arrow on the right is subtle and may not clearly indicate clickability",
+      "Footer text is very small (appears to be ~10-12px) and may be hard to read"
+    ],
+    "opportunities": [
+      "Add empty state messaging or onboarding prompts when statistics show zeros",
+      "Consider adding project thumbnails or preview images instead of just letter avatars",
+      "Add visual feedback on project card hover to improve discoverability of clickable elements",
+      "Show 'last updated' timestamp on project cards for better project management",
+      "Add filtering or sorting options for projects (by date, name, status) when user has multiple projects",
+      "Consider adding quick actions to project cards (duplicate, archive, delete) for power users"
+    ]
+  },
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":23559,\"duration_api_ms\":21853,\"num_turns\":1,\"result\":\"```json\\n{\\n  \\\"pageId\\\": \\\"projects-desktop\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/projects\\\",\\n  \\\"breakpoint\\\": \\\"desktop\\\",\\n  \\\"screenshotPath\\\": \\\"C:/Users/samro/GitHub/designforge/qa/run-2026-01-23T11-20-59-179Z-sl2yd5/evidence/pack-462f0a81/projects-desktop.png\\\",\\n  \\\"timestamp\\\": \\\"2026-01-23T11:20:59.179Z\\\",\\n  \\\"content\\\": {\\n    \\\"headings\\\": [\\n      { \\\"level\\\": 1, \\\"text\\\": \\\"Projects\\\" },\\n      { \\\"level\\\": 2, \\\"text\\\": \\\"Corica\\\" }\\n    ],\\n    \\\"paragraphCount\\\": 3,\\n    \\\"estimatedWordCount\\\": 35,\\n    \\\"images\\\": [],\\n    \\\"links\\\": [\\n      { \\\"text\\\": \\\"Dashboard\\\", \\\"href\\\": \\\"/\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Runs\\\", \\\"href\\\": \\\"/runs\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Settings\\\", \\\"href\\\": \\\"/settings\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"+ New Project\\\", \\\"href\\\": \\\"/projects/new\\\", \\\"purpose\\\": \\\"cta\\\" },\\n      { \\\"text\\\": \\\"Corica\\\", \\\"href\\\": \\\"/projects/corica\\\", \\\"purpose\\\": \\\"inline\\\" },\\n      { \\\"text\\\": \\\"Brand Kit\\\", \\\"href\\\": \\\"/projects/corica/brand-kit\\\", \\\"purpose\\\": \\\"inline\\\" }\\n    ],\\n    \\\"forms\\\": [\\n      {\\n        \\\"purpose\\\": \\\"Search projects\\\",\\n        \\\"fieldCount\\\": 1,\\n        \\\"fieldTypes\\\": [\\\"search\\\"],\\n        \\\"hasValidation\\\": false,\\n        \\\"hasSubmitCta\\\": false\\n      }\\n    ],\\n    \\\"media\\\": []\\n  },\\n  \\\"ui\\\": {\\n    \\\"layoutType\\\": \\\"Dashboard layout with top navigation bar, page header with search, and grid-based project cards below\\\",\\n    \\\"visualHierarchy\\\": \\\"Navigation bar at top → Page title and description → Search bar → Project cards → Statistics cards at bottom. Clear top-to-bottom flow with prominent CTA button in top right.\\\",\\n    \\\"colorUsage\\\": [\\\"#0F172A\\\", \\\"#1E293B\\\", \\\"#6366F1\\\", \\\"#EF4444\\\", \\\"#6B7280\\\", \\\"#94A3B8\\\", \\\"#F1F5F9\\\"],\\n    \\\"typography\\\": {\\n      \\\"headingFont\\\": \\\"Sans-serif, clean and modern (appears to be Inter or similar)\\\",\\n      \\\"bodyFont\\\": \\\"Sans-serif matching heading font\\\",\\n      \\\"fontSizes\\\": [\\\"32px\\\", \\\"16px\\\", \\\"14px\\\", \\\"12px\\\", \\\"48px\\\"],\\n      \\\"readability\\\": \\\"excellent\\\"\\n    },\\n    \\\"spacing\\\": \\\"Consistent spacing with generous padding. Top nav has ~16px vertical padding, page header has ~48px top margin, ~32px between sections, project cards have ~24px padding internally\\\",\\n    \\\"navigationType\\\": \\\"Horizontal header navigation with logo/brand on left, navigation links on right\\\",\\n    \\\"footerType\\\": \\\"Minimal footer with version number and tagline centered at bottom\\\"\\n  },\\n  \\\"quality\\\": {\\n    \\\"strengths\\\": [\\n      \\\"Excellent visual hierarchy with clear separation between navigation, content, and statistics\\\",\\n      \\\"Strong brand identity with purple accent color (#6366F1) used consistently for primary actions and branding\\\",\\n      \\\"Clean, modern dark theme with good contrast ratios between text and background\\\",\\n      \\\"Well-designed project card with clear visual representation (color dots) of brand colors\\\",\\n      \\\"Clear call-to-action with prominent '+ New Project' button in purple\\\"\\n    ],\\n    \\\"concerns\\\": [\\n      \\\"Empty state: Only one project visible, making it hard to assess how the grid scales with multiple projects\\\",\\n      \\\"Zero inspirations stat suggests incomplete onboarding or missing functionality\\\",\\n      \\\"Search bar may be unnecessary with only one project - consider progressive disclosure\\\",\\n      \\\"Project card chevron/arrow on the right is subtle and may not clearly indicate clickability\\\",\\n      \\\"Footer text is very small (appears to be ~10-12px) and may be hard to read\\\"\\n    ],\\n    \\\"opportunities\\\": [\\n      \\\"Add empty state messaging or onboarding prompts when statistics show zeros\\\",\\n      \\\"Consider adding project thumbnails or preview images instead of just letter avatars\\\",\\n      \\\"Add visual feedback on project card hover to improve discoverability of clickable elements\\\",\\n      \\\"Show 'last updated' timestamp on project cards for better project management\\\",\\n      \\\"Add filtering or sorting options for projects (by date, name, status) when user has multiple projects\\\",\\n      \\\"Consider adding quick actions to project cards (duplicate, archive, delete) for power users\\\"\\n    ]\\n  }\\n}\\n```\",\"session_id\":\"3da12850-38db-4893-bdb4-720a9ea3c270\",\"total_cost_usd\":0.0630033,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":10238,\"cache_read_input_tokens\":26806,\"output_tokens\":1104,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":10238}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":3,\"outputTokens\":1104,\"cacheReadInputTokens\":26806,\"cacheCreationInputTokens\":10238,\"webSearchRequests\":0,\"costUSD\":0.0630033,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"e0842ce0-dbc4-4dd6-b0c7-ec5cf924b6c3\"}"
+}

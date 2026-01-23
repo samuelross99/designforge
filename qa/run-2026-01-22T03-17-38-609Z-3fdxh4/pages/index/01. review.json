@@ -1,0 +1,161 @@
+{
+  "pageId": "home-desktop",
+  "url": "http://localhost:4000/",
+  "breakpoint": "desktop",
+  "screenshotPath": "C:/Users/samro/GitHub/designforge/qa/run-2026-01-22T03-17-38-609Z-3fdxh4/evidence/pack-d99c0446/home-desktop.png",
+  "timestamp": "2026-01-22T03:17:38.609Z",
+  "content": {
+    "headings": [
+      {
+        "level": 1,
+        "text": "Design Review Dashboard"
+      },
+      {
+        "level": 2,
+        "text": "Start New Review"
+      },
+      {
+        "level": 3,
+        "text": "Codebase Configuration (Optional)"
+      },
+      {
+        "level": 3,
+        "text": "Research Phases"
+      },
+      {
+        "level": 4,
+        "text": "Design Inspiration"
+      },
+      {
+        "level": 4,
+        "text": "Competitor Analysis"
+      }
+    ],
+    "paragraphCount": 7,
+    "estimatedWordCount": 85,
+    "images": [
+      {
+        "src": "DesignForge logo",
+        "purpose": "logo",
+        "dimensions": {
+          "width": 40,
+          "height": 40
+        },
+        "quality": "high"
+      },
+      {
+        "src": "Lightbulb icon",
+        "purpose": "icon",
+        "dimensions": {
+          "width": 24,
+          "height": 24
+        },
+        "quality": "high"
+      },
+      {
+        "src": "Building/chart icon",
+        "purpose": "icon",
+        "dimensions": {
+          "width": 24,
+          "height": 24
+        },
+        "quality": "high"
+      }
+    ],
+    "links": [
+      {
+        "text": "Dashboard",
+        "href": "/dashboard",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Runs",
+        "href": "/runs",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Settings",
+        "href": "/settings",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Hide Codebase Options",
+        "href": "#",
+        "purpose": "inline"
+      }
+    ],
+    "forms": [
+      {
+        "purpose": "Configure design review settings",
+        "fieldCount": 6,
+        "fieldTypes": [
+          "text",
+          "select",
+          "select",
+          "text",
+          "text",
+          "toggle",
+          "radio",
+          "radio"
+        ],
+        "hasValidation": false,
+        "hasSubmitCta": false
+      }
+    ],
+    "media": []
+  },
+  "ui": {
+    "layoutType": "Dashboard layout with full-width header, centered content column with max-width constraint",
+    "visualHierarchy": "Top navigation bar, large heading with descriptive subtitle, prominent form card with labeled sections, collapsible codebase configuration, and radio button research phase selectors",
+    "colorUsage": [
+      "#0A0E1A",
+      "#FFFFFF",
+      "#8B5CF6",
+      "#3B82F6",
+      "#EC8936",
+      "#1E293B",
+      "#475569",
+      "#64748B"
+    ],
+    "typography": {
+      "headingFont": "Sans-serif, appears to be Inter or similar modern geometric sans",
+      "bodyFont": "Sans-serif system font stack",
+      "fontSizes": [
+        "36px",
+        "24px",
+        "16px",
+        "14px",
+        "12px"
+      ],
+      "readability": "excellent"
+    },
+    "spacing": "Consistent spacing system with generous padding (32px-48px between major sections), 16px-24px internal spacing within cards, appears to use 8px base grid",
+    "navigationType": "Horizontal header navigation with logo on left, utility links on right",
+    "footerType": "No footer visible in current viewport"
+  },
+  "quality": {
+    "strengths": [
+      "Excellent dark theme implementation with strong contrast and professional color palette",
+      "Clear information architecture with logical form organization and progressive disclosure (collapsible codebase options)",
+      "Strong visual hierarchy using color-coded sections (purple for Design Inspiration, orange for Competitor Analysis)",
+      "Thoughtful UX with helpful microcopy explaining each form field's purpose",
+      "Clean, modern interface with consistent spacing and alignment throughout"
+    ],
+    "concerns": [
+      "Form lacks visible submit/start button - unclear how user initiates the review process",
+      "Toggle switch for 'Code-Aware Analysis' could benefit from more prominent placement or visual emphasis given its importance",
+      "No visible validation feedback or required field indicators",
+      "Radio button options lack visual distinction between selected and unselected states in the screenshot",
+      "Missing breadcrumbs or progress indicators for multi-step processes"
+    ],
+    "opportunities": [
+      "Add a prominent primary CTA button (e.g., 'Start Review') at the bottom of the form",
+      "Include field validation states and required field indicators (*) to guide user input",
+      "Consider adding tooltips or help icons for technical terms like 'Code-Aware Analysis'",
+      "Add loading states or progress indicators to set expectations for review duration",
+      "Include example URLs or placeholder text in the Target URL field to guide users",
+      "Consider adding a 'Recent Reviews' or 'Quick Start' section to the dashboard for returning users"
+    ]
+  },
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":27377,\"duration_api_ms\":25073,\"num_turns\":1,\"result\":\"I'll analyze the screenshot to provide a comprehensive page review inventory.\\n\\n```json\\n{\\n  \\\"pageId\\\": \\\"home-desktop\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/\\\",\\n  \\\"breakpoint\\\": \\\"desktop\\\",\\n  \\\"screenshotPath\\\": \\\"C:/Users/samro/GitHub/designforge/qa/run-2026-01-22T03-17-38-609Z-3fdxh4/evidence/pack-d99c0446/home-desktop.png\\\",\\n  \\\"timestamp\\\": \\\"2026-01-22T03:17:38.609Z\\\",\\n  \\\"content\\\": {\\n    \\\"headings\\\": [\\n      {\\n        \\\"level\\\": 1,\\n        \\\"text\\\": \\\"Design Review Dashboard\\\"\\n      },\\n      {\\n        \\\"level\\\": 2,\\n        \\\"text\\\": \\\"Start New Review\\\"\\n      },\\n      {\\n        \\\"level\\\": 3,\\n        \\\"text\\\": \\\"Codebase Configuration (Optional)\\\"\\n      },\\n      {\\n        \\\"level\\\": 3,\\n        \\\"text\\\": \\\"Research Phases\\\"\\n      },\\n      {\\n        \\\"level\\\": 4,\\n        \\\"text\\\": \\\"Design Inspiration\\\"\\n      },\\n      {\\n        \\\"level\\\": 4,\\n        \\\"text\\\": \\\"Competitor Analysis\\\"\\n      }\\n    ],\\n    \\\"paragraphCount\\\": 7,\\n    \\\"estimatedWordCount\\\": 85,\\n    \\\"images\\\": [\\n      {\\n        \\\"src\\\": \\\"DesignForge logo\\\",\\n        \\\"purpose\\\": \\\"logo\\\",\\n        \\\"quality\\\": \\\"high\\\",\\n        \\\"dimensions\\\": {\\n          \\\"width\\\": 40,\\n          \\\"height\\\": 40\\n        }\\n      },\\n      {\\n        \\\"src\\\": \\\"Lightbulb icon\\\",\\n        \\\"purpose\\\": \\\"icon\\\",\\n        \\\"quality\\\": \\\"high\\\",\\n        \\\"dimensions\\\": {\\n          \\\"width\\\": 24,\\n          \\\"height\\\": 24\\n        }\\n      },\\n      {\\n        \\\"src\\\": \\\"Building/chart icon\\\",\\n        \\\"purpose\\\": \\\"icon\\\",\\n        \\\"quality\\\": \\\"high\\\",\\n        \\\"dimensions\\\": {\\n          \\\"width\\\": 24,\\n          \\\"height\\\": 24\\n        }\\n      }\\n    ],\\n    \\\"links\\\": [\\n      {\\n        \\\"text\\\": \\\"Dashboard\\\",\\n        \\\"href\\\": \\\"/dashboard\\\",\\n        \\\"purpose\\\": \\\"navigation\\\"\\n      },\\n      {\\n        \\\"text\\\": \\\"Runs\\\",\\n        \\\"href\\\": \\\"/runs\\\",\\n        \\\"purpose\\\": \\\"navigation\\\"\\n      },\\n      {\\n        \\\"text\\\": \\\"Settings\\\",\\n        \\\"href\\\": \\\"/settings\\\",\\n        \\\"purpose\\\": \\\"navigation\\\"\\n      },\\n      {\\n        \\\"text\\\": \\\"Hide Codebase Options\\\",\\n        \\\"href\\\": \\\"#\\\",\\n        \\\"purpose\\\": \\\"inline\\\"\\n      }\\n    ],\\n    \\\"forms\\\": [\\n      {\\n        \\\"purpose\\\": \\\"Configure design review settings\\\",\\n        \\\"fieldCount\\\": 6,\\n        \\\"fieldTypes\\\": [\\n          \\\"text\\\",\\n          \\\"select\\\",\\n          \\\"select\\\",\\n          \\\"text\\\",\\n          \\\"text\\\",\\n          \\\"toggle\\\",\\n          \\\"radio\\\",\\n          \\\"radio\\\"\\n        ],\\n        \\\"hasValidation\\\": false,\\n        \\\"hasSubmitCta\\\": false\\n      }\\n    ],\\n    \\\"media\\\": []\\n  },\\n  \\\"ui\\\": {\\n    \\\"layoutType\\\": \\\"Dashboard layout with full-width header, centered content column with max-width constraint\\\",\\n    \\\"visualHierarchy\\\": \\\"Top navigation bar, large heading with descriptive subtitle, prominent form card with labeled sections, collapsible codebase configuration, and radio button research phase selectors\\\",\\n    \\\"colorUsage\\\": [\\n      \\\"#0A0E1A\\\",\\n      \\\"#FFFFFF\\\",\\n      \\\"#8B5CF6\\\",\\n      \\\"#3B82F6\\\",\\n      \\\"#EC8936\\\",\\n      \\\"#1E293B\\\",\\n      \\\"#475569\\\",\\n      \\\"#64748B\\\"\\n    ],\\n    \\\"typography\\\": {\\n      \\\"headingFont\\\": \\\"Sans-serif, appears to be Inter or similar modern geometric sans\\\",\\n      \\\"bodyFont\\\": \\\"Sans-serif system font stack\\\",\\n      \\\"fontSizes\\\": [\\n        \\\"36px\\\",\\n        \\\"24px\\\",\\n        \\\"16px\\\",\\n        \\\"14px\\\",\\n        \\\"12px\\\"\\n      ],\\n      \\\"readability\\\": \\\"excellent\\\"\\n    },\\n    \\\"spacing\\\": \\\"Consistent spacing system with generous padding (32px-48px between major sections), 16px-24px internal spacing within cards, appears to use 8px base grid\\\",\\n    \\\"navigationType\\\": \\\"Horizontal header navigation with logo on left, utility links on right\\\",\\n    \\\"footerType\\\": \\\"No footer visible in current viewport\\\"\\n  },\\n  \\\"quality\\\": {\\n    \\\"strengths\\\": [\\n      \\\"Excellent dark theme implementation with strong contrast and professional color palette\\\",\\n      \\\"Clear information architecture with logical form organization and progressive disclosure (collapsible codebase options)\\\",\\n      \\\"Strong visual hierarchy using color-coded sections (purple for Design Inspiration, orange for Competitor Analysis)\\\",\\n      \\\"Thoughtful UX with helpful microcopy explaining each form field's purpose\\\",\\n      \\\"Clean, modern interface with consistent spacing and alignment throughout\\\"\\n    ],\\n    \\\"concerns\\\": [\\n      \\\"Form lacks visible submit/start button - unclear how user initiates the review process\\\",\\n      \\\"Toggle switch for 'Code-Aware Analysis' could benefit from more prominent placement or visual emphasis given its importance\\\",\\n      \\\"No visible validation feedback or required field indicators\\\",\\n      \\\"Radio button options lack visual distinction between selected and unselected states in the screenshot\\\",\\n      \\\"Missing breadcrumbs or progress indicators for multi-step processes\\\"\\n    ],\\n    \\\"opportunities\\\": [\\n      \\\"Add a prominent primary CTA button (e.g., 'Start Review') at the bottom of the form\\\",\\n      \\\"Include field validation states and required field indicators (*) to guide user input\\\",\\n      \\\"Consider adding tooltips or help icons for technical terms like 'Code-Aware Analysis'\\\",\\n      \\\"Add loading states or progress indicators to set expectations for review duration\\\",\\n      \\\"Include example URLs or placeholder text in the Target URL field to guide users\\\",\\n      \\\"Consider adding a 'Recent Reviews' or 'Quick Start' section to the dashboard for returning users\\\"\\n    ]\\n  }\\n}\\n```\",\"session_id\":\"289a7ab0-9cec-40c6-adce-743815bd061a\",\"total_cost_usd\":0.146694,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":33360,\"cache_read_input_tokens\":0,\"output_tokens\":1439,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":33360}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":3,\"outputTokens\":1439,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":33360,\"webSearchRequests\":0,\"costUSD\":0.146694,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"4de6342b-b6d5-4c88-81fd-250881bafda8\"}"
+}

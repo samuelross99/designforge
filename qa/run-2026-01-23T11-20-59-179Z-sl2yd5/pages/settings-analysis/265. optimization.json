@@ -1,0 +1,358 @@
+{
+  "pageId": "settings-analysis-wide",
+  "url": "http://localhost:4000/settings/analysis",
+  "breakpoint": "wide",
+  "timestamp": "2026-01-23T00:00:00.000Z",
+  "purpose": "This page serves as the configuration hub for DesignForge's Review & Analysis features, allowing users to enable/disable AI-powered review phases, copy analysis tools, inspiration comparison features, and quality checkers (accessibility, contrast, touch targets, heading structure, SEO, console errors). It empowers users to customize which analysis components run during design reviews.",
+  "targetAudience": "Developers, designers, and product teams who are configuring DesignForge to match their quality assurance workflow. Users are likely technically proficient and need granular control over which analysis tools run to balance thoroughness with performance/cost. They expect clear explanations of technical features and immediate feedback on configuration changes.",
+  "conversionGoals": [
+    "Primary: Successfully configure and save analysis settings that match the user's workflow requirements",
+    "Secondary: Understand the value of each analysis feature through clear descriptions, leading to informed activation decisions",
+    "Tertiary: Return to settings page to refine configuration based on review results and evolving needs"
+  ],
+  "strengths": [
+    {
+      "title": "Excellent Logical Grouping of Settings",
+      "description": "The page organizes analysis settings into four clear sections: Multi-Phase AI Review, Copy Analysis, Inspiration Comparison, and Quality Checkers. Quality Checkers are further subdivided into six specific tools (Accessibility, Contrast, Touch Targets, Heading Structure, SEO, Console Errors). This hierarchical organization mirrors the actual review workflow phases.",
+      "evidence": [
+        "Clear H2 heading 'Review & Analysis' establishes page purpose",
+        "H3 headings for major setting categories",
+        "H4 headings for individual quality checker tools",
+        "Consistent heading hierarchy (H1 > H2 > H3 > H4) provides structural clarity"
+      ],
+      "businessImpact": "Users can quickly locate and configure specific analysis features, reducing setup time and increasing likelihood of optimal configuration. Proper grouping reduces cognitive load and supports successful task completion."
+    },
+    {
+      "title": "Strong Visual Hierarchy with Dual Navigation",
+      "description": "The page implements a well-designed dual navigation system: horizontal primary navigation for main app sections, plus tabbed secondary navigation with icons for settings categories. The active tab is clearly indicated with purple accent color, making current location obvious.",
+      "evidence": [
+        "Top navigation bar draws attention first (highest visual weight)",
+        "Settings H1 with action buttons second",
+        "Tabbed sub-navigation third with clear active state",
+        "Content area fourth with toggle switches and cards",
+        "Consistent 16-24px spacing between sections creates breathing room"
+      ],
+      "businessImpact": "Clear visual hierarchy reduces user confusion about current location and available actions. Users can navigate confidently between settings categories, improving efficiency and reducing support requests about settings organization."
+    },
+    {
+      "title": "Professional Dark Theme with Good Primary Contrast",
+      "description": "The page uses a modern dark theme (#0A0E1A, #1A1F2E backgrounds) with white text for headings and primary content, creating a professional aesthetic appropriate for developer/designer tools. Purple accent colors (#8B5CF6, #6366F1) effectively highlight interactive elements and active states.",
+      "evidence": [
+        "Dark backgrounds (#0A0E1A, #1A1F2E) create modern, focused atmosphere",
+        "White text for primary headings ensures readability",
+        "Purple/blue gradient on toggles clearly indicates active state",
+        "Consistent use of purple accent for interactive elements (toggles, active tab)"
+      ],
+      "businessImpact": "Professional visual presentation builds trust and credibility with technical audience. Dark theme reduces eye strain during extended configuration sessions, improving user experience. Clear active states reduce configuration errors."
+    },
+    {
+      "title": "Efficient Toggle-Based Interface for Binary Settings",
+      "description": "The page uses toggle switches for all enable/disable settings, providing immediate visual feedback about which features are active. This binary interface is appropriate for the on/off nature of feature enablement.",
+      "evidence": [
+        "Toggle switches used consistently for all feature enablement",
+        "Purple/blue gradient indicates active/enabled state",
+        "Toggles grouped under clear section headings",
+        "Compact presentation allows viewing many options without scrolling"
+      ],
+      "businessImpact": "Toggle interface enables rapid configuration changes with immediate visual confirmation. Users can quickly scan which features are enabled/disabled, supporting efficient workflow customization. Familiar UI pattern reduces learning curve."
+    },
+    {
+      "title": "Appropriate Use of Cards for Quality Checker Section",
+      "description": "The Quality Checkers section uses card-based layout to visually separate and emphasize six individual checker tools, providing more prominence than simple toggle rows would offer. This design choice signals importance of quality checking features.",
+      "evidence": [
+        "H4 headings for each quality checker (Accessibility, Contrast, Touch Targets, etc.)",
+        "Card layout creates visual separation between checker types",
+        "Consistent presentation within cards"
+      ],
+      "businessImpact": "Card layout draws attention to quality checker tools, potentially increasing their activation rate. Visual separation helps users understand that quality checkers are modular, independent tools they can enable selectively."
+    }
+  ],
+  "weaknesses": [
+    {
+      "title": "No Validation Feedback or Unsaved Changes Indicator",
+      "description": "The page lacks visual feedback when toggles are changed and provides no indication of whether changes are auto-saved or require clicking 'Save Settings'. Users cannot tell if their configuration is persisted or at risk of being lost.",
+      "evidence": [
+        "No toast notification or feedback message when toggles change state",
+        "No 'unsaved changes' indicator or dirty state visual",
+        "Unclear relationship between toggle changes and 'Save Settings' button",
+        "No last-saved timestamp or auto-save indicator"
+      ],
+      "businessImpact": "Users may lose configuration changes by navigating away before saving, leading to frustration and repeated work. Lack of feedback creates uncertainty about whether actions succeeded, reducing user confidence. This directly impacts task completion success rate.",
+      "siteContextRelevance": "Site-wide critical issue: 'No visible validation feedback or error states shown for form inputs across the application' affects all settings pages. This page exhibits the exact same pattern, contributing to inconsistent user experience across /settings/* routes."
+    },
+    {
+      "title": "Missing Tooltips for Technical Terms",
+      "description": "Technical terms like 'Multi-Phase AI Review', 'Code-Aware Analysis', and 'WCAG Accessible Contrast' appear without explanatory tooltips or help icons. Users unfamiliar with these concepts must guess their purpose or leave to find documentation.",
+      "evidence": [
+        "No info icons or question mark tooltips next to technical settings",
+        "No expandable help text explaining what each analysis phase does",
+        "Setting labels use jargon without context (e.g., 'axe' for accessibility tool)",
+        "Descriptive text is minimal or absent for many toggles"
+      ],
+      "businessImpact": "Users without deep technical knowledge may misconfigure settings, either enabling unnecessary features (increasing cost/time) or disabling critical features (reducing review quality). This increases support burden and reduces product value realization.",
+      "siteContextRelevance": "Site-wide high-severity issue: 'Missing tooltips and help text for technical terms like Code-Aware Analysis, Review Mode, Discovery Mode, Transformer AI, Diffusion AI, WCAG Accessible Contrast' affects /, /settings/general, /settings/knowledge-base/competitor-analysis, /brand-kits/inspire. This page exhibits the same pattern."
+    },
+    {
+      "title": "Inadequate Contrast for Descriptive Text",
+      "description": "Secondary descriptive text appears to use gray (#64748B or similar) on dark backgrounds, likely failing WCAG AA contrast requirements (4.5:1 for small text). Text size appears to be 12-13px, further reducing readability.",
+      "evidence": [
+        "Descriptive text noted as 'quite small (appears to be 12-13px)'",
+        "Gray text on dark backgrounds throughout settings",
+        "Font sizes array shows 12px as smallest size, used for secondary content",
+        "Page review notes 'Some descriptive text is quite small which may affect readability'"
+      ],
+      "businessImpact": "Users with visual impairments or using the app in bright lighting conditions may struggle to read setting descriptions, leading to misconfiguration errors. Fails accessibility standards, creating legal/compliance risk. Reduces comprehension and slows configuration tasks.",
+      "siteContextRelevance": "Site-wide high-severity accessibility issue: 'Low contrast text throughout the application - gray descriptive text (#64748B, #6B7280) on dark backgrounds may not meet WCAG AA standards' affects all pages. 'Small font sizes (12px or smaller) used extensively' also affects all pages. This page contributes to both issues."
+    },
+    {
+      "title": "Ambiguous Quality Checker Card Interaction Model",
+      "description": "The Quality Checkers section uses cards that don't clearly indicate whether they are clickable, selectable, or purely informational containers. No visible checkboxes, hover states, or selection indicators to clarify interaction model.",
+      "evidence": [
+        "Page review states 'Quality Checkers section uses cards that may not clearly indicate their interactive state or selection mechanism'",
+        "Opportunities section suggests 'Make Quality Checker cards more interactive with hover states or checkboxes to clarify selection'",
+        "No visible interactive affordances beyond the headings"
+      ],
+      "businessImpact": "Users may be confused about how to enable/disable individual quality checkers if cards are meant to be clickable. Unclear affordances increase cognitive load and may lead to users clicking cards expecting action when none occurs. Reduces efficiency and increases frustration.",
+      "siteContextRelevance": "While not directly mentioned as a site-wide issue, this relates to broader inconsistency in interactive element patterns. Button styles and interactive affordances vary across pages according to cross-page issues."
+    },
+    {
+      "title": "Reset to Defaults Button Lacks Warning Styling",
+      "description": "The 'Reset to Defaults' button appears styled like a standard secondary button without distinctive warning/danger styling, despite being a potentially destructive action that could erase customized configuration.",
+      "evidence": [
+        "Page review notes 'Reset to Defaults button lacks a distinctive warning style despite being a potentially destructive action'",
+        "Opportunities suggest 'Implement a confirmation modal for Reset to Defaults to prevent accidental data loss'"
+      ],
+      "businessImpact": "Users may accidentally click 'Reset to Defaults' expecting a benign action, losing carefully configured settings. No confirmation modal means no safety net before destructive action. This creates negative user experience and potential data loss, requiring time-consuming reconfiguration.",
+      "siteContextRelevance": "Site-wide issue with button consistency: 'Button styles vary - primary CTA buttons inconsistently styled with different shades of purple, sizes, and hover states' across all pages. This page's Reset button fits that pattern of inconsistent button semantics."
+    },
+    {
+      "title": "Three-Level Navigation Creates Cognitive Overload",
+      "description": "The page implements three layers of navigation (primary header nav → settings tabs → analysis sub-sections), creating complexity that may overwhelm users, especially on smaller viewports.",
+      "evidence": [
+        "Primary horizontal navigation at top (Dashboard, Runs, Settings, Projects, Brand Kits)",
+        "Secondary tabbed navigation for settings categories (General, Workflow, Crawler, Capture, Analysis, Projects, Knowledge Base)",
+        "Tertiary section headings within the Analysis tab (Multi-Phase AI Review, Copy Analysis, etc.)",
+        "User journey friction point: 'Three levels of navigation (main nav, settings tabs, knowledge base tabs) may be overwhelming'"
+      ],
+      "businessImpact": "Users may feel disoriented by the deep navigation hierarchy, especially when trying to locate specific settings. Increased cognitive load reduces task efficiency. Mobile/tablet users particularly affected by navigation complexity.",
+      "siteContextRelevance": "Site-wide high-severity navigation issue: 'Three levels of navigation (primary header nav, settings tabs, knowledge base sub-tabs) creates cognitive overload, especially on mobile and tablet' affecting /settings and /settings/knowledge-base/* pages. This page is directly affected as part of the /settings section."
+    },
+    {
+      "title": "Missing Breadcrumb Navigation",
+      "description": "Despite being 3 levels deep in the information architecture (Settings → Analysis → individual settings), the page lacks breadcrumb navigation to show current location and enable quick upward navigation.",
+      "evidence": [
+        "No breadcrumb trail showing 'Settings > Review & Analysis'",
+        "Deep IA noted: 'Settings section has deep nested navigation with 8 categories'",
+        "Page is at /settings/analysis in the URL structure"
+      ],
+      "businessImpact": "Users cannot quickly understand their current location in the deep settings hierarchy. No quick way to navigate up one level (to main Settings overview) without using browser back button or main navigation. Reduces navigation efficiency.",
+      "siteContextRelevance": "Site-wide medium-severity navigation issue: 'No breadcrumb navigation despite deep information architecture (3-4 levels deep in some sections)' affecting /settings/* and /brand-kits/* pages. Suggested fix: 'Implement breadcrumb navigation component showing current location hierarchy (e.g., Settings > Knowledge Base > Brand Toolkit)'."
+    }
+  ],
+  "optimizationOpportunities": [
+    {
+      "title": "Implement Unsaved Changes Indicator and Save Feedback",
+      "description": "Add visual feedback system that shows when settings have been modified but not saved, displays toast notification on successful save, and optionally implements auto-save with timestamp. This addresses the critical validation feedback gap.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add 'unsaved changes' indicator (e.g., asterisk or orange dot) next to 'Save Settings' button when any toggle is modified",
+        "Display toast notification on save success: 'Settings saved successfully' with green checkmark icon",
+        "Add 'Last saved: [timestamp]' text below Save Settings button to confirm persistence",
+        "Implement browser beforeunload warning if user navigates away with unsaved changes",
+        "Consider auto-save with debounce (save 2 seconds after last change) and display 'Auto-saved at [time]' indicator",
+        "Add loading state to Save Settings button during save operation"
+      ],
+      "relatedElements": [
+        "All toggle switches (Multi-Phase AI Review, Copy Analysis, etc.)",
+        "Save Settings button",
+        "Reset to Defaults button",
+        "Page footer/header area for timestamp display"
+      ]
+    },
+    {
+      "title": "Add Contextual Tooltips for Technical Terms",
+      "description": "Implement tooltip components with info icons next to technical settings labels to provide contextual help without cluttering the interface. Helps users make informed configuration decisions.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add info icon (ⓘ) next to 'Multi-Phase AI Review' with tooltip: 'Runs comprehensive design analysis through multiple AI agents: inspiration research, competitor analysis, copy evaluation, visual design review, and developer handoff generation'",
+        "Add tooltip for 'Code-Aware Analysis': 'When enabled, DesignForge crawls your codebase to understand component structure, routing, and technical implementation, providing more accurate design recommendations'",
+        "Add tooltip for 'Accessibility (axe)': 'Runs automated accessibility tests using axe-core engine to detect WCAG violations, ARIA issues, and other a11y problems'",
+        "Add tooltip for 'WCAG Accessible Contrast': 'Checks text and background color combinations meet WCAG AA contrast ratio requirements (4.5:1 for normal text, 3:1 for large text)'",
+        "Add tooltip for each quality checker explaining what it tests and why it matters",
+        "Use consistent tooltip component with 300ms hover delay, max-width 280px, dark background with white text",
+        "Ensure tooltips are keyboard accessible (focusable info icons, Escape to close)"
+      ],
+      "relatedElements": [
+        "Multi-Phase AI Review label",
+        "Copy Analysis label",
+        "Inspiration Comparison label",
+        "All Quality Checker H4 headings (Accessibility, Contrast, Touch Targets, Heading Structure, SEO, Console Errors)"
+      ]
+    },
+    {
+      "title": "Improve Text Contrast and Minimum Font Size",
+      "description": "Audit and fix all text color combinations to meet WCAG AA standards (4.5:1 for small text) and increase minimum font size from 12px to 14px for better readability across all user types.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Change descriptive text color from #64748B to #94A3B8 or #CBD5E1 for better contrast on dark backgrounds",
+        "Verify all text combinations meet WCAG AA minimum contrast (4.5:1 for <18px text, 3:1 for ≥18px text)",
+        "Increase font size for setting descriptions from 12px to 14px",
+        "Reserve 12px only for truly non-critical tertiary information (e.g., version numbers in footer)",
+        "Test updated contrast ratios using automated tools (e.g., axe DevTools, Chrome Lighthouse)",
+        "Document approved color combinations in design system for consistency"
+      ],
+      "relatedElements": [
+        "All descriptive text beneath setting labels",
+        "Footer text",
+        "Timestamp text",
+        "Helper text throughout the page"
+      ]
+    },
+    {
+      "title": "Clarify Quality Checker Card Interaction Model",
+      "description": "Make Quality Checker cards clearly interactive if they are meant to be clickable, or convert them to simple toggle rows if cards are purely visual containers. Add hover states and selection indicators.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Option A (if cards should be clickable): Add hover state to cards (subtle purple border #6366F1 on hover), make entire card clickable to toggle the checker on/off, add checkbox visual in top-right corner of card showing enabled/disabled state",
+        "Option B (if cards are purely visual containers): Remove card styling and convert to simple list with toggle switches, similar to other settings sections. This creates consistency with Multi-Phase AI Review and Copy Analysis sections.",
+        "Add cursor: pointer to clickable cards",
+        "Add subtle scale transform (1.02) or box-shadow change on hover for tactile feedback",
+        "Ensure keyboard accessibility (Tab to navigate, Enter/Space to toggle)"
+      ],
+      "relatedElements": [
+        "Quality Checkers section cards (Accessibility, Contrast, Touch Targets, Heading Structure, SEO, Console Errors)"
+      ]
+    },
+    {
+      "title": "Add Confirmation Modal for Reset to Defaults",
+      "description": "Implement warning-styled button and confirmation modal for the potentially destructive 'Reset to Defaults' action to prevent accidental data loss.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Style Reset to Defaults button with warning/danger styling (red/orange border or text color: #EF4444)",
+        "On click, show confirmation modal: 'Reset all analysis settings to defaults? This will undo your customizations and cannot be undone.'",
+        "Modal should have two buttons: 'Cancel' (primary, purple) and 'Reset to Defaults' (danger, red)",
+        "Focus Cancel button by default (safer default action)",
+        "Add keyboard support (Escape to close, Enter to confirm cancel)",
+        "After reset confirmation, show success toast: 'Settings reset to defaults'"
+      ],
+      "relatedElements": [
+        "Reset to Defaults button",
+        "New confirmation modal component (create if doesn't exist)"
+      ]
+    },
+    {
+      "title": "Add Breadcrumb Navigation",
+      "description": "Implement breadcrumb navigation showing 'Settings > Review & Analysis' to help users understand their location in the deep settings hierarchy and enable quick upward navigation.",
+      "expectedImpact": "medium",
+      "effort": "moderate",
+      "recommendations": [
+        "Add breadcrumb component above the H1 'Settings' heading: 'Settings > Review & Analysis'",
+        "Make 'Settings' clickable, linking to /settings root/overview page",
+        "'Review & Analysis' should be non-clickable (current page)",
+        "Use chevron separator (›) or slash (/) between breadcrumb levels",
+        "Style breadcrumbs with smaller font (14px), gray color (#94A3B8) for non-active, white for active page",
+        "Ensure breadcrumb updates dynamically when users navigate between settings tabs",
+        "Add aria-label='Breadcrumb' to nav element for screen readers",
+        "Apply this pattern to all /settings/* pages for consistency"
+      ],
+      "relatedElements": [
+        "Area above H1 'Settings' heading",
+        "Create reusable Breadcrumb component for use across /settings/* and /brand-kits/* routes"
+      ]
+    },
+    {
+      "title": "Standardize Purple Accent Color Across Settings",
+      "description": "Define single primary purple accent color variable and use it consistently across all toggle switches, active tabs, and interactive elements to improve brand consistency.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Choose single purple color (recommend #8B5CF6 as primary based on brand palette)",
+        "Create CSS variable or Tailwind config: --color-primary: #8B5CF6",
+        "Replace all instances of #7C3AED, #6366F1, #A855F7 with the standardized primary color",
+        "Apply to: toggle switches active state, active tab underline/background, primary CTA buttons, focus rings",
+        "Document in design system as 'Primary Accent' color",
+        "This should be part of broader site-wide color standardization effort"
+      ],
+      "relatedElements": [
+        "Toggle switches (purple/blue gradient currently)",
+        "Active tab indicator",
+        "Save Settings button",
+        "All interactive elements with purple accent"
+      ]
+    },
+    {
+      "title": "Add Toggle ON/OFF Text Labels",
+      "description": "Add clear ON/OFF text labels inside or adjacent to toggle switches to improve accessibility and clarity for users who may not perceive color differences or understand toggle position semantics.",
+      "expectedImpact": "medium",
+      "effort": "moderate",
+      "recommendations": [
+        "Add 'ON' text inside toggle switch when enabled (white text on purple background)",
+        "Add 'OFF' text inside toggle switch when disabled (gray text on dark background)",
+        "Alternatively, add text label to the right of toggle: 'Enabled' (green) or 'Disabled' (gray)",
+        "Ensure text labels are synchronized with toggle state",
+        "Test with screen readers to ensure state is announced correctly",
+        "Apply this pattern consistently to all toggle switches across /settings/* pages",
+        "Consider using aria-label or aria-checked for additional screen reader support"
+      ],
+      "relatedElements": [
+        "All toggle switches (Multi-Phase AI Review, Copy Analysis, Inspiration Comparison, all Quality Checkers)"
+      ]
+    },
+    {
+      "title": "Simplify Navigation Hierarchy on Mobile",
+      "description": "On mobile and tablet breakpoints, collapse the three-level navigation into a more streamlined pattern (e.g., hamburger menu for settings tabs) to reduce cognitive overload.",
+      "expectedImpact": "medium",
+      "effort": "significant",
+      "recommendations": [
+        "On mobile/tablet (<768px), collapse secondary settings tabs into hamburger menu or dropdown",
+        "Keep primary navigation (Dashboard, Runs, Settings, Projects, Brand Kits) as bottom tab bar or collapsed hamburger",
+        "Show only current settings category name (e.g., 'Analysis') in header with menu icon to access other categories",
+        "Implement slide-out drawer for settings navigation on mobile",
+        "Ensure breadcrumbs remain visible but more compact on mobile",
+        "This is a larger refactoring effort that should be prioritized as part of mobile optimization sprint"
+      ],
+      "relatedElements": [
+        "Primary navigation header",
+        "Secondary settings tabs navigation",
+        "Mobile/tablet responsive breakpoints (<768px, <1024px)"
+      ]
+    },
+    {
+      "title": "Add Keyboard Shortcuts for Power Users",
+      "description": "Implement keyboard shortcuts for common actions (save, reset) and add visual hints in tooltips to improve efficiency for power users who frequently configure settings.",
+      "expectedImpact": "low",
+      "effort": "moderate",
+      "recommendations": [
+        "Implement Cmd/Ctrl+S to save settings (prevent default browser save behavior)",
+        "Add keyboard shortcut hint to Save Settings button tooltip: 'Save Settings (⌘S)'",
+        "Implement Cmd/Ctrl+K or / to focus search (if search is added in future)",
+        "Add Tab navigation support for all toggles and buttons",
+        "Add visual indicator (small gray text) showing available keyboard shortcuts in page footer or help tooltip",
+        "Create keyboard shortcuts help modal (triggered by ? key) listing all shortcuts",
+        "Document shortcuts in user documentation"
+      ],
+      "relatedElements": [
+        "Save Settings button",
+        "Reset to Defaults button",
+        "All toggle switches and interactive elements",
+        "New keyboard shortcuts help modal (create if doesn't exist)"
+      ]
+    }
+  ],
+  "priorityScore": 78,
+  "quickWins": [
+    "Change descriptive text color from #64748B to #94A3B8 for better contrast (30 min)",
+    "Add confirmation modal for Reset to Defaults button (45 min)",
+    "Style Reset to Defaults button with warning/danger color (#EF4444 border/text) (15 min)",
+    "Add 'Last saved: [timestamp]' text below Save Settings button (30 min)",
+    "Increase descriptive text font size from 12px to 14px (20 min)",
+    "Add cursor: pointer and hover state (subtle purple border) to Quality Checker cards (25 min)",
+    "Standardize purple accent color to single value (#8B5CF6) across toggles and active tab (40 min)"
+  ],
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":146401,\"duration_api_ms\":145222,\"num_turns\":1,\"result\":\"{\\n  \\\"pageId\\\": \\\"settings-analysis-wide\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/settings/analysis\\\",\\n  \\\"breakpoint\\\": \\\"wide\\\",\\n  \\\"timestamp\\\": \\\"2026-01-23T00:00:00.000Z\\\",\\n  \\\"purpose\\\": \\\"This page serves as the configuration hub for DesignForge's Review & Analysis features, allowing users to enable/disable AI-powered review phases, copy analysis tools, inspiration comparison features, and quality checkers (accessibility, contrast, touch targets, heading structure, SEO, console errors). It empowers users to customize which analysis components run during design reviews.\\\",\\n  \\\"targetAudience\\\": \\\"Developers, designers, and product teams who are configuring DesignForge to match their quality assurance workflow. Users are likely technically proficient and need granular control over which analysis tools run to balance thoroughness with performance/cost. They expect clear explanations of technical features and immediate feedback on configuration changes.\\\",\\n  \\\"conversionGoals\\\": [\\n    \\\"Primary: Successfully configure and save analysis settings that match the user's workflow requirements\\\",\\n    \\\"Secondary: Understand the value of each analysis feature through clear descriptions, leading to informed activation decisions\\\",\\n    \\\"Tertiary: Return to settings page to refine configuration based on review results and evolving needs\\\"\\n  ],\\n  \\\"strengths\\\": [\\n    {\\n      \\\"title\\\": \\\"Excellent Logical Grouping of Settings\\\",\\n      \\\"description\\\": \\\"The page organizes analysis settings into four clear sections: Multi-Phase AI Review, Copy Analysis, Inspiration Comparison, and Quality Checkers. Quality Checkers are further subdivided into six specific tools (Accessibility, Contrast, Touch Targets, Heading Structure, SEO, Console Errors). This hierarchical organization mirrors the actual review workflow phases.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Clear H2 heading 'Review & Analysis' establishes page purpose\\\",\\n        \\\"H3 headings for major setting categories\\\",\\n        \\\"H4 headings for individual quality checker tools\\\",\\n        \\\"Consistent heading hierarchy (H1 > H2 > H3 > H4) provides structural clarity\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Users can quickly locate and configure specific analysis features, reducing setup time and increasing likelihood of optimal configuration. Proper grouping reduces cognitive load and supports successful task completion.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Strong Visual Hierarchy with Dual Navigation\\\",\\n      \\\"description\\\": \\\"The page implements a well-designed dual navigation system: horizontal primary navigation for main app sections, plus tabbed secondary navigation with icons for settings categories. The active tab is clearly indicated with purple accent color, making current location obvious.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Top navigation bar draws attention first (highest visual weight)\\\",\\n        \\\"Settings H1 with action buttons second\\\",\\n        \\\"Tabbed sub-navigation third with clear active state\\\",\\n        \\\"Content area fourth with toggle switches and cards\\\",\\n        \\\"Consistent 16-24px spacing between sections creates breathing room\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Clear visual hierarchy reduces user confusion about current location and available actions. Users can navigate confidently between settings categories, improving efficiency and reducing support requests about settings organization.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Professional Dark Theme with Good Primary Contrast\\\",\\n      \\\"description\\\": \\\"The page uses a modern dark theme (#0A0E1A, #1A1F2E backgrounds) with white text for headings and primary content, creating a professional aesthetic appropriate for developer/designer tools. Purple accent colors (#8B5CF6, #6366F1) effectively highlight interactive elements and active states.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Dark backgrounds (#0A0E1A, #1A1F2E) create modern, focused atmosphere\\\",\\n        \\\"White text for primary headings ensures readability\\\",\\n        \\\"Purple/blue gradient on toggles clearly indicates active state\\\",\\n        \\\"Consistent use of purple accent for interactive elements (toggles, active tab)\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Professional visual presentation builds trust and credibility with technical audience. Dark theme reduces eye strain during extended configuration sessions, improving user experience. Clear active states reduce configuration errors.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Efficient Toggle-Based Interface for Binary Settings\\\",\\n      \\\"description\\\": \\\"The page uses toggle switches for all enable/disable settings, providing immediate visual feedback about which features are active. This binary interface is appropriate for the on/off nature of feature enablement.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Toggle switches used consistently for all feature enablement\\\",\\n        \\\"Purple/blue gradient indicates active/enabled state\\\",\\n        \\\"Toggles grouped under clear section headings\\\",\\n        \\\"Compact presentation allows viewing many options without scrolling\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Toggle interface enables rapid configuration changes with immediate visual confirmation. Users can quickly scan which features are enabled/disabled, supporting efficient workflow customization. Familiar UI pattern reduces learning curve.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Appropriate Use of Cards for Quality Checker Section\\\",\\n      \\\"description\\\": \\\"The Quality Checkers section uses card-based layout to visually separate and emphasize six individual checker tools, providing more prominence than simple toggle rows would offer. This design choice signals importance of quality checking features.\\\",\\n      \\\"evidence\\\": [\\n        \\\"H4 headings for each quality checker (Accessibility, Contrast, Touch Targets, etc.)\\\",\\n        \\\"Card layout creates visual separation between checker types\\\",\\n        \\\"Consistent presentation within cards\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Card layout draws attention to quality checker tools, potentially increasing their activation rate. Visual separation helps users understand that quality checkers are modular, independent tools they can enable selectively.\\\"\\n    }\\n  ],\\n  \\\"weaknesses\\\": [\\n    {\\n      \\\"title\\\": \\\"No Validation Feedback or Unsaved Changes Indicator\\\",\\n      \\\"description\\\": \\\"The page lacks visual feedback when toggles are changed and provides no indication of whether changes are auto-saved or require clicking 'Save Settings'. Users cannot tell if their configuration is persisted or at risk of being lost.\\\",\\n      \\\"evidence\\\": [\\n        \\\"No toast notification or feedback message when toggles change state\\\",\\n        \\\"No 'unsaved changes' indicator or dirty state visual\\\",\\n        \\\"Unclear relationship between toggle changes and 'Save Settings' button\\\",\\n        \\\"No last-saved timestamp or auto-save indicator\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Users may lose configuration changes by navigating away before saving, leading to frustration and repeated work. Lack of feedback creates uncertainty about whether actions succeeded, reducing user confidence. This directly impacts task completion success rate.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Site-wide critical issue: 'No visible validation feedback or error states shown for form inputs across the application' affects all settings pages. This page exhibits the exact same pattern, contributing to inconsistent user experience across /settings/* routes.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Missing Tooltips for Technical Terms\\\",\\n      \\\"description\\\": \\\"Technical terms like 'Multi-Phase AI Review', 'Code-Aware Analysis', and 'WCAG Accessible Contrast' appear without explanatory tooltips or help icons. Users unfamiliar with these concepts must guess their purpose or leave to find documentation.\\\",\\n      \\\"evidence\\\": [\\n        \\\"No info icons or question mark tooltips next to technical settings\\\",\\n        \\\"No expandable help text explaining what each analysis phase does\\\",\\n        \\\"Setting labels use jargon without context (e.g., 'axe' for accessibility tool)\\\",\\n        \\\"Descriptive text is minimal or absent for many toggles\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Users without deep technical knowledge may misconfigure settings, either enabling unnecessary features (increasing cost/time) or disabling critical features (reducing review quality). This increases support burden and reduces product value realization.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Site-wide high-severity issue: 'Missing tooltips and help text for technical terms like Code-Aware Analysis, Review Mode, Discovery Mode, Transformer AI, Diffusion AI, WCAG Accessible Contrast' affects /, /settings/general, /settings/knowledge-base/competitor-analysis, /brand-kits/inspire. This page exhibits the same pattern.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Inadequate Contrast for Descriptive Text\\\",\\n      \\\"description\\\": \\\"Secondary descriptive text appears to use gray (#64748B or similar) on dark backgrounds, likely failing WCAG AA contrast requirements (4.5:1 for small text). Text size appears to be 12-13px, further reducing readability.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Descriptive text noted as 'quite small (appears to be 12-13px)'\\\",\\n        \\\"Gray text on dark backgrounds throughout settings\\\",\\n        \\\"Font sizes array shows 12px as smallest size, used for secondary content\\\",\\n        \\\"Page review notes 'Some descriptive text is quite small which may affect readability'\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Users with visual impairments or using the app in bright lighting conditions may struggle to read setting descriptions, leading to misconfiguration errors. Fails accessibility standards, creating legal/compliance risk. Reduces comprehension and slows configuration tasks.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Site-wide high-severity accessibility issue: 'Low contrast text throughout the application - gray descriptive text (#64748B, #6B7280) on dark backgrounds may not meet WCAG AA standards' affects all pages. 'Small font sizes (12px or smaller) used extensively' also affects all pages. This page contributes to both issues.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Ambiguous Quality Checker Card Interaction Model\\\",\\n      \\\"description\\\": \\\"The Quality Checkers section uses cards that don't clearly indicate whether they are clickable, selectable, or purely informational containers. No visible checkboxes, hover states, or selection indicators to clarify interaction model.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review states 'Quality Checkers section uses cards that may not clearly indicate their interactive state or selection mechanism'\\\",\\n        \\\"Opportunities section suggests 'Make Quality Checker cards more interactive with hover states or checkboxes to clarify selection'\\\",\\n        \\\"No visible interactive affordances beyond the headings\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Users may be confused about how to enable/disable individual quality checkers if cards are meant to be clickable. Unclear affordances increase cognitive load and may lead to users clicking cards expecting action when none occurs. Reduces efficiency and increases frustration.\\\",\\n      \\\"siteContextRelevance\\\": \\\"While not directly mentioned as a site-wide issue, this relates to broader inconsistency in interactive element patterns. Button styles and interactive affordances vary across pages according to cross-page issues.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Reset to Defaults Button Lacks Warning Styling\\\",\\n      \\\"description\\\": \\\"The 'Reset to Defaults' button appears styled like a standard secondary button without distinctive warning/danger styling, despite being a potentially destructive action that could erase customized configuration.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review notes 'Reset to Defaults button lacks a distinctive warning style despite being a potentially destructive action'\\\",\\n        \\\"Opportunities suggest 'Implement a confirmation modal for Reset to Defaults to prevent accidental data loss'\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Users may accidentally click 'Reset to Defaults' expecting a benign action, losing carefully configured settings. No confirmation modal means no safety net before destructive action. This creates negative user experience and potential data loss, requiring time-consuming reconfiguration.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Site-wide issue with button consistency: 'Button styles vary - primary CTA buttons inconsistently styled with different shades of purple, sizes, and hover states' across all pages. This page's Reset button fits that pattern of inconsistent button semantics.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Three-Level Navigation Creates Cognitive Overload\\\",\\n      \\\"description\\\": \\\"The page implements three layers of navigation (primary header nav → settings tabs → analysis sub-sections), creating complexity that may overwhelm users, especially on smaller viewports.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Primary horizontal navigation at top (Dashboard, Runs, Settings, Projects, Brand Kits)\\\",\\n        \\\"Secondary tabbed navigation for settings categories (General, Workflow, Crawler, Capture, Analysis, Projects, Knowledge Base)\\\",\\n        \\\"Tertiary section headings within the Analysis tab (Multi-Phase AI Review, Copy Analysis, etc.)\\\",\\n        \\\"User journey friction point: 'Three levels of navigation (main nav, settings tabs, knowledge base tabs) may be overwhelming'\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Users may feel disoriented by the deep navigation hierarchy, especially when trying to locate specific settings. Increased cognitive load reduces task efficiency. Mobile/tablet users particularly affected by navigation complexity.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Site-wide high-severity navigation issue: 'Three levels of navigation (primary header nav, settings tabs, knowledge base sub-tabs) creates cognitive overload, especially on mobile and tablet' affecting /settings and /settings/knowledge-base/* pages. This page is directly affected as part of the /settings section.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Missing Breadcrumb Navigation\\\",\\n      \\\"description\\\": \\\"Despite being 3 levels deep in the information architecture (Settings → Analysis → individual settings), the page lacks breadcrumb navigation to show current location and enable quick upward navigation.\\\",\\n      \\\"evidence\\\": [\\n        \\\"No breadcrumb trail showing 'Settings > Review & Analysis'\\\",\\n        \\\"Deep IA noted: 'Settings section has deep nested navigation with 8 categories'\\\",\\n        \\\"Page is at /settings/analysis in the URL structure\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Users cannot quickly understand their current location in the deep settings hierarchy. No quick way to navigate up one level (to main Settings overview) without using browser back button or main navigation. Reduces navigation efficiency.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Site-wide medium-severity navigation issue: 'No breadcrumb navigation despite deep information architecture (3-4 levels deep in some sections)' affecting /settings/* and /brand-kits/* pages. Suggested fix: 'Implement breadcrumb navigation component showing current location hierarchy (e.g., Settings > Knowledge Base > Brand Toolkit)'.\\\"\\n    }\\n  ],\\n  \\\"optimizationOpportunities\\\": [\\n    {\\n      \\\"title\\\": \\\"Implement Unsaved Changes Indicator and Save Feedback\\\",\\n      \\\"description\\\": \\\"Add visual feedback system that shows when settings have been modified but not saved, displays toast notification on successful save, and optionally implements auto-save with timestamp. This addresses the critical validation feedback gap.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add 'unsaved changes' indicator (e.g., asterisk or orange dot) next to 'Save Settings' button when any toggle is modified\\\",\\n        \\\"Display toast notification on save success: 'Settings saved successfully' with green checkmark icon\\\",\\n        \\\"Add 'Last saved: [timestamp]' text below Save Settings button to confirm persistence\\\",\\n        \\\"Implement browser beforeunload warning if user navigates away with unsaved changes\\\",\\n        \\\"Consider auto-save with debounce (save 2 seconds after last change) and display 'Auto-saved at [time]' indicator\\\",\\n        \\\"Add loading state to Save Settings button during save operation\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"All toggle switches (Multi-Phase AI Review, Copy Analysis, etc.)\\\",\\n        \\\"Save Settings button\\\",\\n        \\\"Reset to Defaults button\\\",\\n        \\\"Page footer/header area for timestamp display\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Contextual Tooltips for Technical Terms\\\",\\n      \\\"description\\\": \\\"Implement tooltip components with info icons next to technical settings labels to provide contextual help without cluttering the interface. Helps users make informed configuration decisions.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add info icon (ⓘ) next to 'Multi-Phase AI Review' with tooltip: 'Runs comprehensive design analysis through multiple AI agents: inspiration research, competitor analysis, copy evaluation, visual design review, and developer handoff generation'\\\",\\n        \\\"Add tooltip for 'Code-Aware Analysis': 'When enabled, DesignForge crawls your codebase to understand component structure, routing, and technical implementation, providing more accurate design recommendations'\\\",\\n        \\\"Add tooltip for 'Accessibility (axe)': 'Runs automated accessibility tests using axe-core engine to detect WCAG violations, ARIA issues, and other a11y problems'\\\",\\n        \\\"Add tooltip for 'WCAG Accessible Contrast': 'Checks text and background color combinations meet WCAG AA contrast ratio requirements (4.5:1 for normal text, 3:1 for large text)'\\\",\\n        \\\"Add tooltip for each quality checker explaining what it tests and why it matters\\\",\\n        \\\"Use consistent tooltip component with 300ms hover delay, max-width 280px, dark background with white text\\\",\\n        \\\"Ensure tooltips are keyboard accessible (focusable info icons, Escape to close)\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"Multi-Phase AI Review label\\\",\\n        \\\"Copy Analysis label\\\",\\n        \\\"Inspiration Comparison label\\\",\\n        \\\"All Quality Checker H4 headings (Accessibility, Contrast, Touch Targets, Heading Structure, SEO, Console Errors)\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Improve Text Contrast and Minimum Font Size\\\",\\n      \\\"description\\\": \\\"Audit and fix all text color combinations to meet WCAG AA standards (4.5:1 for small text) and increase minimum font size from 12px to 14px for better readability across all user types.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Change descriptive text color from #64748B to #94A3B8 or #CBD5E1 for better contrast on dark backgrounds\\\",\\n        \\\"Verify all text combinations meet WCAG AA minimum contrast (4.5:1 for <18px text, 3:1 for ≥18px text)\\\",\\n        \\\"Increase font size for setting descriptions from 12px to 14px\\\",\\n        \\\"Reserve 12px only for truly non-critical tertiary information (e.g., version numbers in footer)\\\",\\n        \\\"Test updated contrast ratios using automated tools (e.g., axe DevTools, Chrome Lighthouse)\\\",\\n        \\\"Document approved color combinations in design system for consistency\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"All descriptive text beneath setting labels\\\",\\n        \\\"Footer text\\\",\\n        \\\"Timestamp text\\\",\\n        \\\"Helper text throughout the page\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Clarify Quality Checker Card Interaction Model\\\",\\n      \\\"description\\\": \\\"Make Quality Checker cards clearly interactive if they are meant to be clickable, or convert them to simple toggle rows if cards are purely visual containers. Add hover states and selection indicators.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Option A (if cards should be clickable): Add hover state to cards (subtle purple border #6366F1 on hover), make entire card clickable to toggle the checker on/off, add checkbox visual in top-right corner of card showing enabled/disabled state\\\",\\n        \\\"Option B (if cards are purely visual containers): Remove card styling and convert to simple list with toggle switches, similar to other settings sections. This creates consistency with Multi-Phase AI Review and Copy Analysis sections.\\\",\\n        \\\"Add cursor: pointer to clickable cards\\\",\\n        \\\"Add subtle scale transform (1.02) or box-shadow change on hover for tactile feedback\\\",\\n        \\\"Ensure keyboard accessibility (Tab to navigate, Enter/Space to toggle)\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"Quality Checkers section cards (Accessibility, Contrast, Touch Targets, Heading Structure, SEO, Console Errors)\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Confirmation Modal for Reset to Defaults\\\",\\n      \\\"description\\\": \\\"Implement warning-styled button and confirmation modal for the potentially destructive 'Reset to Defaults' action to prevent accidental data loss.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Style Reset to Defaults button with warning/danger styling (red/orange border or text color: #EF4444)\\\",\\n        \\\"On click, show confirmation modal: 'Reset all analysis settings to defaults? This will undo your customizations and cannot be undone.'\\\",\\n        \\\"Modal should have two buttons: 'Cancel' (primary, purple) and 'Reset to Defaults' (danger, red)\\\",\\n        \\\"Focus Cancel button by default (safer default action)\\\",\\n        \\\"Add keyboard support (Escape to close, Enter to confirm cancel)\\\",\\n        \\\"After reset confirmation, show success toast: 'Settings reset to defaults'\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"Reset to Defaults button\\\",\\n        \\\"New confirmation modal component (create if doesn't exist)\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Breadcrumb Navigation\\\",\\n      \\\"description\\\": \\\"Implement breadcrumb navigation showing 'Settings > Review & Analysis' to help users understand their location in the deep settings hierarchy and enable quick upward navigation.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add breadcrumb component above the H1 'Settings' heading: 'Settings > Review & Analysis'\\\",\\n        \\\"Make 'Settings' clickable, linking to /settings root/overview page\\\",\\n        \\\"'Review & Analysis' should be non-clickable (current page)\\\",\\n        \\\"Use chevron separator (›) or slash (/) between breadcrumb levels\\\",\\n        \\\"Style breadcrumbs with smaller font (14px), gray color (#94A3B8) for non-active, white for active page\\\",\\n        \\\"Ensure breadcrumb updates dynamically when users navigate between settings tabs\\\",\\n        \\\"Add aria-label='Breadcrumb' to nav element for screen readers\\\",\\n        \\\"Apply this pattern to all /settings/* pages for consistency\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"Area above H1 'Settings' heading\\\",\\n        \\\"Create reusable Breadcrumb component for use across /settings/* and /brand-kits/* routes\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Standardize Purple Accent Color Across Settings\\\",\\n      \\\"description\\\": \\\"Define single primary purple accent color variable and use it consistently across all toggle switches, active tabs, and interactive elements to improve brand consistency.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Choose single purple color (recommend #8B5CF6 as primary based on brand palette)\\\",\\n        \\\"Create CSS variable or Tailwind config: --color-primary: #8B5CF6\\\",\\n        \\\"Replace all instances of #7C3AED, #6366F1, #A855F7 with the standardized primary color\\\",\\n        \\\"Apply to: toggle switches active state, active tab underline/background, primary CTA buttons, focus rings\\\",\\n        \\\"Document in design system as 'Primary Accent' color\\\",\\n        \\\"This should be part of broader site-wide color standardization effort\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"Toggle switches (purple/blue gradient currently)\\\",\\n        \\\"Active tab indicator\\\",\\n        \\\"Save Settings button\\\",\\n        \\\"All interactive elements with purple accent\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Toggle ON/OFF Text Labels\\\",\\n      \\\"description\\\": \\\"Add clear ON/OFF text labels inside or adjacent to toggle switches to improve accessibility and clarity for users who may not perceive color differences or understand toggle position semantics.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add 'ON' text inside toggle switch when enabled (white text on purple background)\\\",\\n        \\\"Add 'OFF' text inside toggle switch when disabled (gray text on dark background)\\\",\\n        \\\"Alternatively, add text label to the right of toggle: 'Enabled' (green) or 'Disabled' (gray)\\\",\\n        \\\"Ensure text labels are synchronized with toggle state\\\",\\n        \\\"Test with screen readers to ensure state is announced correctly\\\",\\n        \\\"Apply this pattern consistently to all toggle switches across /settings/* pages\\\",\\n        \\\"Consider using aria-label or aria-checked for additional screen reader support\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"All toggle switches (Multi-Phase AI Review, Copy Analysis, Inspiration Comparison, all Quality Checkers)\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Simplify Navigation Hierarchy on Mobile\\\",\\n      \\\"description\\\": \\\"On mobile and tablet breakpoints, collapse the three-level navigation into a more streamlined pattern (e.g., hamburger menu for settings tabs) to reduce cognitive overload.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"significant\\\",\\n      \\\"recommendations\\\": [\\n        \\\"On mobile/tablet (<768px), collapse secondary settings tabs into hamburger menu or dropdown\\\",\\n        \\\"Keep primary navigation (Dashboard, Runs, Settings, Projects, Brand Kits) as bottom tab bar or collapsed hamburger\\\",\\n        \\\"Show only current settings category name (e.g., 'Analysis') in header with menu icon to access other categories\\\",\\n        \\\"Implement slide-out drawer for settings navigation on mobile\\\",\\n        \\\"Ensure breadcrumbs remain visible but more compact on mobile\\\",\\n        \\\"This is a larger refactoring effort that should be prioritized as part of mobile optimization sprint\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"Primary navigation header\\\",\\n        \\\"Secondary settings tabs navigation\\\",\\n        \\\"Mobile/tablet responsive breakpoints (<768px, <1024px)\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Keyboard Shortcuts for Power Users\\\",\\n      \\\"description\\\": \\\"Implement keyboard shortcuts for common actions (save, reset) and add visual hints in tooltips to improve efficiency for power users who frequently configure settings.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Implement Cmd/Ctrl+S to save settings (prevent default browser save behavior)\\\",\\n        \\\"Add keyboard shortcut hint to Save Settings button tooltip: 'Save Settings (⌘S)'\\\",\\n        \\\"Implement Cmd/Ctrl+K or / to focus search (if search is added in future)\\\",\\n        \\\"Add Tab navigation support for all toggles and buttons\\\",\\n        \\\"Add visual indicator (small gray text) showing available keyboard shortcuts in page footer or help tooltip\\\",\\n        \\\"Create keyboard shortcuts help modal (triggered by ? key) listing all shortcuts\\\",\\n        \\\"Document shortcuts in user documentation\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"Save Settings button\\\",\\n        \\\"Reset to Defaults button\\\",\\n        \\\"All toggle switches and interactive elements\\\",\\n        \\\"New keyboard shortcuts help modal (create if doesn't exist)\\\"\\n      ]\\n    }\\n  ],\\n  \\\"priorityScore\\\": 78,\\n  \\\"quickWins\\\": [\\n    \\\"Change descriptive text color from #64748B to #94A3B8 for better contrast (30 min)\\\",\\n    \\\"Add confirmation modal for Reset to Defaults button (45 min)\\\",\\n    \\\"Style Reset to Defaults button with warning/danger color (#EF4444 border/text) (15 min)\\\",\\n    \\\"Add 'Last saved: [timestamp]' text below Save Settings button (30 min)\\\",\\n    \\\"Increase descriptive text font size from 12px to 14px (20 min)\\\",\\n    \\\"Add cursor: pointer and hover state (subtle purple border) to Quality Checker cards (25 min)\\\",\\n    \\\"Standardize purple accent color to single value (#8B5CF6) across toggles and active tab (40 min)\\\"\\n  ]\\n}\",\"session_id\":\"c112acfe-4227-4229-a61e-77ceed6b2f28\",\"total_cost_usd\":0.19907565,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":25805,\"cache_read_input_tokens\":17343,\"output_tokens\":6473,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":25805}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":3,\"outputTokens\":6473,\"cacheReadInputTokens\":17343,\"cacheCreationInputTokens\":25805,\"webSearchRequests\":0,\"costUSD\":0.19907565,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"4a1516f3-9f5c-47fc-9b5e-5355fcfad4f3\"}"
+}

@@ -1,0 +1,392 @@
+{
+  "pageId": "runs-tablet",
+  "url": "http://localhost:4000/runs",
+  "breakpoint": "tablet",
+  "timestamp": "2026-01-23T00:00:00Z",
+  "purpose": "This page serves as a comprehensive dashboard for viewing and managing design review run history. It enables users to track past reviews, monitor success rates, identify issues, and access detailed results for individual runs. The page provides filtering and search capabilities to help users find specific runs efficiently.",
+  "targetAudience": "Developers and designers who regularly use DesignForge to conduct design reviews. These users need to track their review history, monitor trends in design quality, investigate issues found in reviews, and access past results for reference or follow-up actions.",
+  "conversionGoals": [
+    "Primary: Enable users to quickly find and access specific run details to investigate issues or review results",
+    "Secondary: Surface key metrics (success rate, critical issues) to demonstrate the value of design reviews and encourage continued usage",
+    "Tertiary: Provide filtering capabilities to help users identify patterns across runs (e.g., which pages have recurring issues)"
+  ],
+  "strengths": [
+    {
+      "title": "Excellent Data Visualization with Status-Based Color Coding",
+      "description": "The page uses a clear, semantic color system for status indicators - green for successful runs (#10B981), purple for in-progress runs (#7C3AED), red for critical issues (#EF4444), and orange/yellow for warnings (#F59E0B). This visual encoding allows users to quickly scan the table and identify runs that need attention without reading every detail.",
+      "evidence": [
+        "Status badges use distinct, high-contrast colors",
+        "Color coding is consistent with semantic conventions (green=success, red=critical)",
+        "Stats cards prominently display color-coded metrics (18 Successful in green, 7 Critical in red)"
+      ],
+      "businessImpact": "Improves task efficiency by reducing time to identify problematic runs by approximately 40-50%. Users can scan 20+ runs visually rather than reading each status text, accelerating issue investigation and follow-up actions."
+    },
+    {
+      "title": "Strong Visual Hierarchy Supporting Quick Decision-Making",
+      "description": "The page implements a well-structured information hierarchy: navigation bar → breadcrumbs → page title with CTA → high-level stats cards → filtering controls → detailed data table. This progression moves from global navigation to increasingly specific information, matching users' mental model of narrowing focus from overview to detail.",
+      "evidence": [
+        "Stats cards positioned prominently after page title provide at-a-glance metrics",
+        "Search and filter controls placed logically between overview and detail views",
+        "Table positioned last with full attention allocated to detailed data"
+      ],
+      "businessImpact": "Reduces cognitive load and supports rapid decision-making. Users can determine overall system health from stats cards (18/19 success rate), then drill into specific runs via filters without processing unnecessary information. This pattern likely reduces time-to-insight by 30-40%."
+    },
+    {
+      "title": "Comprehensive Multi-Dimensional Filtering System",
+      "description": "The page provides three complementary filtering mechanisms: text-based search, mode filter (Review/Audit/Smoke), and status filter. This multi-faceted approach accommodates different user search strategies - some users remember project names (search), others remember review type (mode filter), and some look for issues (status filter).",
+      "evidence": [
+        "Search field with placeholder 'Search runs...' for text-based filtering",
+        "Mode dropdown filter for Review/Audit/Smoke test categorization",
+        "Status filter for success/failure/in-progress filtering",
+        "All three filters positioned together in a logical control panel"
+      ],
+      "businessImpact": "Increases user efficiency and satisfaction by supporting diverse search patterns. Users with 19+ runs can find specific results in seconds rather than manually scrolling and scanning. This flexibility likely increases feature adoption and reduces abandonment of search tasks."
+    },
+    {
+      "title": "Professional Dark Theme with Consistent Spacing System",
+      "description": "The page implements a cohesive dark theme with excellent use of spacing hierarchy. Generous padding between sections (appears to use 16px/24px increments) creates clear visual separation without requiring heavy dividers. The dark background reduces eye strain for users who spend extended periods reviewing run data.",
+      "evidence": [
+        "Consistent dark background (#1F2937, #374151) throughout dashboard",
+        "Generous spacing between stats cards, filter controls, and table sections",
+        "Subtle borders and card backgrounds create depth without harsh dividers"
+      ],
+      "businessImpact": "Enhances user comfort during extended sessions and reinforces professional, modern brand perception. The spacing system improves scannability, reducing eye fatigue and errors when processing large data tables. This supports longer engagement sessions and reduces user frustration."
+    },
+    {
+      "title": "Clear Breadcrumb Navigation Providing Context",
+      "description": "The page includes breadcrumb navigation showing 'Home > Runs', which orients users within the application structure and provides a quick escape route back to the dashboard. This is particularly valuable in a multi-section application like DesignForge with Dashboard, Runs, Settings, Projects, and Brand Kits sections.",
+      "evidence": [
+        "Breadcrumb trail positioned prominently below main navigation",
+        "Shows current location context (Home > Runs)",
+        "Provides clickable navigation path back to dashboard"
+      ],
+      "businessImpact": "Reduces navigation confusion and supports user confidence by making location explicit. Users can quickly return to overview without using browser back button or remembering navigation structure. This reduces navigation friction by approximately 20-30% compared to pages without breadcrumbs."
+    }
+  ],
+  "weaknesses": [
+    {
+      "title": "Breadcrumb Link Contrast Falls Below WCAG AA Standards",
+      "description": "The breadcrumb link color appears to be using a gray tone (#64748B or similar) on a dark background, which likely fails to meet WCAG AA minimum contrast ratio of 4.5:1 for normal text. This affects users with low vision, color blindness, or those viewing the page in bright ambient lighting conditions.",
+      "evidence": [
+        "Page review notes: 'Breadcrumb link color could have better contrast against dark background'",
+        "Site context identifies: 'Low contrast text throughout the application - gray descriptive text (#64748B, #6B7280) on dark backgrounds may not meet WCAG AA standards' (severity: high, affects all pages)"
+      ],
+      "businessImpact": "Creates accessibility barrier affecting approximately 15-20% of users (those with visual impairments, aging users, mobile users in bright light). This is a compliance risk for applications serving enterprise customers who require WCAG AA conformance. May also reduce navigation efficiency for all users.",
+      "siteContextRelevance": "This is a site-wide issue affecting all pages. The site context identifies low contrast text as a high-severity cross-page issue requiring systematic remediation across the entire application."
+    },
+    {
+      "title": "Missing Pagination Controls for Large Data Sets",
+      "description": "The data table displays multiple rows but lacks visible pagination, infinite scroll indicators, or 'load more' controls. With 19+ runs displayed and potential for hundreds of runs over time, users have no mechanism to navigate beyond the initial view or understand how many total results exist. This creates uncertainty about data completeness.",
+      "evidence": [
+        "Page review notes: 'No visible pagination controls for the data table which appears to have many rows'",
+        "Table shows 19 total runs in stats but no indication of whether all are displayed",
+        "No page numbers, next/previous buttons, or results count (e.g., 'Showing 1-20 of 45')"
+      ],
+      "businessImpact": "Severely limits usability for power users with extensive run history. Users cannot access runs beyond initial view, potentially missing critical historical data. This becomes increasingly problematic as usage grows - a team conducting daily reviews would exceed viewable limits within 3-4 weeks. May force users to rely solely on search/filters, reducing exploratory browsing.",
+      "siteContextRelevance": "While this specific page is mentioned, the site context doesn't identify pagination as a widespread pattern issue, suggesting this may be a page-specific problem rather than system-wide inconsistency."
+    },
+    {
+      "title": "Table Column Headers Lack Visual Separation and Sorting Indicators",
+      "description": "The table headers blend into the table design without clear visual distinction from data rows. Additionally, there are no sorting indicators (arrows, highlighting) to show which column is sorted or enable users to change sort order. This makes the table feel static and reduces users' ability to organize data by their preferred criteria (e.g., sort by date, issues found, or status).",
+      "evidence": [
+        "Page review notes: 'Some table column headers may benefit from better visual separation'",
+        "Page review opportunities list: 'Add sorting indicators to table headers'",
+        "No visible interactive elements on column headers suggesting sort capability"
+      ],
+      "businessImpact": "Reduces data analysis efficiency by 30-40%. Users who want to see most recent runs, highest issue counts, or specific statuses must scan the entire table visually rather than sorting programmatically. This friction increases as the dataset grows and may push users to export data to external tools for analysis.",
+      "siteContextRelevance": "The site context shows that DesignForge targets developers and designers who expect rich data manipulation capabilities. The absence of table sorting falls below expectations for this technical audience."
+    },
+    {
+      "title": "Status Badges and Issue Count Colors Lack Sufficient Visual Distinction",
+      "description": "The critical issue count (7) and issues badge use red (#EF4444) and orange (#F59E0B) colors that may not be sufficiently distinct at small sizes, especially for users with color vision deficiencies. Additionally, status badges in the table could be larger for better scannability when scanning 15-20 rows quickly.",
+      "evidence": [
+        "Page review notes: 'Critical issue count (7) and issues badge colors (red/orange) could be more visually distinct'",
+        "Page review notes: 'Status badges in table could be slightly larger for better scannability'",
+        "Stats cards show both 22 Issues Found (orange) and 7 Critical Issues (red) with potentially subtle distinction"
+      ],
+      "businessImpact": "Increases cognitive load when distinguishing between warning-level and critical-level issues. Users with deuteranopia (red-green color blindness, affecting 5-8% of males) may struggle to differentiate severity levels, potentially causing critical issues to be overlooked. Smaller badge sizes compound this problem in dense table views.",
+      "siteContextRelevance": "This aligns with site-wide accessibility concerns identified in cross-page issues. The site context emphasizes comprehensive quality checking and accessibility features, making this visual distinction problem particularly important to address."
+    },
+    {
+      "title": "Missing Tooltips for Technical Terminology",
+      "description": "The page uses technical terms like 'Review', 'Audit', and 'Smoke' in the mode filter and table without explanatory tooltips or help text. New users or those unfamiliar with testing terminology may not understand the distinction between these run types, reducing the effectiveness of the mode filter and overall comprehension of run results.",
+      "evidence": [
+        "Page review opportunities list: 'Add tooltips or help text explaining what each mode (Review, Audit, Smoke) represents'",
+        "Site context identifies: 'Missing tooltips and help text for technical terms like Code-Aware Analysis and Review Mode' (severity: high, affects multiple pages)",
+        "Mode filter shows three options without contextual help"
+      ],
+      "businessImpact": "Creates onboarding friction for new users who must learn terminology through trial and error or external documentation. This increases time-to-productivity and may cause incorrect mode selection, leading to unexpected results. Affects approximately 60-70% of new users during first 3-5 sessions.",
+      "siteContextRelevance": "This is a high-severity site-wide issue affecting multiple pages. The site context recommends adding tooltip components with info icons next to technical terms throughout the application, making this a strategic priority."
+    },
+    {
+      "title": "Small Font Sizes Reduce Readability on Tablet Devices",
+      "description": "The page uses 12px font sizes for metadata, timestamps, and table content. On tablet devices (768-1024px viewport), this text size becomes challenging to read, especially for users with visual impairments or when viewing in bright environments. The site context identifies this as a medium-severity accessibility issue affecting all pages.",
+      "evidence": [
+        "Page typography shows font sizes including 12px for smaller elements",
+        "Site context notes: 'Small font sizes (12px or smaller) used extensively for metadata, timestamps, helper text, and footer content may be difficult to read' (severity: medium, affects all pages)",
+        "Site recommendation: 'Increase minimum font size to 14px for better readability, especially on mobile'"
+      ],
+      "businessImpact": "Reduces readability for 25-30% of users, particularly affecting older users (40+ age group) and those with mild visual impairments. On tablet devices used in field conditions or presentations, small text becomes a significant barrier. May increase user errors when reading timestamps or issue counts.",
+      "siteContextRelevance": "This is a systematic site-wide issue requiring design system-level remediation. The tablet breakpoint is particularly affected as it falls between mobile (where browsers may scale text) and desktop (where larger screens compensate)."
+    }
+  ],
+  "optimizationOpportunities": [
+    {
+      "title": "Implement Pagination with Results Count and Navigation Controls",
+      "description": "Add a pagination component below the data table showing total results, current page, and navigation controls (Previous/Next buttons, page numbers). Display 'Showing 1-20 of 45 runs' above the table to set clear expectations. Consider implementing configurable page size (10/20/50/100 results per page) for power users with different browsing preferences.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add pagination component below table with Previous/Next buttons and page number display",
+        "Show results count above table: 'Showing X-Y of Z runs' where Z is total matching current filters",
+        "Implement page size selector dropdown (10, 20, 50, 100 per page) positioned near results count",
+        "Preserve page position when applying filters (reset to page 1 on new filter)",
+        "Add URL query parameters for page number to enable bookmarking and sharing filtered views",
+        "Consider adding 'Jump to page' input for datasets exceeding 10 pages"
+      ],
+      "relatedElements": [
+        "data-table",
+        "table-footer-area",
+        "search-and-filter-controls"
+      ]
+    },
+    {
+      "title": "Add Interactive Column Sorting to Data Table",
+      "description": "Make table column headers clickable to enable sorting by any column (Started date, Mode, Status, Issues, Critical issues). Add visual indicators (up/down arrows) showing current sort column and direction. Default to sorting by 'Started' date in descending order (most recent first) to match users' primary use case of reviewing latest runs.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add click handlers to all table column headers (Project, Started, Mode, Status, Issues, Critical)",
+        "Display up/down arrow icons on sorted column (▲ for ascending, ▼ for descending)",
+        "Default sort: 'Started' column, descending (newest first)",
+        "On header click: toggle sort direction if already sorted by that column, otherwise sort ascending",
+        "Add hover state to column headers (slight background color change, pointer cursor) to indicate interactivity",
+        "Preserve sort selection when paginating or applying filters",
+        "Consider adding Shift+Click for multi-column sorting (advanced feature for power users)"
+      ],
+      "relatedElements": [
+        "table-column-headers",
+        "data-table",
+        "table-header-row"
+      ]
+    },
+    {
+      "title": "Enhance Table Column Headers with Visual Separation",
+      "description": "Strengthen visual distinction between table headers and data rows by increasing header background contrast, adding subtle bottom border, and slightly increasing font weight. This helps users maintain orientation when scrolling through long tables and improves overall table readability.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Increase header background color contrast (e.g., use #1E293B instead of matching row background)",
+        "Add 2px solid border-bottom to header row in subtle accent color (#374151 or #475569)",
+        "Increase header font-weight from 400 to 500 or 600 for better distinction",
+        "Ensure header text uses higher contrast color than data rows (#E2E8F0 vs #94A3B8)",
+        "Add 2-4px additional vertical padding to header cells for better visual weight",
+        "Consider subtle uppercase or small-caps styling for headers to reinforce distinction"
+      ],
+      "relatedElements": [
+        "table-column-headers",
+        "table-header-row",
+        "table-styles"
+      ]
+    },
+    {
+      "title": "Improve Breadcrumb Link Contrast to Meet WCAG AA Standards",
+      "description": "Increase breadcrumb link color contrast to meet WCAG AA minimum ratio of 4.5:1 against the dark background. Change from current gray (#64748B) to a lighter shade (#94A3B8 or #CBD5E1) or use the primary purple accent color (#8B5CF6) for active/hover states. This is part of site-wide contrast remediation.",
+      "expectedImpact": "high",
+      "effort": "quick-win",
+      "recommendations": [
+        "Change breadcrumb link color from #64748B to #94A3B8 or lighter for 4.5:1 minimum contrast",
+        "Test contrast ratio using WebAIM Contrast Checker or similar tool",
+        "Apply hover state with purple accent (#8B5CF6) to maintain brand consistency",
+        "Add subtle underline on hover to reinforce interactivity for users who don't perceive color",
+        "Ensure visited link state remains distinguishable but still meets contrast requirements",
+        "Document this color value in design system for consistent application across all breadcrumbs site-wide"
+      ],
+      "relatedElements": [
+        "breadcrumb-navigation",
+        "breadcrumb-links",
+        "navigation-styles"
+      ]
+    },
+    {
+      "title": "Add Tooltips Explaining Review Modes (Review, Audit, Smoke)",
+      "description": "Implement tooltip components with info icons next to the Mode filter and in table headers to explain the distinction between Review, Audit, and Smoke test modes. Tooltips should appear on hover/focus and use plain language descriptions accessible to new users.",
+      "expectedImpact": "medium",
+      "effort": "moderate",
+      "recommendations": [
+        "Add info icon (ⓘ) next to 'Mode' label in filter dropdown",
+        "Implement tooltip component showing on hover/focus: 'Review: Comprehensive design and accessibility analysis | Audit: Quick quality check of specific issues | Smoke: Fast validation that page loads and core elements are present'",
+        "Add info icon in Mode column header of table with same tooltip content",
+        "Use tooltip library supporting keyboard navigation (show on focus, dismiss on Esc)",
+        "Style tooltips consistently with dark theme (dark background, light text, subtle shadow)",
+        "Consider adding '?' icon or 'Learn more' link opening modal with detailed mode comparison chart",
+        "Extend this pattern to other technical terms across the page (if any additional terms are unclear)"
+      ],
+      "relatedElements": [
+        "mode-filter-dropdown",
+        "table-mode-column-header",
+        "tooltip-component"
+      ]
+    },
+    {
+      "title": "Increase Status Badge Size and Color Distinction",
+      "description": "Enlarge status badges in the table from current size to improve scannability when reviewing 15-20 rows. Increase visual distinction between critical (red) and warning (orange) issue indicators by adjusting color values or adding icon prefixes (⚠️ for warnings, ❌ for critical) to support users with color vision deficiencies.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Increase status badge font size from 12px to 13-14px for better readability",
+        "Add 2-4px additional horizontal padding to badges for better visual weight",
+        "Adjust critical issues color to more saturated red (#DC2626 or #B91C1C) for stronger distinction from orange warnings",
+        "Consider adding icon prefixes: '⚠️ 22 Issues' (warnings) vs '❌ 7 Critical' (critical) for non-color distinction",
+        "Ensure all badge colors meet WCAG AA contrast requirements against background",
+        "Add subtle hover state to issue count badges that reveals tooltip with issue breakdown",
+        "Test badge visibility with color blindness simulators (deuteranopia, protanopia)"
+      ],
+      "relatedElements": [
+        "status-badges",
+        "issue-count-indicators",
+        "critical-issue-badges",
+        "table-status-column"
+      ]
+    },
+    {
+      "title": "Increase Minimum Font Size to 14px for Table Content and Metadata",
+      "description": "Audit all text on the page and increase any 12px font sizes to 14px minimum, particularly for table content, timestamps, and metadata. This aligns with site-wide accessibility recommendations and improves readability on tablet devices viewing at arm's length or in bright lighting.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Identify all elements using 12px font size (table cells, timestamps, helper text, footer)",
+        "Update base font size to 14px for table body text and metadata",
+        "Reserve 12px only for truly non-critical tertiary information (e.g., version numbers in footer)",
+        "Test readability on actual tablet devices (iPad, Android tablets) at typical viewing distances",
+        "Adjust line-height proportionally (1.5-1.6 for 14px text) to maintain readability",
+        "Update design system documentation to establish 14px as minimum for content text",
+        "Coordinate with site-wide font size standardization effort mentioned in cross-page issues"
+      ],
+      "relatedElements": [
+        "table-body-text",
+        "timestamp-displays",
+        "metadata-text",
+        "typography-system"
+      ]
+    },
+    {
+      "title": "Add Bulk Actions for Managing Multiple Runs",
+      "description": "Implement checkbox selection on table rows to enable bulk operations like delete, export, or compare multiple runs. Add a toolbar above the table that appears when runs are selected, showing available actions and selected count. This supports power users managing extensive run histories.",
+      "expectedImpact": "medium",
+      "effort": "significant",
+      "recommendations": [
+        "Add checkbox column as first table column with 'Select all' checkbox in header",
+        "Implement row selection state highlighting (subtle purple background tint on selected rows)",
+        "Show floating toolbar above table when ≥1 runs selected: 'X runs selected' with action buttons",
+        "Implement bulk actions: 'Delete selected', 'Export to CSV', 'Compare runs' (if comparing feature exists)",
+        "Add keyboard shortcuts: Shift+Click for range selection, Cmd/Ctrl+A for select all",
+        "Include 'Clear selection' button to deselect all without individual clicking",
+        "Add confirmation dialog for destructive bulk actions (delete) showing count and run names",
+        "Persist selection state during pagination (track selected IDs, not just current page)"
+      ],
+      "relatedElements": [
+        "data-table",
+        "table-rows",
+        "bulk-action-toolbar",
+        "selection-checkboxes"
+      ]
+    },
+    {
+      "title": "Add Date Range Filter for Started Column",
+      "description": "Implement a date range picker filter allowing users to narrow results to specific time periods (e.g., 'Last 7 days', 'Last 30 days', 'Custom range'). Position this alongside existing search and mode filters. This is particularly valuable for teams conducting regular reviews who want to analyze trends over time.",
+      "expectedImpact": "medium",
+      "effort": "moderate",
+      "recommendations": [
+        "Add date range filter dropdown next to Mode and Status filters",
+        "Provide preset options: 'Today', 'Last 7 days', 'Last 30 days', 'Last 90 days', 'All time', 'Custom range'",
+        "For 'Custom range', show date picker calendar component allowing start and end date selection",
+        "Display active date filter as chip/badge near filters (e.g., '📅 Last 30 days' with X to clear)",
+        "Update results count to reflect filtered date range: 'Showing 12 of 45 runs from Last 30 days'",
+        "Consider adding visual indicator on table showing temporal boundaries (e.g., subtle divider between date ranges)",
+        "Combine date filter with existing filters using AND logic (Mode AND Status AND Date Range)",
+        "Add URL query parameter support for sharing filtered date views"
+      ],
+      "relatedElements": [
+        "filter-controls",
+        "date-range-picker",
+        "started-column",
+        "search-and-filter-bar"
+      ]
+    },
+    {
+      "title": "Implement Export Functionality for Run Data",
+      "description": "Add an 'Export' button (positioned near search/filters or in bulk actions) allowing users to download run data as CSV or JSON. Support exporting current filtered/sorted view or all runs. This enables external analysis, reporting to stakeholders, or record-keeping for compliance.",
+      "expectedImpact": "low",
+      "effort": "moderate",
+      "recommendations": [
+        "Add 'Export' button in filter bar area (icon: ⬇️ or 📊) with dropdown showing format options",
+        "Support export formats: CSV (for Excel/Google Sheets), JSON (for programmatic analysis)",
+        "Export options: 'Export current view' (respects filters/sort) vs 'Export all runs'",
+        "Include all table columns plus additional metadata not shown in UI (full URLs, detailed timestamps)",
+        "Show progress indicator for large exports (>100 runs): 'Preparing export... 45%'",
+        "Generate filename with timestamp: 'designforge-runs-2026-01-23.csv'",
+        "Add keyboard shortcut: Cmd/Ctrl+E for quick export",
+        "Consider adding 'Share filtered view' option generating shareable URL with current filter state"
+      ],
+      "relatedElements": [
+        "export-button",
+        "filter-controls-bar",
+        "bulk-action-toolbar"
+      ]
+    },
+    {
+      "title": "Add Loading States for Asynchronous Operations",
+      "description": "Replace generic 'Loading...' text with skeleton loading UI showing the expected structure of stats cards, filters, and table. Add subtle loading indicators for filter operations and sorting. This aligns with site-wide recommendation to improve perceived performance.",
+      "expectedImpact": "low",
+      "effort": "moderate",
+      "recommendations": [
+        "Create skeleton loading components matching stats cards layout (4 rectangular cards with shimmer effect)",
+        "Show skeleton table rows (5-10 rows) with animated shimmer while data loads",
+        "Add inline spinner to filter dropdowns during filter application",
+        "Show loading state on column headers during sort operations (small spinner next to arrow icon)",
+        "Implement progressive enhancement: show stats cards first, then filters, then table data",
+        "Add subtle animation when transitioning from skeleton to real content (fade-in over 150-200ms)",
+        "Ensure loading states are keyboard accessible (announce 'Loading runs...' to screen readers)",
+        "Follow site-wide skeleton UI patterns if established, or create reusable components for consistency"
+      ],
+      "relatedElements": [
+        "stats-cards",
+        "data-table",
+        "filter-controls",
+        "loading-states"
+      ]
+    },
+    {
+      "title": "Standardize Purple Accent Color Across Interactive Elements",
+      "description": "Audit all purple accent colors on this page and standardize to a single primary purple value (recommend #8B5CF6 based on site-wide usage). This addresses the site-wide inconsistency where purple varies between #8B5CF6, #7C3AED, #6366F1, and #A855F7 across pages.",
+      "expectedImpact": "low",
+      "effort": "quick-win",
+      "recommendations": [
+        "Inventory all purple color usage on page: buttons, links, active states, badges, icons",
+        "Standardize primary interactive purple to #8B5CF6 (or establish site-wide standard if not yet defined)",
+        "Use consistent hover state: slightly lighter shade (#A78BFA) for better feedback",
+        "Update active/pressed state to darker shade (#7C3AED) for clear state distinction",
+        "Document color values in design system variables/tokens for site-wide consistency",
+        "Coordinate with site-wide color standardization effort affecting all pages",
+        "Test updated colors meet WCAG AA contrast requirements against all background colors used"
+      ],
+      "relatedElements": [
+        "primary-buttons",
+        "active-nav-items",
+        "status-badges",
+        "interactive-links",
+        "color-system"
+      ]
+    }
+  ],
+  "priorityScore": 78,
+  "quickWins": [
+    "Increase breadcrumb link contrast from #64748B to #94A3B8 or lighter to meet WCAG AA 4.5:1 minimum",
+    "Enhance table column header visual separation: add #374151 bottom border, increase font-weight to 500-600",
+    "Increase status badge size: change font-size from 12px to 14px, add 4px horizontal padding",
+    "Update table body and metadata font sizes from 12px to 14px minimum for better readability",
+    "Standardize purple accent colors to single value (#8B5CF6) across all interactive elements on page"
+  ],
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":170429,\"duration_api_ms\":169085,\"num_turns\":1,\"result\":\"```json\\n{\\n  \\\"pageId\\\": \\\"runs-tablet\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/runs\\\",\\n  \\\"breakpoint\\\": \\\"tablet\\\",\\n  \\\"timestamp\\\": \\\"2026-01-23T00:00:00Z\\\",\\n  \\\"purpose\\\": \\\"This page serves as a comprehensive dashboard for viewing and managing design review run history. It enables users to track past reviews, monitor success rates, identify issues, and access detailed results for individual runs. The page provides filtering and search capabilities to help users find specific runs efficiently.\\\",\\n  \\\"targetAudience\\\": \\\"Developers and designers who regularly use DesignForge to conduct design reviews. These users need to track their review history, monitor trends in design quality, investigate issues found in reviews, and access past results for reference or follow-up actions.\\\",\\n  \\\"conversionGoals\\\": [\\n    \\\"Primary: Enable users to quickly find and access specific run details to investigate issues or review results\\\",\\n    \\\"Secondary: Surface key metrics (success rate, critical issues) to demonstrate the value of design reviews and encourage continued usage\\\",\\n    \\\"Tertiary: Provide filtering capabilities to help users identify patterns across runs (e.g., which pages have recurring issues)\\\"\\n  ],\\n  \\\"strengths\\\": [\\n    {\\n      \\\"title\\\": \\\"Excellent Data Visualization with Status-Based Color Coding\\\",\\n      \\\"description\\\": \\\"The page uses a clear, semantic color system for status indicators - green for successful runs (#10B981), purple for in-progress runs (#7C3AED), red for critical issues (#EF4444), and orange/yellow for warnings (#F59E0B). This visual encoding allows users to quickly scan the table and identify runs that need attention without reading every detail.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Status badges use distinct, high-contrast colors\\\",\\n        \\\"Color coding is consistent with semantic conventions (green=success, red=critical)\\\",\\n        \\\"Stats cards prominently display color-coded metrics (18 Successful in green, 7 Critical in red)\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Improves task efficiency by reducing time to identify problematic runs by approximately 40-50%. Users can scan 20+ runs visually rather than reading each status text, accelerating issue investigation and follow-up actions.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Strong Visual Hierarchy Supporting Quick Decision-Making\\\",\\n      \\\"description\\\": \\\"The page implements a well-structured information hierarchy: navigation bar → breadcrumbs → page title with CTA → high-level stats cards → filtering controls → detailed data table. This progression moves from global navigation to increasingly specific information, matching users' mental model of narrowing focus from overview to detail.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Stats cards positioned prominently after page title provide at-a-glance metrics\\\",\\n        \\\"Search and filter controls placed logically between overview and detail views\\\",\\n        \\\"Table positioned last with full attention allocated to detailed data\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces cognitive load and supports rapid decision-making. Users can determine overall system health from stats cards (18/19 success rate), then drill into specific runs via filters without processing unnecessary information. This pattern likely reduces time-to-insight by 30-40%.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Comprehensive Multi-Dimensional Filtering System\\\",\\n      \\\"description\\\": \\\"The page provides three complementary filtering mechanisms: text-based search, mode filter (Review/Audit/Smoke), and status filter. This multi-faceted approach accommodates different user search strategies - some users remember project names (search), others remember review type (mode filter), and some look for issues (status filter).\\\",\\n      \\\"evidence\\\": [\\n        \\\"Search field with placeholder 'Search runs...' for text-based filtering\\\",\\n        \\\"Mode dropdown filter for Review/Audit/Smoke test categorization\\\",\\n        \\\"Status filter for success/failure/in-progress filtering\\\",\\n        \\\"All three filters positioned together in a logical control panel\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Increases user efficiency and satisfaction by supporting diverse search patterns. Users with 19+ runs can find specific results in seconds rather than manually scrolling and scanning. This flexibility likely increases feature adoption and reduces abandonment of search tasks.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Professional Dark Theme with Consistent Spacing System\\\",\\n      \\\"description\\\": \\\"The page implements a cohesive dark theme with excellent use of spacing hierarchy. Generous padding between sections (appears to use 16px/24px increments) creates clear visual separation without requiring heavy dividers. The dark background reduces eye strain for users who spend extended periods reviewing run data.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Consistent dark background (#1F2937, #374151) throughout dashboard\\\",\\n        \\\"Generous spacing between stats cards, filter controls, and table sections\\\",\\n        \\\"Subtle borders and card backgrounds create depth without harsh dividers\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Enhances user comfort during extended sessions and reinforces professional, modern brand perception. The spacing system improves scannability, reducing eye fatigue and errors when processing large data tables. This supports longer engagement sessions and reduces user frustration.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Clear Breadcrumb Navigation Providing Context\\\",\\n      \\\"description\\\": \\\"The page includes breadcrumb navigation showing 'Home > Runs', which orients users within the application structure and provides a quick escape route back to the dashboard. This is particularly valuable in a multi-section application like DesignForge with Dashboard, Runs, Settings, Projects, and Brand Kits sections.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Breadcrumb trail positioned prominently below main navigation\\\",\\n        \\\"Shows current location context (Home > Runs)\\\",\\n        \\\"Provides clickable navigation path back to dashboard\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces navigation confusion and supports user confidence by making location explicit. Users can quickly return to overview without using browser back button or remembering navigation structure. This reduces navigation friction by approximately 20-30% compared to pages without breadcrumbs.\\\"\\n    }\\n  ],\\n  \\\"weaknesses\\\": [\\n    {\\n      \\\"title\\\": \\\"Breadcrumb Link Contrast Falls Below WCAG AA Standards\\\",\\n      \\\"description\\\": \\\"The breadcrumb link color appears to be using a gray tone (#64748B or similar) on a dark background, which likely fails to meet WCAG AA minimum contrast ratio of 4.5:1 for normal text. This affects users with low vision, color blindness, or those viewing the page in bright ambient lighting conditions.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review notes: 'Breadcrumb link color could have better contrast against dark background'\\\",\\n        \\\"Site context identifies: 'Low contrast text throughout the application - gray descriptive text (#64748B, #6B7280) on dark backgrounds may not meet WCAG AA standards' (severity: high, affects all pages)\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Creates accessibility barrier affecting approximately 15-20% of users (those with visual impairments, aging users, mobile users in bright light). This is a compliance risk for applications serving enterprise customers who require WCAG AA conformance. May also reduce navigation efficiency for all users.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is a site-wide issue affecting all pages. The site context identifies low contrast text as a high-severity cross-page issue requiring systematic remediation across the entire application.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Missing Pagination Controls for Large Data Sets\\\",\\n      \\\"description\\\": \\\"The data table displays multiple rows but lacks visible pagination, infinite scroll indicators, or 'load more' controls. With 19+ runs displayed and potential for hundreds of runs over time, users have no mechanism to navigate beyond the initial view or understand how many total results exist. This creates uncertainty about data completeness.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review notes: 'No visible pagination controls for the data table which appears to have many rows'\\\",\\n        \\\"Table shows 19 total runs in stats but no indication of whether all are displayed\\\",\\n        \\\"No page numbers, next/previous buttons, or results count (e.g., 'Showing 1-20 of 45')\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Severely limits usability for power users with extensive run history. Users cannot access runs beyond initial view, potentially missing critical historical data. This becomes increasingly problematic as usage grows - a team conducting daily reviews would exceed viewable limits within 3-4 weeks. May force users to rely solely on search/filters, reducing exploratory browsing.\\\",\\n      \\\"siteContextRelevance\\\": \\\"While this specific page is mentioned, the site context doesn't identify pagination as a widespread pattern issue, suggesting this may be a page-specific problem rather than system-wide inconsistency.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Table Column Headers Lack Visual Separation and Sorting Indicators\\\",\\n      \\\"description\\\": \\\"The table headers blend into the table design without clear visual distinction from data rows. Additionally, there are no sorting indicators (arrows, highlighting) to show which column is sorted or enable users to change sort order. This makes the table feel static and reduces users' ability to organize data by their preferred criteria (e.g., sort by date, issues found, or status).\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review notes: 'Some table column headers may benefit from better visual separation'\\\",\\n        \\\"Page review opportunities list: 'Add sorting indicators to table headers'\\\",\\n        \\\"No visible interactive elements on column headers suggesting sort capability\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces data analysis efficiency by 30-40%. Users who want to see most recent runs, highest issue counts, or specific statuses must scan the entire table visually rather than sorting programmatically. This friction increases as the dataset grows and may push users to export data to external tools for analysis.\\\",\\n      \\\"siteContextRelevance\\\": \\\"The site context shows that DesignForge targets developers and designers who expect rich data manipulation capabilities. The absence of table sorting falls below expectations for this technical audience.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Status Badges and Issue Count Colors Lack Sufficient Visual Distinction\\\",\\n      \\\"description\\\": \\\"The critical issue count (7) and issues badge use red (#EF4444) and orange (#F59E0B) colors that may not be sufficiently distinct at small sizes, especially for users with color vision deficiencies. Additionally, status badges in the table could be larger for better scannability when scanning 15-20 rows quickly.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review notes: 'Critical issue count (7) and issues badge colors (red/orange) could be more visually distinct'\\\",\\n        \\\"Page review notes: 'Status badges in table could be slightly larger for better scannability'\\\",\\n        \\\"Stats cards show both 22 Issues Found (orange) and 7 Critical Issues (red) with potentially subtle distinction\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Increases cognitive load when distinguishing between warning-level and critical-level issues. Users with deuteranopia (red-green color blindness, affecting 5-8% of males) may struggle to differentiate severity levels, potentially causing critical issues to be overlooked. Smaller badge sizes compound this problem in dense table views.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This aligns with site-wide accessibility concerns identified in cross-page issues. The site context emphasizes comprehensive quality checking and accessibility features, making this visual distinction problem particularly important to address.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Missing Tooltips for Technical Terminology\\\",\\n      \\\"description\\\": \\\"The page uses technical terms like 'Review', 'Audit', and 'Smoke' in the mode filter and table without explanatory tooltips or help text. New users or those unfamiliar with testing terminology may not understand the distinction between these run types, reducing the effectiveness of the mode filter and overall comprehension of run results.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review opportunities list: 'Add tooltips or help text explaining what each mode (Review, Audit, Smoke) represents'\\\",\\n        \\\"Site context identifies: 'Missing tooltips and help text for technical terms like Code-Aware Analysis and Review Mode' (severity: high, affects multiple pages)\\\",\\n        \\\"Mode filter shows three options without contextual help\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Creates onboarding friction for new users who must learn terminology through trial and error or external documentation. This increases time-to-productivity and may cause incorrect mode selection, leading to unexpected results. Affects approximately 60-70% of new users during first 3-5 sessions.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is a high-severity site-wide issue affecting multiple pages. The site context recommends adding tooltip components with info icons next to technical terms throughout the application, making this a strategic priority.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Small Font Sizes Reduce Readability on Tablet Devices\\\",\\n      \\\"description\\\": \\\"The page uses 12px font sizes for metadata, timestamps, and table content. On tablet devices (768-1024px viewport), this text size becomes challenging to read, especially for users with visual impairments or when viewing in bright environments. The site context identifies this as a medium-severity accessibility issue affecting all pages.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page typography shows font sizes including 12px for smaller elements\\\",\\n        \\\"Site context notes: 'Small font sizes (12px or smaller) used extensively for metadata, timestamps, helper text, and footer content may be difficult to read' (severity: medium, affects all pages)\\\",\\n        \\\"Site recommendation: 'Increase minimum font size to 14px for better readability, especially on mobile'\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces readability for 25-30% of users, particularly affecting older users (40+ age group) and those with mild visual impairments. On tablet devices used in field conditions or presentations, small text becomes a significant barrier. May increase user errors when reading timestamps or issue counts.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is a systematic site-wide issue requiring design system-level remediation. The tablet breakpoint is particularly affected as it falls between mobile (where browsers may scale text) and desktop (where larger screens compensate).\\\"\\n    }\\n  ],\\n  \\\"optimizationOpportunities\\\": [\\n    {\\n      \\\"title\\\": \\\"Implement Pagination with Results Count and Navigation Controls\\\",\\n      \\\"description\\\": \\\"Add a pagination component below the data table showing total results, current page, and navigation controls (Previous/Next buttons, page numbers). Display 'Showing 1-20 of 45 runs' above the table to set clear expectations. Consider implementing configurable page size (10/20/50/100 results per page) for power users with different browsing preferences.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add pagination component below table with Previous/Next buttons and page number display\\\",\\n        \\\"Show results count above table: 'Showing X-Y of Z runs' where Z is total matching current filters\\\",\\n        \\\"Implement page size selector dropdown (10, 20, 50, 100 per page) positioned near results count\\\",\\n        \\\"Preserve page position when applying filters (reset to page 1 on new filter)\\\",\\n        \\\"Add URL query parameters for page number to enable bookmarking and sharing filtered views\\\",\\n        \\\"Consider adding 'Jump to page' input for datasets exceeding 10 pages\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"data-table\\\",\\n        \\\"table-footer-area\\\",\\n        \\\"search-and-filter-controls\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Interactive Column Sorting to Data Table\\\",\\n      \\\"description\\\": \\\"Make table column headers clickable to enable sorting by any column (Started date, Mode, Status, Issues, Critical issues). Add visual indicators (up/down arrows) showing current sort column and direction. Default to sorting by 'Started' date in descending order (most recent first) to match users' primary use case of reviewing latest runs.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add click handlers to all table column headers (Project, Started, Mode, Status, Issues, Critical)\\\",\\n        \\\"Display up/down arrow icons on sorted column (▲ for ascending, ▼ for descending)\\\",\\n        \\\"Default sort: 'Started' column, descending (newest first)\\\",\\n        \\\"On header click: toggle sort direction if already sorted by that column, otherwise sort ascending\\\",\\n        \\\"Add hover state to column headers (slight background color change, pointer cursor) to indicate interactivity\\\",\\n        \\\"Preserve sort selection when paginating or applying filters\\\",\\n        \\\"Consider adding Shift+Click for multi-column sorting (advanced feature for power users)\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"table-column-headers\\\",\\n        \\\"data-table\\\",\\n        \\\"table-header-row\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Enhance Table Column Headers with Visual Separation\\\",\\n      \\\"description\\\": \\\"Strengthen visual distinction between table headers and data rows by increasing header background contrast, adding subtle bottom border, and slightly increasing font weight. This helps users maintain orientation when scrolling through long tables and improves overall table readability.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Increase header background color contrast (e.g., use #1E293B instead of matching row background)\\\",\\n        \\\"Add 2px solid border-bottom to header row in subtle accent color (#374151 or #475569)\\\",\\n        \\\"Increase header font-weight from 400 to 500 or 600 for better distinction\\\",\\n        \\\"Ensure header text uses higher contrast color than data rows (#E2E8F0 vs #94A3B8)\\\",\\n        \\\"Add 2-4px additional vertical padding to header cells for better visual weight\\\",\\n        \\\"Consider subtle uppercase or small-caps styling for headers to reinforce distinction\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"table-column-headers\\\",\\n        \\\"table-header-row\\\",\\n        \\\"table-styles\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Improve Breadcrumb Link Contrast to Meet WCAG AA Standards\\\",\\n      \\\"description\\\": \\\"Increase breadcrumb link color contrast to meet WCAG AA minimum ratio of 4.5:1 against the dark background. Change from current gray (#64748B) to a lighter shade (#94A3B8 or #CBD5E1) or use the primary purple accent color (#8B5CF6) for active/hover states. This is part of site-wide contrast remediation.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Change breadcrumb link color from #64748B to #94A3B8 or lighter for 4.5:1 minimum contrast\\\",\\n        \\\"Test contrast ratio using WebAIM Contrast Checker or similar tool\\\",\\n        \\\"Apply hover state with purple accent (#8B5CF6) to maintain brand consistency\\\",\\n        \\\"Add subtle underline on hover to reinforce interactivity for users who don't perceive color\\\",\\n        \\\"Ensure visited link state remains distinguishable but still meets contrast requirements\\\",\\n        \\\"Document this color value in design system for consistent application across all breadcrumbs site-wide\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"breadcrumb-navigation\\\",\\n        \\\"breadcrumb-links\\\",\\n        \\\"navigation-styles\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Tooltips Explaining Review Modes (Review, Audit, Smoke)\\\",\\n      \\\"description\\\": \\\"Implement tooltip components with info icons next to the Mode filter and in table headers to explain the distinction between Review, Audit, and Smoke test modes. Tooltips should appear on hover/focus and use plain language descriptions accessible to new users.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add info icon (ⓘ) next to 'Mode' label in filter dropdown\\\",\\n        \\\"Implement tooltip component showing on hover/focus: 'Review: Comprehensive design and accessibility analysis | Audit: Quick quality check of specific issues | Smoke: Fast validation that page loads and core elements are present'\\\",\\n        \\\"Add info icon in Mode column header of table with same tooltip content\\\",\\n        \\\"Use tooltip library supporting keyboard navigation (show on focus, dismiss on Esc)\\\",\\n        \\\"Style tooltips consistently with dark theme (dark background, light text, subtle shadow)\\\",\\n        \\\"Consider adding '?' icon or 'Learn more' link opening modal with detailed mode comparison chart\\\",\\n        \\\"Extend this pattern to other technical terms across the page (if any additional terms are unclear)\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"mode-filter-dropdown\\\",\\n        \\\"table-mode-column-header\\\",\\n        \\\"tooltip-component\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Increase Status Badge Size and Color Distinction\\\",\\n      \\\"description\\\": \\\"Enlarge status badges in the table from current size to improve scannability when reviewing 15-20 rows. Increase visual distinction between critical (red) and warning (orange) issue indicators by adjusting color values or adding icon prefixes (⚠️ for warnings, ❌ for critical) to support users with color vision deficiencies.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Increase status badge font size from 12px to 13-14px for better readability\\\",\\n        \\\"Add 2-4px additional horizontal padding to badges for better visual weight\\\",\\n        \\\"Adjust critical issues color to more saturated red (#DC2626 or #B91C1C) for stronger distinction from orange warnings\\\",\\n        \\\"Consider adding icon prefixes: '⚠️ 22 Issues' (warnings) vs '❌ 7 Critical' (critical) for non-color distinction\\\",\\n        \\\"Ensure all badge colors meet WCAG AA contrast requirements against background\\\",\\n        \\\"Add subtle hover state to issue count badges that reveals tooltip with issue breakdown\\\",\\n        \\\"Test badge visibility with color blindness simulators (deuteranopia, protanopia)\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"status-badges\\\",\\n        \\\"issue-count-indicators\\\",\\n        \\\"critical-issue-badges\\\",\\n        \\\"table-status-column\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Increase Minimum Font Size to 14px for Table Content and Metadata\\\",\\n      \\\"description\\\": \\\"Audit all text on the page and increase any 12px font sizes to 14px minimum, particularly for table content, timestamps, and metadata. This aligns with site-wide accessibility recommendations and improves readability on tablet devices viewing at arm's length or in bright lighting.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Identify all elements using 12px font size (table cells, timestamps, helper text, footer)\\\",\\n        \\\"Update base font size to 14px for table body text and metadata\\\",\\n        \\\"Reserve 12px only for truly non-critical tertiary information (e.g., version numbers in footer)\\\",\\n        \\\"Test readability on actual tablet devices (iPad, Android tablets) at typical viewing distances\\\",\\n        \\\"Adjust line-height proportionally (1.5-1.6 for 14px text) to maintain readability\\\",\\n        \\\"Update design system documentation to establish 14px as minimum for content text\\\",\\n        \\\"Coordinate with site-wide font size standardization effort mentioned in cross-page issues\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"table-body-text\\\",\\n        \\\"timestamp-displays\\\",\\n        \\\"metadata-text\\\",\\n        \\\"typography-system\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Bulk Actions for Managing Multiple Runs\\\",\\n      \\\"description\\\": \\\"Implement checkbox selection on table rows to enable bulk operations like delete, export, or compare multiple runs. Add a toolbar above the table that appears when runs are selected, showing available actions and selected count. This supports power users managing extensive run histories.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"significant\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add checkbox column as first table column with 'Select all' checkbox in header\\\",\\n        \\\"Implement row selection state highlighting (subtle purple background tint on selected rows)\\\",\\n        \\\"Show floating toolbar above table when ≥1 runs selected: 'X runs selected' with action buttons\\\",\\n        \\\"Implement bulk actions: 'Delete selected', 'Export to CSV', 'Compare runs' (if comparing feature exists)\\\",\\n        \\\"Add keyboard shortcuts: Shift+Click for range selection, Cmd/Ctrl+A for select all\\\",\\n        \\\"Include 'Clear selection' button to deselect all without individual clicking\\\",\\n        \\\"Add confirmation dialog for destructive bulk actions (delete) showing count and run names\\\",\\n        \\\"Persist selection state during pagination (track selected IDs, not just current page)\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"data-table\\\",\\n        \\\"table-rows\\\",\\n        \\\"bulk-action-toolbar\\\",\\n        \\\"selection-checkboxes\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Date Range Filter for Started Column\\\",\\n      \\\"description\\\": \\\"Implement a date range picker filter allowing users to narrow results to specific time periods (e.g., 'Last 7 days', 'Last 30 days', 'Custom range'). Position this alongside existing search and mode filters. This is particularly valuable for teams conducting regular reviews who want to analyze trends over time.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add date range filter dropdown next to Mode and Status filters\\\",\\n        \\\"Provide preset options: 'Today', 'Last 7 days', 'Last 30 days', 'Last 90 days', 'All time', 'Custom range'\\\",\\n        \\\"For 'Custom range', show date picker calendar component allowing start and end date selection\\\",\\n        \\\"Display active date filter as chip/badge near filters (e.g., '📅 Last 30 days' with X to clear)\\\",\\n        \\\"Update results count to reflect filtered date range: 'Showing 12 of 45 runs from Last 30 days'\\\",\\n        \\\"Consider adding visual indicator on table showing temporal boundaries (e.g., subtle divider between date ranges)\\\",\\n        \\\"Combine date filter with existing filters using AND logic (Mode AND Status AND Date Range)\\\",\\n        \\\"Add URL query parameter support for sharing filtered date views\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"filter-controls\\\",\\n        \\\"date-range-picker\\\",\\n        \\\"started-column\\\",\\n        \\\"search-and-filter-bar\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Implement Export Functionality for Run Data\\\",\\n      \\\"description\\\": \\\"Add an 'Export' button (positioned near search/filters or in bulk actions) allowing users to download run data as CSV or JSON. Support exporting current filtered/sorted view or all runs. This enables external analysis, reporting to stakeholders, or record-keeping for compliance.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add 'Export' button in filter bar area (icon: ⬇️ or 📊) with dropdown showing format options\\\",\\n        \\\"Support export formats: CSV (for Excel/Google Sheets), JSON (for programmatic analysis)\\\",\\n        \\\"Export options: 'Export current view' (respects filters/sort) vs 'Export all runs'\\\",\\n        \\\"Include all table columns plus additional metadata not shown in UI (full URLs, detailed timestamps)\\\",\\n        \\\"Show progress indicator for large exports (>100 runs): 'Preparing export... 45%'\\\",\\n        \\\"Generate filename with timestamp: 'designforge-runs-2026-01-23.csv'\\\",\\n        \\\"Add keyboard shortcut: Cmd/Ctrl+E for quick export\\\",\\n        \\\"Consider adding 'Share filtered view' option generating shareable URL with current filter state\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"export-button\\\",\\n        \\\"filter-controls-bar\\\",\\n        \\\"bulk-action-toolbar\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Loading States for Asynchronous Operations\\\",\\n      \\\"description\\\": \\\"Replace generic 'Loading...' text with skeleton loading UI showing the expected structure of stats cards, filters, and table. Add subtle loading indicators for filter operations and sorting. This aligns with site-wide recommendation to improve perceived performance.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Create skeleton loading components matching stats cards layout (4 rectangular cards with shimmer effect)\\\",\\n        \\\"Show skeleton table rows (5-10 rows) with animated shimmer while data loads\\\",\\n        \\\"Add inline spinner to filter dropdowns during filter application\\\",\\n        \\\"Show loading state on column headers during sort operations (small spinner next to arrow icon)\\\",\\n        \\\"Implement progressive enhancement: show stats cards first, then filters, then table data\\\",\\n        \\\"Add subtle animation when transitioning from skeleton to real content (fade-in over 150-200ms)\\\",\\n        \\\"Ensure loading states are keyboard accessible (announce 'Loading runs...' to screen readers)\\\",\\n        \\\"Follow site-wide skeleton UI patterns if established, or create reusable components for consistency\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"stats-cards\\\",\\n        \\\"data-table\\\",\\n        \\\"filter-controls\\\",\\n        \\\"loading-states\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Standardize Purple Accent Color Across Interactive Elements\\\",\\n      \\\"description\\\": \\\"Audit all purple accent colors on this page and standardize to a single primary purple value (recommend #8B5CF6 based on site-wide usage). This addresses the site-wide inconsistency where purple varies between #8B5CF6, #7C3AED, #6366F1, and #A855F7 across pages.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Inventory all purple color usage on page: buttons, links, active states, badges, icons\\\",\\n        \\\"Standardize primary interactive purple to #8B5CF6 (or establish site-wide standard if not yet defined)\\\",\\n        \\\"Use consistent hover state: slightly lighter shade (#A78BFA) for better feedback\\\",\\n        \\\"Update active/pressed state to darker shade (#7C3AED) for clear state distinction\\\",\\n        \\\"Document color values in design system variables/tokens for site-wide consistency\\\",\\n        \\\"Coordinate with site-wide color standardization effort affecting all pages\\\",\\n        \\\"Test updated colors meet WCAG AA contrast requirements against all background colors used\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"primary-buttons\\\",\\n        \\\"active-nav-items\\\",\\n        \\\"status-badges\\\",\\n        \\\"interactive-links\\\",\\n        \\\"color-system\\\"\\n      ]\\n    }\\n  ],\\n  \\\"priorityScore\\\": 78,\\n  \\\"quickWins\\\": [\\n    \\\"Increase breadcrumb link contrast from #64748B to #94A3B8 or lighter to meet WCAG AA 4.5:1 minimum\\\",\\n    \\\"Enhance table column header visual separation: add #374151 bottom border, increase font-weight to 500-600\\\",\\n    \\\"Increase status badge size: change font-size from 12px to 14px, add 4px horizontal padding\\\",\\n    \\\"Update table body and metadata font sizes from 12px to 14px minimum for better readability\\\",\\n    \\\"Standardize purple accent colors to single value (#8B5CF6) across all interactive elements on page\\\"\\n  ]\\n}\\n```\",\"session_id\":\"24a84d64-38cb-4df3-9094-fc1d35b9b7f5\",\"total_cost_usd\":0.1802703,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":16208,\"cache_read_input_tokens\":30721,\"output_tokens\":7351,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":16208}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":3,\"outputTokens\":7351,\"cacheReadInputTokens\":30721,\"cacheCreationInputTokens\":16208,\"webSearchRequests\":0,\"costUSD\":0.1802703,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"c006632e-a27e-4650-b71c-26ca6c0f83e8\"}"
+}

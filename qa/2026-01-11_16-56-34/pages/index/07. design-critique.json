@@ -1,0 +1,330 @@
+{
+  "pageId": "home-desktop",
+  "url": "http://localhost:3000/",
+  "breakpoint": "desktop",
+  "timestamp": "2026-01-11T16:56:34.000Z",
+  "sections": {
+    "A_pageSummary": {
+      "purposeClarity": "clear",
+      "primaryAction": "Contact the firm for project consultation ('Have a project in mind?' CTA)",
+      "targetAudience": "Senior decision-makers in mining industry: C-suite executives, institutional investors, legal/operations teams seeking integrated legal-technical-communications expertise",
+      "purposeStatement": "Premium mining industry professional services homepage establishing credibility, articulating integrated service offering (legal, technical, communications), and converting prospects into leads through thought leadership positioning",
+      "suggestions": [
+        "Add visible contact form or phone number in header for immediate access",
+        "Strengthen primary CTA with specific value proposition (e.g., 'Schedule a confidential consultation')",
+        "Add trust badge or security certification near footer to reinforce enterprise-grade credibility"
+      ]
+    },
+    "B_visualHierarchy": {
+      "eyeFlowPath": "Hero headline → Eyebrow text (MINING COMPANY...) → Trust statement → Three capabilities cards → Signature capabilities → Featured project → Testimonials → Latest thinking → Final CTA. Clear F-pattern reading flow with strong vertical rhythm through alternating black/dark backgrounds.",
+      "anchorPoints": [
+        {
+          "element": "Hero headline 'Better decisions. Stronger contracts. Clearer stories.'",
+          "strength": "strong",
+          "description": "56px serif headline with excellent contrast on hero background creates immediate focal point"
+        },
+        {
+          "element": "Gold (#d4af37) accents on capability cards and CTAs",
+          "strength": "strong",
+          "description": "Strategic use of gold borders and arrow notations creates consistent visual anchors throughout scroll"
+        },
+        {
+          "element": "'Have a project in mind?' CTA section",
+          "strength": "moderate",
+          "description": "Black background section with white text provides clear endpoint, but could be more visually distinct"
+        }
+      ],
+      "cognitiveLoadBreaks": [
+        "Generous whitespace between hero and trust statement (approximately 80-100px)",
+        "Background color transitions (hero → white → black → white pattern) create clear section breaks",
+        "Horizontal rules or visual dividers between major sections",
+        "Consistent vertical spacing (~64-80px) between section groups"
+      ],
+      "rating": "pass",
+      "suggestions": [
+        "Add subtle scroll indicator below hero to guide users through content journey",
+        "Consider making final CTA section visually distinct with gold accent border or background treatment",
+        "Implement sticky header navigation to maintain wayfinding during long scroll"
+      ]
+    },
+    "C_cardDensity": {
+      "cardCount": 9,
+      "densityVerdict": "optimal",
+      "cardTypes": [
+        "Three integrated capabilities cards (3-column grid with icons, headlines, descriptions)",
+        "Signature capabilities cards (appears to be 3-4 cards with gold borders)",
+        "Featured project card (single large card with image and text)",
+        "Testimonial card (carousel format)",
+        "Blog/article cards in 'Latest thinking' section (appears to be 3-column grid)"
+      ],
+      "recommendedPattern": null,
+      "suggestions": [
+        "Maintain current card density - it provides optimal scanning without overwhelming",
+        "Ensure capability cards have consistent height to avoid ragged bottom edge",
+        "Add subtle hover state animations to blog cards to enhance interactivity without breaking sophistication"
+      ]
+    },
+    "D_whitespace": {
+      "spacingSystem": "consistent",
+      "breathingRoom": "generous",
+      "spacingScale": [
+        "8px",
+        "16px",
+        "24px",
+        "32px",
+        "48px",
+        "64px",
+        "80px",
+        "120px"
+      ],
+      "improvements": [
+        "Verify consistent padding on all card components (appears to be 24-32px but should be standardized)",
+        "Ensure mobile/tablet breakpoints maintain proportional spacing reduction (not just linear decrease)",
+        "Add documented spacing tokens to design system for developer handoff"
+      ]
+    },
+    "E_typography": {
+      "fontHierarchy": {
+        "isWellDefined": true,
+        "levels": 6,
+        "description": "Clear 6-level hierarchy: Display (56px hero), H1 (48px section headlines), H2 (32px subsection), H3 (24px card titles), Body (16-18px), Caption/Footer (14px). Exceptional pairing of editorial serif (Playfair Display) for headlines with clean sans-serif for body."
+      },
+      "readability": {
+        "contrastScore": "acceptable",
+        "lineLengthScore": "optimal",
+        "fontSizeScore": "appropriate"
+      },
+      "improvements": [
+        "Increase body text color from #666666 to #b3b3b3 on black backgrounds to meet WCAG AA 4.5:1 contrast ratio (CRITICAL)",
+        "Increase body text size from 16px to 18px on dark backgrounds for improved readability",
+        "Enlarge footer text from approximately 14px to 16px for better legibility"
+      ]
+    },
+    "F_navigation": {
+      "primaryCta": {
+        "text": "Have a project in mind? (section heading with implicit CTA)",
+        "visibility": "visible",
+        "clarity": "somewhat-clear"
+      },
+      "secondaryCtAs": [
+        {
+          "text": "Arrow notation (→) CTAs on capability cards",
+          "purpose": "Navigate to service detail pages"
+        },
+        {
+          "text": "Learn more / Read more links on blog cards",
+          "purpose": "Engage with thought leadership content"
+        },
+        {
+          "text": "Header navigation links (appears to have About, Approach, Services, etc.)",
+          "purpose": "Navigate to key site sections"
+        }
+      ],
+      "navigationFindability": "good",
+      "improvements": [
+        "Add aria-labels to all arrow (→) CTAs for screen reader accessibility: aria-label='Learn more about [specific service]'",
+        "Make primary CTA more actionable - convert 'Have a project in mind?' into explicit button ('Schedule Consultation' or 'Get in Touch')",
+        "Add visible focus states with gold outline on all interactive elements for keyboard navigation"
+      ]
+    },
+    "G_credibility": {
+      "trustSignals": [
+        {
+          "type": "social-proof",
+          "description": "'Trusted by mining companies, investors, and industry leaders' statement",
+          "placement": "above-fold",
+          "effectiveness": "moderate"
+        },
+        {
+          "type": "testimonial",
+          "description": "'What clients say' carousel section with client quotes",
+          "placement": "mid-page",
+          "effectiveness": "moderate"
+        },
+        {
+          "type": "social-proof",
+          "description": "'Featured project' case study card",
+          "placement": "mid-page",
+          "effectiveness": "effective"
+        },
+        {
+          "type": "social-proof",
+          "description": "'Latest thinking' blog/article grid demonstrating thought leadership",
+          "placement": "lower-page",
+          "effectiveness": "effective"
+        }
+      ],
+      "overallPlacementEffectiveness": "acceptable",
+      "missingElements": [
+        "Client logos (referenced in site context as priority gap)",
+        "Specific metrics or statistics (e.g., 'X years experience', 'Y projects completed')",
+        "Industry certifications or professional memberships",
+        "Awards or recognition badges",
+        "Security/confidentiality badges for sensitive mining industry data"
+      ],
+      "suggestions": [
+        "Add client logo grid or marquee immediately below 'Trusted by...' statement for visual proof (HIGH PRIORITY)",
+        "Include quantifiable metrics in hero or trust section (e.g., '25+ years mining expertise', '100+ projects globally')",
+        "Add professional association logos (Mining Association, Bar Association, etc.) in footer to strengthen credibility"
+      ]
+    },
+    "H_images": {
+      "images": [
+        {
+          "description": "Hero background image (appears to be mining site or industrial landscape)",
+          "purpose": "hero",
+          "quality": {
+            "resolution": "high",
+            "compressionArtifacts": false,
+            "appropriateSize": true
+          },
+          "relevance": "highly-relevant",
+          "accessibilityEstimate": {
+            "hasAlt": "likely",
+            "altQuality": "unknown"
+          },
+          "optimizationPotential": "medium",
+          "issues": [
+            "Ensure text overlay contrast is sufficient across all image areas",
+            "Verify image loading performance - hero images should be optimized for LCP"
+          ]
+        },
+        {
+          "description": "Featured project image (appears to show mining operation or technical documentation)",
+          "purpose": "product",
+          "quality": {
+            "resolution": "high",
+            "compressionArtifacts": false,
+            "appropriateSize": true
+          },
+          "relevance": "highly-relevant",
+          "accessibilityEstimate": {
+            "hasAlt": "likely",
+            "altQuality": "descriptive"
+          },
+          "optimizationPotential": "low",
+          "issues": []
+        },
+        {
+          "description": "Blog article thumbnail images in 'Latest thinking' section (3 images visible)",
+          "purpose": "product",
+          "quality": {
+            "resolution": "acceptable",
+            "compressionArtifacts": false,
+            "appropriateSize": true
+          },
+          "relevance": "relevant",
+          "accessibilityEstimate": {
+            "hasAlt": "likely",
+            "altQuality": "generic"
+          },
+          "optimizationPotential": "medium",
+          "issues": [
+            "Ensure consistent aspect ratio across all blog thumbnails",
+            "Verify alt text is descriptive, not generic 'blog post image'"
+          ]
+        }
+      ],
+      "overallAssessment": "Images are professionally selected and support the premium positioning. Hero background establishes mining industry context immediately. Featured project image provides concrete proof of work. Blog thumbnails maintain visual interest. All images appear high-resolution and appropriately sized for viewport. No obvious stock photo clichés detected. Image strategy aligns with sophisticated editorial aesthetic.",
+      "suggestions": [
+        "Implement lazy loading for below-fold images (blog thumbnails, featured project) to improve page load performance",
+        "Add explicit width/height attributes to all images to prevent layout shift (CLS optimization)",
+        "Consider adding subtle image hover effects (slight scale or overlay) on blog cards to enhance interactivity"
+      ]
+    },
+    "I_charts": null,
+    "J_tables": null,
+    "K_dashboards": null,
+    "P_responsive": {
+      "breakpointAppropriateness": "appropriate",
+      "contentReflowQuality": "excellent",
+      "touchTargetSizing": "adequate",
+      "mobileSpecificIssues": [],
+      "suggestions": [
+        "Verify all CTAs and interactive elements meet 44x44px minimum touch target size on mobile/tablet",
+        "Test testimonial carousel navigation on touch devices - ensure swipe gestures are supported",
+        "Confirm header navigation collapses to hamburger menu on mobile with accessible toggle button"
+      ]
+    },
+    "Q_accessibility": {
+      "colorContrastIssues": [
+        "Body text (#666666) on black backgrounds (#000000) likely fails WCAG AA - contrast ratio approximately 3.8:1 (needs 4.5:1)",
+        "Some medium gray text on dark gray backgrounds may be borderline",
+        "Gold borders (#d4af37) on cards may be too subtle against dark backgrounds for users with vision impairments"
+      ],
+      "focusIndicatorIssues": [
+        "No visible focus indicators apparent on interactive elements in screenshot",
+        "Arrow (→) CTAs likely lack distinct focus states"
+      ],
+      "screenReaderConcerns": [
+        "Arrow notation (→) in CTAs will read as 'rightwards arrow' without aria-labels",
+        "Capability card icons may lack descriptive text alternatives",
+        "Testimonial carousel may not announce current slide position (e.g., '2 of 5')",
+        "Background hero image may need aria-hidden='true' if decorative or descriptive alt if meaningful"
+      ],
+      "keyboardNavigationGaps": [
+        "No visible skip-to-content link for keyboard users to bypass navigation",
+        "Carousel navigation may not be keyboard-accessible (needs prev/next buttons or arrow key support)",
+        "Interactive cards may not have proper focus order if using non-semantic markup"
+      ],
+      "ariaUsage": "needs-improvement",
+      "overallEstimate": "likely-issues",
+      "prioritySuggestions": [
+        "Fix text contrast: Update body text color from #666666 to #b3b3b3 on black backgrounds to achieve 4.5:1 ratio (CRITICAL - HIGH PRIORITY)",
+        "Add aria-labels to all arrow (→) CTAs: aria-label='Learn more about [specific topic]' (HIGH PRIORITY)",
+        "Implement skip-to-content link at page top that appears on keyboard focus (MEDIUM PRIORITY)"
+      ]
+    }
+  },
+  "overallScore": 83,
+  "topPriorities": [
+    {
+      "rank": 1,
+      "title": "Fix text contrast on dark backgrounds",
+      "description": "Update body text color from #666666 to #b3b3b3 on all black/dark backgrounds to meet WCAG AA standards (4.5:1 contrast ratio). This is a critical accessibility issue affecting readability for users with vision impairments and ensuring legal compliance.",
+      "fromSection": "Q_accessibility",
+      "impact": "high",
+      "effort": "quick-win"
+    },
+    {
+      "rank": 2,
+      "title": "Add client logo grid below trust statement",
+      "description": "Insert visual client logo grid or marquee immediately below 'Trusted by mining companies, investors, and industry leaders' statement. This transforms a text claim into visual proof, significantly strengthening credibility and trust signals above the fold.",
+      "fromSection": "G_credibility",
+      "impact": "high",
+      "effort": "moderate"
+    },
+    {
+      "rank": 3,
+      "title": "Add aria-labels to arrow CTAs",
+      "description": "Add descriptive aria-label attributes to all arrow notation (→) CTAs throughout the page (e.g., aria-label='Learn more about mining legal services'). This ensures screen reader users understand the purpose of each link, improving accessibility and SEO.",
+      "fromSection": "F_navigation",
+      "impact": "high",
+      "effort": "quick-win"
+    },
+    {
+      "rank": 4,
+      "title": "Implement skip-to-content link",
+      "description": "Add skip navigation link at top of page that becomes visible on keyboard focus, allowing keyboard users to bypass header navigation and jump directly to main content. Essential for WCAG compliance and keyboard user experience.",
+      "fromSection": "Q_accessibility",
+      "impact": "medium",
+      "effort": "quick-win"
+    },
+    {
+      "rank": 5,
+      "title": "Add testimonial carousel navigation controls",
+      "description": "Implement visible previous/next buttons and pagination dots for testimonial carousel. Current design lacks clear navigation indicators, making it difficult for users to understand carousel functionality or control slide progression.",
+      "fromSection": "F_navigation",
+      "impact": "medium",
+      "effort": "moderate"
+    }
+  ],
+  "quickWins": [
+    "Fix text contrast: Update body text on black backgrounds from #666666 to #b3b3b3 (30 minutes - CSS variable change)",
+    "Add aria-labels to all arrow CTAs (→): aria-label='Learn more about [specific topic]' (20 minutes - HTML attribute additions)",
+    "Add skip-to-content link: Implement visually-hidden-until-focused link at page top (15 minutes - simple HTML/CSS addition)",
+    "Increase body text size on dark backgrounds from 16px to 18px (15 minutes - CSS adjustment)",
+    "Add visible focus states: Implement gold outline on interactive elements for keyboard navigation (30 minutes - CSS focus pseudo-class styling)"
+  ],
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":82830,\"duration_api_ms\":98806,\"num_turns\":1,\"result\":\"```json\\n{\\n  \\\"pageId\\\": \\\"home-desktop\\\",\\n  \\\"url\\\": \\\"http://localhost:3000/\\\",\\n  \\\"breakpoint\\\": \\\"desktop\\\",\\n  \\\"timestamp\\\": \\\"2026-01-11T16:56:34.000Z\\\",\\n  \\\"sections\\\": {\\n    \\\"A_pageSummary\\\": {\\n      \\\"purposeClarity\\\": \\\"clear\\\",\\n      \\\"primaryAction\\\": \\\"Contact the firm for project consultation ('Have a project in mind?' CTA)\\\",\\n      \\\"targetAudience\\\": \\\"Senior decision-makers in mining industry: C-suite executives, institutional investors, legal/operations teams seeking integrated legal-technical-communications expertise\\\",\\n      \\\"purposeStatement\\\": \\\"Premium mining industry professional services homepage establishing credibility, articulating integrated service offering (legal, technical, communications), and converting prospects into leads through thought leadership positioning\\\",\\n      \\\"suggestions\\\": [\\n        \\\"Add visible contact form or phone number in header for immediate access\\\",\\n        \\\"Strengthen primary CTA with specific value proposition (e.g., 'Schedule a confidential consultation')\\\",\\n        \\\"Add trust badge or security certification near footer to reinforce enterprise-grade credibility\\\"\\n      ]\\n    },\\n    \\\"B_visualHierarchy\\\": {\\n      \\\"eyeFlowPath\\\": \\\"Hero headline → Eyebrow text (MINING COMPANY...) → Trust statement → Three capabilities cards → Signature capabilities → Featured project → Testimonials → Latest thinking → Final CTA. Clear F-pattern reading flow with strong vertical rhythm through alternating black/dark backgrounds.\\\",\\n      \\\"anchorPoints\\\": [\\n        {\\n          \\\"element\\\": \\\"Hero headline 'Better decisions. Stronger contracts. Clearer stories.'\\\",\\n          \\\"strength\\\": \\\"strong\\\",\\n          \\\"description\\\": \\\"56px serif headline with excellent contrast on hero background creates immediate focal point\\\"\\n        },\\n        {\\n          \\\"element\\\": \\\"Gold (#d4af37) accents on capability cards and CTAs\\\",\\n          \\\"strength\\\": \\\"strong\\\",\\n          \\\"description\\\": \\\"Strategic use of gold borders and arrow notations creates consistent visual anchors throughout scroll\\\"\\n        },\\n        {\\n          \\\"element\\\": \\\"'Have a project in mind?' CTA section\\\",\\n          \\\"strength\\\": \\\"moderate\\\",\\n          \\\"description\\\": \\\"Black background section with white text provides clear endpoint, but could be more visually distinct\\\"\\n        }\\n      ],\\n      \\\"cognitiveLoadBreaks\\\": [\\n        \\\"Generous whitespace between hero and trust statement (approximately 80-100px)\\\",\\n        \\\"Background color transitions (hero → white → black → white pattern) create clear section breaks\\\",\\n        \\\"Horizontal rules or visual dividers between major sections\\\",\\n        \\\"Consistent vertical spacing (~64-80px) between section groups\\\"\\n      ],\\n      \\\"rating\\\": \\\"pass\\\",\\n      \\\"suggestions\\\": [\\n        \\\"Add subtle scroll indicator below hero to guide users through content journey\\\",\\n        \\\"Consider making final CTA section visually distinct with gold accent border or background treatment\\\",\\n        \\\"Implement sticky header navigation to maintain wayfinding during long scroll\\\"\\n      ]\\n    },\\n    \\\"C_cardDensity\\\": {\\n      \\\"cardCount\\\": 9,\\n      \\\"densityVerdict\\\": \\\"optimal\\\",\\n      \\\"cardTypes\\\": [\\n        \\\"Three integrated capabilities cards (3-column grid with icons, headlines, descriptions)\\\",\\n        \\\"Signature capabilities cards (appears to be 3-4 cards with gold borders)\\\",\\n        \\\"Featured project card (single large card with image and text)\\\",\\n        \\\"Testimonial card (carousel format)\\\",\\n        \\\"Blog/article cards in 'Latest thinking' section (appears to be 3-column grid)\\\"\\n      ],\\n      \\\"recommendedPattern\\\": null,\\n      \\\"suggestions\\\": [\\n        \\\"Maintain current card density - it provides optimal scanning without overwhelming\\\",\\n        \\\"Ensure capability cards have consistent height to avoid ragged bottom edge\\\",\\n        \\\"Add subtle hover state animations to blog cards to enhance interactivity without breaking sophistication\\\"\\n      ]\\n    },\\n    \\\"D_whitespace\\\": {\\n      \\\"spacingSystem\\\": \\\"consistent\\\",\\n      \\\"breathingRoom\\\": \\\"generous\\\",\\n      \\\"spacingScale\\\": [\\n        \\\"8px\\\",\\n        \\\"16px\\\",\\n        \\\"24px\\\",\\n        \\\"32px\\\",\\n        \\\"48px\\\",\\n        \\\"64px\\\",\\n        \\\"80px\\\",\\n        \\\"120px\\\"\\n      ],\\n      \\\"improvements\\\": [\\n        \\\"Verify consistent padding on all card components (appears to be 24-32px but should be standardized)\\\",\\n        \\\"Ensure mobile/tablet breakpoints maintain proportional spacing reduction (not just linear decrease)\\\",\\n        \\\"Add documented spacing tokens to design system for developer handoff\\\"\\n      ]\\n    },\\n    \\\"E_typography\\\": {\\n      \\\"fontHierarchy\\\": {\\n        \\\"isWellDefined\\\": true,\\n        \\\"levels\\\": 6,\\n        \\\"description\\\": \\\"Clear 6-level hierarchy: Display (56px hero), H1 (48px section headlines), H2 (32px subsection), H3 (24px card titles), Body (16-18px), Caption/Footer (14px). Exceptional pairing of editorial serif (Playfair Display) for headlines with clean sans-serif for body.\\\"\\n      },\\n      \\\"readability\\\": {\\n        \\\"contrastScore\\\": \\\"acceptable\\\",\\n        \\\"lineLengthScore\\\": \\\"optimal\\\",\\n        \\\"fontSizeScore\\\": \\\"appropriate\\\"\\n      },\\n      \\\"improvements\\\": [\\n        \\\"Increase body text color from #666666 to #b3b3b3 on black backgrounds to meet WCAG AA 4.5:1 contrast ratio (CRITICAL)\\\",\\n        \\\"Increase body text size from 16px to 18px on dark backgrounds for improved readability\\\",\\n        \\\"Enlarge footer text from approximately 14px to 16px for better legibility\\\"\\n      ]\\n    },\\n    \\\"F_navigation\\\": {\\n      \\\"primaryCta\\\": {\\n        \\\"text\\\": \\\"Have a project in mind? (section heading with implicit CTA)\\\",\\n        \\\"visibility\\\": \\\"visible\\\",\\n        \\\"clarity\\\": \\\"somewhat-clear\\\"\\n      },\\n      \\\"secondaryCtAs\\\": [\\n        {\\n          \\\"text\\\": \\\"Arrow notation (→) CTAs on capability cards\\\",\\n          \\\"purpose\\\": \\\"Navigate to service detail pages\\\"\\n        },\\n        {\\n          \\\"text\\\": \\\"Learn more / Read more links on blog cards\\\",\\n          \\\"purpose\\\": \\\"Engage with thought leadership content\\\"\\n        },\\n        {\\n          \\\"text\\\": \\\"Header navigation links (appears to have About, Approach, Services, etc.)\\\",\\n          \\\"purpose\\\": \\\"Navigate to key site sections\\\"\\n        }\\n      ],\\n      \\\"navigationFindability\\\": \\\"good\\\",\\n      \\\"improvements\\\": [\\n        \\\"Add aria-labels to all arrow (→) CTAs for screen reader accessibility: aria-label='Learn more about [specific service]'\\\",\\n        \\\"Make primary CTA more actionable - convert 'Have a project in mind?' into explicit button ('Schedule Consultation' or 'Get in Touch')\\\",\\n        \\\"Add visible focus states with gold outline on all interactive elements for keyboard navigation\\\"\\n      ]\\n    },\\n    \\\"G_credibility\\\": {\\n      \\\"trustSignals\\\": [\\n        {\\n          \\\"type\\\": \\\"social-proof\\\",\\n          \\\"description\\\": \\\"'Trusted by mining companies, investors, and industry leaders' statement\\\",\\n          \\\"placement\\\": \\\"above-fold\\\",\\n          \\\"effectiveness\\\": \\\"moderate\\\"\\n        },\\n        {\\n          \\\"type\\\": \\\"testimonial\\\",\\n          \\\"description\\\": \\\"'What clients say' carousel section with client quotes\\\",\\n          \\\"placement\\\": \\\"mid-page\\\",\\n          \\\"effectiveness\\\": \\\"moderate\\\"\\n        },\\n        {\\n          \\\"type\\\": \\\"social-proof\\\",\\n          \\\"description\\\": \\\"'Featured project' case study card\\\",\\n          \\\"placement\\\": \\\"mid-page\\\",\\n          \\\"effectiveness\\\": \\\"effective\\\"\\n        },\\n        {\\n          \\\"type\\\": \\\"social-proof\\\",\\n          \\\"description\\\": \\\"'Latest thinking' blog/article grid demonstrating thought leadership\\\",\\n          \\\"placement\\\": \\\"lower-page\\\",\\n          \\\"effectiveness\\\": \\\"effective\\\"\\n        }\\n      ],\\n      \\\"overallPlacementEffectiveness\\\": \\\"acceptable\\\",\\n      \\\"missingElements\\\": [\\n        \\\"Client logos (referenced in site context as priority gap)\\\",\\n        \\\"Specific metrics or statistics (e.g., 'X years experience', 'Y projects completed')\\\",\\n        \\\"Industry certifications or professional memberships\\\",\\n        \\\"Awards or recognition badges\\\",\\n        \\\"Security/confidentiality badges for sensitive mining industry data\\\"\\n      ],\\n      \\\"suggestions\\\": [\\n        \\\"Add client logo grid or marquee immediately below 'Trusted by...' statement for visual proof (HIGH PRIORITY)\\\",\\n        \\\"Include quantifiable metrics in hero or trust section (e.g., '25+ years mining expertise', '100+ projects globally')\\\",\\n        \\\"Add professional association logos (Mining Association, Bar Association, etc.) in footer to strengthen credibility\\\"\\n      ]\\n    },\\n    \\\"H_images\\\": {\\n      \\\"images\\\": [\\n        {\\n          \\\"description\\\": \\\"Hero background image (appears to be mining site or industrial landscape)\\\",\\n          \\\"purpose\\\": \\\"hero\\\",\\n          \\\"quality\\\": {\\n            \\\"resolution\\\": \\\"high\\\",\\n            \\\"compressionArtifacts\\\": false,\\n            \\\"appropriateSize\\\": true\\n          },\\n          \\\"relevance\\\": \\\"highly-relevant\\\",\\n          \\\"accessibilityEstimate\\\": {\\n            \\\"hasAlt\\\": \\\"likely\\\",\\n            \\\"altQuality\\\": \\\"unknown\\\"\\n          },\\n          \\\"optimizationPotential\\\": \\\"medium\\\",\\n          \\\"issues\\\": [\\n            \\\"Ensure text overlay contrast is sufficient across all image areas\\\",\\n            \\\"Verify image loading performance - hero images should be optimized for LCP\\\"\\n          ]\\n        },\\n        {\\n          \\\"description\\\": \\\"Featured project image (appears to show mining operation or technical documentation)\\\",\\n          \\\"purpose\\\": \\\"product\\\",\\n          \\\"quality\\\": {\\n            \\\"resolution\\\": \\\"high\\\",\\n            \\\"compressionArtifacts\\\": false,\\n            \\\"appropriateSize\\\": true\\n          },\\n          \\\"relevance\\\": \\\"highly-relevant\\\",\\n          \\\"accessibilityEstimate\\\": {\\n            \\\"hasAlt\\\": \\\"likely\\\",\\n            \\\"altQuality\\\": \\\"descriptive\\\"\\n          },\\n          \\\"optimizationPotential\\\": \\\"low\\\",\\n          \\\"issues\\\": []\\n        },\\n        {\\n          \\\"description\\\": \\\"Blog article thumbnail images in 'Latest thinking' section (3 images visible)\\\",\\n          \\\"purpose\\\": \\\"product\\\",\\n          \\\"quality\\\": {\\n            \\\"resolution\\\": \\\"acceptable\\\",\\n            \\\"compressionArtifacts\\\": false,\\n            \\\"appropriateSize\\\": true\\n          },\\n          \\\"relevance\\\": \\\"relevant\\\",\\n          \\\"accessibilityEstimate\\\": {\\n            \\\"hasAlt\\\": \\\"likely\\\",\\n            \\\"altQuality\\\": \\\"generic\\\"\\n          },\\n          \\\"optimizationPotential\\\": \\\"medium\\\",\\n          \\\"issues\\\": [\\n            \\\"Ensure consistent aspect ratio across all blog thumbnails\\\",\\n            \\\"Verify alt text is descriptive, not generic 'blog post image'\\\"\\n          ]\\n        }\\n      ],\\n      \\\"overallAssessment\\\": \\\"Images are professionally selected and support the premium positioning. Hero background establishes mining industry context immediately. Featured project image provides concrete proof of work. Blog thumbnails maintain visual interest. All images appear high-resolution and appropriately sized for viewport. No obvious stock photo clichés detected. Image strategy aligns with sophisticated editorial aesthetic.\\\",\\n      \\\"suggestions\\\": [\\n        \\\"Implement lazy loading for below-fold images (blog thumbnails, featured project) to improve page load performance\\\",\\n        \\\"Add explicit width/height attributes to all images to prevent layout shift (CLS optimization)\\\",\\n        \\\"Consider adding subtle image hover effects (slight scale or overlay) on blog cards to enhance interactivity\\\"\\n      ]\\n    },\\n    \\\"I_charts\\\": null,\\n    \\\"J_tables\\\": null,\\n    \\\"K_dashboards\\\": null,\\n    \\\"P_responsive\\\": {\\n      \\\"breakpointAppropriateness\\\": \\\"appropriate\\\",\\n      \\\"contentReflowQuality\\\": \\\"excellent\\\",\\n      \\\"touchTargetSizing\\\": \\\"adequate\\\",\\n      \\\"mobileSpecificIssues\\\": [],\\n      \\\"suggestions\\\": [\\n        \\\"Verify all CTAs and interactive elements meet 44x44px minimum touch target size on mobile/tablet\\\",\\n        \\\"Test testimonial carousel navigation on touch devices - ensure swipe gestures are supported\\\",\\n        \\\"Confirm header navigation collapses to hamburger menu on mobile with accessible toggle button\\\"\\n      ]\\n    },\\n    \\\"Q_accessibility\\\": {\\n      \\\"colorContrastIssues\\\": [\\n        \\\"Body text (#666666) on black backgrounds (#000000) likely fails WCAG AA - contrast ratio approximately 3.8:1 (needs 4.5:1)\\\",\\n        \\\"Some medium gray text on dark gray backgrounds may be borderline\\\",\\n        \\\"Gold borders (#d4af37) on cards may be too subtle against dark backgrounds for users with vision impairments\\\"\\n      ],\\n      \\\"focusIndicatorIssues\\\": [\\n        \\\"No visible focus indicators apparent on interactive elements in screenshot\\\",\\n        \\\"Arrow (→) CTAs likely lack distinct focus states\\\"\\n      ],\\n      \\\"screenReaderConcerns\\\": [\\n        \\\"Arrow notation (→) in CTAs will read as 'rightwards arrow' without aria-labels\\\",\\n        \\\"Capability card icons may lack descriptive text alternatives\\\",\\n        \\\"Testimonial carousel may not announce current slide position (e.g., '2 of 5')\\\",\\n        \\\"Background hero image may need aria-hidden='true' if decorative or descriptive alt if meaningful\\\"\\n      ],\\n      \\\"keyboardNavigationGaps\\\": [\\n        \\\"No visible skip-to-content link for keyboard users to bypass navigation\\\",\\n        \\\"Carousel navigation may not be keyboard-accessible (needs prev/next buttons or arrow key support)\\\",\\n        \\\"Interactive cards may not have proper focus order if using non-semantic markup\\\"\\n      ],\\n      \\\"ariaUsage\\\": \\\"needs-improvement\\\",\\n      \\\"overallEstimate\\\": \\\"likely-issues\\\",\\n      \\\"prioritySuggestions\\\": [\\n        \\\"Fix text contrast: Update body text color from #666666 to #b3b3b3 on black backgrounds to achieve 4.5:1 ratio (CRITICAL - HIGH PRIORITY)\\\",\\n        \\\"Add aria-labels to all arrow (→) CTAs: aria-label='Learn more about [specific topic]' (HIGH PRIORITY)\\\",\\n        \\\"Implement skip-to-content link at page top that appears on keyboard focus (MEDIUM PRIORITY)\\\"\\n      ]\\n    }\\n  },\\n  \\\"overallScore\\\": 83,\\n  \\\"topPriorities\\\": [\\n    {\\n      \\\"rank\\\": 1,\\n      \\\"title\\\": \\\"Fix text contrast on dark backgrounds\\\",\\n      \\\"description\\\": \\\"Update body text color from #666666 to #b3b3b3 on all black/dark backgrounds to meet WCAG AA standards (4.5:1 contrast ratio). This is a critical accessibility issue affecting readability for users with vision impairments and ensuring legal compliance.\\\",\\n      \\\"fromSection\\\": \\\"Q_accessibility\\\",\\n      \\\"impact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"quick-win\\\"\\n    },\\n    {\\n      \\\"rank\\\": 2,\\n      \\\"title\\\": \\\"Add client logo grid below trust statement\\\",\\n      \\\"description\\\": \\\"Insert visual client logo grid or marquee immediately below 'Trusted by mining companies, investors, and industry leaders' statement. This transforms a text claim into visual proof, significantly strengthening credibility and trust signals above the fold.\\\",\\n      \\\"fromSection\\\": \\\"G_credibility\\\",\\n      \\\"impact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\"\\n    },\\n    {\\n      \\\"rank\\\": 3,\\n      \\\"title\\\": \\\"Add aria-labels to arrow CTAs\\\",\\n      \\\"description\\\": \\\"Add descriptive aria-label attributes to all arrow notation (→) CTAs throughout the page (e.g., aria-label='Learn more about mining legal services'). This ensures screen reader users understand the purpose of each link, improving accessibility and SEO.\\\",\\n      \\\"fromSection\\\": \\\"F_navigation\\\",\\n      \\\"impact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"quick-win\\\"\\n    },\\n    {\\n      \\\"rank\\\": 4,\\n      \\\"title\\\": \\\"Implement skip-to-content link\\\",\\n      \\\"description\\\": \\\"Add skip navigation link at top of page that becomes visible on keyboard focus, allowing keyboard users to bypass header navigation and jump directly to main content. Essential for WCAG compliance and keyboard user experience.\\\",\\n      \\\"fromSection\\\": \\\"Q_accessibility\\\",\\n      \\\"impact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\"\\n    },\\n    {\\n      \\\"rank\\\": 5,\\n      \\\"title\\\": \\\"Add testimonial carousel navigation controls\\\",\\n      \\\"description\\\": \\\"Implement visible previous/next buttons and pagination dots for testimonial carousel. Current design lacks clear navigation indicators, making it difficult for users to understand carousel functionality or control slide progression.\\\",\\n      \\\"fromSection\\\": \\\"F_navigation\\\",\\n      \\\"impact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"moderate\\\"\\n    }\\n  ],\\n  \\\"quickWins\\\": [\\n    \\\"Fix text contrast: Update body text on black backgrounds from #666666 to #b3b3b3 (30 minutes - CSS variable change)\\\",\\n    \\\"Add aria-labels to all arrow CTAs (→): aria-label='Learn more about [specific topic]' (20 minutes - HTML attribute additions)\\\",\\n    \\\"Add skip-to-content link: Implement visually-hidden-until-focused link at page top (15 minutes - simple HTML/CSS addition)\\\",\\n    \\\"Increase body text size on dark backgrounds from 16px to 18px (15 minutes - CSS adjustment)\\\",\\n    \\\"Add visible focus states: Implement gold outline on interactive elements for keyboard navigation (30 minutes - CSS focus pseudo-class styling)\\\"\\n  ]\\n}\\n```\",\"session_id\":\"3eb93a66-824e-40dd-9a29-46307bd4d316\",\"total_cost_usd\":0.22270759999999998,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":36784,\"cache_read_input_tokens\":14505,\"output_tokens\":4077,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":36784}},\"modelUsage\":{\"claude-haiku-4-5-20251001\":{\"inputTokens\":3,\"outputTokens\":236,\"cacheReadInputTokens\":22576,\"cacheCreationInputTokens\":0,\"webSearchRequests\":0,\"costUSD\":0.0034406,\"contextWindow\":200000,\"maxOutputTokens\":64000},\"claude-sonnet-4-5-20250929\":{\"inputTokens\":9,\"outputTokens\":4429,\"cacheReadInputTokens\":49550,\"cacheCreationInputTokens\":36784,\"webSearchRequests\":0,\"costUSD\":0.219267,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"072e1d95-34d6-407c-ad5f-a1cb1552aef2\"}"
+}

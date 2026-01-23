@@ -1,0 +1,116 @@
+{
+  "pageId": "settings-desktop",
+  "url": "http://localhost:4000/settings",
+  "breakpoint": "desktop",
+  "screenshotPath": "C:/Users/samro/GitHub/designforge/qa/run-2026-01-22T09-45-54-073Z-oyvzxt/evidence/pack-7e99f366/settings-desktop.png",
+  "timestamp": "2026-01-22T09:45:54.073Z",
+  "content": {
+    "headings": [
+      {
+        "level": 1,
+        "text": "Settings"
+      },
+      {
+        "level": 2,
+        "text": "Review Defaults"
+      }
+    ],
+    "paragraphCount": 8,
+    "estimatedWordCount": 95,
+    "images": [
+      {
+        "src": "DesignForge logo",
+        "purpose": "logo",
+        "dimensions": {
+          "width": 40,
+          "height": 40
+        },
+        "quality": "high"
+      }
+    ],
+    "links": [
+      {
+        "text": "Dashboard",
+        "href": "/dashboard",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Runs",
+        "href": "/runs",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Settings",
+        "href": "/settings",
+        "purpose": "navigation"
+      }
+    ],
+    "forms": [
+      {
+        "purpose": "Configure default review options, crawler, capture, and analysis settings",
+        "fieldCount": 6,
+        "fieldTypes": [
+          "text",
+          "select",
+          "select",
+          "text",
+          "text",
+          "toggle"
+        ],
+        "hasValidation": false,
+        "hasSubmitCta": true
+      }
+    ],
+    "media": []
+  },
+  "ui": {
+    "layoutType": "Dashboard layout with horizontal top navigation and tabbed content area, single-column form layout",
+    "visualHierarchy": "Top navigation bar, page header with title and description, tabbed navigation for settings sections, form fields in vertical stack with clear labels and helper text",
+    "colorUsage": [
+      "#0A0E1A",
+      "#1A1F2E",
+      "#7C3AED",
+      "#6366F1",
+      "#FFFFFF",
+      "#9CA3AF"
+    ],
+    "typography": {
+      "headingFont": "Sans-serif, modern system font (likely Inter or similar)",
+      "bodyFont": "Sans-serif, modern system font matching headings",
+      "fontSizes": [
+        "32px",
+        "16px",
+        "14px",
+        "12px"
+      ],
+      "readability": "excellent"
+    },
+    "spacing": "Consistent spacing system with generous padding, approximately 16-24px between form fields, 32-48px for section padding",
+    "navigationType": "Horizontal header navigation with text links, tabbed sub-navigation for settings categories",
+    "footerType": "Minimal footer with version information and branding"
+  },
+  "quality": {
+    "strengths": [
+      "Clean, professional dark theme with excellent contrast and readability",
+      "Clear visual hierarchy with well-organized tabbed navigation (General, Projects, Workflow, Crawler, Capture, Analysis, Knowledge Base)",
+      "Comprehensive helper text for each form field explaining purpose and usage",
+      "Consistent design system with unified color palette and spacing",
+      "Accessible form design with clear labels and descriptive placeholder text"
+    ],
+    "concerns": [
+      "The 'Enable Code Awareness by Default' toggle lacks visual indication of its current state in the description",
+      "No visible form validation feedback or error states shown",
+      "The 'Reset to Defaults' button could benefit from a secondary/destructive styling to indicate caution",
+      "Tab icons are present but may be decorative only - unclear if they add functional value",
+      "Timestamp format in footer (20/01/2026, 21:51:34) uses non-standard date format that may confuse some users"
+    ],
+    "opportunities": [
+      "Add inline validation feedback as users fill out fields",
+      "Consider adding keyboard shortcuts for common actions (save, reset)",
+      "Add a 'changes pending' indicator when form values differ from saved state",
+      "Consider grouping related settings with visual separators or cards",
+      "Add tooltips or info icons for complex settings like 'Default Codebase Path'"
+    ]
+  },
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":22026,\"duration_api_ms\":20968,\"num_turns\":1,\"result\":\"{\\n  \\\"pageId\\\": \\\"settings-desktop\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/settings\\\",\\n  \\\"breakpoint\\\": \\\"desktop\\\",\\n  \\\"screenshotPath\\\": \\\"C:/Users/samro/GitHub/designforge/qa/run-2026-01-22T09-45-54-073Z-oyvzxt/evidence/pack-7e99f366/settings-desktop.png\\\",\\n  \\\"timestamp\\\": \\\"2026-01-22T09:45:54.073Z\\\",\\n  \\\"content\\\": {\\n    \\\"headings\\\": [\\n      { \\\"level\\\": 1, \\\"text\\\": \\\"Settings\\\" },\\n      { \\\"level\\\": 2, \\\"text\\\": \\\"Review Defaults\\\" }\\n    ],\\n    \\\"paragraphCount\\\": 8,\\n    \\\"estimatedWordCount\\\": 95,\\n    \\\"images\\\": [\\n      {\\n        \\\"src\\\": \\\"DesignForge logo\\\",\\n        \\\"purpose\\\": \\\"logo\\\",\\n        \\\"quality\\\": \\\"high\\\",\\n        \\\"dimensions\\\": { \\\"width\\\": 40, \\\"height\\\": 40 }\\n      }\\n    ],\\n    \\\"links\\\": [\\n      { \\\"text\\\": \\\"Dashboard\\\", \\\"href\\\": \\\"/dashboard\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Runs\\\", \\\"href\\\": \\\"/runs\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Settings\\\", \\\"href\\\": \\\"/settings\\\", \\\"purpose\\\": \\\"navigation\\\" }\\n    ],\\n    \\\"forms\\\": [\\n      {\\n        \\\"purpose\\\": \\\"Configure default review options, crawler, capture, and analysis settings\\\",\\n        \\\"fieldCount\\\": 6,\\n        \\\"fieldTypes\\\": [\\\"text\\\", \\\"select\\\", \\\"select\\\", \\\"text\\\", \\\"text\\\", \\\"toggle\\\"],\\n        \\\"hasValidation\\\": false,\\n        \\\"hasSubmitCta\\\": true\\n      }\\n    ],\\n    \\\"media\\\": []\\n  },\\n  \\\"ui\\\": {\\n    \\\"layoutType\\\": \\\"Dashboard layout with horizontal top navigation and tabbed content area, single-column form layout\\\",\\n    \\\"visualHierarchy\\\": \\\"Top navigation bar, page header with title and description, tabbed navigation for settings sections, form fields in vertical stack with clear labels and helper text\\\",\\n    \\\"colorUsage\\\": [\\\"#0A0E1A\\\", \\\"#1A1F2E\\\", \\\"#7C3AED\\\", \\\"#6366F1\\\", \\\"#FFFFFF\\\", \\\"#9CA3AF\\\"],\\n    \\\"typography\\\": {\\n      \\\"headingFont\\\": \\\"Sans-serif, modern system font (likely Inter or similar)\\\",\\n      \\\"bodyFont\\\": \\\"Sans-serif, modern system font matching headings\\\",\\n      \\\"fontSizes\\\": [\\\"32px\\\", \\\"16px\\\", \\\"14px\\\", \\\"12px\\\"],\\n      \\\"readability\\\": \\\"excellent\\\"\\n    },\\n    \\\"spacing\\\": \\\"Consistent spacing system with generous padding, approximately 16-24px between form fields, 32-48px for section padding\\\",\\n    \\\"navigationType\\\": \\\"Horizontal header navigation with text links, tabbed sub-navigation for settings categories\\\",\\n    \\\"footerType\\\": \\\"Minimal footer with version information and branding\\\"\\n  },\\n  \\\"quality\\\": {\\n    \\\"strengths\\\": [\\n      \\\"Clean, professional dark theme with excellent contrast and readability\\\",\\n      \\\"Clear visual hierarchy with well-organized tabbed navigation (General, Projects, Workflow, Crawler, Capture, Analysis, Knowledge Base)\\\",\\n      \\\"Comprehensive helper text for each form field explaining purpose and usage\\\",\\n      \\\"Consistent design system with unified color palette and spacing\\\",\\n      \\\"Accessible form design with clear labels and descriptive placeholder text\\\"\\n    ],\\n    \\\"concerns\\\": [\\n      \\\"The 'Enable Code Awareness by Default' toggle lacks visual indication of its current state in the description\\\",\\n      \\\"No visible form validation feedback or error states shown\\\",\\n      \\\"The 'Reset to Defaults' button could benefit from a secondary/destructive styling to indicate caution\\\",\\n      \\\"Tab icons are present but may be decorative only - unclear if they add functional value\\\",\\n      \\\"Timestamp format in footer (20/01/2026, 21:51:34) uses non-standard date format that may confuse some users\\\"\\n    ],\\n    \\\"opportunities\\\": [\\n      \\\"Add inline validation feedback as users fill out fields\\\",\\n      \\\"Consider adding keyboard shortcuts for common actions (save, reset)\\\",\\n      \\\"Add a 'changes pending' indicator when form values differ from saved state\\\",\\n      \\\"Consider grouping related settings with visual separators or cards\\\",\\n      \\\"Add tooltips or info icons for complex settings like 'Default Codebase Path'\\\"\\n    ]\\n  }\\n}\",\"session_id\":\"0a79a970-fb62-451d-8f7e-979540054c65\",\"total_cost_usd\":0.0527913,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":7482,\"cache_read_input_tokens\":30416,\"output_tokens\":1040,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":7482}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":3,\"outputTokens\":1040,\"cacheReadInputTokens\":30416,\"cacheCreationInputTokens\":7482,\"webSearchRequests\":0,\"costUSD\":0.0527913,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"986e2096-7790-41d8-ad47-c7f699b5c613\"}"
+}

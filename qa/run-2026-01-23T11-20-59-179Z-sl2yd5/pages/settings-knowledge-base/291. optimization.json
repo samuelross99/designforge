@@ -1,0 +1,394 @@
+{
+  "pageId": "settings-knowledge-base-mobile",
+  "url": "http://localhost:4000/settings/knowledge-base",
+  "breakpoint": "mobile",
+  "timestamp": "2026-01-23T00:00:00.000Z",
+  "purpose": "This page enables users to configure Knowledge Base settings for DesignForge, controlling how the system gathers and utilizes brand, competitor, and design inspiration data during AI-powered design reviews. The primary purpose is to allow technical users (developers/designers) to customize the knowledge base aspects that inform design analysis.",
+  "targetAudience": "Technical users (developers, designers, product managers) who are setting up or fine-tuning DesignForge's AI analysis capabilities. These users understand design principles and want control over which aspects the AI prioritizes during reviews.",
+  "conversionGoals": [
+    "Primary: Successfully save Knowledge Base configuration with appropriate aspect selections",
+    "Secondary: Navigate to related Knowledge Base sections (Brand Toolkit, Competitor Analysis, Design Inspiration) to add reference data",
+    "Tertiary: Understand available configuration options without external documentation"
+  ],
+  "strengths": [
+    {
+      "title": "Clear Visual Hierarchy and Content Organization",
+      "description": "The page implements a well-structured hierarchy with distinct header, navigation, and content sections. The Settings heading (H1) followed by Knowledge Base Settings (H2) provides clear context. Form fields are logically grouped with clear labels and descriptive text.",
+      "evidence": [
+        "Header with branding and navigation at top",
+        "Page title 'Settings' (H1) establishes context",
+        "Section title 'Knowledge Base Settings' (H2) defines scope",
+        "Consistent 16-24px padding between major sections creates visual breathing room",
+        "Toggle switches and multi-select interface use clear visual grouping"
+      ],
+      "businessImpact": "Reduces cognitive load and helps users quickly locate and understand configuration options, leading to faster onboarding and fewer configuration errors. Clear hierarchy improves task completion rates for settings management."
+    },
+    {
+      "title": "Consistent Purple Accent Color for Interactive Elements",
+      "description": "The page effectively uses the purple accent color (#7C3AED) to indicate active states, selected items (purple border on multi-select), and primary CTAs. This creates visual consistency and guides user attention to interactive elements.",
+      "evidence": [
+        "Purple border on selected items in multi-select grid",
+        "Purple 'Save Settings' CTA button",
+        "Active navigation states use purple accent",
+        "Consistent with site-wide brand color (#7C3AED from color palette)"
+      ],
+      "businessImpact": "Strong visual consistency builds user confidence and reduces decision-making friction. Users can quickly identify actionable elements, improving efficiency in settings configuration tasks."
+    },
+    {
+      "title": "Descriptive Helper Text for Complex Settings",
+      "description": "Settings include helpful descriptive text beneath labels that explain the purpose and impact of each option, supporting the professional and instructive tone identified in the site-wide content strategy.",
+      "evidence": [
+        "4 paragraphs of descriptive text (75 words estimated)",
+        "Clear descriptions for toggle switches and form fields",
+        "Aligns with site-wide tone: 'Professional and technical, targeting developers and designers'"
+      ],
+      "businessImpact": "Reduces support burden and configuration errors by providing context inline. Users can make informed decisions without leaving the page or consulting external documentation."
+    },
+    {
+      "title": "Appropriate Mobile Layout Adaptation",
+      "description": "The single-column mobile layout appropriately adapts the desktop experience for smaller screens, with fixed header navigation ensuring consistent access to primary sections.",
+      "evidence": [
+        "Single column layout optimized for mobile viewport",
+        "Fixed header navigation maintains accessibility",
+        "Consistent spacing adapted for mobile (16-24px padding)",
+        "Form elements sized appropriately for touch interaction"
+      ],
+      "businessImpact": "Ensures settings configuration is accessible and usable on mobile devices, supporting users who need to adjust settings while away from their primary workstation."
+    }
+  ],
+  "weaknesses": [
+    {
+      "title": "Low Contrast Description Text Fails Accessibility Standards",
+      "description": "The gray description text (#6B7280 on #1A1A2E background) likely fails WCAG AA contrast requirements (4.5:1 minimum). This is a critical site-wide issue affecting all pages.",
+      "evidence": [
+        "Color usage includes #6B7280 and #374151 for secondary text on dark background #1A1A2E",
+        "Quality concerns note: 'Text contrast in description text may be slightly low (gray on dark background)'",
+        "Site-wide issue: 'Low contrast text throughout the application - gray descriptive text (#64748B, #6B7280) on dark backgrounds may not meet WCAG AA standards' (HIGH severity)"
+      ],
+      "businessImpact": "Creates accessibility barriers for users with visual impairments, potentially violating WCAG compliance requirements. Reduces readability for all users, especially on mobile devices in varying lighting conditions, leading to configuration errors or abandonment.",
+      "siteContextRelevance": "This is a HIGH severity site-wide issue affecting all pages. The site-wide recommendation is to 'Audit all text color combinations and increase contrast for secondary/helper text to meet WCAG AA minimum (4.5:1 for small text). Consider using #94A3B8 or lighter for better readability.'"
+    },
+    {
+      "title": "Three-Level Navigation Creates Cognitive Overload on Mobile",
+      "description": "The page implements three layers of navigation (primary header nav, settings category tabs, knowledge base sub-tabs), which is overwhelming on mobile viewports and is identified as a HIGH severity site-wide navigation issue.",
+      "evidence": [
+        "UI description: 'Top horizontal navigation bar with primary sections, secondary tab navigation for settings subsections'",
+        "Quality concern: 'Navigation tabs at the top may be difficult to distinguish between active and inactive states'",
+        "Site-wide issue: 'Three levels of navigation (primary header nav, settings tabs, knowledge base tabs) creates cognitive overload, especially on mobile and tablet' (HIGH severity)",
+        "Friction point in 'Configure Settings' journey: 'Three levels of navigation (main nav, settings tabs, knowledge base tabs) may be overwhelming'"
+      ],
+      "businessImpact": "Increases cognitive load and makes navigation confusing, particularly on mobile. Users may struggle to understand their current location in the information architecture or how to navigate to related settings, leading to task abandonment.",
+      "siteContextRelevance": "This is a HIGH severity site-wide issue affecting /settings/* pages. The recommended fix is to 'Consider breadcrumb navigation as alternative to reduce tab layers. On mobile, collapse secondary navigation into hamburger or dropdown menu.'"
+    },
+    {
+      "title": "Missing Tooltips for Technical Configuration Options",
+      "description": "Technical terms like 'Default Aspect Priority' and the multi-select aspect options lack tooltips or contextual help, despite this being a HIGH severity site-wide content issue.",
+      "evidence": [
+        "Quality opportunity: 'Consider adding tooltips or info icons for complex settings like Default Aspect Priority'",
+        "Multi-select shows '4 of 14 aspects selected' but doesn't explain what each aspect means",
+        "Site-wide issue: 'Missing tooltips and help text for technical terms' affecting multiple settings pages (HIGH severity)",
+        "Target audience is technical but may not understand domain-specific AI analysis aspects"
+      ],
+      "businessImpact": "Forces users to guess at configuration options or seek external documentation, increasing time-to-value and risk of misconfiguration. Reduces confidence in settings choices and may lead to suboptimal AI analysis results.",
+      "siteContextRelevance": "This is a HIGH severity site-wide issue with recommendation to 'Add tooltip components with info icons next to technical terms to provide contextual help without cluttering the interface.'"
+    },
+    {
+      "title": "No Validation Feedback or Unsaved Changes Indicator",
+      "description": "The form lacks visible validation states, error messages, or indication of unsaved changes, which is a HIGH severity site-wide issue affecting all forms and settings pages.",
+      "evidence": [
+        "Form count: 1 with 3 fields, but no validation feedback mentioned",
+        "Site-wide issue: 'No visible validation feedback or error states shown for form inputs across the application' (HIGH severity)",
+        "Site-wide issue: 'No indication of unsaved changes when form values are modified across settings pages' (MEDIUM severity)",
+        "Friction point: 'No visible indication of unsaved changes or auto-save status' in Configure Settings journey"
+      ],
+      "businessImpact": "Users may lose configuration changes by navigating away without saving. Lack of validation feedback leads to silent failures and frustration when invalid configurations are submitted. This directly impacts user confidence and increases support burden.",
+      "siteContextRelevance": "Two related site-wide issues: (1) 'Implement inline validation with success/error states showing helpful error messages as users interact with form fields' (HIGH severity), (2) 'Add visual indicator for dirty state (modified but not saved) and consider warning dialog when navigating away with unsaved changes' (MEDIUM severity)"
+    },
+    {
+      "title": "Multi-Select Interface Lacks Discoverability for Hidden Options",
+      "description": "The multi-select grid shows '4 of 14 aspects selected' but only displays visible options without clear indication of how to access the remaining 10 aspects or search/filter functionality.",
+      "evidence": [
+        "Quality concern: 'The multi-select grid shows 4 of 14 aspects selected but doesn't clearly indicate which aspects are available beyond visible options'",
+        "Quality opportunity: 'Improve the multi-select interface with a search or filter option for the 14 available aspects'",
+        "No mention of scrolling, pagination, or expansion controls in the UI description"
+      ],
+      "businessImpact": "Users may not realize additional aspect options exist, leading to incomplete configurations and suboptimal AI analysis. Reduces discoverability of important configuration options and creates frustration when users can't find specific aspects.",
+      "siteContextRelevance": "While not a site-wide issue, this relates to the broader pattern of incomplete empty states and missing contextual guidance identified across the site."
+    },
+    {
+      "title": "Reset to Defaults Button Lacks Visual Distinction and Confirmation",
+      "description": "The 'Reset to Defaults' button lacks visual separation from the primary 'Save Settings' CTA and has no confirmation dialog, risking accidental data loss.",
+      "evidence": [
+        "Quality concern: 'Reset to Defaults button lacks visual distinction from the purple Save Settings CTA'",
+        "Quality opportunity: 'Add confirmation dialog for Reset to Defaults action to prevent accidental data loss'",
+        "12 links including CTAs but no mention of destructive action patterns"
+      ],
+      "businessImpact": "Users may accidentally reset their carefully configured settings, leading to frustration, lost work, and potential abandonment. This is particularly problematic for users who have spent significant time customizing aspect selections.",
+      "siteContextRelevance": "Aligns with site-wide need for better user feedback mechanisms and confirmation patterns for destructive actions."
+    },
+    {
+      "title": "Footer Timestamp Text Too Small for Mobile Readability",
+      "description": "Footer timestamp text is very small (likely 12px or smaller based on typography system) and difficult to read on mobile, contributing to the site-wide issue of excessive small font usage.",
+      "evidence": [
+        "Quality concern: 'Footer timestamp text is very small and may be hard to read on mobile'",
+        "Typography font sizes include 12px as smallest size",
+        "Site-wide issue: 'Small font sizes (12px or smaller) used extensively for metadata, timestamps, helper text, and footer content may be difficult to read' (MEDIUM severity)"
+      ],
+      "businessImpact": "Reduces trust and professionalism by making version/timestamp information illegible. While low-priority information, visibility demonstrates attention to detail and helps users verify they're viewing current settings.",
+      "siteContextRelevance": "Part of site-wide MEDIUM severity issue with recommendation to 'Increase minimum font size to 14px for better readability, especially on mobile. Reserve 12px only for non-critical tertiary information.'"
+    }
+  ],
+  "optimizationOpportunities": [
+    {
+      "title": "Increase Description Text Contrast to Meet WCAG AA Standards",
+      "description": "Update all secondary/helper text colors from #6B7280/#374151 to #94A3B8 or lighter to achieve 4.5:1 contrast ratio against dark backgrounds. This addresses the site-wide HIGH severity accessibility issue.",
+      "expectedImpact": "high",
+      "effort": "quick-win",
+      "recommendations": [
+        "Replace text color #6B7280 with #94A3B8 for all description text",
+        "Replace text color #374151 with #9CA3AF for tertiary text",
+        "Test contrast ratios using WebAIM contrast checker to ensure 4.5:1 minimum",
+        "Apply this change site-wide as part of design system standardization",
+        "Document new text color variables in design system (e.g., text-secondary, text-tertiary)"
+      ],
+      "relatedElements": [
+        "form-field-descriptions",
+        "toggle-switch-helper-text",
+        "multi-select-instruction-text",
+        "footer-timestamp"
+      ]
+    },
+    {
+      "title": "Add Breadcrumb Navigation to Reduce Navigation Layer Complexity",
+      "description": "Implement breadcrumb navigation showing 'Settings > Knowledge Base' to reduce cognitive load from three-level tab navigation, especially on mobile. This addresses the HIGH severity site-wide navigation issue.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add breadcrumb component below header: 'Settings > Knowledge Base'",
+        "Make breadcrumb segments clickable for quick navigation",
+        "On mobile, consider replacing settings tabs with dropdown menu to reduce visual complexity",
+        "Maintain knowledge base sub-tabs (Overview, Brand Toolkit, etc.) but provide clearer active state",
+        "Use consistent breadcrumb pattern across all /settings/* and /brand-kits/* pages",
+        "Style breadcrumbs with sufficient contrast (#94A3B8) and touch-friendly sizing (min 44px tap targets)"
+      ],
+      "relatedElements": [
+        "page-header",
+        "primary-navigation",
+        "settings-tabs",
+        "knowledge-base-tabs"
+      ]
+    },
+    {
+      "title": "Implement Tooltip System for Technical Terms and Configuration Options",
+      "description": "Add info icon tooltips next to 'Default Aspect Priority' and each aspect in the multi-select grid to explain their purpose and impact on AI analysis. This addresses the HIGH severity site-wide content issue.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add info icon (ℹ️ or question mark) next to 'Default Aspect Priority' label",
+        "Create tooltip component with white background, dark text, 300px max-width, and readable 14px font",
+        "Tooltip for 'Default Aspect Priority': 'Controls which design aspects the AI analyzes first. Higher priority aspects receive more detailed analysis and appear earlier in reports.'",
+        "Add tooltips to each of the 14 aspects explaining what they analyze (e.g., 'Color Harmony: Evaluates color palette consistency, contrast ratios, and accessibility')",
+        "Ensure tooltips are keyboard accessible (focus state triggers tooltip)",
+        "Position tooltips above form fields on mobile to avoid obscuring content",
+        "Apply tooltip system site-wide for all technical terms identified in cross-page issues"
+      ],
+      "relatedElements": [
+        "default-aspect-priority-field",
+        "multi-select-aspect-options",
+        "toggle-switch-labels",
+        "form-field-labels"
+      ]
+    },
+    {
+      "title": "Add Unsaved Changes Indicator and Navigation Warning",
+      "description": "Implement visual indicator for modified-but-not-saved state and confirmation dialog when navigating away with unsaved changes. This addresses two site-wide issues (HIGH and MEDIUM severity).",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add orange dot or asterisk next to 'Save Settings' button when form is dirty (modified)",
+        "Display subtle banner: 'You have unsaved changes' with yellow/orange background",
+        "Implement browser beforeunload event to warn when navigating away with unsaved changes",
+        "Add confirmation dialog: 'You have unsaved changes. Are you sure you want to leave?'",
+        "Disable confirmation once 'Save Settings' is successfully clicked",
+        "Consider auto-save with 'Last saved: [timestamp]' indicator as alternative",
+        "Apply this pattern to all /settings/* pages site-wide"
+      ],
+      "relatedElements": [
+        "knowledge-base-settings-form",
+        "save-settings-button",
+        "page-navigation",
+        "tab-navigation"
+      ]
+    },
+    {
+      "title": "Enhance Multi-Select Interface with Search and Expansion",
+      "description": "Add search/filter functionality and clear expansion UI to help users discover all 14 available aspects, not just the visible ones.",
+      "expectedImpact": "medium",
+      "effort": "moderate",
+      "recommendations": [
+        "Add search input above multi-select grid: 'Search aspects...' with magnifying glass icon",
+        "Implement real-time filtering as user types (e.g., 'color' shows 'Color Harmony', 'Color Accessibility')",
+        "Add 'Show all (14)' / 'Show selected (4)' toggle buttons above grid",
+        "Display count indicator: 'Showing 8 of 14 aspects' when search is active",
+        "Ensure all 14 aspects are visible by default or via 'Expand all' control",
+        "Consider organizing aspects into categories (Visual Design, Content, Technical, Accessibility) with collapsible sections",
+        "Add 'Select all' / 'Clear all' quick actions for efficiency"
+      ],
+      "relatedElements": [
+        "multi-select-aspect-grid",
+        "aspect-selection-controls",
+        "selected-count-indicator"
+      ]
+    },
+    {
+      "title": "Implement Inline Form Validation with Error States",
+      "description": "Add real-time validation feedback with success/error states and helpful error messages as users interact with form fields. This addresses the HIGH severity site-wide form validation issue.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add green checkmark icon next to fields that pass validation (e.g., aspect count between acceptable range)",
+        "Show red error icon and message for invalid inputs (e.g., 'Please select at least 1 aspect')",
+        "Validate on blur (when user leaves field) rather than on every keystroke",
+        "Display error messages in red text (#EF4444 from color palette) with 14px font size",
+        "Ensure error messages are specific and actionable (not generic 'Invalid input')",
+        "Add aria-live region for screen reader announcements of validation state changes",
+        "Disable 'Save Settings' button when form has validation errors",
+        "Apply validation pattern site-wide to all forms (review form, brand kit creation, etc.)"
+      ],
+      "relatedElements": [
+        "form-inputs",
+        "save-settings-button",
+        "error-message-container",
+        "field-labels"
+      ]
+    },
+    {
+      "title": "Add Confirmation Dialog for Reset to Defaults Action",
+      "description": "Implement confirmation modal when user clicks 'Reset to Defaults' to prevent accidental data loss and improve visual distinction between destructive and primary actions.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Style 'Reset to Defaults' as secondary button (outline style, gray border) to visually distinguish from purple 'Save Settings' CTA",
+        "On click, show modal dialog: 'Reset to Defaults?' with explanation 'This will discard your current settings and restore default values.'",
+        "Provide two options in modal: 'Cancel' (secondary) and 'Reset to Defaults' (destructive, red button)",
+        "After reset, show success toast: 'Settings reset to defaults' with undo option (5-second window)",
+        "Consider adding keyboard shortcut warning: 'Press Cmd/Ctrl+Z to undo' in toast",
+        "Ensure modal is keyboard accessible (Escape to close, Tab navigation, Enter to confirm)"
+      ],
+      "relatedElements": [
+        "reset-to-defaults-button",
+        "confirmation-modal",
+        "success-toast"
+      ]
+    },
+    {
+      "title": "Improve Tab Navigation Active State Visibility",
+      "description": "Enhance visual distinction between active and inactive tab states using consistent purple underline pattern identified in site-wide standardization recommendation.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add 3px purple (#7C3AED) bottom border to active tab",
+        "Increase active tab text color to white (#FFFFFF) for stronger contrast",
+        "Set inactive tabs to lighter gray (#94A3B8) for clear differentiation",
+        "Add subtle hover state: light purple background (#7C3AED with 10% opacity)",
+        "Ensure minimum 44px touch target height for mobile tap friendliness",
+        "Apply consistent tab styling across all pages (settings tabs, knowledge base tabs, brand kit tabs)",
+        "Add aria-selected attribute for screen reader accessibility"
+      ],
+      "relatedElements": [
+        "settings-category-tabs",
+        "knowledge-base-sub-tabs",
+        "tab-navigation-container"
+      ]
+    },
+    {
+      "title": "Increase Footer Font Size to 14px Minimum",
+      "description": "Update footer timestamp and version text from 12px to 14px to improve mobile readability, aligning with site-wide MEDIUM severity font size recommendation.",
+      "expectedImpact": "low",
+      "effort": "quick-win",
+      "recommendations": [
+        "Change footer text size from 12px to 14px",
+        "Increase footer text color from current value to #94A3B8 for better contrast",
+        "Maintain minimal footer design but ensure all text is legible",
+        "Apply 14px minimum font size site-wide for all UI text (reserve 12px only for superscripts or non-critical annotations)",
+        "Update typography system documentation to specify 14px as minimum body text size"
+      ],
+      "relatedElements": [
+        "footer-timestamp",
+        "footer-version-info",
+        "footer-container"
+      ]
+    },
+    {
+      "title": "Add Focus States and Keyboard Navigation Enhancements",
+      "description": "Implement visible focus indicators for all interactive elements to support keyboard navigation and accessibility compliance.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add 2px purple (#7C3AED) outline on focus for all interactive elements (buttons, links, form inputs, toggles)",
+        "Ensure focus outline has 3px offset for visibility against dark backgrounds",
+        "Make focus states clearly visible for toggle switches (purple glow)",
+        "Add focus trap to modal dialogs to prevent keyboard focus from escaping",
+        "Implement keyboard shortcuts: Cmd/Ctrl+S for save, Escape to cancel/close modals",
+        "Add skip-to-content link for keyboard users to bypass navigation layers",
+        "Display keyboard shortcut hints in tooltips (e.g., 'Save (Cmd+S)')"
+      ],
+      "relatedElements": [
+        "all-interactive-elements",
+        "toggle-switches",
+        "buttons",
+        "form-inputs",
+        "modal-dialogs"
+      ]
+    },
+    {
+      "title": "Standardize Button Styling with Design System Components",
+      "description": "Replace inconsistent button styles with standardized primary, secondary, and tertiary button components to align with site-wide MEDIUM severity button inconsistency issue.",
+      "expectedImpact": "medium",
+      "effort": "moderate",
+      "recommendations": [
+        "Primary button (Save Settings): solid purple (#7C3AED) background, white text, 12px vertical padding, 24px horizontal padding, 6px border radius",
+        "Secondary button (Reset to Defaults): outline style with purple border, purple text, same padding/radius as primary",
+        "Add hover states: Primary darkens to #6D31D4, Secondary adds light purple background (#7C3AED 10% opacity)",
+        "Add active/pressed states: slightly darker with subtle scale transform",
+        "Ensure all buttons meet minimum 44px touch target height on mobile",
+        "Document button components in design system with usage guidelines",
+        "Apply standardized buttons site-wide, replacing all purple button variations (#8B5CF6, #6366F1, #A855F7)"
+      ],
+      "relatedElements": [
+        "save-settings-button",
+        "reset-to-defaults-button",
+        "all-cta-buttons-site-wide"
+      ]
+    },
+    {
+      "title": "Add Loading States with Skeleton Screens",
+      "description": "Replace generic 'Loading...' text with skeleton screens showing expected content structure to improve perceived performance when page/form is loading.",
+      "expectedImpact": "low",
+      "effort": "moderate",
+      "recommendations": [
+        "Create skeleton screen matching form layout: placeholder rectangles for labels, inputs, toggle switches, and multi-select grid",
+        "Use subtle pulsing animation on skeleton elements (gray gradient shimmer)",
+        "Show skeleton on initial page load and when switching between knowledge base sub-tabs",
+        "Display spinner with 'Saving...' text when Save Settings is clicked (optimistic UI)",
+        "Show success toast with checkmark icon: 'Settings saved successfully' after successful save",
+        "Apply skeleton loading pattern site-wide to settings pages and other form-heavy interfaces",
+        "Ensure skeleton screens are announced to screen readers: 'Loading settings form'"
+      ],
+      "relatedElements": [
+        "page-content-container",
+        "form-container",
+        "loading-state-placeholder"
+      ]
+    }
+  ],
+  "priorityScore": 82,
+  "quickWins": [
+    "Increase description text contrast from #6B7280 to #94A3B8 to meet WCAG AA standards (affects all helper text)",
+    "Add purple bottom border (3px #7C3AED) to active tab and white text color for clearer active state indication",
+    "Style 'Reset to Defaults' as outline button (gray border, purple text) to visually distinguish from primary 'Save Settings' CTA",
+    "Increase footer font size from 12px to 14px and text color to #94A3B8 for better mobile readability",
+    "Add 2px purple focus outline with 3px offset to all interactive elements for keyboard navigation visibility"
+  ],
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":140279,\"duration_api_ms\":139037,\"num_turns\":1,\"result\":\"```json\\n{\\n  \\\"pageId\\\": \\\"settings-knowledge-base-mobile\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/settings/knowledge-base\\\",\\n  \\\"breakpoint\\\": \\\"mobile\\\",\\n  \\\"timestamp\\\": \\\"2026-01-23T00:00:00.000Z\\\",\\n  \\\"purpose\\\": \\\"This page enables users to configure Knowledge Base settings for DesignForge, controlling how the system gathers and utilizes brand, competitor, and design inspiration data during AI-powered design reviews. The primary purpose is to allow technical users (developers/designers) to customize the knowledge base aspects that inform design analysis.\\\",\\n  \\\"targetAudience\\\": \\\"Technical users (developers, designers, product managers) who are setting up or fine-tuning DesignForge's AI analysis capabilities. These users understand design principles and want control over which aspects the AI prioritizes during reviews.\\\",\\n  \\\"conversionGoals\\\": [\\n    \\\"Primary: Successfully save Knowledge Base configuration with appropriate aspect selections\\\",\\n    \\\"Secondary: Navigate to related Knowledge Base sections (Brand Toolkit, Competitor Analysis, Design Inspiration) to add reference data\\\",\\n    \\\"Tertiary: Understand available configuration options without external documentation\\\"\\n  ],\\n  \\\"strengths\\\": [\\n    {\\n      \\\"title\\\": \\\"Clear Visual Hierarchy and Content Organization\\\",\\n      \\\"description\\\": \\\"The page implements a well-structured hierarchy with distinct header, navigation, and content sections. The Settings heading (H1) followed by Knowledge Base Settings (H2) provides clear context. Form fields are logically grouped with clear labels and descriptive text.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Header with branding and navigation at top\\\",\\n        \\\"Page title 'Settings' (H1) establishes context\\\",\\n        \\\"Section title 'Knowledge Base Settings' (H2) defines scope\\\",\\n        \\\"Consistent 16-24px padding between major sections creates visual breathing room\\\",\\n        \\\"Toggle switches and multi-select interface use clear visual grouping\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces cognitive load and helps users quickly locate and understand configuration options, leading to faster onboarding and fewer configuration errors. Clear hierarchy improves task completion rates for settings management.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Consistent Purple Accent Color for Interactive Elements\\\",\\n      \\\"description\\\": \\\"The page effectively uses the purple accent color (#7C3AED) to indicate active states, selected items (purple border on multi-select), and primary CTAs. This creates visual consistency and guides user attention to interactive elements.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Purple border on selected items in multi-select grid\\\",\\n        \\\"Purple 'Save Settings' CTA button\\\",\\n        \\\"Active navigation states use purple accent\\\",\\n        \\\"Consistent with site-wide brand color (#7C3AED from color palette)\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Strong visual consistency builds user confidence and reduces decision-making friction. Users can quickly identify actionable elements, improving efficiency in settings configuration tasks.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Descriptive Helper Text for Complex Settings\\\",\\n      \\\"description\\\": \\\"Settings include helpful descriptive text beneath labels that explain the purpose and impact of each option, supporting the professional and instructive tone identified in the site-wide content strategy.\\\",\\n      \\\"evidence\\\": [\\n        \\\"4 paragraphs of descriptive text (75 words estimated)\\\",\\n        \\\"Clear descriptions for toggle switches and form fields\\\",\\n        \\\"Aligns with site-wide tone: 'Professional and technical, targeting developers and designers'\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces support burden and configuration errors by providing context inline. Users can make informed decisions without leaving the page or consulting external documentation.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Appropriate Mobile Layout Adaptation\\\",\\n      \\\"description\\\": \\\"The single-column mobile layout appropriately adapts the desktop experience for smaller screens, with fixed header navigation ensuring consistent access to primary sections.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Single column layout optimized for mobile viewport\\\",\\n        \\\"Fixed header navigation maintains accessibility\\\",\\n        \\\"Consistent spacing adapted for mobile (16-24px padding)\\\",\\n        \\\"Form elements sized appropriately for touch interaction\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Ensures settings configuration is accessible and usable on mobile devices, supporting users who need to adjust settings while away from their primary workstation.\\\"\\n    }\\n  ],\\n  \\\"weaknesses\\\": [\\n    {\\n      \\\"title\\\": \\\"Low Contrast Description Text Fails Accessibility Standards\\\",\\n      \\\"description\\\": \\\"The gray description text (#6B7280 on #1A1A2E background) likely fails WCAG AA contrast requirements (4.5:1 minimum). This is a critical site-wide issue affecting all pages.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Color usage includes #6B7280 and #374151 for secondary text on dark background #1A1A2E\\\",\\n        \\\"Quality concerns note: 'Text contrast in description text may be slightly low (gray on dark background)'\\\",\\n        \\\"Site-wide issue: 'Low contrast text throughout the application - gray descriptive text (#64748B, #6B7280) on dark backgrounds may not meet WCAG AA standards' (HIGH severity)\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Creates accessibility barriers for users with visual impairments, potentially violating WCAG compliance requirements. Reduces readability for all users, especially on mobile devices in varying lighting conditions, leading to configuration errors or abandonment.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is a HIGH severity site-wide issue affecting all pages. The site-wide recommendation is to 'Audit all text color combinations and increase contrast for secondary/helper text to meet WCAG AA minimum (4.5:1 for small text). Consider using #94A3B8 or lighter for better readability.'\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Three-Level Navigation Creates Cognitive Overload on Mobile\\\",\\n      \\\"description\\\": \\\"The page implements three layers of navigation (primary header nav, settings category tabs, knowledge base sub-tabs), which is overwhelming on mobile viewports and is identified as a HIGH severity site-wide navigation issue.\\\",\\n      \\\"evidence\\\": [\\n        \\\"UI description: 'Top horizontal navigation bar with primary sections, secondary tab navigation for settings subsections'\\\",\\n        \\\"Quality concern: 'Navigation tabs at the top may be difficult to distinguish between active and inactive states'\\\",\\n        \\\"Site-wide issue: 'Three levels of navigation (primary header nav, settings tabs, knowledge base tabs) creates cognitive overload, especially on mobile and tablet' (HIGH severity)\\\",\\n        \\\"Friction point in 'Configure Settings' journey: 'Three levels of navigation (main nav, settings tabs, knowledge base tabs) may be overwhelming'\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Increases cognitive load and makes navigation confusing, particularly on mobile. Users may struggle to understand their current location in the information architecture or how to navigate to related settings, leading to task abandonment.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is a HIGH severity site-wide issue affecting /settings/* pages. The recommended fix is to 'Consider breadcrumb navigation as alternative to reduce tab layers. On mobile, collapse secondary navigation into hamburger or dropdown menu.'\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Missing Tooltips for Technical Configuration Options\\\",\\n      \\\"description\\\": \\\"Technical terms like 'Default Aspect Priority' and the multi-select aspect options lack tooltips or contextual help, despite this being a HIGH severity site-wide content issue.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Quality opportunity: 'Consider adding tooltips or info icons for complex settings like Default Aspect Priority'\\\",\\n        \\\"Multi-select shows '4 of 14 aspects selected' but doesn't explain what each aspect means\\\",\\n        \\\"Site-wide issue: 'Missing tooltips and help text for technical terms' affecting multiple settings pages (HIGH severity)\\\",\\n        \\\"Target audience is technical but may not understand domain-specific AI analysis aspects\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Forces users to guess at configuration options or seek external documentation, increasing time-to-value and risk of misconfiguration. Reduces confidence in settings choices and may lead to suboptimal AI analysis results.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is a HIGH severity site-wide issue with recommendation to 'Add tooltip components with info icons next to technical terms to provide contextual help without cluttering the interface.'\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"No Validation Feedback or Unsaved Changes Indicator\\\",\\n      \\\"description\\\": \\\"The form lacks visible validation states, error messages, or indication of unsaved changes, which is a HIGH severity site-wide issue affecting all forms and settings pages.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Form count: 1 with 3 fields, but no validation feedback mentioned\\\",\\n        \\\"Site-wide issue: 'No visible validation feedback or error states shown for form inputs across the application' (HIGH severity)\\\",\\n        \\\"Site-wide issue: 'No indication of unsaved changes when form values are modified across settings pages' (MEDIUM severity)\\\",\\n        \\\"Friction point: 'No visible indication of unsaved changes or auto-save status' in Configure Settings journey\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Users may lose configuration changes by navigating away without saving. Lack of validation feedback leads to silent failures and frustration when invalid configurations are submitted. This directly impacts user confidence and increases support burden.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Two related site-wide issues: (1) 'Implement inline validation with success/error states showing helpful error messages as users interact with form fields' (HIGH severity), (2) 'Add visual indicator for dirty state (modified but not saved) and consider warning dialog when navigating away with unsaved changes' (MEDIUM severity)\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Multi-Select Interface Lacks Discoverability for Hidden Options\\\",\\n      \\\"description\\\": \\\"The multi-select grid shows '4 of 14 aspects selected' but only displays visible options without clear indication of how to access the remaining 10 aspects or search/filter functionality.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Quality concern: 'The multi-select grid shows 4 of 14 aspects selected but doesn't clearly indicate which aspects are available beyond visible options'\\\",\\n        \\\"Quality opportunity: 'Improve the multi-select interface with a search or filter option for the 14 available aspects'\\\",\\n        \\\"No mention of scrolling, pagination, or expansion controls in the UI description\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Users may not realize additional aspect options exist, leading to incomplete configurations and suboptimal AI analysis. Reduces discoverability of important configuration options and creates frustration when users can't find specific aspects.\\\",\\n      \\\"siteContextRelevance\\\": \\\"While not a site-wide issue, this relates to the broader pattern of incomplete empty states and missing contextual guidance identified across the site.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Reset to Defaults Button Lacks Visual Distinction and Confirmation\\\",\\n      \\\"description\\\": \\\"The 'Reset to Defaults' button lacks visual separation from the primary 'Save Settings' CTA and has no confirmation dialog, risking accidental data loss.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Quality concern: 'Reset to Defaults button lacks visual distinction from the purple Save Settings CTA'\\\",\\n        \\\"Quality opportunity: 'Add confirmation dialog for Reset to Defaults action to prevent accidental data loss'\\\",\\n        \\\"12 links including CTAs but no mention of destructive action patterns\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Users may accidentally reset their carefully configured settings, leading to frustration, lost work, and potential abandonment. This is particularly problematic for users who have spent significant time customizing aspect selections.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Aligns with site-wide need for better user feedback mechanisms and confirmation patterns for destructive actions.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Footer Timestamp Text Too Small for Mobile Readability\\\",\\n      \\\"description\\\": \\\"Footer timestamp text is very small (likely 12px or smaller based on typography system) and difficult to read on mobile, contributing to the site-wide issue of excessive small font usage.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Quality concern: 'Footer timestamp text is very small and may be hard to read on mobile'\\\",\\n        \\\"Typography font sizes include 12px as smallest size\\\",\\n        \\\"Site-wide issue: 'Small font sizes (12px or smaller) used extensively for metadata, timestamps, helper text, and footer content may be difficult to read' (MEDIUM severity)\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces trust and professionalism by making version/timestamp information illegible. While low-priority information, visibility demonstrates attention to detail and helps users verify they're viewing current settings.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Part of site-wide MEDIUM severity issue with recommendation to 'Increase minimum font size to 14px for better readability, especially on mobile. Reserve 12px only for non-critical tertiary information.'\\\"\\n    }\\n  ],\\n  \\\"optimizationOpportunities\\\": [\\n    {\\n      \\\"title\\\": \\\"Increase Description Text Contrast to Meet WCAG AA Standards\\\",\\n      \\\"description\\\": \\\"Update all secondary/helper text colors from #6B7280/#374151 to #94A3B8 or lighter to achieve 4.5:1 contrast ratio against dark backgrounds. This addresses the site-wide HIGH severity accessibility issue.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Replace text color #6B7280 with #94A3B8 for all description text\\\",\\n        \\\"Replace text color #374151 with #9CA3AF for tertiary text\\\",\\n        \\\"Test contrast ratios using WebAIM contrast checker to ensure 4.5:1 minimum\\\",\\n        \\\"Apply this change site-wide as part of design system standardization\\\",\\n        \\\"Document new text color variables in design system (e.g., text-secondary, text-tertiary)\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"form-field-descriptions\\\",\\n        \\\"toggle-switch-helper-text\\\",\\n        \\\"multi-select-instruction-text\\\",\\n        \\\"footer-timestamp\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Breadcrumb Navigation to Reduce Navigation Layer Complexity\\\",\\n      \\\"description\\\": \\\"Implement breadcrumb navigation showing 'Settings > Knowledge Base' to reduce cognitive load from three-level tab navigation, especially on mobile. This addresses the HIGH severity site-wide navigation issue.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add breadcrumb component below header: 'Settings > Knowledge Base'\\\",\\n        \\\"Make breadcrumb segments clickable for quick navigation\\\",\\n        \\\"On mobile, consider replacing settings tabs with dropdown menu to reduce visual complexity\\\",\\n        \\\"Maintain knowledge base sub-tabs (Overview, Brand Toolkit, etc.) but provide clearer active state\\\",\\n        \\\"Use consistent breadcrumb pattern across all /settings/* and /brand-kits/* pages\\\",\\n        \\\"Style breadcrumbs with sufficient contrast (#94A3B8) and touch-friendly sizing (min 44px tap targets)\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"page-header\\\",\\n        \\\"primary-navigation\\\",\\n        \\\"settings-tabs\\\",\\n        \\\"knowledge-base-tabs\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Implement Tooltip System for Technical Terms and Configuration Options\\\",\\n      \\\"description\\\": \\\"Add info icon tooltips next to 'Default Aspect Priority' and each aspect in the multi-select grid to explain their purpose and impact on AI analysis. This addresses the HIGH severity site-wide content issue.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add info icon (ℹ️ or question mark) next to 'Default Aspect Priority' label\\\",\\n        \\\"Create tooltip component with white background, dark text, 300px max-width, and readable 14px font\\\",\\n        \\\"Tooltip for 'Default Aspect Priority': 'Controls which design aspects the AI analyzes first. Higher priority aspects receive more detailed analysis and appear earlier in reports.'\\\",\\n        \\\"Add tooltips to each of the 14 aspects explaining what they analyze (e.g., 'Color Harmony: Evaluates color palette consistency, contrast ratios, and accessibility')\\\",\\n        \\\"Ensure tooltips are keyboard accessible (focus state triggers tooltip)\\\",\\n        \\\"Position tooltips above form fields on mobile to avoid obscuring content\\\",\\n        \\\"Apply tooltip system site-wide for all technical terms identified in cross-page issues\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"default-aspect-priority-field\\\",\\n        \\\"multi-select-aspect-options\\\",\\n        \\\"toggle-switch-labels\\\",\\n        \\\"form-field-labels\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Unsaved Changes Indicator and Navigation Warning\\\",\\n      \\\"description\\\": \\\"Implement visual indicator for modified-but-not-saved state and confirmation dialog when navigating away with unsaved changes. This addresses two site-wide issues (HIGH and MEDIUM severity).\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add orange dot or asterisk next to 'Save Settings' button when form is dirty (modified)\\\",\\n        \\\"Display subtle banner: 'You have unsaved changes' with yellow/orange background\\\",\\n        \\\"Implement browser beforeunload event to warn when navigating away with unsaved changes\\\",\\n        \\\"Add confirmation dialog: 'You have unsaved changes. Are you sure you want to leave?'\\\",\\n        \\\"Disable confirmation once 'Save Settings' is successfully clicked\\\",\\n        \\\"Consider auto-save with 'Last saved: [timestamp]' indicator as alternative\\\",\\n        \\\"Apply this pattern to all /settings/* pages site-wide\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"knowledge-base-settings-form\\\",\\n        \\\"save-settings-button\\\",\\n        \\\"page-navigation\\\",\\n        \\\"tab-navigation\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Enhance Multi-Select Interface with Search and Expansion\\\",\\n      \\\"description\\\": \\\"Add search/filter functionality and clear expansion UI to help users discover all 14 available aspects, not just the visible ones.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add search input above multi-select grid: 'Search aspects...' with magnifying glass icon\\\",\\n        \\\"Implement real-time filtering as user types (e.g., 'color' shows 'Color Harmony', 'Color Accessibility')\\\",\\n        \\\"Add 'Show all (14)' / 'Show selected (4)' toggle buttons above grid\\\",\\n        \\\"Display count indicator: 'Showing 8 of 14 aspects' when search is active\\\",\\n        \\\"Ensure all 14 aspects are visible by default or via 'Expand all' control\\\",\\n        \\\"Consider organizing aspects into categories (Visual Design, Content, Technical, Accessibility) with collapsible sections\\\",\\n        \\\"Add 'Select all' / 'Clear all' quick actions for efficiency\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"multi-select-aspect-grid\\\",\\n        \\\"aspect-selection-controls\\\",\\n        \\\"selected-count-indicator\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Implement Inline Form Validation with Error States\\\",\\n      \\\"description\\\": \\\"Add real-time validation feedback with success/error states and helpful error messages as users interact with form fields. This addresses the HIGH severity site-wide form validation issue.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add green checkmark icon next to fields that pass validation (e.g., aspect count between acceptable range)\\\",\\n        \\\"Show red error icon and message for invalid inputs (e.g., 'Please select at least 1 aspect')\\\",\\n        \\\"Validate on blur (when user leaves field) rather than on every keystroke\\\",\\n        \\\"Display error messages in red text (#EF4444 from color palette) with 14px font size\\\",\\n        \\\"Ensure error messages are specific and actionable (not generic 'Invalid input')\\\",\\n        \\\"Add aria-live region for screen reader announcements of validation state changes\\\",\\n        \\\"Disable 'Save Settings' button when form has validation errors\\\",\\n        \\\"Apply validation pattern site-wide to all forms (review form, brand kit creation, etc.)\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"form-inputs\\\",\\n        \\\"save-settings-button\\\",\\n        \\\"error-message-container\\\",\\n        \\\"field-labels\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Confirmation Dialog for Reset to Defaults Action\\\",\\n      \\\"description\\\": \\\"Implement confirmation modal when user clicks 'Reset to Defaults' to prevent accidental data loss and improve visual distinction between destructive and primary actions.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Style 'Reset to Defaults' as secondary button (outline style, gray border) to visually distinguish from purple 'Save Settings' CTA\\\",\\n        \\\"On click, show modal dialog: 'Reset to Defaults?' with explanation 'This will discard your current settings and restore default values.'\\\",\\n        \\\"Provide two options in modal: 'Cancel' (secondary) and 'Reset to Defaults' (destructive, red button)\\\",\\n        \\\"After reset, show success toast: 'Settings reset to defaults' with undo option (5-second window)\\\",\\n        \\\"Consider adding keyboard shortcut warning: 'Press Cmd/Ctrl+Z to undo' in toast\\\",\\n        \\\"Ensure modal is keyboard accessible (Escape to close, Tab navigation, Enter to confirm)\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"reset-to-defaults-button\\\",\\n        \\\"confirmation-modal\\\",\\n        \\\"success-toast\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Improve Tab Navigation Active State Visibility\\\",\\n      \\\"description\\\": \\\"Enhance visual distinction between active and inactive tab states using consistent purple underline pattern identified in site-wide standardization recommendation.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add 3px purple (#7C3AED) bottom border to active tab\\\",\\n        \\\"Increase active tab text color to white (#FFFFFF) for stronger contrast\\\",\\n        \\\"Set inactive tabs to lighter gray (#94A3B8) for clear differentiation\\\",\\n        \\\"Add subtle hover state: light purple background (#7C3AED with 10% opacity)\\\",\\n        \\\"Ensure minimum 44px touch target height for mobile tap friendliness\\\",\\n        \\\"Apply consistent tab styling across all pages (settings tabs, knowledge base tabs, brand kit tabs)\\\",\\n        \\\"Add aria-selected attribute for screen reader accessibility\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"settings-category-tabs\\\",\\n        \\\"knowledge-base-sub-tabs\\\",\\n        \\\"tab-navigation-container\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Increase Footer Font Size to 14px Minimum\\\",\\n      \\\"description\\\": \\\"Update footer timestamp and version text from 12px to 14px to improve mobile readability, aligning with site-wide MEDIUM severity font size recommendation.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Change footer text size from 12px to 14px\\\",\\n        \\\"Increase footer text color from current value to #94A3B8 for better contrast\\\",\\n        \\\"Maintain minimal footer design but ensure all text is legible\\\",\\n        \\\"Apply 14px minimum font size site-wide for all UI text (reserve 12px only for superscripts or non-critical annotations)\\\",\\n        \\\"Update typography system documentation to specify 14px as minimum body text size\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"footer-timestamp\\\",\\n        \\\"footer-version-info\\\",\\n        \\\"footer-container\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Focus States and Keyboard Navigation Enhancements\\\",\\n      \\\"description\\\": \\\"Implement visible focus indicators for all interactive elements to support keyboard navigation and accessibility compliance.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add 2px purple (#7C3AED) outline on focus for all interactive elements (buttons, links, form inputs, toggles)\\\",\\n        \\\"Ensure focus outline has 3px offset for visibility against dark backgrounds\\\",\\n        \\\"Make focus states clearly visible for toggle switches (purple glow)\\\",\\n        \\\"Add focus trap to modal dialogs to prevent keyboard focus from escaping\\\",\\n        \\\"Implement keyboard shortcuts: Cmd/Ctrl+S for save, Escape to cancel/close modals\\\",\\n        \\\"Add skip-to-content link for keyboard users to bypass navigation layers\\\",\\n        \\\"Display keyboard shortcut hints in tooltips (e.g., 'Save (Cmd+S)')\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"all-interactive-elements\\\",\\n        \\\"toggle-switches\\\",\\n        \\\"buttons\\\",\\n        \\\"form-inputs\\\",\\n        \\\"modal-dialogs\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Standardize Button Styling with Design System Components\\\",\\n      \\\"description\\\": \\\"Replace inconsistent button styles with standardized primary, secondary, and tertiary button components to align with site-wide MEDIUM severity button inconsistency issue.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Primary button (Save Settings): solid purple (#7C3AED) background, white text, 12px vertical padding, 24px horizontal padding, 6px border radius\\\",\\n        \\\"Secondary button (Reset to Defaults): outline style with purple border, purple text, same padding/radius as primary\\\",\\n        \\\"Add hover states: Primary darkens to #6D31D4, Secondary adds light purple background (#7C3AED 10% opacity)\\\",\\n        \\\"Add active/pressed states: slightly darker with subtle scale transform\\\",\\n        \\\"Ensure all buttons meet minimum 44px touch target height on mobile\\\",\\n        \\\"Document button components in design system with usage guidelines\\\",\\n        \\\"Apply standardized buttons site-wide, replacing all purple button variations (#8B5CF6, #6366F1, #A855F7)\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"save-settings-button\\\",\\n        \\\"reset-to-defaults-button\\\",\\n        \\\"all-cta-buttons-site-wide\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Loading States with Skeleton Screens\\\",\\n      \\\"description\\\": \\\"Replace generic 'Loading...' text with skeleton screens showing expected content structure to improve perceived performance when page/form is loading.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Create skeleton screen matching form layout: placeholder rectangles for labels, inputs, toggle switches, and multi-select grid\\\",\\n        \\\"Use subtle pulsing animation on skeleton elements (gray gradient shimmer)\\\",\\n        \\\"Show skeleton on initial page load and when switching between knowledge base sub-tabs\\\",\\n        \\\"Display spinner with 'Saving...' text when Save Settings is clicked (optimistic UI)\\\",\\n        \\\"Show success toast with checkmark icon: 'Settings saved successfully' after successful save\\\",\\n        \\\"Apply skeleton loading pattern site-wide to settings pages and other form-heavy interfaces\\\",\\n        \\\"Ensure skeleton screens are announced to screen readers: 'Loading settings form'\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"page-content-container\\\",\\n        \\\"form-container\\\",\\n        \\\"loading-state-placeholder\\\"\\n      ]\\n    }\\n  ],\\n  \\\"priorityScore\\\": 82,\\n  \\\"quickWins\\\": [\\n    \\\"Increase description text contrast from #6B7280 to #94A3B8 to meet WCAG AA standards (affects all helper text)\\\",\\n    \\\"Add purple bottom border (3px #7C3AED) to active tab and white text color for clearer active state indication\\\",\\n    \\\"Style 'Reset to Defaults' as outline button (gray border, purple text) to visually distinguish from primary 'Save Settings' CTA\\\",\\n    \\\"Increase footer font size from 12px to 14px and text color to #94A3B8 for better mobile readability\\\",\\n    \\\"Add 2px purple focus outline with 3px offset to all interactive elements for keyboard navigation visibility\\\"\\n  ]\\n}\\n```\",\"session_id\":\"c02ff759-c79e-4f0c-8d61-f5882ed4aa28\",\"total_cost_usd\":0.16917659999999998,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":16238,\"cache_read_input_tokens\":30817,\"output_tokens\":6602,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":16238}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":3,\"outputTokens\":6602,\"cacheReadInputTokens\":30817,\"cacheCreationInputTokens\":16238,\"webSearchRequests\":0,\"costUSD\":0.16917659999999998,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"b734ed3d-0e7a-4642-81be-632058b200ea\"}"
+}

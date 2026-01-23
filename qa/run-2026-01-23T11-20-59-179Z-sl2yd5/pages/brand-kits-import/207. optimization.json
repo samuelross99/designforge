@@ -1,0 +1,366 @@
+{
+  "pageId": "brand-kits-import-desktop",
+  "url": "http://localhost:4000/brand-kits/import",
+  "breakpoint": "desktop",
+  "timestamp": "2026-01-23T00:00:00.000Z",
+  "purpose": "This page serves as the brand kit import interface, allowing users to upload brand identity files in various formats (JSON, CSS, SCSS, Figma tokens) to quickly configure their brand toolkit within DesignForge. It aims to reduce manual configuration time by accepting pre-formatted brand data.",
+  "targetAudience": "Designers and developers who have existing brand kits or design tokens in standardized formats and want to migrate them into DesignForge. Users are expected to have technical familiarity with JSON structures, CSS variables, or design token standards like Figma.",
+  "conversionGoals": [
+    "Successfully upload and import a brand kit file",
+    "Understand which file formats are supported and select the appropriate one",
+    "Review the example JSON format to prepare compatible files"
+  ],
+  "strengths": [
+    {
+      "title": "Clear Visual Hierarchy with Card-Based Organization",
+      "description": "The page employs a well-structured single-column layout with distinct card containers separating the supported formats section, upload zone, and example code. This organization makes it easy to scan and understand the workflow: learn formats → upload file → reference example.",
+      "evidence": [
+        "Page title 'Import Brand Kit' positioned prominently at top-left with back navigation",
+        "Supported formats displayed as grid of cards with color-coded icons",
+        "Drag-and-drop zone centered as focal point",
+        "Example JSON code block clearly separated at bottom"
+      ],
+      "businessImpact": "Reduces cognitive load and improves task completion rate by guiding users through a logical sequence. Clear hierarchy minimizes confusion and potential user errors during upload."
+    },
+    {
+      "title": "Excellent Dark Mode Implementation with Good Contrast",
+      "description": "The page demonstrates strong adherence to the site-wide dark theme (#1A1F2E, #2A3142) with consistent contrast ratios for primary elements. The color-coded icons (blue #3B82F6, orange #F59E0B, green #10B981) provide semantic meaning and visual interest without compromising readability.",
+      "evidence": [
+        "Background colors (#1A1F2E, #2A3142) consistent with site-wide palette",
+        "High-quality icons with appropriate sizing and color differentiation",
+        "Maintains site-wide brand consistency score of 92%"
+      ],
+      "businessImpact": "Reinforces brand consistency and creates a professional, cohesive user experience. Strong contrast on primary elements ensures accessibility for most users and reduces eye strain during extended use."
+    },
+    {
+      "title": "Intuitive Multi-Modal File Upload Interface",
+      "description": "The drag-and-drop upload zone with alternative 'Browse Files' button provides flexibility for different user preferences and technical capabilities. This dual-input approach accommodates both power users who prefer drag-and-drop and traditional users who prefer file browsers.",
+      "evidence": [
+        "Centered drag-and-drop zone with clear visual boundaries",
+        "Alternative 'Browse Files' button for traditional file selection",
+        "File upload form with single, focused field"
+      ],
+      "businessImpact": "Increases upload completion rate by accommodating different user workflows and technical comfort levels. Reduces friction in the critical conversion action."
+    },
+    {
+      "title": "Helpful Contextual Documentation with Example Format",
+      "description": "The page provides immediate value by showing supported formats upfront and including a practical JSON example at the bottom. This reduces the need for users to consult external documentation or make multiple attempts with incorrectly formatted files.",
+      "evidence": [
+        "Four distinct format cards (JSON, CSS, SCSS, Figma) clearly displayed",
+        "Complete JSON example showing expected structure with colors, fonts, spacing",
+        "Example demonstrates practical brand kit properties users likely need"
+      ],
+      "businessImpact": "Reduces support requests, decreases file upload errors, and improves first-time success rate. Users can validate their file format before attempting upload, saving time and frustration."
+    },
+    {
+      "title": "Consistent Icon System with Semantic Color Coding",
+      "description": "Each supported format has a dedicated icon with semantic color coding that helps users quickly identify file types. The consistent sizing and high-quality rendering of these icons aligns with the site-wide visual language.",
+      "evidence": [
+        "Five high-quality icons with consistent sizing",
+        "Color coding differentiates file types (blue for JSON, orange for CSS/SCSS, green for Figma)",
+        "Icons align with 'Modern dark theme with card-based UI patterns' site-wide standard"
+      ],
+      "businessImpact": "Improves scannability and user confidence in format selection. Visual differentiation reduces errors and makes the interface more approachable for users managing multiple format types."
+    }
+  ],
+  "weaknesses": [
+    {
+      "title": "No Visible Validation Feedback or Error States",
+      "description": "The file upload interface lacks any indication of validation rules, accepted file extensions, size limits, or error states. Users won't know if their upload failed, why it failed, or how to correct issues until after attempting the upload.",
+      "evidence": [
+        "No error state UI components visible",
+        "No validation messages or field-level feedback",
+        "No file size or type restrictions displayed near upload zone"
+      ],
+      "businessImpact": "Increases user frustration and abandonment rate when uploads fail without explanation. Users may make multiple failed attempts, degrading trust and wasting time. This directly impacts the primary conversion goal of successful file import.",
+      "siteContextRelevance": "This weakness is site-wide (severity: high) affecting all forms including /, /brand-kits/create, /settings/*. The site context specifically identifies 'No visible validation feedback or error states shown for form inputs across the application' as a critical cross-page issue requiring immediate attention."
+    },
+    {
+      "title": "Missing File Upload Specifications and Constraints",
+      "description": "The page does not communicate critical upload requirements such as maximum file size, specific file extensions (.json, .css, .scss), or format validation rules. Users must guess what constitutes a valid upload.",
+      "evidence": [
+        "No file size limit displayed (e.g., 'Max 5MB')",
+        "No accepted file extensions listed (e.g., '.json, .css, .scss, .tokens')",
+        "No validation rules explained for each format type"
+      ],
+      "businessImpact": "Leads to failed uploads and user confusion. Users may prepare files that exceed limits or use incorrect extensions, resulting in wasted effort and potential abandonment of the import workflow. Directly undermines the primary conversion goal.",
+      "siteContextRelevance": "Aligns with site-wide issue of insufficient contextual help. The site context identifies 'Missing tooltips and help text for technical terms' as a high-severity cross-page issue. File upload constraints are a specific instance of this broader problem."
+    },
+    {
+      "title": "No Post-Upload Feedback or Process Indication",
+      "description": "The page provides no indication of what happens after a file is dropped or selected. Users are left uncertain whether the file is being processed, validated, or if they need to take additional action.",
+      "evidence": [
+        "No loading state or progress indicator mentioned",
+        "No success state or confirmation step after file selection",
+        "No preview of uploaded file contents before processing"
+      ],
+      "businessImpact": "Creates anxiety and uncertainty during the critical conversion moment. Users may click multiple times, navigate away prematurely, or abandon the process thinking it failed. Reduces completion rate and user satisfaction.",
+      "siteContextRelevance": "This is a site-wide performance issue (severity: medium). The site context identifies 'Loading states are minimal or missing - pages show Loading... text without skeleton screens or progress indicators' affecting /brand-kits, /settings/projects, and other pages. This page represents another instance requiring skeleton UI or progress feedback."
+    },
+    {
+      "title": "Code Example Lacks Syntax Highlighting",
+      "description": "The JSON example code block appears as plain text without syntax highlighting, making it harder to scan, understand structure, and identify key-value pairs quickly. This reduces the educational value of the example.",
+      "evidence": [
+        "Example JSON format displayed in monospace font without color coding",
+        "No visual differentiation between keys, values, strings, and structural elements",
+        "Readability marked as 'excellent' for typography but code block is suboptimal"
+      ],
+      "businessImpact": "Reduces learning efficiency for users preparing their own JSON files. Users may make formatting errors when manually creating files, leading to import failures and increased frustration. Diminishes the value of providing an example in the first place.",
+      "siteContextRelevance": "While not explicitly listed in cross-page issues, this relates to the site-wide accessibility concern about readability. Enhanced syntax highlighting would improve scannability and align with the professional, developer-focused tone of the application."
+    },
+    {
+      "title": "Missing Breadcrumb Navigation",
+      "description": "Despite having a back button, the page lacks breadcrumb navigation showing the current location within the Brand Kits section hierarchy (Brand Kits > Import). This makes it harder for users to understand their location and navigate to sibling pages.",
+      "evidence": [
+        "Back button present but no breadcrumb trail",
+        "Page is 3-4 levels deep in information architecture (Dashboard > Brand Kits > Import)",
+        "No indication of relationship to other Brand Kits tools (Bootstrap, Inspire, Recolorize, Create)"
+      ],
+      "businessImpact": "Increases cognitive load and navigation friction. Users may struggle to discover related Brand Kit tools or understand how Import fits within the broader workflow. Reduces cross-feature discovery and engagement.",
+      "siteContextRelevance": "This is a site-wide navigation issue (severity: medium) identified in cross-page issues: 'No breadcrumb navigation despite deep information architecture (3-4 levels deep in some sections)' affecting /settings/* and /brand-kits/* pages. This page exemplifies the problem."
+    },
+    {
+      "title": "Insufficient Format-Specific Guidance",
+      "description": "While the page shows four supported formats, it doesn't explain the unique features, use cases, or advantages of each format. Users must guess which format is best for their needs or whether their source file matches requirements.",
+      "evidence": [
+        "Format cards show only icons and labels (JSON, CSS, SCSS, Figma)",
+        "No descriptive text explaining when to use each format",
+        "No tooltips or info icons providing format-specific details",
+        "Only JSON example provided, no examples for CSS/SCSS/Figma"
+      ],
+      "businessImpact": "Forces users to make uninformed decisions about format selection. May lead to choosing suboptimal formats or attempting imports with incompatible files. Increases support burden and reduces user confidence.",
+      "siteContextRelevance": "Directly relates to site-wide issue of 'Missing tooltips and help text for technical terms' (severity: high). Adding format-specific tooltips would address both this page weakness and the broader site pattern."
+    },
+    {
+      "title": "Low Text Contrast on Descriptive Elements",
+      "description": "While primary elements have good contrast, the page likely uses gray descriptive text (#64748B or similar) on dark backgrounds for helper text and labels, potentially failing WCAG AA standards (4.5:1 minimum contrast ratio).",
+      "evidence": [
+        "Estimated use of site-wide gray palette (#64748B, #6B7280) on dark backgrounds",
+        "Font sizes include 13px and 14px which may be used for secondary text",
+        "Site context identifies this as high-severity accessibility issue across all pages"
+      ],
+      "businessImpact": "Reduces readability for users with visual impairments or viewing in bright environments. May create legal compliance risk if accessibility standards are not met. Degrades user experience for approximately 8% of male users with color vision deficiency.",
+      "siteContextRelevance": "Critical site-wide accessibility issue (severity: high): 'Low contrast text throughout the application - gray descriptive text (#64748B, #6B7280) on dark backgrounds may not meet WCAG AA standards.' This page inherits the site-wide design system weakness."
+    }
+  ],
+  "optimizationOpportunities": [
+    {
+      "title": "Add Comprehensive File Upload Validation and Feedback",
+      "description": "Implement real-time validation with clear error states, success confirmations, and helpful error messages. Show file size limits, accepted extensions, and format requirements near the upload zone. Add inline validation feedback as users interact with the upload interface.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Display file constraints immediately below upload zone: 'Accepted formats: .json, .css, .scss, .tokens | Max size: 5MB'",
+        "Show error state with red border and specific error message when invalid file is selected (e.g., 'File too large. Maximum size is 5MB' or 'Invalid format. Please upload a .json, .css, .scss, or .tokens file')",
+        "Display success state with green checkmark and file name after valid selection",
+        "Add format-specific validation (e.g., validate JSON syntax before processing)",
+        "Show character count or file size as user hovers over selected file",
+        "Implement inline validation matching site-wide pattern for forms"
+      ],
+      "relatedElements": [
+        "file-upload-dropzone",
+        "browse-files-button",
+        "upload-form",
+        "validation-message-container"
+      ]
+    },
+    {
+      "title": "Implement Upload Progress and Loading States",
+      "description": "Add skeleton UI, progress indicators, and loading states to show upload and processing status. Provide clear feedback during each stage: file selection, upload, validation, and processing. Include estimated time or percentage completion for longer operations.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Show progress bar with percentage during file upload (0-100%)",
+        "Display 'Uploading...' skeleton UI in upload zone after file selection",
+        "Add validation stage indicator: 'Validating format...' with spinner",
+        "Show 'Processing brand kit...' message during file parsing",
+        "Include success screen with summary: 'Brand kit imported successfully. Found 12 colors, 3 fonts, 8 spacing values'",
+        "Add preview step before final import: show parsed colors, fonts, spacing for user confirmation",
+        "Implement consistent loading pattern matching site-wide recommendation for skeleton screens"
+      ],
+      "relatedElements": [
+        "upload-progress-bar",
+        "loading-state-container",
+        "success-confirmation-modal",
+        "preview-panel"
+      ]
+    },
+    {
+      "title": "Add Syntax Highlighting to JSON Example",
+      "description": "Implement syntax highlighting for the JSON code example using a library like Prism.js or highlight.js. Color-code keys, values, strings, numbers, and structural elements to improve readability and make the example more educational.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Use Prism.js or highlight.js to add syntax highlighting with dark theme variant",
+        "Color-code JSON elements: keys in purple (#8B5CF6), strings in green (#10B981), numbers in blue (#3B82F6), structural elements ({}, []) in gray (#94A3B8)",
+        "Add line numbers to code block for easy reference",
+        "Include copy-to-clipboard button in top-right of code block",
+        "Ensure syntax highlighting colors meet WCAG AA contrast standards",
+        "Consider adding syntax highlighting to other code examples site-wide"
+      ],
+      "relatedElements": [
+        "json-example-code-block",
+        "code-syntax-highlighter",
+        "copy-button"
+      ]
+    },
+    {
+      "title": "Implement Format-Specific Tooltips and Help Text",
+      "description": "Add info icon tooltips next to each supported format card explaining when to use that format, what it contains, and any unique features. Provide format-specific examples or documentation links.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add info icon (ⓘ) next to each format label (JSON, CSS, SCSS, Figma)",
+        "Create tooltip content: 'JSON - Universal format for brand tokens. Supports colors, typography, spacing, and custom properties.'",
+        "Include tooltip for CSS: 'CSS Variables - Import from :root definitions. Automatically extracts color and spacing values.'",
+        "Add tooltip for SCSS: 'SCSS Variables - Import from Sass variable declarations. Supports nested values and color functions.'",
+        "Implement Figma tooltip: 'Figma Tokens - Import design tokens exported from Figma plugins like Tokens Studio.'",
+        "Add 'Learn more' links in tooltips pointing to format-specific documentation",
+        "Use consistent tooltip component matching site-wide recommendation for contextual help"
+      ],
+      "relatedElements": [
+        "format-card-json",
+        "format-card-css",
+        "format-card-scss",
+        "format-card-figma",
+        "tooltip-component"
+      ]
+    },
+    {
+      "title": "Add Breadcrumb Navigation",
+      "description": "Implement breadcrumb navigation showing the full path: Dashboard > Brand Kits > Import. This helps users understand their current location and provides quick access to parent pages.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add breadcrumb component below header: 'Dashboard > Brand Kits > Import'",
+        "Make each breadcrumb segment clickable for quick navigation",
+        "Highlight current page ('Import') with lighter color or bold text",
+        "Use chevron (>) or slash (/) separators consistent with site design",
+        "Ensure breadcrumb is responsive and collapses appropriately on mobile/tablet",
+        "Apply consistent breadcrumb component across all /brand-kits/* and /settings/* pages per site-wide recommendation"
+      ],
+      "relatedElements": [
+        "breadcrumb-navigation",
+        "page-header",
+        "back-button"
+      ]
+    },
+    {
+      "title": "Increase Text Contrast for Accessibility Compliance",
+      "description": "Audit and fix all text color combinations to meet WCAG AA minimum contrast ratio of 4.5:1 for normal text and 3:1 for large text. Replace low-contrast gray text with lighter shades to improve readability.",
+      "expectedImpact": "high",
+      "effort": "quick-win",
+      "recommendations": [
+        "Replace gray descriptive text color from #64748B to #94A3B8 or #CBD5E1 for better contrast against dark backgrounds",
+        "Ensure all body text (14-16px) meets 4.5:1 contrast ratio",
+        "Ensure all headings meet 3:1 contrast ratio minimum (they likely already do)",
+        "Use WebAIM Contrast Checker to validate all text/background combinations",
+        "Document approved text color combinations in design system",
+        "Apply consistent contrast fixes site-wide as this is a high-priority cross-page issue"
+      ],
+      "relatedElements": [
+        "all-text-elements",
+        "helper-text",
+        "form-labels",
+        "format-descriptions"
+      ]
+    },
+    {
+      "title": "Add Inline Examples for All Supported Formats",
+      "description": "Expand beyond the single JSON example to include CSS, SCSS, and Figma token examples. Use tabbed interface or collapsible sections to show format-specific examples without cluttering the page.",
+      "expectedImpact": "medium",
+      "effort": "moderate",
+      "recommendations": [
+        "Implement tabbed interface for code examples: [JSON] [CSS] [SCSS] [Figma]",
+        "Add CSS example showing :root variables: :root { --primary-color: #8B5CF6; --font-heading: 'Inter', sans-serif; }",
+        "Include SCSS example with variable declarations: $primary-color: #8B5CF6; $font-heading: 'Inter', sans-serif;",
+        "Provide Figma tokens example in proper JSON structure matching Tokens Studio format",
+        "Apply syntax highlighting to all code examples",
+        "Add 'Copy' button for each example to facilitate quick use",
+        "Make active tab highlight consistent with site-wide tab component standards"
+      ],
+      "relatedElements": [
+        "code-examples-section",
+        "format-tabs",
+        "json-example",
+        "css-example",
+        "scss-example",
+        "figma-example"
+      ]
+    },
+    {
+      "title": "Implement File Preview and Confirmation Step",
+      "description": "After file selection, show a preview of the parsed brand kit data before final import. Allow users to review colors, fonts, and spacing values and make adjustments or confirm import.",
+      "expectedImpact": "high",
+      "effort": "significant",
+      "recommendations": [
+        "Parse uploaded file and extract brand kit properties",
+        "Display preview modal showing: Colors (swatches with hex codes), Fonts (name and weights), Spacing (scale values)",
+        "Add 'Confirm Import' and 'Cancel' buttons in preview modal",
+        "Show warning for any invalid or missing properties: 'Warning: No spacing values found in file'",
+        "Allow inline editing of parsed values before confirmation",
+        "Save preview state so users can return if they navigate away",
+        "Match confirmation pattern used in other multi-step workflows like /brand-kits/create"
+      ],
+      "relatedElements": [
+        "file-preview-modal",
+        "parsed-colors-display",
+        "parsed-fonts-display",
+        "parsed-spacing-display",
+        "confirm-import-button"
+      ]
+    },
+    {
+      "title": "Enhance Upload Zone Visual Prominence",
+      "description": "Increase visual weight of the drag-and-drop zone with hover states, drag-over states, and animated feedback. Make it more obvious where to drop files.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add dashed border with subtle animation on hover (border pulses or changes color)",
+        "Implement drag-over state with background color change (e.g., purple tint overlay) when file is dragged over zone",
+        "Add upload icon (cloud with up arrow) inside dropzone for visual clarity",
+        "Increase dropzone size by 20-30% to make it more prominent target",
+        "Add subtle shadow or glow effect on hover to draw attention",
+        "Include micro-copy inside dropzone: 'Drop your brand kit file here'",
+        "Align with site-wide recommendation for file upload improvements in Create Brand Kit workflow"
+      ],
+      "relatedElements": [
+        "file-upload-dropzone",
+        "dropzone-overlay",
+        "upload-icon",
+        "dropzone-hover-state"
+      ]
+    },
+    {
+      "title": "Add Keyboard Shortcuts and Accessibility Enhancements",
+      "description": "Implement keyboard navigation for file selection, add ARIA labels for screen readers, and include keyboard shortcut hints for common actions.",
+      "expectedImpact": "medium",
+      "effort": "moderate",
+      "recommendations": [
+        "Add Cmd/Ctrl+O keyboard shortcut to trigger file browser",
+        "Implement Escape key to cancel upload or close preview modal",
+        "Add ARIA labels to file input: aria-label='Upload brand kit file'",
+        "Include aria-describedby linking to file format requirements text",
+        "Add keyboard focus indicators to all interactive elements (upload button, format cards)",
+        "Display keyboard shortcut hints in tooltips: 'Browse Files (⌘O)'",
+        "Ensure tab order follows logical reading flow: title → format cards → upload zone → example",
+        "Align with site-wide accessibility recommendation to add keyboard shortcuts across application"
+      ],
+      "relatedElements": [
+        "file-input",
+        "browse-files-button",
+        "keyboard-shortcuts-modal",
+        "focus-indicators"
+      ]
+    }
+  ],
+  "priorityScore": 78,
+  "quickWins": [
+    "Add file size and format constraints text below upload zone: 'Accepted: .json, .css, .scss, .tokens | Max: 5MB'",
+    "Implement syntax highlighting for JSON code example using Prism.js with dark theme",
+    "Increase text contrast for gray descriptive text from #64748B to #94A3B8 for WCAG AA compliance",
+    "Add breadcrumb navigation: 'Dashboard > Brand Kits > Import' below page header",
+    "Include 'Copy to clipboard' button on JSON code example for user convenience"
+  ],
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":130265,\"duration_api_ms\":129133,\"num_turns\":1,\"result\":\"```json\\n{\\n  \\\"pageId\\\": \\\"brand-kits-import-desktop\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/brand-kits/import\\\",\\n  \\\"breakpoint\\\": \\\"desktop\\\",\\n  \\\"timestamp\\\": \\\"2026-01-23T00:00:00.000Z\\\",\\n  \\\"purpose\\\": \\\"This page serves as the brand kit import interface, allowing users to upload brand identity files in various formats (JSON, CSS, SCSS, Figma tokens) to quickly configure their brand toolkit within DesignForge. It aims to reduce manual configuration time by accepting pre-formatted brand data.\\\",\\n  \\\"targetAudience\\\": \\\"Designers and developers who have existing brand kits or design tokens in standardized formats and want to migrate them into DesignForge. Users are expected to have technical familiarity with JSON structures, CSS variables, or design token standards like Figma.\\\",\\n  \\\"conversionGoals\\\": [\\n    \\\"Successfully upload and import a brand kit file\\\",\\n    \\\"Understand which file formats are supported and select the appropriate one\\\",\\n    \\\"Review the example JSON format to prepare compatible files\\\"\\n  ],\\n  \\\"strengths\\\": [\\n    {\\n      \\\"title\\\": \\\"Clear Visual Hierarchy with Card-Based Organization\\\",\\n      \\\"description\\\": \\\"The page employs a well-structured single-column layout with distinct card containers separating the supported formats section, upload zone, and example code. This organization makes it easy to scan and understand the workflow: learn formats → upload file → reference example.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page title 'Import Brand Kit' positioned prominently at top-left with back navigation\\\",\\n        \\\"Supported formats displayed as grid of cards with color-coded icons\\\",\\n        \\\"Drag-and-drop zone centered as focal point\\\",\\n        \\\"Example JSON code block clearly separated at bottom\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces cognitive load and improves task completion rate by guiding users through a logical sequence. Clear hierarchy minimizes confusion and potential user errors during upload.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Excellent Dark Mode Implementation with Good Contrast\\\",\\n      \\\"description\\\": \\\"The page demonstrates strong adherence to the site-wide dark theme (#1A1F2E, #2A3142) with consistent contrast ratios for primary elements. The color-coded icons (blue #3B82F6, orange #F59E0B, green #10B981) provide semantic meaning and visual interest without compromising readability.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Background colors (#1A1F2E, #2A3142) consistent with site-wide palette\\\",\\n        \\\"High-quality icons with appropriate sizing and color differentiation\\\",\\n        \\\"Maintains site-wide brand consistency score of 92%\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reinforces brand consistency and creates a professional, cohesive user experience. Strong contrast on primary elements ensures accessibility for most users and reduces eye strain during extended use.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Intuitive Multi-Modal File Upload Interface\\\",\\n      \\\"description\\\": \\\"The drag-and-drop upload zone with alternative 'Browse Files' button provides flexibility for different user preferences and technical capabilities. This dual-input approach accommodates both power users who prefer drag-and-drop and traditional users who prefer file browsers.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Centered drag-and-drop zone with clear visual boundaries\\\",\\n        \\\"Alternative 'Browse Files' button for traditional file selection\\\",\\n        \\\"File upload form with single, focused field\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Increases upload completion rate by accommodating different user workflows and technical comfort levels. Reduces friction in the critical conversion action.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Helpful Contextual Documentation with Example Format\\\",\\n      \\\"description\\\": \\\"The page provides immediate value by showing supported formats upfront and including a practical JSON example at the bottom. This reduces the need for users to consult external documentation or make multiple attempts with incorrectly formatted files.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Four distinct format cards (JSON, CSS, SCSS, Figma) clearly displayed\\\",\\n        \\\"Complete JSON example showing expected structure with colors, fonts, spacing\\\",\\n        \\\"Example demonstrates practical brand kit properties users likely need\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces support requests, decreases file upload errors, and improves first-time success rate. Users can validate their file format before attempting upload, saving time and frustration.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Consistent Icon System with Semantic Color Coding\\\",\\n      \\\"description\\\": \\\"Each supported format has a dedicated icon with semantic color coding that helps users quickly identify file types. The consistent sizing and high-quality rendering of these icons aligns with the site-wide visual language.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Five high-quality icons with consistent sizing\\\",\\n        \\\"Color coding differentiates file types (blue for JSON, orange for CSS/SCSS, green for Figma)\\\",\\n        \\\"Icons align with 'Modern dark theme with card-based UI patterns' site-wide standard\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Improves scannability and user confidence in format selection. Visual differentiation reduces errors and makes the interface more approachable for users managing multiple format types.\\\"\\n    }\\n  ],\\n  \\\"weaknesses\\\": [\\n    {\\n      \\\"title\\\": \\\"No Visible Validation Feedback or Error States\\\",\\n      \\\"description\\\": \\\"The file upload interface lacks any indication of validation rules, accepted file extensions, size limits, or error states. Users won't know if their upload failed, why it failed, or how to correct issues until after attempting the upload.\\\",\\n      \\\"evidence\\\": [\\n        \\\"No error state UI components visible\\\",\\n        \\\"No validation messages or field-level feedback\\\",\\n        \\\"No file size or type restrictions displayed near upload zone\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Increases user frustration and abandonment rate when uploads fail without explanation. Users may make multiple failed attempts, degrading trust and wasting time. This directly impacts the primary conversion goal of successful file import.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This weakness is site-wide (severity: high) affecting all forms including /, /brand-kits/create, /settings/*. The site context specifically identifies 'No visible validation feedback or error states shown for form inputs across the application' as a critical cross-page issue requiring immediate attention.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Missing File Upload Specifications and Constraints\\\",\\n      \\\"description\\\": \\\"The page does not communicate critical upload requirements such as maximum file size, specific file extensions (.json, .css, .scss), or format validation rules. Users must guess what constitutes a valid upload.\\\",\\n      \\\"evidence\\\": [\\n        \\\"No file size limit displayed (e.g., 'Max 5MB')\\\",\\n        \\\"No accepted file extensions listed (e.g., '.json, .css, .scss, .tokens')\\\",\\n        \\\"No validation rules explained for each format type\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Leads to failed uploads and user confusion. Users may prepare files that exceed limits or use incorrect extensions, resulting in wasted effort and potential abandonment of the import workflow. Directly undermines the primary conversion goal.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Aligns with site-wide issue of insufficient contextual help. The site context identifies 'Missing tooltips and help text for technical terms' as a high-severity cross-page issue. File upload constraints are a specific instance of this broader problem.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"No Post-Upload Feedback or Process Indication\\\",\\n      \\\"description\\\": \\\"The page provides no indication of what happens after a file is dropped or selected. Users are left uncertain whether the file is being processed, validated, or if they need to take additional action.\\\",\\n      \\\"evidence\\\": [\\n        \\\"No loading state or progress indicator mentioned\\\",\\n        \\\"No success state or confirmation step after file selection\\\",\\n        \\\"No preview of uploaded file contents before processing\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Creates anxiety and uncertainty during the critical conversion moment. Users may click multiple times, navigate away prematurely, or abandon the process thinking it failed. Reduces completion rate and user satisfaction.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is a site-wide performance issue (severity: medium). The site context identifies 'Loading states are minimal or missing - pages show Loading... text without skeleton screens or progress indicators' affecting /brand-kits, /settings/projects, and other pages. This page represents another instance requiring skeleton UI or progress feedback.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Code Example Lacks Syntax Highlighting\\\",\\n      \\\"description\\\": \\\"The JSON example code block appears as plain text without syntax highlighting, making it harder to scan, understand structure, and identify key-value pairs quickly. This reduces the educational value of the example.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Example JSON format displayed in monospace font without color coding\\\",\\n        \\\"No visual differentiation between keys, values, strings, and structural elements\\\",\\n        \\\"Readability marked as 'excellent' for typography but code block is suboptimal\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces learning efficiency for users preparing their own JSON files. Users may make formatting errors when manually creating files, leading to import failures and increased frustration. Diminishes the value of providing an example in the first place.\\\",\\n      \\\"siteContextRelevance\\\": \\\"While not explicitly listed in cross-page issues, this relates to the site-wide accessibility concern about readability. Enhanced syntax highlighting would improve scannability and align with the professional, developer-focused tone of the application.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Missing Breadcrumb Navigation\\\",\\n      \\\"description\\\": \\\"Despite having a back button, the page lacks breadcrumb navigation showing the current location within the Brand Kits section hierarchy (Brand Kits > Import). This makes it harder for users to understand their location and navigate to sibling pages.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Back button present but no breadcrumb trail\\\",\\n        \\\"Page is 3-4 levels deep in information architecture (Dashboard > Brand Kits > Import)\\\",\\n        \\\"No indication of relationship to other Brand Kits tools (Bootstrap, Inspire, Recolorize, Create)\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Increases cognitive load and navigation friction. Users may struggle to discover related Brand Kit tools or understand how Import fits within the broader workflow. Reduces cross-feature discovery and engagement.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is a site-wide navigation issue (severity: medium) identified in cross-page issues: 'No breadcrumb navigation despite deep information architecture (3-4 levels deep in some sections)' affecting /settings/* and /brand-kits/* pages. This page exemplifies the problem.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Insufficient Format-Specific Guidance\\\",\\n      \\\"description\\\": \\\"While the page shows four supported formats, it doesn't explain the unique features, use cases, or advantages of each format. Users must guess which format is best for their needs or whether their source file matches requirements.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Format cards show only icons and labels (JSON, CSS, SCSS, Figma)\\\",\\n        \\\"No descriptive text explaining when to use each format\\\",\\n        \\\"No tooltips or info icons providing format-specific details\\\",\\n        \\\"Only JSON example provided, no examples for CSS/SCSS/Figma\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Forces users to make uninformed decisions about format selection. May lead to choosing suboptimal formats or attempting imports with incompatible files. Increases support burden and reduces user confidence.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Directly relates to site-wide issue of 'Missing tooltips and help text for technical terms' (severity: high). Adding format-specific tooltips would address both this page weakness and the broader site pattern.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Low Text Contrast on Descriptive Elements\\\",\\n      \\\"description\\\": \\\"While primary elements have good contrast, the page likely uses gray descriptive text (#64748B or similar) on dark backgrounds for helper text and labels, potentially failing WCAG AA standards (4.5:1 minimum contrast ratio).\\\",\\n      \\\"evidence\\\": [\\n        \\\"Estimated use of site-wide gray palette (#64748B, #6B7280) on dark backgrounds\\\",\\n        \\\"Font sizes include 13px and 14px which may be used for secondary text\\\",\\n        \\\"Site context identifies this as high-severity accessibility issue across all pages\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces readability for users with visual impairments or viewing in bright environments. May create legal compliance risk if accessibility standards are not met. Degrades user experience for approximately 8% of male users with color vision deficiency.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Critical site-wide accessibility issue (severity: high): 'Low contrast text throughout the application - gray descriptive text (#64748B, #6B7280) on dark backgrounds may not meet WCAG AA standards.' This page inherits the site-wide design system weakness.\\\"\\n    }\\n  ],\\n  \\\"optimizationOpportunities\\\": [\\n    {\\n      \\\"title\\\": \\\"Add Comprehensive File Upload Validation and Feedback\\\",\\n      \\\"description\\\": \\\"Implement real-time validation with clear error states, success confirmations, and helpful error messages. Show file size limits, accepted extensions, and format requirements near the upload zone. Add inline validation feedback as users interact with the upload interface.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Display file constraints immediately below upload zone: 'Accepted formats: .json, .css, .scss, .tokens | Max size: 5MB'\\\",\\n        \\\"Show error state with red border and specific error message when invalid file is selected (e.g., 'File too large. Maximum size is 5MB' or 'Invalid format. Please upload a .json, .css, .scss, or .tokens file')\\\",\\n        \\\"Display success state with green checkmark and file name after valid selection\\\",\\n        \\\"Add format-specific validation (e.g., validate JSON syntax before processing)\\\",\\n        \\\"Show character count or file size as user hovers over selected file\\\",\\n        \\\"Implement inline validation matching site-wide pattern for forms\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"file-upload-dropzone\\\",\\n        \\\"browse-files-button\\\",\\n        \\\"upload-form\\\",\\n        \\\"validation-message-container\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Implement Upload Progress and Loading States\\\",\\n      \\\"description\\\": \\\"Add skeleton UI, progress indicators, and loading states to show upload and processing status. Provide clear feedback during each stage: file selection, upload, validation, and processing. Include estimated time or percentage completion for longer operations.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Show progress bar with percentage during file upload (0-100%)\\\",\\n        \\\"Display 'Uploading...' skeleton UI in upload zone after file selection\\\",\\n        \\\"Add validation stage indicator: 'Validating format...' with spinner\\\",\\n        \\\"Show 'Processing brand kit...' message during file parsing\\\",\\n        \\\"Include success screen with summary: 'Brand kit imported successfully. Found 12 colors, 3 fonts, 8 spacing values'\\\",\\n        \\\"Add preview step before final import: show parsed colors, fonts, spacing for user confirmation\\\",\\n        \\\"Implement consistent loading pattern matching site-wide recommendation for skeleton screens\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"upload-progress-bar\\\",\\n        \\\"loading-state-container\\\",\\n        \\\"success-confirmation-modal\\\",\\n        \\\"preview-panel\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Syntax Highlighting to JSON Example\\\",\\n      \\\"description\\\": \\\"Implement syntax highlighting for the JSON code example using a library like Prism.js or highlight.js. Color-code keys, values, strings, numbers, and structural elements to improve readability and make the example more educational.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Use Prism.js or highlight.js to add syntax highlighting with dark theme variant\\\",\\n        \\\"Color-code JSON elements: keys in purple (#8B5CF6), strings in green (#10B981), numbers in blue (#3B82F6), structural elements ({}, []) in gray (#94A3B8)\\\",\\n        \\\"Add line numbers to code block for easy reference\\\",\\n        \\\"Include copy-to-clipboard button in top-right of code block\\\",\\n        \\\"Ensure syntax highlighting colors meet WCAG AA contrast standards\\\",\\n        \\\"Consider adding syntax highlighting to other code examples site-wide\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"json-example-code-block\\\",\\n        \\\"code-syntax-highlighter\\\",\\n        \\\"copy-button\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Implement Format-Specific Tooltips and Help Text\\\",\\n      \\\"description\\\": \\\"Add info icon tooltips next to each supported format card explaining when to use that format, what it contains, and any unique features. Provide format-specific examples or documentation links.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add info icon (ⓘ) next to each format label (JSON, CSS, SCSS, Figma)\\\",\\n        \\\"Create tooltip content: 'JSON - Universal format for brand tokens. Supports colors, typography, spacing, and custom properties.'\\\",\\n        \\\"Include tooltip for CSS: 'CSS Variables - Import from :root definitions. Automatically extracts color and spacing values.'\\\",\\n        \\\"Add tooltip for SCSS: 'SCSS Variables - Import from Sass variable declarations. Supports nested values and color functions.'\\\",\\n        \\\"Implement Figma tooltip: 'Figma Tokens - Import design tokens exported from Figma plugins like Tokens Studio.'\\\",\\n        \\\"Add 'Learn more' links in tooltips pointing to format-specific documentation\\\",\\n        \\\"Use consistent tooltip component matching site-wide recommendation for contextual help\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"format-card-json\\\",\\n        \\\"format-card-css\\\",\\n        \\\"format-card-scss\\\",\\n        \\\"format-card-figma\\\",\\n        \\\"tooltip-component\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Breadcrumb Navigation\\\",\\n      \\\"description\\\": \\\"Implement breadcrumb navigation showing the full path: Dashboard > Brand Kits > Import. This helps users understand their current location and provides quick access to parent pages.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add breadcrumb component below header: 'Dashboard > Brand Kits > Import'\\\",\\n        \\\"Make each breadcrumb segment clickable for quick navigation\\\",\\n        \\\"Highlight current page ('Import') with lighter color or bold text\\\",\\n        \\\"Use chevron (>) or slash (/) separators consistent with site design\\\",\\n        \\\"Ensure breadcrumb is responsive and collapses appropriately on mobile/tablet\\\",\\n        \\\"Apply consistent breadcrumb component across all /brand-kits/* and /settings/* pages per site-wide recommendation\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"breadcrumb-navigation\\\",\\n        \\\"page-header\\\",\\n        \\\"back-button\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Increase Text Contrast for Accessibility Compliance\\\",\\n      \\\"description\\\": \\\"Audit and fix all text color combinations to meet WCAG AA minimum contrast ratio of 4.5:1 for normal text and 3:1 for large text. Replace low-contrast gray text with lighter shades to improve readability.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Replace gray descriptive text color from #64748B to #94A3B8 or #CBD5E1 for better contrast against dark backgrounds\\\",\\n        \\\"Ensure all body text (14-16px) meets 4.5:1 contrast ratio\\\",\\n        \\\"Ensure all headings meet 3:1 contrast ratio minimum (they likely already do)\\\",\\n        \\\"Use WebAIM Contrast Checker to validate all text/background combinations\\\",\\n        \\\"Document approved text color combinations in design system\\\",\\n        \\\"Apply consistent contrast fixes site-wide as this is a high-priority cross-page issue\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"all-text-elements\\\",\\n        \\\"helper-text\\\",\\n        \\\"form-labels\\\",\\n        \\\"format-descriptions\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Inline Examples for All Supported Formats\\\",\\n      \\\"description\\\": \\\"Expand beyond the single JSON example to include CSS, SCSS, and Figma token examples. Use tabbed interface or collapsible sections to show format-specific examples without cluttering the page.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Implement tabbed interface for code examples: [JSON] [CSS] [SCSS] [Figma]\\\",\\n        \\\"Add CSS example showing :root variables: :root { --primary-color: #8B5CF6; --font-heading: 'Inter', sans-serif; }\\\",\\n        \\\"Include SCSS example with variable declarations: $primary-color: #8B5CF6; $font-heading: 'Inter', sans-serif;\\\",\\n        \\\"Provide Figma tokens example in proper JSON structure matching Tokens Studio format\\\",\\n        \\\"Apply syntax highlighting to all code examples\\\",\\n        \\\"Add 'Copy' button for each example to facilitate quick use\\\",\\n        \\\"Make active tab highlight consistent with site-wide tab component standards\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"code-examples-section\\\",\\n        \\\"format-tabs\\\",\\n        \\\"json-example\\\",\\n        \\\"css-example\\\",\\n        \\\"scss-example\\\",\\n        \\\"figma-example\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Implement File Preview and Confirmation Step\\\",\\n      \\\"description\\\": \\\"After file selection, show a preview of the parsed brand kit data before final import. Allow users to review colors, fonts, and spacing values and make adjustments or confirm import.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"significant\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Parse uploaded file and extract brand kit properties\\\",\\n        \\\"Display preview modal showing: Colors (swatches with hex codes), Fonts (name and weights), Spacing (scale values)\\\",\\n        \\\"Add 'Confirm Import' and 'Cancel' buttons in preview modal\\\",\\n        \\\"Show warning for any invalid or missing properties: 'Warning: No spacing values found in file'\\\",\\n        \\\"Allow inline editing of parsed values before confirmation\\\",\\n        \\\"Save preview state so users can return if they navigate away\\\",\\n        \\\"Match confirmation pattern used in other multi-step workflows like /brand-kits/create\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"file-preview-modal\\\",\\n        \\\"parsed-colors-display\\\",\\n        \\\"parsed-fonts-display\\\",\\n        \\\"parsed-spacing-display\\\",\\n        \\\"confirm-import-button\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Enhance Upload Zone Visual Prominence\\\",\\n      \\\"description\\\": \\\"Increase visual weight of the drag-and-drop zone with hover states, drag-over states, and animated feedback. Make it more obvious where to drop files.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add dashed border with subtle animation on hover (border pulses or changes color)\\\",\\n        \\\"Implement drag-over state with background color change (e.g., purple tint overlay) when file is dragged over zone\\\",\\n        \\\"Add upload icon (cloud with up arrow) inside dropzone for visual clarity\\\",\\n        \\\"Increase dropzone size by 20-30% to make it more prominent target\\\",\\n        \\\"Add subtle shadow or glow effect on hover to draw attention\\\",\\n        \\\"Include micro-copy inside dropzone: 'Drop your brand kit file here'\\\",\\n        \\\"Align with site-wide recommendation for file upload improvements in Create Brand Kit workflow\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"file-upload-dropzone\\\",\\n        \\\"dropzone-overlay\\\",\\n        \\\"upload-icon\\\",\\n        \\\"dropzone-hover-state\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Keyboard Shortcuts and Accessibility Enhancements\\\",\\n      \\\"description\\\": \\\"Implement keyboard navigation for file selection, add ARIA labels for screen readers, and include keyboard shortcut hints for common actions.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add Cmd/Ctrl+O keyboard shortcut to trigger file browser\\\",\\n        \\\"Implement Escape key to cancel upload or close preview modal\\\",\\n        \\\"Add ARIA labels to file input: aria-label='Upload brand kit file'\\\",\\n        \\\"Include aria-describedby linking to file format requirements text\\\",\\n        \\\"Add keyboard focus indicators to all interactive elements (upload button, format cards)\\\",\\n        \\\"Display keyboard shortcut hints in tooltips: 'Browse Files (⌘O)'\\\",\\n        \\\"Ensure tab order follows logical reading flow: title → format cards → upload zone → example\\\",\\n        \\\"Align with site-wide accessibility recommendation to add keyboard shortcuts across application\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"file-input\\\",\\n        \\\"browse-files-button\\\",\\n        \\\"keyboard-shortcuts-modal\\\",\\n        \\\"focus-indicators\\\"\\n      ]\\n    }\\n  ],\\n  \\\"priorityScore\\\": 78,\\n  \\\"quickWins\\\": [\\n    \\\"Add file size and format constraints text below upload zone: 'Accepted: .json, .css, .scss, .tokens | Max: 5MB'\\\",\\n    \\\"Implement syntax highlighting for JSON code example using Prism.js with dark theme\\\",\\n    \\\"Increase text contrast for gray descriptive text from #64748B to #94A3B8 for WCAG AA compliance\\\",\\n    \\\"Add breadcrumb navigation: 'Dashboard > Brand Kits > Import' below page header\\\",\\n    \\\"Include 'Copy to clipboard' button on JSON code example for user convenience\\\"\\n  ]\\n}\\n```\",\"session_id\":\"3d80e543-3e7d-40d9-a95b-d2283a776132\",\"total_cost_usd\":0.1618653,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":16364,\"cache_read_input_tokens\":30671,\"output_tokens\":6086,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":16364}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":3,\"outputTokens\":6086,\"cacheReadInputTokens\":30671,\"cacheCreationInputTokens\":16364,\"webSearchRequests\":0,\"costUSD\":0.1618653,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"f8ef1a57-9a0f-4111-8c62-a89721324947\"}"
+}

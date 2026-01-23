@@ -1,0 +1,155 @@
+{
+  "pageId": "settings-workflow-mobile",
+  "url": "http://localhost:4000/settings/workflow",
+  "breakpoint": "mobile",
+  "screenshotPath": "C:/Users/samro/GitHub/designforge/qa/run-2026-01-23T11-20-59-179Z-sl2yd5/evidence/pack-462f0a81/settings-workflow-mobile.png",
+  "timestamp": "2026-01-23T11:20:59.179Z",
+  "content": {
+    "headings": [
+      {
+        "level": 1,
+        "text": "Settings"
+      },
+      {
+        "level": 2,
+        "text": "Workflow Mode"
+      },
+      {
+        "level": 2,
+        "text": "Research Phase (Phase 5)"
+      },
+      {
+        "level": 2,
+        "text": "Approval Gates"
+      },
+      {
+        "level": 2,
+        "text": "Designer Phase (Phase 7)"
+      },
+      {
+        "level": 2,
+        "text": "Export Settings (Phase 8)"
+      }
+    ],
+    "paragraphCount": 24,
+    "estimatedWordCount": 420,
+    "images": [
+      {
+        "src": "DesignForge logo",
+        "purpose": "logo",
+        "dimensions": {
+          "width": 24,
+          "height": 24
+        },
+        "quality": "high"
+      }
+    ],
+    "links": [
+      {
+        "text": "Dashboard",
+        "href": "/dashboard",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Runs",
+        "href": "/runs",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Settings",
+        "href": "/settings",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Save Settings",
+        "href": "#",
+        "purpose": "cta"
+      },
+      {
+        "text": "Reset to Defaults",
+        "href": "#",
+        "purpose": "inline"
+      },
+      {
+        "text": "General",
+        "href": "/settings/general",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Projects",
+        "href": "/settings/projects",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Workflow",
+        "href": "/settings/workflow",
+        "purpose": "navigation"
+      }
+    ],
+    "forms": [
+      {
+        "purpose": "Workflow configuration settings",
+        "fieldCount": 16,
+        "fieldTypes": [
+          "toggle",
+          "dropdown",
+          "number"
+        ],
+        "hasValidation": false,
+        "hasSubmitCta": true
+      }
+    ],
+    "media": []
+  },
+  "ui": {
+    "layoutType": "Single column mobile layout with tabbed navigation and form controls",
+    "visualHierarchy": "Top navigation bar, followed by page header with CTA, tab navigation, then vertically stacked settings sections with clear grouping",
+    "colorUsage": [
+      "#000000",
+      "#1F2937",
+      "#6366F1",
+      "#8B5CF6",
+      "#FFFFFF",
+      "#374151"
+    ],
+    "typography": {
+      "headingFont": "Sans-serif, likely Inter or system font",
+      "bodyFont": "Sans-serif, matching heading font",
+      "fontSizes": [
+        "24px",
+        "16px",
+        "14px",
+        "12px"
+      ],
+      "readability": "good"
+    },
+    "spacing": "Consistent spacing with clear section breaks, adequate padding between form controls (16-24px), generous whitespace around headings",
+    "navigationType": "Horizontal header navigation with logo, main nav links, and secondary tabbed navigation for settings sections",
+    "footerType": "Minimal footer with single line timestamp text"
+  },
+  "quality": {
+    "strengths": [
+      "Clear visual hierarchy with well-defined sections and headings",
+      "Consistent use of toggle switches and dropdowns for settings",
+      "Good contrast between background and text elements",
+      "Descriptive labels with helpful secondary text for each setting",
+      "Sticky header navigation maintains context while scrolling"
+    ],
+    "concerns": [
+      "Very long single-page form may cause cognitive overload (6728px height)",
+      "No visual indication of which settings have been modified from defaults",
+      "Number input fields lack visible increment/decrement controls",
+      "Footer timestamp text appears very small and low contrast",
+      "No progress indicator or section anchor navigation for long form"
+    ],
+    "opportunities": [
+      "Add section anchor links or table of contents for quick navigation",
+      "Implement visual indicators for modified settings (dirty state)",
+      "Add inline help tooltips or info icons for complex settings",
+      "Consider collapsible sections to reduce initial visual complexity",
+      "Add confirmation dialog for 'Reset to Defaults' to prevent accidental data loss",
+      "Implement auto-save with visual feedback instead of manual save button"
+    ]
+  },
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":39990,\"duration_api_ms\":35596,\"num_turns\":3,\"result\":\"```json\\n{\\n  \\\"pageId\\\": \\\"settings-workflow-mobile\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/settings/workflow\\\",\\n  \\\"breakpoint\\\": \\\"mobile\\\",\\n  \\\"screenshotPath\\\": \\\"C:/Users/samro/GitHub/designforge/qa/run-2026-01-23T11-20-59-179Z-sl2yd5/evidence/pack-462f0a81/settings-workflow-mobile.png\\\",\\n  \\\"timestamp\\\": \\\"2026-01-23T11:20:59.179Z\\\",\\n  \\\"content\\\": {\\n    \\\"headings\\\": [\\n      { \\\"level\\\": 1, \\\"text\\\": \\\"Settings\\\" },\\n      { \\\"level\\\": 2, \\\"text\\\": \\\"Workflow Mode\\\" },\\n      { \\\"level\\\": 2, \\\"text\\\": \\\"Research Phase (Phase 5)\\\" },\\n      { \\\"level\\\": 2, \\\"text\\\": \\\"Approval Gates\\\" },\\n      { \\\"level\\\": 2, \\\"text\\\": \\\"Designer Phase (Phase 7)\\\" },\\n      { \\\"level\\\": 2, \\\"text\\\": \\\"Export Settings (Phase 8)\\\" }\\n    ],\\n    \\\"paragraphCount\\\": 24,\\n    \\\"estimatedWordCount\\\": 420,\\n    \\\"images\\\": [\\n      {\\n        \\\"src\\\": \\\"DesignForge logo\\\",\\n        \\\"purpose\\\": \\\"logo\\\",\\n        \\\"quality\\\": \\\"high\\\",\\n        \\\"dimensions\\\": { \\\"width\\\": 24, \\\"height\\\": 24 }\\n      }\\n    ],\\n    \\\"links\\\": [\\n      { \\\"text\\\": \\\"Dashboard\\\", \\\"href\\\": \\\"/dashboard\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Runs\\\", \\\"href\\\": \\\"/runs\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Settings\\\", \\\"href\\\": \\\"/settings\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Save Settings\\\", \\\"href\\\": \\\"#\\\", \\\"purpose\\\": \\\"cta\\\" },\\n      { \\\"text\\\": \\\"Reset to Defaults\\\", \\\"href\\\": \\\"#\\\", \\\"purpose\\\": \\\"inline\\\" },\\n      { \\\"text\\\": \\\"General\\\", \\\"href\\\": \\\"/settings/general\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Projects\\\", \\\"href\\\": \\\"/settings/projects\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Workflow\\\", \\\"href\\\": \\\"/settings/workflow\\\", \\\"purpose\\\": \\\"navigation\\\" }\\n    ],\\n    \\\"forms\\\": [\\n      {\\n        \\\"purpose\\\": \\\"Workflow configuration settings\\\",\\n        \\\"fieldCount\\\": 16,\\n        \\\"fieldTypes\\\": [\\\"toggle\\\", \\\"dropdown\\\", \\\"number\\\"],\\n        \\\"hasValidation\\\": false,\\n        \\\"hasSubmitCta\\\": true\\n      }\\n    ],\\n    \\\"media\\\": []\\n  },\\n  \\\"ui\\\": {\\n    \\\"layoutType\\\": \\\"Single column mobile layout with tabbed navigation and form controls\\\",\\n    \\\"visualHierarchy\\\": \\\"Top navigation bar, followed by page header with CTA, tab navigation, then vertically stacked settings sections with clear grouping\\\",\\n    \\\"colorUsage\\\": [\\\"#000000\\\", \\\"#1F2937\\\", \\\"#6366F1\\\", \\\"#8B5CF6\\\", \\\"#FFFFFF\\\", \\\"#374151\\\"],\\n    \\\"typography\\\": {\\n      \\\"headingFont\\\": \\\"Sans-serif, likely Inter or system font\\\",\\n      \\\"bodyFont\\\": \\\"Sans-serif, matching heading font\\\",\\n      \\\"fontSizes\\\": [\\\"24px\\\", \\\"16px\\\", \\\"14px\\\", \\\"12px\\\"],\\n      \\\"readability\\\": \\\"good\\\"\\n    },\\n    \\\"spacing\\\": \\\"Consistent spacing with clear section breaks, adequate padding between form controls (16-24px), generous whitespace around headings\\\",\\n    \\\"navigationType\\\": \\\"Horizontal header navigation with logo, main nav links, and secondary tabbed navigation for settings sections\\\",\\n    \\\"footerType\\\": \\\"Minimal footer with single line timestamp text\\\"\\n  },\\n  \\\"quality\\\": {\\n    \\\"strengths\\\": [\\n      \\\"Clear visual hierarchy with well-defined sections and headings\\\",\\n      \\\"Consistent use of toggle switches and dropdowns for settings\\\",\\n      \\\"Good contrast between background and text elements\\\",\\n      \\\"Descriptive labels with helpful secondary text for each setting\\\",\\n      \\\"Sticky header navigation maintains context while scrolling\\\"\\n    ],\\n    \\\"concerns\\\": [\\n      \\\"Very long single-page form may cause cognitive overload (6728px height)\\\",\\n      \\\"No visual indication of which settings have been modified from defaults\\\",\\n      \\\"Number input fields lack visible increment/decrement controls\\\",\\n      \\\"Footer timestamp text appears very small and low contrast\\\",\\n      \\\"No progress indicator or section anchor navigation for long form\\\"\\n    ],\\n    \\\"opportunities\\\": [\\n      \\\"Add section anchor links or table of contents for quick navigation\\\",\\n      \\\"Implement visual indicators for modified settings (dirty state)\\\",\\n      \\\"Add inline help tooltips or info icons for complex settings\\\",\\n      \\\"Consider collapsible sections to reduce initial visual complexity\\\",\\n      \\\"Add confirmation dialog for 'Reset to Defaults' to prevent accidental data loss\\\",\\n      \\\"Implement auto-save with visual feedback instead of manual save button\\\"\\n    ]\\n  }\\n}\\n```\",\"session_id\":\"06e25a50-80aa-406d-8931-b92c48219abf\",\"total_cost_usd\":0.06059969999999999,\"usage\":{\"input_tokens\":6,\"cache_creation_input_tokens\":5724,\"cache_read_input_tokens\":66489,\"output_tokens\":1278,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":5724}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":6,\"outputTokens\":1278,\"cacheReadInputTokens\":66489,\"cacheCreationInputTokens\":5724,\"webSearchRequests\":0,\"costUSD\":0.06059969999999999,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"649b2fbc-2e50-4487-8557-6265ccb0a518\"}"
+}

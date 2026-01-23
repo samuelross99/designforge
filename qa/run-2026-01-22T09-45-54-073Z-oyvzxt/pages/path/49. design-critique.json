@@ -1,0 +1,296 @@
+{
+  "pageId": "path-desktop",
+  "url": "http://localhost:4000/path",
+  "breakpoint": "desktop",
+  "timestamp": "2026-01-22T09:45:54.073Z",
+  "sections": {
+    "A_pageSummary": {
+      "purposeClarity": "clear",
+      "primaryAction": "Navigate back to main sections of the site",
+      "targetAudience": "All DesignForge users who encountered a broken link or mistyped URL",
+      "purposeStatement": "404 error page that communicates page not found and provides navigation options to recover from the error state",
+      "suggestions": [
+        "Add contextual help text explaining why the page might not exist (moved, deleted, or typo in URL)",
+        "Include 3-4 prominent navigation CTAs to help users quickly return to key sections like Dashboard, Brand Kits, or Settings",
+        "Add a search box or sitemap link to help users find their intended destination"
+      ]
+    },
+    "B_visualHierarchy": {
+      "eyeFlowPath": "Logo top-left → Large '404' heading center → Error message below → Navigation links in header → Mysterious avatar bottom-left",
+      "anchorPoints": [
+        {
+          "element": "404 heading",
+          "strength": "strong",
+          "description": "Massive 64px font size dominates the viewport, immediately communicating error state"
+        },
+        {
+          "element": "Header navigation bar",
+          "strength": "moderate",
+          "description": "Horizontal navigation with consistent spacing draws secondary attention"
+        },
+        {
+          "element": "Bottom-left avatar 'N'",
+          "strength": "weak",
+          "description": "Small circular element with unclear purpose, creates visual confusion rather than guidance"
+        }
+      ],
+      "cognitiveLoadBreaks": [
+        "Large whitespace surrounding centered error message provides visual breathing room",
+        "Horizontal divider line separates header from main content area",
+        "Footer area provides visual closure at bottom"
+      ],
+      "rating": "flagged",
+      "suggestions": [
+        "Add helpful navigation CTAs in the center content area to create a productive anchor point after the error message",
+        "Remove or clarify the purpose of the bottom-left avatar element as it disrupts the clean hierarchy",
+        "Create a visual path from error message to recovery actions rather than leaving users stranded"
+      ]
+    },
+    "C_cardDensity": {
+      "cardCount": 0,
+      "densityVerdict": "optimal",
+      "cardTypes": [],
+      "recommendedPattern": "Consider adding 2-4 navigation cards below the error message with icons and descriptions for key sections (Dashboard, Brand Kits, Settings, Home) to provide clear recovery paths",
+      "suggestions": [
+        "Add navigation cards in a 2x2 grid layout to provide visual structure and clear action paths",
+        "Use purple accent color (#8B5CF6) for card borders or backgrounds to maintain brand consistency",
+        "Include icons and brief descriptions on each card to make purpose immediately clear"
+      ]
+    },
+    "D_whitespace": {
+      "spacingSystem": "consistent",
+      "breathingRoom": "generous",
+      "spacingScale": [
+        "8px",
+        "16px",
+        "24px",
+        "32px",
+        "64px"
+      ],
+      "improvements": [
+        "Current whitespace is almost too generous - the page feels empty rather than focused",
+        "Add structured content blocks with appropriate spacing to fill the void while maintaining breathing room",
+        "Use whitespace more strategically to guide users toward recovery actions rather than leaving them in a visual vacuum"
+      ]
+    },
+    "E_typography": {
+      "fontHierarchy": {
+        "isWellDefined": true,
+        "levels": 3,
+        "description": "Clear 3-level hierarchy: H1 at 64px ('404'), H2 at 16px ('This page could not be found'), and navigation links at 14-16px"
+      },
+      "readability": {
+        "contrastScore": "excellent",
+        "lineLengthScore": "optimal",
+        "fontSizeScore": "appropriate"
+      },
+      "improvements": [
+        "Add a third level of text at 14px body size for contextual help paragraph explaining error causes",
+        "Consider reducing H1 size slightly to 48px to make room for more helpful content without dominating viewport",
+        "Ensure any added navigation CTAs use consistent font sizes with the rest of the site (16px for buttons)"
+      ]
+    },
+    "F_navigation": {
+      "primaryCta": {
+        "text": "None visible - this is a critical issue",
+        "visibility": "hidden",
+        "clarity": "unclear"
+      },
+      "secondaryCtAs": [
+        {
+          "text": "Dashboard",
+          "purpose": "Navigate to main dashboard"
+        },
+        {
+          "text": "Runs",
+          "purpose": "Navigate to runs history"
+        },
+        {
+          "text": "Settings",
+          "purpose": "Navigate to settings"
+        }
+      ],
+      "navigationFindability": "acceptable",
+      "improvements": [
+        "Add primary CTA buttons in the main content area with high-visibility purple accent (#8B5CF6) - suggest 'Return to Dashboard' or 'Go Home' as primary action",
+        "Include secondary CTAs for 'Browse Brand Kits', 'View Recent Runs', and 'Contact Support' to provide multiple recovery paths",
+        "Add a 'Report this broken link' text link below CTAs to capture user feedback and improve site health"
+      ]
+    },
+    "G_credibility": {
+      "trustSignals": [
+        {
+          "type": "logo",
+          "description": "DesignForge logo with 'DF' icon in purple maintains brand presence",
+          "placement": "Header top-left",
+          "effectiveness": "effective"
+        },
+        {
+          "type": "social-proof",
+          "description": "Version information 'DesignForge v1.0.0 — AI-powered design review' in footer",
+          "placement": "Footer",
+          "effectiveness": "moderate"
+        }
+      ],
+      "overallPlacementEffectiveness": "acceptable",
+      "missingElements": [
+        "Reassuring message that this is a normal error state and not a site malfunction",
+        "Helpful guidance showing the site is still functional and ready to help users continue their work",
+        "Optional: uptime status or system health indicator if users suspect broader issues"
+      ],
+      "suggestions": [
+        "Add reassuring copy like 'Don't worry - this happens sometimes' to maintain user confidence",
+        "Include contextual help explaining common reasons for 404s (moved pages, typos, outdated bookmarks)",
+        "Maintain professional, helpful tone that builds trust even during error states"
+      ]
+    },
+    "H_images": {
+      "images": [
+        {
+          "description": "DesignForge logo icon (purple 'DF' on rounded square)",
+          "purpose": "icon",
+          "quality": {
+            "resolution": "high",
+            "compressionArtifacts": false,
+            "appropriateSize": true
+          },
+          "relevance": "highly-relevant",
+          "accessibilityEstimate": {
+            "hasAlt": "likely",
+            "altQuality": "descriptive"
+          },
+          "optimizationPotential": "none",
+          "issues": []
+        },
+        {
+          "description": "Avatar circle with 'N' letter in bottom-left corner",
+          "purpose": "avatar",
+          "quality": {
+            "resolution": "acceptable",
+            "compressionArtifacts": false,
+            "appropriateSize": true
+          },
+          "relevance": "irrelevant",
+          "accessibilityEstimate": {
+            "hasAlt": "unknown",
+            "altQuality": "missing"
+          },
+          "optimizationPotential": "high",
+          "issues": [
+            "Unclear purpose - appears on multiple pages but has no visible interaction or label",
+            "Lacks accessibility context (no tooltip, ARIA label, or hover state)",
+            "Creates visual confusion on an already minimal error page"
+          ]
+        }
+      ],
+      "overallAssessment": "Minimal image usage is appropriate for error page, but the mysterious avatar element detracts from the clean design. Logo is well-executed. Consider adding a subtle illustration or icon to soften the error experience and make the page feel more helpful.",
+      "suggestions": [
+        "Remove avatar element or add clear tooltip/ARIA label explaining its purpose",
+        "Consider adding a friendly 404 illustration (broken link icon, magnifying glass, or directional arrows) to make error state feel less stark",
+        "Ensure all images have proper alt text for screen readers"
+      ]
+    },
+    "I_charts": null,
+    "J_tables": null,
+    "K_dashboards": null,
+    "P_responsive": {
+      "breakpointAppropriateness": "appropriate",
+      "contentReflowQuality": "excellent",
+      "touchTargetSizing": "adequate",
+      "mobileSpecificIssues": [
+        "Large 64px heading may be overwhelming on desktop - consider scaling down for better balance with helpful content",
+        "Excessive whitespace on desktop could be better utilized with navigation cards or contextual help",
+        "Avatar element in bottom-left may be harder to discover on larger screens"
+      ],
+      "suggestions": [
+        "Consider adding a max-width container for error message content to prevent it from feeling lost on wide screens",
+        "Use responsive grid for navigation CTAs (2x2 on desktop, stacked on mobile)",
+        "Ensure all navigation buttons meet minimum touch target size of 44px for mobile users"
+      ]
+    },
+    "Q_accessibility": {
+      "colorContrastIssues": [
+        "All visible text appears to have excellent contrast (white #FFFFFF on dark blue #0F172A background)",
+        "Purple navigation links (#A855F7) on dark background may need contrast verification for WCAG AA compliance"
+      ],
+      "focusIndicatorIssues": [
+        "No visible focus indicators in screenshot - unclear if keyboard navigation has proper visual feedback",
+        "Navigation links likely need clear focus states for keyboard users"
+      ],
+      "screenReaderConcerns": [
+        "Avatar 'N' element lacks apparent label or purpose - will likely confuse screen reader users",
+        "Large '404' heading may need aria-label to provide more context ('Error 404: Page Not Found')",
+        "Missing skip-to-content link for keyboard users to bypass navigation",
+        "No clear landmark regions visible (main, aside, nav roles)"
+      ],
+      "keyboardNavigationGaps": [
+        "Unclear if avatar element is keyboard-accessible - if interactive, needs proper focus management",
+        "Need to verify all navigation links are reachable via Tab key",
+        "Recovery action CTAs (when added) must be keyboard-accessible"
+      ],
+      "ariaUsage": "unknown",
+      "overallEstimate": "needs-review",
+      "prioritySuggestions": [
+        "Add aria-label to avatar element or remove if non-functional - critical accessibility gap",
+        "Implement visible focus indicators on all interactive elements (navigation links, future CTAs)",
+        "Add semantic HTML landmarks (role='main', role='navigation') and skip-to-content link for screen reader navigation",
+        "Ensure color contrast meets WCAG AA standards on all text, especially purple navigation links",
+        "Add descriptive page title and meta description for better context"
+      ]
+    }
+  },
+  "overallScore": 58,
+  "topPriorities": [
+    {
+      "rank": 1,
+      "title": "Add navigation recovery CTAs",
+      "description": "Insert 3-4 prominent button CTAs below error message to guide users back to key sections (Dashboard, Brand Kits, Settings, Home). Use purple accent #8B5CF6 for primary action, ghost buttons for secondary actions. This is the most critical usability gap on the page.",
+      "fromSection": "F_navigation",
+      "impact": "high",
+      "effort": "quick-win"
+    },
+    {
+      "rank": 2,
+      "title": "Add contextual help text",
+      "description": "Insert paragraph between error message and CTAs: 'The page you're looking for may have been moved, deleted, or the URL may contain a typo. Try the links below to get back on track.' This provides reassurance and explains the error state.",
+      "fromSection": "A_pageSummary",
+      "impact": "high",
+      "effort": "quick-win"
+    },
+    {
+      "rank": 3,
+      "title": "Resolve avatar element accessibility",
+      "description": "Add tooltip and ARIA label to bottom-left 'N' avatar if functional, or remove entirely if decorative. This element appears on multiple pages with no clear purpose and creates accessibility confusion.",
+      "fromSection": "Q_accessibility",
+      "impact": "medium",
+      "effort": "quick-win"
+    },
+    {
+      "rank": 4,
+      "title": "Implement keyboard navigation and focus states",
+      "description": "Add visible focus indicators to all interactive elements, ensure proper tab order, add skip-to-content link, and implement semantic HTML landmarks for screen reader navigation.",
+      "fromSection": "Q_accessibility",
+      "impact": "high",
+      "effort": "moderate"
+    },
+    {
+      "rank": 5,
+      "title": "Standardize purple accent color",
+      "description": "Use #8B5CF6 for all purple accents on this page to align with site-wide standardization recommendation. Currently uses #A855F7 in navigation, creating subtle brand inconsistency.",
+      "fromSection": "B_visualHierarchy",
+      "impact": "low",
+      "effort": "quick-win"
+    }
+  ],
+  "quickWins": [
+    "Add 4 navigation CTAs below error message: 'Start Design Review' (primary purple button), 'Browse Brand Kits', 'View Settings', 'Return Home' (secondary ghost buttons)",
+    "Insert contextual help paragraph: 'The page you're looking for may have been moved, deleted, or the URL may contain a typo. Try the links below to get back on track.'",
+    "Add 'Report this broken link' text link below CTAs to capture user feedback",
+    "Standardize purple accent to #8B5CF6 for brand consistency",
+    "Add aria-label to avatar 'N' element or remove if non-functional",
+    "Reduce H1 font size from 64px to 48px to better balance with added helpful content",
+    "Add visible focus indicators to navigation links for keyboard users",
+    "Add semantic landmarks (role='main', role='navigation') for screen reader accessibility"
+  ],
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":75163,\"duration_api_ms\":73617,\"num_turns\":1,\"result\":\"{\\n  \\\"pageId\\\": \\\"path-desktop\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/path\\\",\\n  \\\"breakpoint\\\": \\\"desktop\\\",\\n  \\\"timestamp\\\": \\\"2026-01-22T09:45:54.073Z\\\",\\n  \\\"sections\\\": {\\n    \\\"A_pageSummary\\\": {\\n      \\\"purposeClarity\\\": \\\"clear\\\",\\n      \\\"primaryAction\\\": \\\"Navigate back to main sections of the site\\\",\\n      \\\"targetAudience\\\": \\\"All DesignForge users who encountered a broken link or mistyped URL\\\",\\n      \\\"purposeStatement\\\": \\\"404 error page that communicates page not found and provides navigation options to recover from the error state\\\",\\n      \\\"suggestions\\\": [\\n        \\\"Add contextual help text explaining why the page might not exist (moved, deleted, or typo in URL)\\\",\\n        \\\"Include 3-4 prominent navigation CTAs to help users quickly return to key sections like Dashboard, Brand Kits, or Settings\\\",\\n        \\\"Add a search box or sitemap link to help users find their intended destination\\\"\\n      ]\\n    },\\n    \\\"B_visualHierarchy\\\": {\\n      \\\"eyeFlowPath\\\": \\\"Logo top-left → Large '404' heading center → Error message below → Navigation links in header → Mysterious avatar bottom-left\\\",\\n      \\\"anchorPoints\\\": [\\n        {\\n          \\\"element\\\": \\\"404 heading\\\",\\n          \\\"strength\\\": \\\"strong\\\",\\n          \\\"description\\\": \\\"Massive 64px font size dominates the viewport, immediately communicating error state\\\"\\n        },\\n        {\\n          \\\"element\\\": \\\"Header navigation bar\\\",\\n          \\\"strength\\\": \\\"moderate\\\",\\n          \\\"description\\\": \\\"Horizontal navigation with consistent spacing draws secondary attention\\\"\\n        },\\n        {\\n          \\\"element\\\": \\\"Bottom-left avatar 'N'\\\",\\n          \\\"strength\\\": \\\"weak\\\",\\n          \\\"description\\\": \\\"Small circular element with unclear purpose, creates visual confusion rather than guidance\\\"\\n        }\\n      ],\\n      \\\"cognitiveLoadBreaks\\\": [\\n        \\\"Large whitespace surrounding centered error message provides visual breathing room\\\",\\n        \\\"Horizontal divider line separates header from main content area\\\",\\n        \\\"Footer area provides visual closure at bottom\\\"\\n      ],\\n      \\\"rating\\\": \\\"flagged\\\",\\n      \\\"suggestions\\\": [\\n        \\\"Add helpful navigation CTAs in the center content area to create a productive anchor point after the error message\\\",\\n        \\\"Remove or clarify the purpose of the bottom-left avatar element as it disrupts the clean hierarchy\\\",\\n        \\\"Create a visual path from error message to recovery actions rather than leaving users stranded\\\"\\n      ]\\n    },\\n    \\\"C_cardDensity\\\": {\\n      \\\"cardCount\\\": 0,\\n      \\\"densityVerdict\\\": \\\"optimal\\\",\\n      \\\"cardTypes\\\": [],\\n      \\\"recommendedPattern\\\": \\\"Consider adding 2-4 navigation cards below the error message with icons and descriptions for key sections (Dashboard, Brand Kits, Settings, Home) to provide clear recovery paths\\\",\\n      \\\"suggestions\\\": [\\n        \\\"Add navigation cards in a 2x2 grid layout to provide visual structure and clear action paths\\\",\\n        \\\"Use purple accent color (#8B5CF6) for card borders or backgrounds to maintain brand consistency\\\",\\n        \\\"Include icons and brief descriptions on each card to make purpose immediately clear\\\"\\n      ]\\n    },\\n    \\\"D_whitespace\\\": {\\n      \\\"spacingSystem\\\": \\\"consistent\\\",\\n      \\\"breathingRoom\\\": \\\"generous\\\",\\n      \\\"spacingScale\\\": [\\\"8px\\\", \\\"16px\\\", \\\"24px\\\", \\\"32px\\\", \\\"64px\\\"],\\n      \\\"improvements\\\": [\\n        \\\"Current whitespace is almost too generous - the page feels empty rather than focused\\\",\\n        \\\"Add structured content blocks with appropriate spacing to fill the void while maintaining breathing room\\\",\\n        \\\"Use whitespace more strategically to guide users toward recovery actions rather than leaving them in a visual vacuum\\\"\\n      ]\\n    },\\n    \\\"E_typography\\\": {\\n      \\\"fontHierarchy\\\": {\\n        \\\"isWellDefined\\\": true,\\n        \\\"levels\\\": 3,\\n        \\\"description\\\": \\\"Clear 3-level hierarchy: H1 at 64px ('404'), H2 at 16px ('This page could not be found'), and navigation links at 14-16px\\\"\\n      },\\n      \\\"readability\\\": {\\n        \\\"contrastScore\\\": \\\"excellent\\\",\\n        \\\"lineLengthScore\\\": \\\"optimal\\\",\\n        \\\"fontSizeScore\\\": \\\"appropriate\\\"\\n      },\\n      \\\"improvements\\\": [\\n        \\\"Add a third level of text at 14px body size for contextual help paragraph explaining error causes\\\",\\n        \\\"Consider reducing H1 size slightly to 48px to make room for more helpful content without dominating viewport\\\",\\n        \\\"Ensure any added navigation CTAs use consistent font sizes with the rest of the site (16px for buttons)\\\"\\n      ]\\n    },\\n    \\\"F_navigation\\\": {\\n      \\\"primaryCta\\\": {\\n        \\\"text\\\": \\\"None visible - this is a critical issue\\\",\\n        \\\"visibility\\\": \\\"hidden\\\",\\n        \\\"clarity\\\": \\\"unclear\\\"\\n      },\\n      \\\"secondaryCtAs\\\": [\\n        {\\n          \\\"text\\\": \\\"Dashboard\\\",\\n          \\\"purpose\\\": \\\"Navigate to main dashboard\\\"\\n        },\\n        {\\n          \\\"text\\\": \\\"Runs\\\",\\n          \\\"purpose\\\": \\\"Navigate to runs history\\\"\\n        },\\n        {\\n          \\\"text\\\": \\\"Settings\\\",\\n          \\\"purpose\\\": \\\"Navigate to settings\\\"\\n        }\\n      ],\\n      \\\"navigationFindability\\\": \\\"acceptable\\\",\\n      \\\"improvements\\\": [\\n        \\\"Add primary CTA buttons in the main content area with high-visibility purple accent (#8B5CF6) - suggest 'Return to Dashboard' or 'Go Home' as primary action\\\",\\n        \\\"Include secondary CTAs for 'Browse Brand Kits', 'View Recent Runs', and 'Contact Support' to provide multiple recovery paths\\\",\\n        \\\"Add a 'Report this broken link' text link below CTAs to capture user feedback and improve site health\\\"\\n      ]\\n    },\\n    \\\"G_credibility\\\": {\\n      \\\"trustSignals\\\": [\\n        {\\n          \\\"type\\\": \\\"logo\\\",\\n          \\\"description\\\": \\\"DesignForge logo with 'DF' icon in purple maintains brand presence\\\",\\n          \\\"placement\\\": \\\"Header top-left\\\",\\n          \\\"effectiveness\\\": \\\"effective\\\"\\n        },\\n        {\\n          \\\"type\\\": \\\"social-proof\\\",\\n          \\\"description\\\": \\\"Version information 'DesignForge v1.0.0 — AI-powered design review' in footer\\\",\\n          \\\"placement\\\": \\\"Footer\\\",\\n          \\\"effectiveness\\\": \\\"moderate\\\"\\n        }\\n      ],\\n      \\\"overallPlacementEffectiveness\\\": \\\"acceptable\\\",\\n      \\\"missingElements\\\": [\\n        \\\"Reassuring message that this is a normal error state and not a site malfunction\\\",\\n        \\\"Helpful guidance showing the site is still functional and ready to help users continue their work\\\",\\n        \\\"Optional: uptime status or system health indicator if users suspect broader issues\\\"\\n      ],\\n      \\\"suggestions\\\": [\\n        \\\"Add reassuring copy like 'Don't worry - this happens sometimes' to maintain user confidence\\\",\\n        \\\"Include contextual help explaining common reasons for 404s (moved pages, typos, outdated bookmarks)\\\",\\n        \\\"Maintain professional, helpful tone that builds trust even during error states\\\"\\n      ]\\n    },\\n    \\\"H_images\\\": {\\n      \\\"images\\\": [\\n        {\\n          \\\"description\\\": \\\"DesignForge logo icon (purple 'DF' on rounded square)\\\",\\n          \\\"purpose\\\": \\\"icon\\\",\\n          \\\"quality\\\": {\\n            \\\"resolution\\\": \\\"high\\\",\\n            \\\"compressionArtifacts\\\": false,\\n            \\\"appropriateSize\\\": true\\n          },\\n          \\\"relevance\\\": \\\"highly-relevant\\\",\\n          \\\"accessibilityEstimate\\\": {\\n            \\\"hasAlt\\\": \\\"likely\\\",\\n            \\\"altQuality\\\": \\\"descriptive\\\"\\n          },\\n          \\\"optimizationPotential\\\": \\\"none\\\",\\n          \\\"issues\\\": []\\n        },\\n        {\\n          \\\"description\\\": \\\"Avatar circle with 'N' letter in bottom-left corner\\\",\\n          \\\"purpose\\\": \\\"avatar\\\",\\n          \\\"quality\\\": {\\n            \\\"resolution\\\": \\\"acceptable\\\",\\n            \\\"compressionArtifacts\\\": false,\\n            \\\"appropriateSize\\\": true\\n          },\\n          \\\"relevance\\\": \\\"irrelevant\\\",\\n          \\\"accessibilityEstimate\\\": {\\n            \\\"hasAlt\\\": \\\"unknown\\\",\\n            \\\"altQuality\\\": \\\"missing\\\"\\n          },\\n          \\\"optimizationPotential\\\": \\\"high\\\",\\n          \\\"issues\\\": [\\n            \\\"Unclear purpose - appears on multiple pages but has no visible interaction or label\\\",\\n            \\\"Lacks accessibility context (no tooltip, ARIA label, or hover state)\\\",\\n            \\\"Creates visual confusion on an already minimal error page\\\"\\n          ]\\n        }\\n      ],\\n      \\\"overallAssessment\\\": \\\"Minimal image usage is appropriate for error page, but the mysterious avatar element detracts from the clean design. Logo is well-executed. Consider adding a subtle illustration or icon to soften the error experience and make the page feel more helpful.\\\",\\n      \\\"suggestions\\\": [\\n        \\\"Remove avatar element or add clear tooltip/ARIA label explaining its purpose\\\",\\n        \\\"Consider adding a friendly 404 illustration (broken link icon, magnifying glass, or directional arrows) to make error state feel less stark\\\",\\n        \\\"Ensure all images have proper alt text for screen readers\\\"\\n      ]\\n    },\\n    \\\"I_charts\\\": null,\\n    \\\"J_tables\\\": null,\\n    \\\"K_dashboards\\\": null,\\n    \\\"P_responsive\\\": {\\n      \\\"breakpointAppropriateness\\\": \\\"appropriate\\\",\\n      \\\"contentReflowQuality\\\": \\\"excellent\\\",\\n      \\\"touchTargetSizing\\\": \\\"adequate\\\",\\n      \\\"mobileSpecificIssues\\\": [\\n        \\\"Large 64px heading may be overwhelming on desktop - consider scaling down for better balance with helpful content\\\",\\n        \\\"Excessive whitespace on desktop could be better utilized with navigation cards or contextual help\\\",\\n        \\\"Avatar element in bottom-left may be harder to discover on larger screens\\\"\\n      ],\\n      \\\"suggestions\\\": [\\n        \\\"Consider adding a max-width container for error message content to prevent it from feeling lost on wide screens\\\",\\n        \\\"Use responsive grid for navigation CTAs (2x2 on desktop, stacked on mobile)\\\",\\n        \\\"Ensure all navigation buttons meet minimum touch target size of 44px for mobile users\\\"\\n      ]\\n    },\\n    \\\"Q_accessibility\\\": {\\n      \\\"colorContrastIssues\\\": [\\n        \\\"All visible text appears to have excellent contrast (white #FFFFFF on dark blue #0F172A background)\\\",\\n        \\\"Purple navigation links (#A855F7) on dark background may need contrast verification for WCAG AA compliance\\\"\\n      ],\\n      \\\"focusIndicatorIssues\\\": [\\n        \\\"No visible focus indicators in screenshot - unclear if keyboard navigation has proper visual feedback\\\",\\n        \\\"Navigation links likely need clear focus states for keyboard users\\\"\\n      ],\\n      \\\"screenReaderConcerns\\\": [\\n        \\\"Avatar 'N' element lacks apparent label or purpose - will likely confuse screen reader users\\\",\\n        \\\"Large '404' heading may need aria-label to provide more context ('Error 404: Page Not Found')\\\",\\n        \\\"Missing skip-to-content link for keyboard users to bypass navigation\\\",\\n        \\\"No clear landmark regions visible (main, aside, nav roles)\\\"\\n      ],\\n      \\\"keyboardNavigationGaps\\\": [\\n        \\\"Unclear if avatar element is keyboard-accessible - if interactive, needs proper focus management\\\",\\n        \\\"Need to verify all navigation links are reachable via Tab key\\\",\\n        \\\"Recovery action CTAs (when added) must be keyboard-accessible\\\"\\n      ],\\n      \\\"ariaUsage\\\": \\\"unknown\\\",\\n      \\\"overallEstimate\\\": \\\"needs-review\\\",\\n      \\\"prioritySuggestions\\\": [\\n        \\\"Add aria-label to avatar element or remove if non-functional - critical accessibility gap\\\",\\n        \\\"Implement visible focus indicators on all interactive elements (navigation links, future CTAs)\\\",\\n        \\\"Add semantic HTML landmarks (role='main', role='navigation') and skip-to-content link for screen reader navigation\\\",\\n        \\\"Ensure color contrast meets WCAG AA standards on all text, especially purple navigation links\\\",\\n        \\\"Add descriptive page title and meta description for better context\\\"\\n      ]\\n    }\\n  },\\n  \\\"overallScore\\\": 58,\\n  \\\"topPriorities\\\": [\\n    {\\n      \\\"rank\\\": 1,\\n      \\\"title\\\": \\\"Add navigation recovery CTAs\\\",\\n      \\\"description\\\": \\\"Insert 3-4 prominent button CTAs below error message to guide users back to key sections (Dashboard, Brand Kits, Settings, Home). Use purple accent #8B5CF6 for primary action, ghost buttons for secondary actions. This is the most critical usability gap on the page.\\\",\\n      \\\"fromSection\\\": \\\"F_navigation\\\",\\n      \\\"impact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"quick-win\\\"\\n    },\\n    {\\n      \\\"rank\\\": 2,\\n      \\\"title\\\": \\\"Add contextual help text\\\",\\n      \\\"description\\\": \\\"Insert paragraph between error message and CTAs: 'The page you're looking for may have been moved, deleted, or the URL may contain a typo. Try the links below to get back on track.' This provides reassurance and explains the error state.\\\",\\n      \\\"fromSection\\\": \\\"A_pageSummary\\\",\\n      \\\"impact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"quick-win\\\"\\n    },\\n    {\\n      \\\"rank\\\": 3,\\n      \\\"title\\\": \\\"Resolve avatar element accessibility\\\",\\n      \\\"description\\\": \\\"Add tooltip and ARIA label to bottom-left 'N' avatar if functional, or remove entirely if decorative. This element appears on multiple pages with no clear purpose and creates accessibility confusion.\\\",\\n      \\\"fromSection\\\": \\\"Q_accessibility\\\",\\n      \\\"impact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\"\\n    },\\n    {\\n      \\\"rank\\\": 4,\\n      \\\"title\\\": \\\"Implement keyboard navigation and focus states\\\",\\n      \\\"description\\\": \\\"Add visible focus indicators to all interactive elements, ensure proper tab order, add skip-to-content link, and implement semantic HTML landmarks for screen reader navigation.\\\",\\n      \\\"fromSection\\\": \\\"Q_accessibility\\\",\\n      \\\"impact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\"\\n    },\\n    {\\n      \\\"rank\\\": 5,\\n      \\\"title\\\": \\\"Standardize purple accent color\\\",\\n      \\\"description\\\": \\\"Use #8B5CF6 for all purple accents on this page to align with site-wide standardization recommendation. Currently uses #A855F7 in navigation, creating subtle brand inconsistency.\\\",\\n      \\\"fromSection\\\": \\\"B_visualHierarchy\\\",\\n      \\\"impact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"quick-win\\\"\\n    }\\n  ],\\n  \\\"quickWins\\\": [\\n    \\\"Add 4 navigation CTAs below error message: 'Start Design Review' (primary purple button), 'Browse Brand Kits', 'View Settings', 'Return Home' (secondary ghost buttons)\\\",\\n    \\\"Insert contextual help paragraph: 'The page you're looking for may have been moved, deleted, or the URL may contain a typo. Try the links below to get back on track.'\\\",\\n    \\\"Add 'Report this broken link' text link below CTAs to capture user feedback\\\",\\n    \\\"Standardize purple accent to #8B5CF6 for brand consistency\\\",\\n    \\\"Add aria-label to avatar 'N' element or remove if non-functional\\\",\\n    \\\"Reduce H1 font size from 64px to 48px to better balance with added helpful content\\\",\\n    \\\"Add visible focus indicators to navigation links for keyboard users\\\",\\n    \\\"Add semantic landmarks (role='main', role='navigation') for screen reader accessibility\\\"\\n  ]\\n}\",\"session_id\":\"96deaa98-d3fd-4c30-8447-ac562184dce5\",\"total_cost_usd\":0.1228188,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":15840,\"cache_read_input_tokens\":30416,\"output_tokens\":3619,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":15840}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":3,\"outputTokens\":3619,\"cacheReadInputTokens\":30416,\"cacheCreationInputTokens\":15840,\"webSearchRequests\":0,\"costUSD\":0.1228188,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"2e211cdc-e8b4-42f4-a4a1-a4d6ff37a699\"}"
+}

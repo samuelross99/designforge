@@ -1,0 +1,381 @@
+{
+  "pageId": "brand-kits-import-desktop",
+  "url": "http://localhost:4000/brand-kits/import",
+  "breakpoint": "desktop",
+  "timestamp": "2026-01-22T10:00:00.000Z",
+  "sections": {
+    "A_pageSummary": {
+      "purposeClarity": "clear",
+      "primaryAction": "Upload a brand kit file in one of the four supported formats (JSON, YAML, Figma Tokens, or Tailwind Config)",
+      "targetAudience": "Designers and developers who have existing brand assets defined in external tools (Figma, Adobe products, custom design systems) and want to import them into DesignForge",
+      "purposeStatement": "Import page for brand kit data from external sources, providing a clear path for users with existing brand assets in supported formats",
+      "suggestions": [
+        "Add a brief subtitle under 'Import Brand Kit' explaining the benefit (e.g., 'Bring your existing design tokens into DesignForge')",
+        "Include a small success metric or use case above the upload area (e.g., '1,000+ teams have imported their brand kits')",
+        "Add breadcrumb navigation to help users understand their location in the app hierarchy"
+      ]
+    },
+    "B_visualHierarchy": {
+      "eyeFlowPath": "Back button → H1 'Import Brand Kit' → Supported Formats cards (left to right) → Upload area (dashed border draws attention) → JSON example code. The flow is intentional and follows a logical F-pattern.",
+      "anchorPoints": [
+        {
+          "element": "Dashed border upload area",
+          "strength": "strong",
+          "description": "The dashed border pattern creates strong visual contrast against the solid cards, naturally drawing the eye to the primary interaction point"
+        },
+        {
+          "element": "H1 'Import Brand Kit' heading",
+          "strength": "strong",
+          "description": "32px white text on dark background with ample top margin provides clear entry point"
+        },
+        {
+          "element": "Syntax-highlighted JSON example",
+          "strength": "moderate",
+          "description": "Color coding in the code example creates visual interest and helps break up the dark interface"
+        }
+      ],
+      "cognitiveLoadBreaks": [
+        "Generous whitespace between header and Supported Formats section",
+        "Card-based layout creates natural grouping for the four format options",
+        "Whitespace separating upload area from format cards",
+        "Clear section break before Example JSON Format heading"
+      ],
+      "rating": "pass",
+      "suggestions": [
+        "Consider adding a subtle visual connector or arrow between the format cards and upload area to reinforce the workflow",
+        "The JSON example could be collapsible or in a tabbed interface to reduce initial cognitive load",
+        "Add subtle hover states to format cards to indicate they're informational (not clickable) vs the upload area which is interactive"
+      ]
+    },
+    "C_cardDensity": {
+      "cardCount": 4,
+      "densityVerdict": "optimal",
+      "cardTypes": [
+        "Format option card (JSON)",
+        "Format option card (YAML)",
+        "Format option card (Figma Tokens)",
+        "Format option card (Tailwind Config)"
+      ],
+      "recommendedPattern": null,
+      "suggestions": [
+        "Current 2x2 grid is well-balanced for desktop - maintain this pattern",
+        "Consider adding a small 'Most popular' or 'Recommended' badge to the JSON format card to guide first-time users",
+        "Ensure cards stack vertically on mobile to maintain readability"
+      ]
+    },
+    "D_whitespace": {
+      "spacingSystem": "consistent",
+      "breathingRoom": "generous",
+      "spacingScale": [
+        "8px",
+        "16px",
+        "24px",
+        "32px",
+        "48px",
+        "64px"
+      ],
+      "improvements": [
+        "The spacing is excellent overall - maintain this rhythm across the app",
+        "Consider slightly reducing the gap between 'Supported Formats' heading and the card grid (currently feels like 32-48px, could be 24-32px)",
+        "Ensure the spacing scale is documented in a design system for cross-page consistency"
+      ]
+    },
+    "E_typography": {
+      "fontHierarchy": {
+        "isWellDefined": true,
+        "levels": 5,
+        "description": "Clear 5-level hierarchy: H1 (32px), H2 (18px), Body text (16px), Card descriptions (14px), Code text (12-14px monospace)"
+      },
+      "readability": {
+        "contrastScore": "excellent",
+        "lineLengthScore": "optimal",
+        "fontSizeScore": "appropriate"
+      },
+      "improvements": [
+        "Typography system is strong - no critical issues",
+        "The 'DesignForge native format' description text could be slightly larger (15px instead of 14px) for better scannability",
+        "Consider adding slightly more line-height to the JSON code example (currently appears to be 1.4-1.5, could go to 1.6 for easier reading)"
+      ]
+    },
+    "F_navigation": {
+      "primaryCta": {
+        "text": "Browse Files",
+        "visibility": "visible",
+        "clarity": "clear"
+      },
+      "secondaryCtAs": [
+        {
+          "text": "← Back",
+          "purpose": "Return to previous page (likely brand kits list)"
+        },
+        {
+          "text": "Dashboard",
+          "purpose": "Navigate to main dashboard"
+        },
+        {
+          "text": "Runs",
+          "purpose": "Navigate to runs history"
+        },
+        {
+          "text": "Settings",
+          "purpose": "Navigate to settings"
+        }
+      ],
+      "navigationFindability": "excellent",
+      "improvements": [
+        "Enhance 'Browse Files' button with stronger visual emphasis - use purple accent color (#8B5CF6) with outlined style and larger touch target (48px height minimum)",
+        "Replace simple '← Back' button with breadcrumb navigation ('Home > Brand Kits > Import') for better context",
+        "Consider adding a keyboard shortcut hint to the Browse Files button (e.g., 'or press Ctrl+O')"
+      ]
+    },
+    "G_credibility": {
+      "trustSignals": [
+        {
+          "type": "social-proof",
+          "description": "Example JSON format with realistic brand data structure",
+          "placement": "Below upload area",
+          "effectiveness": "effective"
+        },
+        {
+          "type": "certification",
+          "description": "Four recognized format types (JSON, YAML, Figma Tokens, Tailwind) with official naming",
+          "placement": "Above upload area",
+          "effectiveness": "moderate"
+        }
+      ],
+      "overallPlacementEffectiveness": "acceptable",
+      "missingElements": [
+        "No indication of file size limits or security measures",
+        "No testimonial or success story from users who've imported brand kits",
+        "No visual indicator of data privacy/security",
+        "Missing count of successful imports or popular format statistics"
+      ],
+      "suggestions": [
+        "Add a small security badge or text near upload area ('Your data is processed securely and never shared')",
+        "Include a statistic like 'Join 1,000+ teams who've imported their brand kits' above the format cards",
+        "Add a 'What happens after import?' section or tooltip to reduce uncertainty about the next step"
+      ]
+    },
+    "H_images": {
+      "images": [
+        {
+          "description": "DesignForge logo icon (purple gradient)",
+          "purpose": "icon",
+          "quality": {
+            "resolution": "high",
+            "compressionArtifacts": false,
+            "appropriateSize": true
+          },
+          "relevance": "highly-relevant",
+          "accessibilityEstimate": {
+            "hasAlt": "likely",
+            "altQuality": "descriptive"
+          },
+          "optimizationPotential": "none",
+          "issues": []
+        },
+        {
+          "description": "JSON format icon (document with brackets)",
+          "purpose": "icon",
+          "quality": {
+            "resolution": "high",
+            "compressionArtifacts": false,
+            "appropriateSize": true
+          },
+          "relevance": "highly-relevant",
+          "accessibilityEstimate": {
+            "hasAlt": "unknown",
+            "altQuality": "unknown"
+          },
+          "optimizationPotential": "none",
+          "issues": [
+            "Should have alt text like 'JSON file format icon'"
+          ]
+        },
+        {
+          "description": "YAML format icon (document with list)",
+          "purpose": "icon",
+          "quality": {
+            "resolution": "high",
+            "compressionArtifacts": false,
+            "appropriateSize": true
+          },
+          "relevance": "highly-relevant",
+          "accessibilityEstimate": {
+            "hasAlt": "unknown",
+            "altQuality": "unknown"
+          },
+          "optimizationPotential": "none",
+          "issues": [
+            "Should have alt text like 'YAML file format icon'"
+          ]
+        },
+        {
+          "description": "Figma Tokens icon (Figma logo)",
+          "purpose": "icon",
+          "quality": {
+            "resolution": "high",
+            "compressionArtifacts": false,
+            "appropriateSize": true
+          },
+          "relevance": "highly-relevant",
+          "accessibilityEstimate": {
+            "hasAlt": "unknown",
+            "altQuality": "unknown"
+          },
+          "optimizationPotential": "none",
+          "issues": [
+            "Should have alt text like 'Figma design tokens icon'",
+            "Ensure proper licensing for Figma logo usage"
+          ]
+        },
+        {
+          "description": "Tailwind Config icon (Tailwind logo)",
+          "purpose": "icon",
+          "quality": {
+            "resolution": "high",
+            "compressionArtifacts": false,
+            "appropriateSize": true
+          },
+          "relevance": "highly-relevant",
+          "accessibilityEstimate": {
+            "hasAlt": "unknown",
+            "altQuality": "unknown"
+          },
+          "optimizationPotential": "none",
+          "issues": [
+            "Should have alt text like 'Tailwind CSS configuration icon'",
+            "Ensure proper licensing for Tailwind logo usage"
+          ]
+        },
+        {
+          "description": "Folder/upload icon in drag-drop area",
+          "purpose": "icon",
+          "quality": {
+            "resolution": "high",
+            "compressionArtifacts": false,
+            "appropriateSize": true
+          },
+          "relevance": "highly-relevant",
+          "accessibilityEstimate": {
+            "hasAlt": "likely",
+            "altQuality": "descriptive"
+          },
+          "optimizationPotential": "none",
+          "issues": []
+        }
+      ],
+      "overallAssessment": "Icons are well-chosen, appropriately sized, and support the page's functional purpose. All icons serve a clear informational or interactive role. No decorative images present.",
+      "suggestions": [
+        "Ensure all format icons have descriptive alt text for screen readers",
+        "Consider adding subtle animation to the upload folder icon on hover to reinforce interactivity",
+        "Verify licensing for third-party brand icons (Figma, Tailwind)"
+      ]
+    },
+    "I_charts": null,
+    "J_tables": null,
+    "K_dashboards": null,
+    "P_responsive": {
+      "breakpointAppropriateness": "appropriate",
+      "contentReflowQuality": "excellent",
+      "touchTargetSizing": "mostly-adequate",
+      "mobileSpecificIssues": [
+        "Browse Files button appears to be around 40-42px height - should be increased to 48px minimum for better touch targets",
+        "Format cards should stack vertically on mobile (currently in 2x2 grid) to maintain readability",
+        "Back button touch target seems small - ensure 44x44px minimum",
+        "JSON code example will need horizontal scroll on mobile - consider making it collapsible or showing abbreviated version"
+      ],
+      "suggestions": [
+        "Increase all interactive elements to 48px minimum height for mobile touch targets",
+        "Test drag-and-drop on mobile - may need to default to file picker on touch devices",
+        "Consider hiding or collapsing the JSON example on mobile to reduce scroll depth"
+      ]
+    },
+    "Q_accessibility": {
+      "colorContrastIssues": [
+        "Card description text (#64748B on #1E293B background) may be below 4.5:1 ratio - verify contrast meets WCAG AA standards",
+        "The 'or' text in upload area appears to be light gray - check contrast ratio"
+      ],
+      "focusIndicatorIssues": [
+        "No visible focus indicators on format cards (though they may not be interactive)",
+        "Browse Files button focus state not visible in screenshot - ensure prominent focus ring",
+        "Back button needs visible focus indicator"
+      ],
+      "screenReaderConcerns": [
+        "Format card icons may lack proper alt text or aria-labels",
+        "Drag-and-drop area needs clear aria-label explaining it's an upload region",
+        "JSON code example needs proper semantic markup (likely needs role='region' and aria-label)",
+        "Upload folder icon needs descriptive alt text",
+        "No visible form labels for the file input - ensure hidden label exists"
+      ],
+      "keyboardNavigationGaps": [
+        "Drag-and-drop area may not be keyboard accessible - ensure file input is reachable via Tab",
+        "Format cards appear non-interactive but should have proper semantic markup if they are",
+        "No visible skip link for keyboard users to bypass navigation"
+      ],
+      "ariaUsage": "unknown",
+      "overallEstimate": "needs-review",
+      "prioritySuggestions": [
+        "Add aria-label='Upload brand kit file' to the drag-and-drop region and ensure keyboard accessibility",
+        "Verify all text meets WCAG AA contrast ratios (4.5:1 for body text, 3:1 for large text)",
+        "Add descriptive alt text to all format icons and ensure they're marked as decorative if cards are non-interactive",
+        "Implement visible focus indicators on all interactive elements (minimum 2px outline with sufficient contrast)",
+        "Add form field validation and error messaging with proper ARIA announcements"
+      ]
+    }
+  },
+  "overallScore": 78,
+  "topPriorities": [
+    {
+      "rank": 1,
+      "title": "Implement file upload validation and feedback",
+      "description": "Add inline validation for file type and size, error messaging for invalid uploads, loading state during processing, and success confirmation. This addresses the critical missing feedback loop identified in site-wide analysis.",
+      "fromSection": "A_pageSummary",
+      "impact": "high",
+      "effort": "moderate"
+    },
+    {
+      "rank": 2,
+      "title": "Fix accessibility issues with upload interaction",
+      "description": "Ensure drag-and-drop area is keyboard accessible, add proper ARIA labels, verify contrast ratios meet WCAG AA standards, and implement visible focus indicators on all interactive elements.",
+      "fromSection": "Q_accessibility",
+      "impact": "high",
+      "effort": "moderate"
+    },
+    {
+      "rank": 3,
+      "title": "Enhance Browse Files button prominence",
+      "description": "Increase button size to 48px height, use purple accent color (#8B5CF6) with outlined style, add keyboard shortcut hint, and ensure strong visual hierarchy as the primary CTA.",
+      "fromSection": "F_navigation",
+      "impact": "medium",
+      "effort": "quick-win"
+    },
+    {
+      "rank": 4,
+      "title": "Add user guidance and trust signals",
+      "description": "Include file size/format restrictions as helper text, add security/privacy messaging, show what happens after upload, and consider adding usage statistics or success stories.",
+      "fromSection": "G_credibility",
+      "impact": "medium",
+      "effort": "quick-win"
+    },
+    {
+      "rank": 5,
+      "title": "Replace back button with breadcrumb navigation",
+      "description": "Implement breadcrumb trail ('Home > Brand Kits > Import') to provide better context and align with site-wide navigation patterns identified in cross-page analysis.",
+      "fromSection": "F_navigation",
+      "impact": "low",
+      "effort": "quick-win"
+    }
+  ],
+  "quickWins": [
+    "Add file size and format restrictions as helper text below upload area ('Accepted: .json, .yaml, .ase, .tokens | Max: 5MB')",
+    "Standardize purple accent color from #6366F1 to #8B5CF6 for brand consistency with rest of site",
+    "Add 'Copy to Clipboard' button to JSON example code section for user convenience",
+    "Add info icon tooltips to each format card explaining what the format is and when to use it",
+    "Increase Browse Files button height to 48px minimum for better touch targets",
+    "Add aria-label to drag-and-drop region ('Upload brand kit file - drag and drop or click to browse')",
+    "Verify and fix contrast ratio on card description text to meet WCAG AA standards",
+    "Add descriptive alt text to all format icons"
+  ],
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":82153,\"duration_api_ms\":80301,\"num_turns\":1,\"result\":\"```json\\n{\\n  \\\"pageId\\\": \\\"brand-kits-import-desktop\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/brand-kits/import\\\",\\n  \\\"breakpoint\\\": \\\"desktop\\\",\\n  \\\"timestamp\\\": \\\"2026-01-22T10:00:00.000Z\\\",\\n  \\\"sections\\\": {\\n    \\\"A_pageSummary\\\": {\\n      \\\"purposeClarity\\\": \\\"clear\\\",\\n      \\\"primaryAction\\\": \\\"Upload a brand kit file in one of the four supported formats (JSON, YAML, Figma Tokens, or Tailwind Config)\\\",\\n      \\\"targetAudience\\\": \\\"Designers and developers who have existing brand assets defined in external tools (Figma, Adobe products, custom design systems) and want to import them into DesignForge\\\",\\n      \\\"purposeStatement\\\": \\\"Import page for brand kit data from external sources, providing a clear path for users with existing brand assets in supported formats\\\",\\n      \\\"suggestions\\\": [\\n        \\\"Add a brief subtitle under 'Import Brand Kit' explaining the benefit (e.g., 'Bring your existing design tokens into DesignForge')\\\",\\n        \\\"Include a small success metric or use case above the upload area (e.g., '1,000+ teams have imported their brand kits')\\\",\\n        \\\"Add breadcrumb navigation to help users understand their location in the app hierarchy\\\"\\n      ]\\n    },\\n    \\\"B_visualHierarchy\\\": {\\n      \\\"eyeFlowPath\\\": \\\"Back button → H1 'Import Brand Kit' → Supported Formats cards (left to right) → Upload area (dashed border draws attention) → JSON example code. The flow is intentional and follows a logical F-pattern.\\\",\\n      \\\"anchorPoints\\\": [\\n        {\\n          \\\"element\\\": \\\"Dashed border upload area\\\",\\n          \\\"strength\\\": \\\"strong\\\",\\n          \\\"description\\\": \\\"The dashed border pattern creates strong visual contrast against the solid cards, naturally drawing the eye to the primary interaction point\\\"\\n        },\\n        {\\n          \\\"element\\\": \\\"H1 'Import Brand Kit' heading\\\",\\n          \\\"strength\\\": \\\"strong\\\",\\n          \\\"description\\\": \\\"32px white text on dark background with ample top margin provides clear entry point\\\"\\n        },\\n        {\\n          \\\"element\\\": \\\"Syntax-highlighted JSON example\\\",\\n          \\\"strength\\\": \\\"moderate\\\",\\n          \\\"description\\\": \\\"Color coding in the code example creates visual interest and helps break up the dark interface\\\"\\n        }\\n      ],\\n      \\\"cognitiveLoadBreaks\\\": [\\n        \\\"Generous whitespace between header and Supported Formats section\\\",\\n        \\\"Card-based layout creates natural grouping for the four format options\\\",\\n        \\\"Whitespace separating upload area from format cards\\\",\\n        \\\"Clear section break before Example JSON Format heading\\\"\\n      ],\\n      \\\"rating\\\": \\\"pass\\\",\\n      \\\"suggestions\\\": [\\n        \\\"Consider adding a subtle visual connector or arrow between the format cards and upload area to reinforce the workflow\\\",\\n        \\\"The JSON example could be collapsible or in a tabbed interface to reduce initial cognitive load\\\",\\n        \\\"Add subtle hover states to format cards to indicate they're informational (not clickable) vs the upload area which is interactive\\\"\\n      ]\\n    },\\n    \\\"C_cardDensity\\\": {\\n      \\\"cardCount\\\": 4,\\n      \\\"densityVerdict\\\": \\\"optimal\\\",\\n      \\\"cardTypes\\\": [\\n        \\\"Format option card (JSON)\\\",\\n        \\\"Format option card (YAML)\\\",\\n        \\\"Format option card (Figma Tokens)\\\",\\n        \\\"Format option card (Tailwind Config)\\\"\\n      ],\\n      \\\"recommendedPattern\\\": null,\\n      \\\"suggestions\\\": [\\n        \\\"Current 2x2 grid is well-balanced for desktop - maintain this pattern\\\",\\n        \\\"Consider adding a small 'Most popular' or 'Recommended' badge to the JSON format card to guide first-time users\\\",\\n        \\\"Ensure cards stack vertically on mobile to maintain readability\\\"\\n      ]\\n    },\\n    \\\"D_whitespace\\\": {\\n      \\\"spacingSystem\\\": \\\"consistent\\\",\\n      \\\"breathingRoom\\\": \\\"generous\\\",\\n      \\\"spacingScale\\\": [\\n        \\\"8px\\\",\\n        \\\"16px\\\",\\n        \\\"24px\\\",\\n        \\\"32px\\\",\\n        \\\"48px\\\",\\n        \\\"64px\\\"\\n      ],\\n      \\\"improvements\\\": [\\n        \\\"The spacing is excellent overall - maintain this rhythm across the app\\\",\\n        \\\"Consider slightly reducing the gap between 'Supported Formats' heading and the card grid (currently feels like 32-48px, could be 24-32px)\\\",\\n        \\\"Ensure the spacing scale is documented in a design system for cross-page consistency\\\"\\n      ]\\n    },\\n    \\\"E_typography\\\": {\\n      \\\"fontHierarchy\\\": {\\n        \\\"isWellDefined\\\": true,\\n        \\\"levels\\\": 5,\\n        \\\"description\\\": \\\"Clear 5-level hierarchy: H1 (32px), H2 (18px), Body text (16px), Card descriptions (14px), Code text (12-14px monospace)\\\"\\n      },\\n      \\\"readability\\\": {\\n        \\\"contrastScore\\\": \\\"excellent\\\",\\n        \\\"lineLengthScore\\\": \\\"optimal\\\",\\n        \\\"fontSizeScore\\\": \\\"appropriate\\\"\\n      },\\n      \\\"improvements\\\": [\\n        \\\"Typography system is strong - no critical issues\\\",\\n        \\\"The 'DesignForge native format' description text could be slightly larger (15px instead of 14px) for better scannability\\\",\\n        \\\"Consider adding slightly more line-height to the JSON code example (currently appears to be 1.4-1.5, could go to 1.6 for easier reading)\\\"\\n      ]\\n    },\\n    \\\"F_navigation\\\": {\\n      \\\"primaryCta\\\": {\\n        \\\"text\\\": \\\"Browse Files\\\",\\n        \\\"visibility\\\": \\\"visible\\\",\\n        \\\"clarity\\\": \\\"clear\\\"\\n      },\\n      \\\"secondaryCtAs\\\": [\\n        {\\n          \\\"text\\\": \\\"← Back\\\",\\n          \\\"purpose\\\": \\\"Return to previous page (likely brand kits list)\\\"\\n        },\\n        {\\n          \\\"text\\\": \\\"Dashboard\\\",\\n          \\\"purpose\\\": \\\"Navigate to main dashboard\\\"\\n        },\\n        {\\n          \\\"text\\\": \\\"Runs\\\",\\n          \\\"purpose\\\": \\\"Navigate to runs history\\\"\\n        },\\n        {\\n          \\\"text\\\": \\\"Settings\\\",\\n          \\\"purpose\\\": \\\"Navigate to settings\\\"\\n        }\\n      ],\\n      \\\"navigationFindability\\\": \\\"excellent\\\",\\n      \\\"improvements\\\": [\\n        \\\"Enhance 'Browse Files' button with stronger visual emphasis - use purple accent color (#8B5CF6) with outlined style and larger touch target (48px height minimum)\\\",\\n        \\\"Replace simple '← Back' button with breadcrumb navigation ('Home > Brand Kits > Import') for better context\\\",\\n        \\\"Consider adding a keyboard shortcut hint to the Browse Files button (e.g., 'or press Ctrl+O')\\\"\\n      ]\\n    },\\n    \\\"G_credibility\\\": {\\n      \\\"trustSignals\\\": [\\n        {\\n          \\\"type\\\": \\\"social-proof\\\",\\n          \\\"description\\\": \\\"Example JSON format with realistic brand data structure\\\",\\n          \\\"placement\\\": \\\"Below upload area\\\",\\n          \\\"effectiveness\\\": \\\"effective\\\"\\n        },\\n        {\\n          \\\"type\\\": \\\"certification\\\",\\n          \\\"description\\\": \\\"Four recognized format types (JSON, YAML, Figma Tokens, Tailwind) with official naming\\\",\\n          \\\"placement\\\": \\\"Above upload area\\\",\\n          \\\"effectiveness\\\": \\\"moderate\\\"\\n        }\\n      ],\\n      \\\"overallPlacementEffectiveness\\\": \\\"acceptable\\\",\\n      \\\"missingElements\\\": [\\n        \\\"No indication of file size limits or security measures\\\",\\n        \\\"No testimonial or success story from users who've imported brand kits\\\",\\n        \\\"No visual indicator of data privacy/security\\\",\\n        \\\"Missing count of successful imports or popular format statistics\\\"\\n      ],\\n      \\\"suggestions\\\": [\\n        \\\"Add a small security badge or text near upload area ('Your data is processed securely and never shared')\\\",\\n        \\\"Include a statistic like 'Join 1,000+ teams who've imported their brand kits' above the format cards\\\",\\n        \\\"Add a 'What happens after import?' section or tooltip to reduce uncertainty about the next step\\\"\\n      ]\\n    },\\n    \\\"H_images\\\": {\\n      \\\"images\\\": [\\n        {\\n          \\\"description\\\": \\\"DesignForge logo icon (purple gradient)\\\",\\n          \\\"purpose\\\": \\\"icon\\\",\\n          \\\"quality\\\": {\\n            \\\"resolution\\\": \\\"high\\\",\\n            \\\"compressionArtifacts\\\": false,\\n            \\\"appropriateSize\\\": true\\n          },\\n          \\\"relevance\\\": \\\"highly-relevant\\\",\\n          \\\"accessibilityEstimate\\\": {\\n            \\\"hasAlt\\\": \\\"likely\\\",\\n            \\\"altQuality\\\": \\\"descriptive\\\"\\n          },\\n          \\\"optimizationPotential\\\": \\\"none\\\",\\n          \\\"issues\\\": []\\n        },\\n        {\\n          \\\"description\\\": \\\"JSON format icon (document with brackets)\\\",\\n          \\\"purpose\\\": \\\"icon\\\",\\n          \\\"quality\\\": {\\n            \\\"resolution\\\": \\\"high\\\",\\n            \\\"compressionArtifacts\\\": false,\\n            \\\"appropriateSize\\\": true\\n          },\\n          \\\"relevance\\\": \\\"highly-relevant\\\",\\n          \\\"accessibilityEstimate\\\": {\\n            \\\"hasAlt\\\": \\\"unknown\\\",\\n            \\\"altQuality\\\": \\\"unknown\\\"\\n          },\\n          \\\"optimizationPotential\\\": \\\"none\\\",\\n          \\\"issues\\\": [\\n            \\\"Should have alt text like 'JSON file format icon'\\\"\\n          ]\\n        },\\n        {\\n          \\\"description\\\": \\\"YAML format icon (document with list)\\\",\\n          \\\"purpose\\\": \\\"icon\\\",\\n          \\\"quality\\\": {\\n            \\\"resolution\\\": \\\"high\\\",\\n            \\\"compressionArtifacts\\\": false,\\n            \\\"appropriateSize\\\": true\\n          },\\n          \\\"relevance\\\": \\\"highly-relevant\\\",\\n          \\\"accessibilityEstimate\\\": {\\n            \\\"hasAlt\\\": \\\"unknown\\\",\\n            \\\"altQuality\\\": \\\"unknown\\\"\\n          },\\n          \\\"optimizationPotential\\\": \\\"none\\\",\\n          \\\"issues\\\": [\\n            \\\"Should have alt text like 'YAML file format icon'\\\"\\n          ]\\n        },\\n        {\\n          \\\"description\\\": \\\"Figma Tokens icon (Figma logo)\\\",\\n          \\\"purpose\\\": \\\"icon\\\",\\n          \\\"quality\\\": {\\n            \\\"resolution\\\": \\\"high\\\",\\n            \\\"compressionArtifacts\\\": false,\\n            \\\"appropriateSize\\\": true\\n          },\\n          \\\"relevance\\\": \\\"highly-relevant\\\",\\n          \\\"accessibilityEstimate\\\": {\\n            \\\"hasAlt\\\": \\\"unknown\\\",\\n            \\\"altQuality\\\": \\\"unknown\\\"\\n          },\\n          \\\"optimizationPotential\\\": \\\"none\\\",\\n          \\\"issues\\\": [\\n            \\\"Should have alt text like 'Figma design tokens icon'\\\",\\n            \\\"Ensure proper licensing for Figma logo usage\\\"\\n          ]\\n        },\\n        {\\n          \\\"description\\\": \\\"Tailwind Config icon (Tailwind logo)\\\",\\n          \\\"purpose\\\": \\\"icon\\\",\\n          \\\"quality\\\": {\\n            \\\"resolution\\\": \\\"high\\\",\\n            \\\"compressionArtifacts\\\": false,\\n            \\\"appropriateSize\\\": true\\n          },\\n          \\\"relevance\\\": \\\"highly-relevant\\\",\\n          \\\"accessibilityEstimate\\\": {\\n            \\\"hasAlt\\\": \\\"unknown\\\",\\n            \\\"altQuality\\\": \\\"unknown\\\"\\n          },\\n          \\\"optimizationPotential\\\": \\\"none\\\",\\n          \\\"issues\\\": [\\n            \\\"Should have alt text like 'Tailwind CSS configuration icon'\\\",\\n            \\\"Ensure proper licensing for Tailwind logo usage\\\"\\n          ]\\n        },\\n        {\\n          \\\"description\\\": \\\"Folder/upload icon in drag-drop area\\\",\\n          \\\"purpose\\\": \\\"icon\\\",\\n          \\\"quality\\\": {\\n            \\\"resolution\\\": \\\"high\\\",\\n            \\\"compressionArtifacts\\\": false,\\n            \\\"appropriateSize\\\": true\\n          },\\n          \\\"relevance\\\": \\\"highly-relevant\\\",\\n          \\\"accessibilityEstimate\\\": {\\n            \\\"hasAlt\\\": \\\"likely\\\",\\n            \\\"altQuality\\\": \\\"descriptive\\\"\\n          },\\n          \\\"optimizationPotential\\\": \\\"none\\\",\\n          \\\"issues\\\": []\\n        }\\n      ],\\n      \\\"overallAssessment\\\": \\\"Icons are well-chosen, appropriately sized, and support the page's functional purpose. All icons serve a clear informational or interactive role. No decorative images present.\\\",\\n      \\\"suggestions\\\": [\\n        \\\"Ensure all format icons have descriptive alt text for screen readers\\\",\\n        \\\"Consider adding subtle animation to the upload folder icon on hover to reinforce interactivity\\\",\\n        \\\"Verify licensing for third-party brand icons (Figma, Tailwind)\\\"\\n      ]\\n    },\\n    \\\"I_charts\\\": null,\\n    \\\"J_tables\\\": null,\\n    \\\"K_dashboards\\\": null,\\n    \\\"P_responsive\\\": {\\n      \\\"breakpointAppropriateness\\\": \\\"appropriate\\\",\\n      \\\"contentReflowQuality\\\": \\\"excellent\\\",\\n      \\\"touchTargetSizing\\\": \\\"mostly-adequate\\\",\\n      \\\"mobileSpecificIssues\\\": [\\n        \\\"Browse Files button appears to be around 40-42px height - should be increased to 48px minimum for better touch targets\\\",\\n        \\\"Format cards should stack vertically on mobile (currently in 2x2 grid) to maintain readability\\\",\\n        \\\"Back button touch target seems small - ensure 44x44px minimum\\\",\\n        \\\"JSON code example will need horizontal scroll on mobile - consider making it collapsible or showing abbreviated version\\\"\\n      ],\\n      \\\"suggestions\\\": [\\n        \\\"Increase all interactive elements to 48px minimum height for mobile touch targets\\\",\\n        \\\"Test drag-and-drop on mobile - may need to default to file picker on touch devices\\\",\\n        \\\"Consider hiding or collapsing the JSON example on mobile to reduce scroll depth\\\"\\n      ]\\n    },\\n    \\\"Q_accessibility\\\": {\\n      \\\"colorContrastIssues\\\": [\\n        \\\"Card description text (#64748B on #1E293B background) may be below 4.5:1 ratio - verify contrast meets WCAG AA standards\\\",\\n        \\\"The 'or' text in upload area appears to be light gray - check contrast ratio\\\"\\n      ],\\n      \\\"focusIndicatorIssues\\\": [\\n        \\\"No visible focus indicators on format cards (though they may not be interactive)\\\",\\n        \\\"Browse Files button focus state not visible in screenshot - ensure prominent focus ring\\\",\\n        \\\"Back button needs visible focus indicator\\\"\\n      ],\\n      \\\"screenReaderConcerns\\\": [\\n        \\\"Format card icons may lack proper alt text or aria-labels\\\",\\n        \\\"Drag-and-drop area needs clear aria-label explaining it's an upload region\\\",\\n        \\\"JSON code example needs proper semantic markup (likely needs role='region' and aria-label)\\\",\\n        \\\"Upload folder icon needs descriptive alt text\\\",\\n        \\\"No visible form labels for the file input - ensure hidden label exists\\\"\\n      ],\\n      \\\"keyboardNavigationGaps\\\": [\\n        \\\"Drag-and-drop area may not be keyboard accessible - ensure file input is reachable via Tab\\\",\\n        \\\"Format cards appear non-interactive but should have proper semantic markup if they are\\\",\\n        \\\"No visible skip link for keyboard users to bypass navigation\\\"\\n      ],\\n      \\\"ariaUsage\\\": \\\"unknown\\\",\\n      \\\"overallEstimate\\\": \\\"needs-review\\\",\\n      \\\"prioritySuggestions\\\": [\\n        \\\"Add aria-label='Upload brand kit file' to the drag-and-drop region and ensure keyboard accessibility\\\",\\n        \\\"Verify all text meets WCAG AA contrast ratios (4.5:1 for body text, 3:1 for large text)\\\",\\n        \\\"Add descriptive alt text to all format icons and ensure they're marked as decorative if cards are non-interactive\\\",\\n        \\\"Implement visible focus indicators on all interactive elements (minimum 2px outline with sufficient contrast)\\\",\\n        \\\"Add form field validation and error messaging with proper ARIA announcements\\\"\\n      ]\\n    }\\n  },\\n  \\\"overallScore\\\": 78,\\n  \\\"topPriorities\\\": [\\n    {\\n      \\\"rank\\\": 1,\\n      \\\"title\\\": \\\"Implement file upload validation and feedback\\\",\\n      \\\"description\\\": \\\"Add inline validation for file type and size, error messaging for invalid uploads, loading state during processing, and success confirmation. This addresses the critical missing feedback loop identified in site-wide analysis.\\\",\\n      \\\"fromSection\\\": \\\"A_pageSummary\\\",\\n      \\\"impact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\"\\n    },\\n    {\\n      \\\"rank\\\": 2,\\n      \\\"title\\\": \\\"Fix accessibility issues with upload interaction\\\",\\n      \\\"description\\\": \\\"Ensure drag-and-drop area is keyboard accessible, add proper ARIA labels, verify contrast ratios meet WCAG AA standards, and implement visible focus indicators on all interactive elements.\\\",\\n      \\\"fromSection\\\": \\\"Q_accessibility\\\",\\n      \\\"impact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\"\\n    },\\n    {\\n      \\\"rank\\\": 3,\\n      \\\"title\\\": \\\"Enhance Browse Files button prominence\\\",\\n      \\\"description\\\": \\\"Increase button size to 48px height, use purple accent color (#8B5CF6) with outlined style, add keyboard shortcut hint, and ensure strong visual hierarchy as the primary CTA.\\\",\\n      \\\"fromSection\\\": \\\"F_navigation\\\",\\n      \\\"impact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\"\\n    },\\n    {\\n      \\\"rank\\\": 4,\\n      \\\"title\\\": \\\"Add user guidance and trust signals\\\",\\n      \\\"description\\\": \\\"Include file size/format restrictions as helper text, add security/privacy messaging, show what happens after upload, and consider adding usage statistics or success stories.\\\",\\n      \\\"fromSection\\\": \\\"G_credibility\\\",\\n      \\\"impact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\"\\n    },\\n    {\\n      \\\"rank\\\": 5,\\n      \\\"title\\\": \\\"Replace back button with breadcrumb navigation\\\",\\n      \\\"description\\\": \\\"Implement breadcrumb trail ('Home > Brand Kits > Import') to provide better context and align with site-wide navigation patterns identified in cross-page analysis.\\\",\\n      \\\"fromSection\\\": \\\"F_navigation\\\",\\n      \\\"impact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"quick-win\\\"\\n    }\\n  ],\\n  \\\"quickWins\\\": [\\n    \\\"Add file size and format restrictions as helper text below upload area ('Accepted: .json, .yaml, .ase, .tokens | Max: 5MB')\\\",\\n    \\\"Standardize purple accent color from #6366F1 to #8B5CF6 for brand consistency with rest of site\\\",\\n    \\\"Add 'Copy to Clipboard' button to JSON example code section for user convenience\\\",\\n    \\\"Add info icon tooltips to each format card explaining what the format is and when to use it\\\",\\n    \\\"Increase Browse Files button height to 48px minimum for better touch targets\\\",\\n    \\\"Add aria-label to drag-and-drop region ('Upload brand kit file - drag and drop or click to browse')\\\",\\n    \\\"Verify and fix contrast ratio on card description text to meet WCAG AA standards\\\",\\n    \\\"Add descriptive alt text to all format icons\\\"\\n  ]\\n}\\n```\",\"session_id\":\"eb7ba085-bfde-471d-9c19-30454fc5a7dc\",\"total_cost_usd\":0.1352313,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":16038,\"cache_read_input_tokens\":30416,\"output_tokens\":4397,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":16038}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":3,\"outputTokens\":4397,\"cacheReadInputTokens\":30416,\"cacheCreationInputTokens\":16038,\"webSearchRequests\":0,\"costUSD\":0.1352313,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"83dbc34c-fa15-4790-b79c-272d5c631e72\"}"
+}

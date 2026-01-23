@@ -1,0 +1,155 @@
+{
+  "pageId": "settings-projects-wide",
+  "url": "http://localhost:4000/settings/projects",
+  "breakpoint": "wide",
+  "screenshotPath": "C:/Users/samro/GitHub/designforge/qa/run-2026-01-23T11-20-59-179Z-sl2yd5/evidence/pack-462f0a81/settings-projects-wide.png",
+  "timestamp": "2026-01-23T11:20:59.179Z",
+  "content": {
+    "headings": [
+      {
+        "level": 1,
+        "text": "Settings"
+      },
+      {
+        "level": 2,
+        "text": "Projects"
+      },
+      {
+        "level": 3,
+        "text": "All Projects"
+      },
+      {
+        "level": 3,
+        "text": "Project Templates"
+      }
+    ],
+    "paragraphCount": 5,
+    "estimatedWordCount": 75,
+    "images": [
+      {
+        "src": "DF logo icon",
+        "purpose": "logo",
+        "dimensions": {
+          "width": 32,
+          "height": 32
+        },
+        "quality": "high"
+      }
+    ],
+    "links": [
+      {
+        "text": "Dashboard",
+        "href": "/dashboard",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Runs",
+        "href": "/runs",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Settings",
+        "href": "/settings",
+        "purpose": "navigation"
+      },
+      {
+        "text": "General",
+        "href": "/settings/general",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Projects",
+        "href": "/settings/projects",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Workflow",
+        "href": "/settings/workflow",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Crawler",
+        "href": "/settings/crawler",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Capture",
+        "href": "/settings/capture",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Analysis",
+        "href": "/settings/analysis",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Knowledge Base",
+        "href": "/settings/knowledge-base",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Reset to Defaults",
+        "href": "#",
+        "purpose": "cta"
+      },
+      {
+        "text": "Save Settings",
+        "href": "#",
+        "purpose": "cta"
+      }
+    ],
+    "forms": [],
+    "media": []
+  },
+  "ui": {
+    "layoutType": "Dashboard layout with horizontal top navigation, horizontal tabbed sub-navigation, and centered content area with card-based sections",
+    "visualHierarchy": "Top navigation bar with branding, followed by page title and description, then tabbed navigation, main content area with loading state, and project template cards at bottom",
+    "colorUsage": [
+      "#0A0E1A",
+      "#1A1F2E",
+      "#6366F1",
+      "#8B5CF6",
+      "#FFFFFF",
+      "#9CA3AF"
+    ],
+    "typography": {
+      "headingFont": "Sans-serif, likely Inter or similar modern geometric sans",
+      "bodyFont": "Sans-serif, matching heading font family",
+      "fontSizes": [
+        "32px",
+        "20px",
+        "16px",
+        "14px",
+        "12px"
+      ],
+      "readability": "good"
+    },
+    "spacing": "Consistent spacing system with generous padding, approximately 16-24px between major sections, 8-12px for internal card spacing",
+    "navigationType": "Horizontal header navigation with icon+text links, plus horizontal tabbed sub-navigation for settings sections",
+    "footerType": "Minimal footer with version and branding info"
+  },
+  "quality": {
+    "strengths": [
+      "Clean, modern dark theme with excellent contrast and visual polish",
+      "Clear information architecture with logical tab-based navigation for settings sections",
+      "Consistent use of purple accent colors (#6366F1, #8B5CF6) for interactive elements and branding",
+      "Good loading state implementation with centered message",
+      "Well-designed project template cards with clear hierarchy and descriptive text"
+    ],
+    "concerns": [
+      "Loading state displays 'Loading projects...' text which may indicate slow data fetching or potential performance issue",
+      "No visible projects in the 'All Projects' section, unclear if this is due to loading, empty state, or error",
+      "Project templates appear to be static cards without clear indication of interactivity or selection state",
+      "Settings timestamp at bottom shows date in future (22/01/2026) which may be a data/timezone issue",
+      "No visible feedback mechanism for the 'Reset to Defaults' action which could be destructive"
+    ],
+    "opportunities": [
+      "Add skeleton loaders or better loading states for the projects section to improve perceived performance",
+      "Implement an empty state design with call-to-action when no projects exist",
+      "Add hover states and clear selection indicators to project template cards",
+      "Include confirmation modal for 'Reset to Defaults' to prevent accidental data loss",
+      "Add search/filter functionality for projects as the list grows"
+    ]
+  },
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":22513,\"duration_api_ms\":21652,\"num_turns\":1,\"result\":\"```json\\n{\\n  \\\"pageId\\\": \\\"settings-projects-wide\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/settings/projects\\\",\\n  \\\"breakpoint\\\": \\\"wide\\\",\\n  \\\"screenshotPath\\\": \\\"C:/Users/samro/GitHub/designforge/qa/run-2026-01-23T11-20-59-179Z-sl2yd5/evidence/pack-462f0a81/settings-projects-wide.png\\\",\\n  \\\"timestamp\\\": \\\"2026-01-23T11:20:59.179Z\\\",\\n  \\\"content\\\": {\\n    \\\"headings\\\": [\\n      { \\\"level\\\": 1, \\\"text\\\": \\\"Settings\\\" },\\n      { \\\"level\\\": 2, \\\"text\\\": \\\"Projects\\\" },\\n      { \\\"level\\\": 3, \\\"text\\\": \\\"All Projects\\\" },\\n      { \\\"level\\\": 3, \\\"text\\\": \\\"Project Templates\\\" }\\n    ],\\n    \\\"paragraphCount\\\": 5,\\n    \\\"estimatedWordCount\\\": 75,\\n    \\\"images\\\": [\\n      {\\n        \\\"src\\\": \\\"DF logo icon\\\",\\n        \\\"purpose\\\": \\\"logo\\\",\\n        \\\"quality\\\": \\\"high\\\",\\n        \\\"dimensions\\\": { \\\"width\\\": 32, \\\"height\\\": 32 }\\n      }\\n    ],\\n    \\\"links\\\": [\\n      { \\\"text\\\": \\\"Dashboard\\\", \\\"href\\\": \\\"/dashboard\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Runs\\\", \\\"href\\\": \\\"/runs\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Settings\\\", \\\"href\\\": \\\"/settings\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"General\\\", \\\"href\\\": \\\"/settings/general\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Projects\\\", \\\"href\\\": \\\"/settings/projects\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Workflow\\\", \\\"href\\\": \\\"/settings/workflow\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Crawler\\\", \\\"href\\\": \\\"/settings/crawler\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Capture\\\", \\\"href\\\": \\\"/settings/capture\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Analysis\\\", \\\"href\\\": \\\"/settings/analysis\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Knowledge Base\\\", \\\"href\\\": \\\"/settings/knowledge-base\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Reset to Defaults\\\", \\\"href\\\": \\\"#\\\", \\\"purpose\\\": \\\"cta\\\" },\\n      { \\\"text\\\": \\\"Save Settings\\\", \\\"href\\\": \\\"#\\\", \\\"purpose\\\": \\\"cta\\\" }\\n    ],\\n    \\\"forms\\\": [],\\n    \\\"media\\\": []\\n  },\\n  \\\"ui\\\": {\\n    \\\"layoutType\\\": \\\"Dashboard layout with horizontal top navigation, horizontal tabbed sub-navigation, and centered content area with card-based sections\\\",\\n    \\\"visualHierarchy\\\": \\\"Top navigation bar with branding, followed by page title and description, then tabbed navigation, main content area with loading state, and project template cards at bottom\\\",\\n    \\\"colorUsage\\\": [\\\"#0A0E1A\\\", \\\"#1A1F2E\\\", \\\"#6366F1\\\", \\\"#8B5CF6\\\", \\\"#FFFFFF\\\", \\\"#9CA3AF\\\"],\\n    \\\"typography\\\": {\\n      \\\"headingFont\\\": \\\"Sans-serif, likely Inter or similar modern geometric sans\\\",\\n      \\\"bodyFont\\\": \\\"Sans-serif, matching heading font family\\\",\\n      \\\"fontSizes\\\": [\\\"32px\\\", \\\"20px\\\", \\\"16px\\\", \\\"14px\\\", \\\"12px\\\"],\\n      \\\"readability\\\": \\\"good\\\"\\n    },\\n    \\\"spacing\\\": \\\"Consistent spacing system with generous padding, approximately 16-24px between major sections, 8-12px for internal card spacing\\\",\\n    \\\"navigationType\\\": \\\"Horizontal header navigation with icon+text links, plus horizontal tabbed sub-navigation for settings sections\\\",\\n    \\\"footerType\\\": \\\"Minimal footer with version and branding info\\\"\\n  },\\n  \\\"quality\\\": {\\n    \\\"strengths\\\": [\\n      \\\"Clean, modern dark theme with excellent contrast and visual polish\\\",\\n      \\\"Clear information architecture with logical tab-based navigation for settings sections\\\",\\n      \\\"Consistent use of purple accent colors (#6366F1, #8B5CF6) for interactive elements and branding\\\",\\n      \\\"Good loading state implementation with centered message\\\",\\n      \\\"Well-designed project template cards with clear hierarchy and descriptive text\\\"\\n    ],\\n    \\\"concerns\\\": [\\n      \\\"Loading state displays 'Loading projects...' text which may indicate slow data fetching or potential performance issue\\\",\\n      \\\"No visible projects in the 'All Projects' section, unclear if this is due to loading, empty state, or error\\\",\\n      \\\"Project templates appear to be static cards without clear indication of interactivity or selection state\\\",\\n      \\\"Settings timestamp at bottom shows date in future (22/01/2026) which may be a data/timezone issue\\\",\\n      \\\"No visible feedback mechanism for the 'Reset to Defaults' action which could be destructive\\\"\\n    ],\\n    \\\"opportunities\\\": [\\n      \\\"Add skeleton loaders or better loading states for the projects section to improve perceived performance\\\",\\n      \\\"Implement an empty state design with call-to-action when no projects exist\\\",\\n      \\\"Add hover states and clear selection indicators to project template cards\\\",\\n      \\\"Include confirmation modal for 'Reset to Defaults' to prevent accidental data loss\\\",\\n      \\\"Add search/filter functionality for projects as the list grows\\\"\\n    ]\\n  }\\n}\\n```\",\"session_id\":\"4612e15b-129e-4a35-a551-8bcbf32bbb5c\",\"total_cost_usd\":0.05338905,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":6793,\"cache_read_input_tokens\":30671,\"output_tokens\":1247,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":6793}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":3,\"outputTokens\":1247,\"cacheReadInputTokens\":30671,\"cacheCreationInputTokens\":6793,\"webSearchRequests\":0,\"costUSD\":0.05338905,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"6e3c25a9-c761-4787-88c4-5667a418a808\"}"
+}

@@ -1,0 +1,385 @@
+{
+  "pageId": "projects-desktop",
+  "url": "http://localhost:4000/projects",
+  "breakpoint": "desktop",
+  "timestamp": "2026-01-23T00:00:00.000Z",
+  "purpose": "The Projects page serves as a centralized project management dashboard where users can view, search, and manage their DesignForge projects. It provides an overview of all projects with quick access to individual project details, brand kits, and design inspirations. The page acts as a launching point for project-specific design review workflows.",
+  "targetAudience": "Developers and designers who are managing multiple design review projects within DesignForge. Users need quick access to project overviews, the ability to create new projects, and visibility into project statistics (total projects, brand kit availability, inspiration count).",
+  "conversionGoals": [
+    "Primary: Encourage users to create new projects via the '+ New Project' button",
+    "Secondary: Drive engagement with existing projects by clicking through to project details",
+    "Tertiary: Facilitate project organization through search functionality when multiple projects exist"
+  ],
+  "strengths": [
+    {
+      "title": "Excellent Visual Hierarchy with Clear Information Flow",
+      "description": "The page demonstrates a well-structured top-to-bottom flow that guides users naturally from navigation to content to statistics. The progression from header navigation → page title → search bar → project cards → statistics creates an intuitive browsing experience with clear visual separation between sections.",
+      "evidence": [
+        "Navigation bar positioned at top with consistent ~16px vertical padding",
+        "Page header with ~48px top margin creates clear separation from navigation",
+        "~32px spacing between major sections maintains rhythm",
+        "Project cards with ~24px internal padding provide comfortable reading space",
+        "Statistics cards anchored at bottom provide overview metrics"
+      ],
+      "businessImpact": "Strong visual hierarchy reduces cognitive load, improves user comprehension, and increases task completion rates. Users can quickly locate their projects and understand project status, leading to higher engagement with the platform's core features."
+    },
+    {
+      "title": "Strong Brand Identity with Consistent Purple Accent",
+      "description": "The page maintains excellent brand consistency by using the purple accent color (#6366F1) strategically for primary actions and branding elements. This creates a cohesive visual identity that reinforces DesignForge's brand while making interactive elements immediately recognizable.",
+      "evidence": [
+        "'+New Project' CTA button uses purple (#6366F1) making it highly prominent",
+        "Purple color dots on project cards visually represent brand colors",
+        "Consistent use of purple for clickable/interactive elements",
+        "Aligns with site-wide brand consistency score of 92%"
+      ],
+      "businessImpact": "Consistent brand identity builds trust and professionalism, making DesignForge appear polished and reliable. The strategic use of purple for CTAs improves conversion rates by making desired actions visually obvious. This consistency also reduces design debt and simplifies future UI development."
+    },
+    {
+      "title": "Clear Call-to-Action with Prominent Placement",
+      "description": "The '+ New Project' button is positioned prominently in the top right of the page header, using high-contrast purple coloring that makes it immediately visible against the dark background. This follows established UI patterns for primary actions and aligns with site-wide CTA conventions.",
+      "evidence": [
+        "Purple CTA button (#6366F1) provides strong visual contrast against dark background",
+        "Top-right placement follows F-pattern reading expectations",
+        "Consistent with site-wide CTA patterns ('+ New Brand Kit', 'Start New Review')",
+        "Plus icon reinforces 'creation' action semantics"
+      ],
+      "businessImpact": "Prominent CTA placement directly supports the primary conversion goal of project creation. Users can immediately identify how to begin their workflow, reducing friction and increasing project creation rates. This supports platform growth by encouraging multi-project usage."
+    },
+    {
+      "title": "Well-Designed Project Card with Visual Brand Representation",
+      "description": "The project card design effectively communicates project information through a clean card layout with letter avatar, project name, description, and visual brand color representation via colored dots. This provides at-a-glance project recognition while maintaining visual interest.",
+      "evidence": [
+        "Letter avatar ('C' for Corica) provides quick visual identification",
+        "Color dots display actual brand colors for immediate brand recognition",
+        "Clean typography with clear hierarchy (project name in larger font)",
+        "Chevron icon indicates clickability (though subtle)",
+        "Consistent card-based UI pattern used throughout DesignForge"
+      ],
+      "businessImpact": "Effective project cards improve scanability when users manage multiple projects, enabling quick project location and reducing time-to-task. Visual brand color representation helps users mentally associate projects with their brand identities, improving project management efficiency."
+    },
+    {
+      "title": "Clean Dark Theme with Good Primary Text Contrast",
+      "description": "The page implements a modern dark theme with excellent contrast on primary text elements (white text on dark backgrounds), creating a sophisticated aesthetic that reduces eye strain while maintaining readability. This aligns with the site-wide visual language and target audience preferences (developers/designers who often prefer dark themes).",
+      "evidence": [
+        "Primary headings use white or near-white text (#F1F5F9) on dark background (#0F172A, #1E293B)",
+        "Main navigation and page title maintain high contrast ratios",
+        "Dark theme consistent with DesignForge's professional, modern brand",
+        "Aligns with site-wide dark theme implementation across 84 pages"
+      ],
+      "businessImpact": "Dark theme appeals to the target audience (developers/designers) and reduces eye strain during extended usage sessions, improving user satisfaction and session duration. Professional aesthetic builds credibility for a design review tool, supporting brand perception and user trust."
+    }
+  ],
+  "weaknesses": [
+    {
+      "title": "Search Bar Premature Implementation with Single Project",
+      "description": "The search functionality is prominently displayed despite only one project being visible in the current state. This creates unnecessary UI complexity and raises questions about whether the search is functional or if content is missing. Search bars are typically introduced progressively once users have enough content to warrant filtering (generally 5+ items).",
+      "evidence": [
+        "Search bar occupies prominent position in page header",
+        "Only one project (Corica) is visible in the project grid",
+        "Site context identifies this as a friction point in 'Project Management' user journey",
+        "Site-wide issue: 'Search bar may be unnecessary with only one project - consider progressive disclosure'"
+      ],
+      "businessImpact": "Premature search implementation creates confusion about platform completeness and may signal to new users that the platform has limited content or functionality. This could reduce perceived value and increase early-stage churn. The UI complexity without proportional benefit also increases cognitive load.",
+      "siteContextRelevance": "This is a site-wide UX pattern issue. Site context recommends progressive disclosure for secondary features. The empty/minimal state pattern should guide users toward creating more projects rather than presenting advanced organization features prematurely."
+    },
+    {
+      "title": "Weak Empty State Without Actionable Guidance",
+      "description": "The '0 With Inspirations' statistic and minimal project count suggest an incomplete onboarding experience without helpful empty state messaging. When statistics show zeros or minimal data, the UI should provide guidance, prompts, or educational content to help users understand next steps and increase engagement.",
+      "evidence": [
+        "Statistics show '0 With Inspirations' without explanation or call-to-action",
+        "Only 1 project visible suggests early-stage user or incomplete onboarding",
+        "Page review identifies 'Zero inspirations stat suggests incomplete onboarding or missing functionality'",
+        "Site-wide issue: 'Empty states lack actionable CTAs - most show only instructional text and icon without prominent button'"
+      ],
+      "businessImpact": "Weak empty states fail to guide users toward valuable features, resulting in lower feature adoption and platform engagement. Users may not understand the value of inspirations or how to add them, leaving valuable functionality undiscovered. This reduces the overall value users derive from the platform.",
+      "siteContextRelevance": "This weakness aligns with a medium-severity site-wide issue affecting multiple pages. Site context recommends: 'Add prominent CTA buttons in empty states (e.g., Add Inspiration, Run Analysis, Generate Palette) to guide users to next actions.' Addressing this on the Projects page would establish a pattern for fixing similar issues across the application."
+    },
+    {
+      "title": "Subtle Project Card Clickability Indicators",
+      "description": "The chevron/arrow on the right side of the project card is subtle and may not clearly communicate that the entire card is clickable. Without additional hover states or visual feedback, users may not discover that clicking the card navigates to project details, reducing feature discoverability and engagement.",
+      "evidence": [
+        "Page review notes: 'Project card chevron/arrow on the right is subtle and may not clearly indicate clickability'",
+        "No visible hover state or cursor change mentioned in the review",
+        "Card lacks visual affordances like borders, shadows, or scale changes on hover",
+        "Inconsistent with site-wide interactive element patterns that typically use purple highlights"
+      ],
+      "businessImpact": "Poor clickability indicators reduce feature discoverability and may cause users to overlook the ability to access detailed project views. This decreases engagement with project-specific features (brand kits, runs, settings) and reduces overall platform usage depth. Users may resort to navigation menu rather than direct card clicks, adding unnecessary steps to common workflows.",
+      "siteContextRelevance": "This relates to a site-wide pattern of inconsistent interactive element styling. Site context identifies button and interactive element inconsistencies across pages. Improving card hover states would align with recommendations to 'improve hover states' and create more consistent interactive patterns across the application."
+    },
+    {
+      "title": "Low Contrast Secondary Text May Not Meet WCAG AA Standards",
+      "description": "The page uses gray text (#6B7280, #94A3B8) for secondary information like project descriptions and helper text. On the dark background (#0F172A, #1E293B), these color combinations may not meet WCAG AA minimum contrast ratio of 4.5:1 for small text, creating accessibility barriers for users with visual impairments or in suboptimal viewing conditions.",
+      "evidence": [
+        "Color usage includes #6B7280 and #94A3B8 for secondary text",
+        "Dark backgrounds use #0F172A and #1E293B",
+        "Site-wide high-severity issue: 'Low contrast text throughout the application - gray descriptive text (#64748B, #6B7280) on dark backgrounds may not meet WCAG AA standards'",
+        "Site context recommends: 'Audit all text color combinations and increase contrast for secondary/helper text to meet WCAG AA minimum (4.5:1)'"
+      ],
+      "businessImpact": "Accessibility violations create legal compliance risks (ADA, WCAG) and exclude users with visual impairments from effectively using the platform. This reduces total addressable market and may damage brand reputation for a design review tool that should exemplify accessibility best practices. Poor readability also increases cognitive load for all users, particularly in low-light conditions.",
+      "siteContextRelevance": "This is a critical site-wide accessibility issue affecting all pages in the application. The site context identifies this as a high-severity issue requiring immediate remediation across the entire platform. Fixing this on the Projects page would be part of a larger accessibility audit and remediation effort."
+    },
+    {
+      "title": "Small Footer Text Reduces Readability",
+      "description": "The footer text appears to be 10-12px, which falls below the recommended minimum font size of 14px for optimal readability. While footer content is typically tertiary information, excessively small text creates accessibility issues and professional polish concerns, especially for users with visual impairments or on high-resolution displays.",
+      "evidence": [
+        "Page review notes: 'Footer text is very small (appears to be ~10-12px) and may be hard to read'",
+        "Font sizes listed include 12px as one of the smallest sizes used",
+        "Site-wide medium-severity issue: 'Small font sizes (12px or smaller) used extensively for metadata, timestamps, helper text, and footer content may be difficult to read'",
+        "Site context recommends: 'Increase minimum font size to 14px for better readability, especially on mobile'"
+      ],
+      "businessImpact": "Small footer text reduces accessibility and may make important information (version numbers, legal links, last updated timestamps) difficult to read. This creates frustration for users who need this information and signals lack of attention to accessibility details. For a design review tool, this undermines credibility in providing accessibility guidance to users.",
+      "siteContextRelevance": "This is part of a site-wide typography issue where 12px font sizes are used extensively across the application. Site context identifies this as a medium-severity accessibility concern requiring standardization of minimum font sizes across all page elements."
+    },
+    {
+      "title": "Low Information Density in Statistics Cards",
+      "description": "The statistics cards at the bottom display minimal information (1 Total Projects, 1 With Brand Kit, 0 With Inspirations) without additional context, trends, or actionable insights. With only three simple metrics, the cards occupy significant vertical space without delivering proportional value, especially when numbers are low (0-1 range).",
+      "evidence": [
+        "Page review notes: 'Statistics cards (1 Total Projects, 1 With Brand Kit, 0 With Inspirations) may have low information density'",
+        "Only three metrics displayed without trends, comparisons, or historical data",
+        "Large card format for simple numeric displays",
+        "No visualization (charts, graphs) to add context"
+      ],
+      "businessImpact": "Low information density reduces the value proposition of the statistics section. Users gain minimal actionable insights from simple counts without trends or context. This wastes valuable screen real estate that could be used for more engaging content or onboarding prompts. Statistics should help users make decisions or understand their usage patterns, which current implementation fails to deliver.",
+      "siteContextRelevance": "While not explicitly called out as a site-wide issue, this relates to the broader concern about empty states and low-value UI elements when data is minimal. The site context emphasizes enhancing empty states with guidance and CTAs, which could apply to low-value statistics as well."
+    }
+  ],
+  "optimizationOpportunities": [
+    {
+      "title": "Implement Progressive Disclosure for Search Functionality",
+      "description": "Hide the search bar until users have 3-5 projects, then introduce it with a subtle animation. Replace the search bar with helpful onboarding text or a secondary CTA that encourages users to create more projects or explore features. This reduces UI complexity for new users while maintaining functionality for power users with many projects.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add conditional rendering logic: display search only when project count >= 5",
+        "Replace search bar with text like 'Create more projects to unlock search and filtering' when count < 5",
+        "Alternatively, show a simplified header with just the page title and description when search is hidden",
+        "Consider adding a 'Sort by' dropdown (name, date created, last updated) as intermediate step when count >= 3",
+        "Add smooth transition animation when search appears to draw attention to new functionality"
+      ],
+      "relatedElements": [
+        "search-bar-component",
+        "page-header-section",
+        "project-count-state"
+      ]
+    },
+    {
+      "title": "Add Rich Empty State Messaging for Zero Inspirations",
+      "description": "Transform the '0 With Inspirations' statistic card into an actionable empty state with educational content explaining what inspirations are, why they're valuable, and a prominent CTA to add the first inspiration. Use icons, brief copy, and a clear action button to guide users toward this feature.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add info icon with tooltip next to 'With Inspirations' explaining the feature value",
+        "When count is 0, replace or augment the card with: 'Add design inspirations to improve AI recommendations'",
+        "Include a prominent '+ Add Inspiration' button in purple (#6366F1) within the statistics card",
+        "Add a small icon (lightbulb, star, or image) to make the empty state visually engaging",
+        "Link directly to Settings > Knowledge Base > Design Inspiration for quick access",
+        "Consider showing example inspiration thumbnails or descriptions to illustrate the concept"
+      ],
+      "relatedElements": [
+        "statistics-cards-section",
+        "inspirations-stat-card",
+        "knowledge-base-navigation-link"
+      ]
+    },
+    {
+      "title": "Enhance Project Card Hover States and Clickability Indicators",
+      "description": "Add clear visual feedback on hover to communicate that project cards are interactive. Use subtle animations, border color changes, shadow elevation, or background color shifts to provide immediate feedback. Consider making the chevron icon more prominent or adding a 'View Project →' text label on hover.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add hover state with subtle border color change to purple (#6366F1) at 50% opacity",
+        "Increase card shadow elevation on hover (e.g., from shadow-sm to shadow-md in Tailwind)",
+        "Add subtle scale transform (scale: 1.02) on hover for tactile feedback",
+        "Make chevron icon change color to purple (#6366F1) on hover",
+        "Add transition: all 200ms ease for smooth state changes",
+        "Consider adding cursor: pointer to entire card area",
+        "Optional: Show 'View Project →' text overlay or footer on hover for explicit clarity"
+      ],
+      "relatedElements": [
+        "project-card-component",
+        "project-card-chevron-icon",
+        "project-card-hover-styles"
+      ]
+    },
+    {
+      "title": "Audit and Fix Text Contrast Ratios for WCAG AA Compliance",
+      "description": "Conduct a comprehensive contrast audit of all text on the Projects page, focusing on secondary text colors (#6B7280, #94A3B8) against dark backgrounds. Adjust text colors to meet WCAG AA minimum contrast ratio of 4.5:1 for small text. This is part of a site-wide accessibility remediation effort flagged as critical priority.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Use a contrast checker tool (WebAIM, Stark, or browser DevTools) to audit all text/background combinations",
+        "For secondary text on #0F172A background, use minimum #94A3B8 or lighter (potentially #A1B0C8 or #B4C0D8)",
+        "For secondary text on #1E293B background, adjust accordingly to maintain 4.5:1 ratio",
+        "Update color variables in Tailwind config or CSS custom properties for site-wide consistency",
+        "Document approved color combinations in design system documentation",
+        "Test with color blindness simulators to ensure accessibility across vision types",
+        "Consider creating separate text color classes for 'text-secondary-on-dark' with guaranteed contrast"
+      ],
+      "relatedElements": [
+        "project-description-text",
+        "helper-text-elements",
+        "statistics-label-text",
+        "footer-text",
+        "tailwind-config-colors"
+      ]
+    },
+    {
+      "title": "Increase Footer Font Size to 14px Minimum",
+      "description": "Increase the footer text size from 10-12px to a minimum of 14px to improve readability and meet accessibility best practices. This aligns with site-wide recommendations to standardize minimum font sizes across the application.",
+      "expectedImpact": "low",
+      "effort": "quick-win",
+      "recommendations": [
+        "Update footer text from text-xs (12px) to text-sm (14px) in Tailwind classes",
+        "Ensure version number, tagline, and any footer links use minimum 14px font size",
+        "Maintain visual hierarchy by using lighter color (#64748B or #6B7280) rather than smaller size",
+        "Test footer layout to ensure increased font size doesn't break spacing or alignment",
+        "Apply this change site-wide across all pages for consistency",
+        "Document minimum font size standard (14px) in design system guidelines"
+      ],
+      "relatedElements": [
+        "footer-component",
+        "footer-text-elements",
+        "version-number-display",
+        "tailwind-typography-classes"
+      ]
+    },
+    {
+      "title": "Enrich Statistics Cards with Contextual Information and Trends",
+      "description": "Transform statistics cards from simple number displays into actionable insights by adding trends (up/down arrows with percentages), time context ('this month', 'all time'), and quick action links. When numbers are low (0-1), show onboarding prompts or educational tooltips to guide users toward increasing these metrics.",
+      "expectedImpact": "medium",
+      "effort": "moderate",
+      "recommendations": [
+        "Add trend indicators: '+2 this month' or '↑ 50% from last month' below main metric",
+        "Include time context: 'Total Projects (All Time)' or 'Projects Created This Month'",
+        "Add quick action link in each card: 'Create Project', 'Add Brand Kit', 'Find Inspiration'",
+        "When count is 0-1, show educational tooltip: 'Why add inspirations?' with brief value prop",
+        "Consider adding small sparkline charts showing project creation over time",
+        "Use semantic colors for trends: green for positive, red for concerning, neutral for stable",
+        "Add skeleton loading states for statistics to improve perceived performance"
+      ],
+      "relatedElements": [
+        "statistics-cards-section",
+        "total-projects-card",
+        "brand-kit-card",
+        "inspirations-card"
+      ]
+    },
+    {
+      "title": "Add Last Updated Timestamp to Project Cards",
+      "description": "Display when each project was last modified to help users quickly identify active projects and prioritize their work. Use relative time formatting ('2 days ago') for recent updates and absolute dates for older projects. This improves project management capabilities and provides valuable context for project selection.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add timestamp below project description: 'Last updated 2 days ago' in smaller, muted text",
+        "Use relative time for recent updates (<7 days): '2h ago', '3d ago'",
+        "Use absolute dates for older projects: 'Updated Jan 15, 2026'",
+        "Format timestamps consistently across the application (addresses site-wide issue)",
+        "Use #6B7280 or #64748B color for timestamp to maintain visual hierarchy",
+        "Add small clock icon before timestamp for visual clarity",
+        "Ensure timestamp updates in real-time or on page refresh"
+      ],
+      "relatedElements": [
+        "project-card-component",
+        "project-metadata-section",
+        "timestamp-formatting-utility"
+      ]
+    },
+    {
+      "title": "Implement Project Thumbnail Previews",
+      "description": "Replace or augment the letter avatar with project thumbnail previews showing screenshots of the project's homepage or most recent design review. This provides richer visual context and makes project identification faster through visual recognition rather than text reading.",
+      "expectedImpact": "medium",
+      "effort": "significant",
+      "recommendations": [
+        "Capture screenshot during project creation or first design review run",
+        "Display thumbnail as background image with letter avatar overlay as fallback",
+        "Use 16:9 or 4:3 aspect ratio for consistent card sizing",
+        "Add subtle gradient overlay to ensure text readability on thumbnail",
+        "Implement lazy loading for thumbnails to optimize page performance",
+        "Store thumbnails in optimized format (WebP with JPEG fallback)",
+        "Add 'Update Thumbnail' option in project settings for manual control",
+        "Show placeholder pattern or brand colors when thumbnail is unavailable"
+      ],
+      "relatedElements": [
+        "project-card-avatar",
+        "project-thumbnail-storage",
+        "image-optimization-pipeline",
+        "project-card-background"
+      ]
+    },
+    {
+      "title": "Add Filtering and Sorting Controls for Multi-Project Scaling",
+      "description": "Prepare the Projects page for scale by adding sorting (by name, date created, last updated, status) and filtering (by brand kit status, inspiration count) controls. Initially hide these controls and introduce them progressively as project count grows, similar to the search bar recommendation.",
+      "expectedImpact": "low",
+      "effort": "moderate",
+      "recommendations": [
+        "Add sort dropdown in header: 'Sort by: Most Recent, Name A-Z, Oldest First'",
+        "Implement filter chips: 'With Brand Kit', 'With Inspirations', 'Active', 'Archived'",
+        "Use progressive disclosure: show sort when count >= 3, filters when count >= 5",
+        "Store user preferences in localStorage to persist sort/filter selections",
+        "Add visual indicator showing active filters/sort with count: 'Showing 5 of 12 projects'",
+        "Include 'Clear Filters' button when any filters are active",
+        "Consider grid/list view toggle for different project density preferences",
+        "Implement URL parameter persistence for sharing filtered views"
+      ],
+      "relatedElements": [
+        "page-header-controls",
+        "project-grid-container",
+        "filter-state-management",
+        "sort-dropdown-component"
+      ]
+    },
+    {
+      "title": "Add Quick Actions Menu to Project Cards",
+      "description": "Implement a dropdown menu or hover overlay with quick actions (Edit, Duplicate, Archive, Delete) directly on project cards for power users. This reduces clicks for common project management tasks and improves workflow efficiency without cluttering the default card UI.",
+      "expectedImpact": "medium",
+      "effort": "moderate",
+      "recommendations": [
+        "Add three-dot menu icon (⋮) in top-right corner of project card",
+        "Show dropdown menu on click with actions: 'Edit Project', 'Duplicate', 'Archive', 'Delete'",
+        "Use purple (#6366F1) for primary actions (Edit, Duplicate) and red (#EF4444) for destructive (Delete)",
+        "Add keyboard shortcut hints in menu: 'Edit (E)', 'Duplicate (D)', etc.",
+        "Implement confirmation modal for destructive actions: 'Are you sure you want to delete Corica?'",
+        "Show toast notification after successful action: 'Project duplicated successfully'",
+        "Consider adding 'Open in New Tab' option for multi-tasking workflows",
+        "Track action usage to identify most valuable quick actions"
+      ],
+      "relatedElements": [
+        "project-card-component",
+        "quick-actions-menu",
+        "confirmation-modal",
+        "toast-notification-system"
+      ]
+    },
+    {
+      "title": "Standardize Purple Accent Color Across Site",
+      "description": "As part of site-wide design system standardization, ensure the Projects page uses a single, consistent purple accent color. Currently, site-wide purple varies between #8B5CF6, #7C3AED, #6366F1, and #A855F7. Choose one primary purple (recommend #6366F1 as currently used on this page) and create Tailwind/CSS variables for consistent application.",
+      "expectedImpact": "low",
+      "effort": "quick-win",
+      "recommendations": [
+        "Audit all purple color usage on Projects page and replace with single variable",
+        "Update Tailwind config to define: --color-primary: #6366F1 and use throughout",
+        "Replace hardcoded purple hex values with text-primary, bg-primary, border-primary classes",
+        "Coordinate with site-wide design system effort to standardize across all 84 pages",
+        "Document primary purple in design system as official brand color",
+        "Create Figma/design tool color variable for designer handoff",
+        "Add automated linting rule to prevent new hardcoded purple hex values"
+      ],
+      "relatedElements": [
+        "cta-button-component",
+        "project-card-hover-states",
+        "brand-color-dots",
+        "tailwind-config",
+        "css-custom-properties"
+      ]
+    }
+  ],
+  "priorityScore": 72,
+  "quickWins": [
+    "Hide search bar until project count >= 5 (progressive disclosure)",
+    "Add hover state to project cards with purple border and subtle shadow elevation",
+    "Increase footer text from 12px to 14px for better readability",
+    "Add '+ Add Inspiration' CTA button to the '0 With Inspirations' statistics card",
+    "Standardize purple accent color to #6366F1 across all elements on the page"
+  ],
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":159074,\"duration_api_ms\":158109,\"num_turns\":1,\"result\":\"```json\\n{\\n  \\\"pageId\\\": \\\"projects-desktop\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/projects\\\",\\n  \\\"breakpoint\\\": \\\"desktop\\\",\\n  \\\"timestamp\\\": \\\"2026-01-23T00:00:00.000Z\\\",\\n  \\\"purpose\\\": \\\"The Projects page serves as a centralized project management dashboard where users can view, search, and manage their DesignForge projects. It provides an overview of all projects with quick access to individual project details, brand kits, and design inspirations. The page acts as a launching point for project-specific design review workflows.\\\",\\n  \\\"targetAudience\\\": \\\"Developers and designers who are managing multiple design review projects within DesignForge. Users need quick access to project overviews, the ability to create new projects, and visibility into project statistics (total projects, brand kit availability, inspiration count).\\\",\\n  \\\"conversionGoals\\\": [\\n    \\\"Primary: Encourage users to create new projects via the '+ New Project' button\\\",\\n    \\\"Secondary: Drive engagement with existing projects by clicking through to project details\\\",\\n    \\\"Tertiary: Facilitate project organization through search functionality when multiple projects exist\\\"\\n  ],\\n  \\\"strengths\\\": [\\n    {\\n      \\\"title\\\": \\\"Excellent Visual Hierarchy with Clear Information Flow\\\",\\n      \\\"description\\\": \\\"The page demonstrates a well-structured top-to-bottom flow that guides users naturally from navigation to content to statistics. The progression from header navigation → page title → search bar → project cards → statistics creates an intuitive browsing experience with clear visual separation between sections.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Navigation bar positioned at top with consistent ~16px vertical padding\\\",\\n        \\\"Page header with ~48px top margin creates clear separation from navigation\\\",\\n        \\\"~32px spacing between major sections maintains rhythm\\\",\\n        \\\"Project cards with ~24px internal padding provide comfortable reading space\\\",\\n        \\\"Statistics cards anchored at bottom provide overview metrics\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Strong visual hierarchy reduces cognitive load, improves user comprehension, and increases task completion rates. Users can quickly locate their projects and understand project status, leading to higher engagement with the platform's core features.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Strong Brand Identity with Consistent Purple Accent\\\",\\n      \\\"description\\\": \\\"The page maintains excellent brand consistency by using the purple accent color (#6366F1) strategically for primary actions and branding elements. This creates a cohesive visual identity that reinforces DesignForge's brand while making interactive elements immediately recognizable.\\\",\\n      \\\"evidence\\\": [\\n        \\\"'+New Project' CTA button uses purple (#6366F1) making it highly prominent\\\",\\n        \\\"Purple color dots on project cards visually represent brand colors\\\",\\n        \\\"Consistent use of purple for clickable/interactive elements\\\",\\n        \\\"Aligns with site-wide brand consistency score of 92%\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Consistent brand identity builds trust and professionalism, making DesignForge appear polished and reliable. The strategic use of purple for CTAs improves conversion rates by making desired actions visually obvious. This consistency also reduces design debt and simplifies future UI development.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Clear Call-to-Action with Prominent Placement\\\",\\n      \\\"description\\\": \\\"The '+ New Project' button is positioned prominently in the top right of the page header, using high-contrast purple coloring that makes it immediately visible against the dark background. This follows established UI patterns for primary actions and aligns with site-wide CTA conventions.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Purple CTA button (#6366F1) provides strong visual contrast against dark background\\\",\\n        \\\"Top-right placement follows F-pattern reading expectations\\\",\\n        \\\"Consistent with site-wide CTA patterns ('+ New Brand Kit', 'Start New Review')\\\",\\n        \\\"Plus icon reinforces 'creation' action semantics\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Prominent CTA placement directly supports the primary conversion goal of project creation. Users can immediately identify how to begin their workflow, reducing friction and increasing project creation rates. This supports platform growth by encouraging multi-project usage.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Well-Designed Project Card with Visual Brand Representation\\\",\\n      \\\"description\\\": \\\"The project card design effectively communicates project information through a clean card layout with letter avatar, project name, description, and visual brand color representation via colored dots. This provides at-a-glance project recognition while maintaining visual interest.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Letter avatar ('C' for Corica) provides quick visual identification\\\",\\n        \\\"Color dots display actual brand colors for immediate brand recognition\\\",\\n        \\\"Clean typography with clear hierarchy (project name in larger font)\\\",\\n        \\\"Chevron icon indicates clickability (though subtle)\\\",\\n        \\\"Consistent card-based UI pattern used throughout DesignForge\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Effective project cards improve scanability when users manage multiple projects, enabling quick project location and reducing time-to-task. Visual brand color representation helps users mentally associate projects with their brand identities, improving project management efficiency.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Clean Dark Theme with Good Primary Text Contrast\\\",\\n      \\\"description\\\": \\\"The page implements a modern dark theme with excellent contrast on primary text elements (white text on dark backgrounds), creating a sophisticated aesthetic that reduces eye strain while maintaining readability. This aligns with the site-wide visual language and target audience preferences (developers/designers who often prefer dark themes).\\\",\\n      \\\"evidence\\\": [\\n        \\\"Primary headings use white or near-white text (#F1F5F9) on dark background (#0F172A, #1E293B)\\\",\\n        \\\"Main navigation and page title maintain high contrast ratios\\\",\\n        \\\"Dark theme consistent with DesignForge's professional, modern brand\\\",\\n        \\\"Aligns with site-wide dark theme implementation across 84 pages\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Dark theme appeals to the target audience (developers/designers) and reduces eye strain during extended usage sessions, improving user satisfaction and session duration. Professional aesthetic builds credibility for a design review tool, supporting brand perception and user trust.\\\"\\n    }\\n  ],\\n  \\\"weaknesses\\\": [\\n    {\\n      \\\"title\\\": \\\"Search Bar Premature Implementation with Single Project\\\",\\n      \\\"description\\\": \\\"The search functionality is prominently displayed despite only one project being visible in the current state. This creates unnecessary UI complexity and raises questions about whether the search is functional or if content is missing. Search bars are typically introduced progressively once users have enough content to warrant filtering (generally 5+ items).\\\",\\n      \\\"evidence\\\": [\\n        \\\"Search bar occupies prominent position in page header\\\",\\n        \\\"Only one project (Corica) is visible in the project grid\\\",\\n        \\\"Site context identifies this as a friction point in 'Project Management' user journey\\\",\\n        \\\"Site-wide issue: 'Search bar may be unnecessary with only one project - consider progressive disclosure'\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Premature search implementation creates confusion about platform completeness and may signal to new users that the platform has limited content or functionality. This could reduce perceived value and increase early-stage churn. The UI complexity without proportional benefit also increases cognitive load.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is a site-wide UX pattern issue. Site context recommends progressive disclosure for secondary features. The empty/minimal state pattern should guide users toward creating more projects rather than presenting advanced organization features prematurely.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Weak Empty State Without Actionable Guidance\\\",\\n      \\\"description\\\": \\\"The '0 With Inspirations' statistic and minimal project count suggest an incomplete onboarding experience without helpful empty state messaging. When statistics show zeros or minimal data, the UI should provide guidance, prompts, or educational content to help users understand next steps and increase engagement.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Statistics show '0 With Inspirations' without explanation or call-to-action\\\",\\n        \\\"Only 1 project visible suggests early-stage user or incomplete onboarding\\\",\\n        \\\"Page review identifies 'Zero inspirations stat suggests incomplete onboarding or missing functionality'\\\",\\n        \\\"Site-wide issue: 'Empty states lack actionable CTAs - most show only instructional text and icon without prominent button'\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Weak empty states fail to guide users toward valuable features, resulting in lower feature adoption and platform engagement. Users may not understand the value of inspirations or how to add them, leaving valuable functionality undiscovered. This reduces the overall value users derive from the platform.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This weakness aligns with a medium-severity site-wide issue affecting multiple pages. Site context recommends: 'Add prominent CTA buttons in empty states (e.g., Add Inspiration, Run Analysis, Generate Palette) to guide users to next actions.' Addressing this on the Projects page would establish a pattern for fixing similar issues across the application.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Subtle Project Card Clickability Indicators\\\",\\n      \\\"description\\\": \\\"The chevron/arrow on the right side of the project card is subtle and may not clearly communicate that the entire card is clickable. Without additional hover states or visual feedback, users may not discover that clicking the card navigates to project details, reducing feature discoverability and engagement.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review notes: 'Project card chevron/arrow on the right is subtle and may not clearly indicate clickability'\\\",\\n        \\\"No visible hover state or cursor change mentioned in the review\\\",\\n        \\\"Card lacks visual affordances like borders, shadows, or scale changes on hover\\\",\\n        \\\"Inconsistent with site-wide interactive element patterns that typically use purple highlights\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Poor clickability indicators reduce feature discoverability and may cause users to overlook the ability to access detailed project views. This decreases engagement with project-specific features (brand kits, runs, settings) and reduces overall platform usage depth. Users may resort to navigation menu rather than direct card clicks, adding unnecessary steps to common workflows.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This relates to a site-wide pattern of inconsistent interactive element styling. Site context identifies button and interactive element inconsistencies across pages. Improving card hover states would align with recommendations to 'improve hover states' and create more consistent interactive patterns across the application.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Low Contrast Secondary Text May Not Meet WCAG AA Standards\\\",\\n      \\\"description\\\": \\\"The page uses gray text (#6B7280, #94A3B8) for secondary information like project descriptions and helper text. On the dark background (#0F172A, #1E293B), these color combinations may not meet WCAG AA minimum contrast ratio of 4.5:1 for small text, creating accessibility barriers for users with visual impairments or in suboptimal viewing conditions.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Color usage includes #6B7280 and #94A3B8 for secondary text\\\",\\n        \\\"Dark backgrounds use #0F172A and #1E293B\\\",\\n        \\\"Site-wide high-severity issue: 'Low contrast text throughout the application - gray descriptive text (#64748B, #6B7280) on dark backgrounds may not meet WCAG AA standards'\\\",\\n        \\\"Site context recommends: 'Audit all text color combinations and increase contrast for secondary/helper text to meet WCAG AA minimum (4.5:1)'\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Accessibility violations create legal compliance risks (ADA, WCAG) and exclude users with visual impairments from effectively using the platform. This reduces total addressable market and may damage brand reputation for a design review tool that should exemplify accessibility best practices. Poor readability also increases cognitive load for all users, particularly in low-light conditions.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is a critical site-wide accessibility issue affecting all pages in the application. The site context identifies this as a high-severity issue requiring immediate remediation across the entire platform. Fixing this on the Projects page would be part of a larger accessibility audit and remediation effort.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Small Footer Text Reduces Readability\\\",\\n      \\\"description\\\": \\\"The footer text appears to be 10-12px, which falls below the recommended minimum font size of 14px for optimal readability. While footer content is typically tertiary information, excessively small text creates accessibility issues and professional polish concerns, especially for users with visual impairments or on high-resolution displays.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review notes: 'Footer text is very small (appears to be ~10-12px) and may be hard to read'\\\",\\n        \\\"Font sizes listed include 12px as one of the smallest sizes used\\\",\\n        \\\"Site-wide medium-severity issue: 'Small font sizes (12px or smaller) used extensively for metadata, timestamps, helper text, and footer content may be difficult to read'\\\",\\n        \\\"Site context recommends: 'Increase minimum font size to 14px for better readability, especially on mobile'\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Small footer text reduces accessibility and may make important information (version numbers, legal links, last updated timestamps) difficult to read. This creates frustration for users who need this information and signals lack of attention to accessibility details. For a design review tool, this undermines credibility in providing accessibility guidance to users.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is part of a site-wide typography issue where 12px font sizes are used extensively across the application. Site context identifies this as a medium-severity accessibility concern requiring standardization of minimum font sizes across all page elements.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Low Information Density in Statistics Cards\\\",\\n      \\\"description\\\": \\\"The statistics cards at the bottom display minimal information (1 Total Projects, 1 With Brand Kit, 0 With Inspirations) without additional context, trends, or actionable insights. With only three simple metrics, the cards occupy significant vertical space without delivering proportional value, especially when numbers are low (0-1 range).\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review notes: 'Statistics cards (1 Total Projects, 1 With Brand Kit, 0 With Inspirations) may have low information density'\\\",\\n        \\\"Only three metrics displayed without trends, comparisons, or historical data\\\",\\n        \\\"Large card format for simple numeric displays\\\",\\n        \\\"No visualization (charts, graphs) to add context\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Low information density reduces the value proposition of the statistics section. Users gain minimal actionable insights from simple counts without trends or context. This wastes valuable screen real estate that could be used for more engaging content or onboarding prompts. Statistics should help users make decisions or understand their usage patterns, which current implementation fails to deliver.\\\",\\n      \\\"siteContextRelevance\\\": \\\"While not explicitly called out as a site-wide issue, this relates to the broader concern about empty states and low-value UI elements when data is minimal. The site context emphasizes enhancing empty states with guidance and CTAs, which could apply to low-value statistics as well.\\\"\\n    }\\n  ],\\n  \\\"optimizationOpportunities\\\": [\\n    {\\n      \\\"title\\\": \\\"Implement Progressive Disclosure for Search Functionality\\\",\\n      \\\"description\\\": \\\"Hide the search bar until users have 3-5 projects, then introduce it with a subtle animation. Replace the search bar with helpful onboarding text or a secondary CTA that encourages users to create more projects or explore features. This reduces UI complexity for new users while maintaining functionality for power users with many projects.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add conditional rendering logic: display search only when project count >= 5\\\",\\n        \\\"Replace search bar with text like 'Create more projects to unlock search and filtering' when count < 5\\\",\\n        \\\"Alternatively, show a simplified header with just the page title and description when search is hidden\\\",\\n        \\\"Consider adding a 'Sort by' dropdown (name, date created, last updated) as intermediate step when count >= 3\\\",\\n        \\\"Add smooth transition animation when search appears to draw attention to new functionality\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"search-bar-component\\\",\\n        \\\"page-header-section\\\",\\n        \\\"project-count-state\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Rich Empty State Messaging for Zero Inspirations\\\",\\n      \\\"description\\\": \\\"Transform the '0 With Inspirations' statistic card into an actionable empty state with educational content explaining what inspirations are, why they're valuable, and a prominent CTA to add the first inspiration. Use icons, brief copy, and a clear action button to guide users toward this feature.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add info icon with tooltip next to 'With Inspirations' explaining the feature value\\\",\\n        \\\"When count is 0, replace or augment the card with: 'Add design inspirations to improve AI recommendations'\\\",\\n        \\\"Include a prominent '+ Add Inspiration' button in purple (#6366F1) within the statistics card\\\",\\n        \\\"Add a small icon (lightbulb, star, or image) to make the empty state visually engaging\\\",\\n        \\\"Link directly to Settings > Knowledge Base > Design Inspiration for quick access\\\",\\n        \\\"Consider showing example inspiration thumbnails or descriptions to illustrate the concept\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"statistics-cards-section\\\",\\n        \\\"inspirations-stat-card\\\",\\n        \\\"knowledge-base-navigation-link\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Enhance Project Card Hover States and Clickability Indicators\\\",\\n      \\\"description\\\": \\\"Add clear visual feedback on hover to communicate that project cards are interactive. Use subtle animations, border color changes, shadow elevation, or background color shifts to provide immediate feedback. Consider making the chevron icon more prominent or adding a 'View Project →' text label on hover.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add hover state with subtle border color change to purple (#6366F1) at 50% opacity\\\",\\n        \\\"Increase card shadow elevation on hover (e.g., from shadow-sm to shadow-md in Tailwind)\\\",\\n        \\\"Add subtle scale transform (scale: 1.02) on hover for tactile feedback\\\",\\n        \\\"Make chevron icon change color to purple (#6366F1) on hover\\\",\\n        \\\"Add transition: all 200ms ease for smooth state changes\\\",\\n        \\\"Consider adding cursor: pointer to entire card area\\\",\\n        \\\"Optional: Show 'View Project →' text overlay or footer on hover for explicit clarity\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"project-card-component\\\",\\n        \\\"project-card-chevron-icon\\\",\\n        \\\"project-card-hover-styles\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Audit and Fix Text Contrast Ratios for WCAG AA Compliance\\\",\\n      \\\"description\\\": \\\"Conduct a comprehensive contrast audit of all text on the Projects page, focusing on secondary text colors (#6B7280, #94A3B8) against dark backgrounds. Adjust text colors to meet WCAG AA minimum contrast ratio of 4.5:1 for small text. This is part of a site-wide accessibility remediation effort flagged as critical priority.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Use a contrast checker tool (WebAIM, Stark, or browser DevTools) to audit all text/background combinations\\\",\\n        \\\"For secondary text on #0F172A background, use minimum #94A3B8 or lighter (potentially #A1B0C8 or #B4C0D8)\\\",\\n        \\\"For secondary text on #1E293B background, adjust accordingly to maintain 4.5:1 ratio\\\",\\n        \\\"Update color variables in Tailwind config or CSS custom properties for site-wide consistency\\\",\\n        \\\"Document approved color combinations in design system documentation\\\",\\n        \\\"Test with color blindness simulators to ensure accessibility across vision types\\\",\\n        \\\"Consider creating separate text color classes for 'text-secondary-on-dark' with guaranteed contrast\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"project-description-text\\\",\\n        \\\"helper-text-elements\\\",\\n        \\\"statistics-label-text\\\",\\n        \\\"footer-text\\\",\\n        \\\"tailwind-config-colors\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Increase Footer Font Size to 14px Minimum\\\",\\n      \\\"description\\\": \\\"Increase the footer text size from 10-12px to a minimum of 14px to improve readability and meet accessibility best practices. This aligns with site-wide recommendations to standardize minimum font sizes across the application.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Update footer text from text-xs (12px) to text-sm (14px) in Tailwind classes\\\",\\n        \\\"Ensure version number, tagline, and any footer links use minimum 14px font size\\\",\\n        \\\"Maintain visual hierarchy by using lighter color (#64748B or #6B7280) rather than smaller size\\\",\\n        \\\"Test footer layout to ensure increased font size doesn't break spacing or alignment\\\",\\n        \\\"Apply this change site-wide across all pages for consistency\\\",\\n        \\\"Document minimum font size standard (14px) in design system guidelines\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"footer-component\\\",\\n        \\\"footer-text-elements\\\",\\n        \\\"version-number-display\\\",\\n        \\\"tailwind-typography-classes\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Enrich Statistics Cards with Contextual Information and Trends\\\",\\n      \\\"description\\\": \\\"Transform statistics cards from simple number displays into actionable insights by adding trends (up/down arrows with percentages), time context ('this month', 'all time'), and quick action links. When numbers are low (0-1), show onboarding prompts or educational tooltips to guide users toward increasing these metrics.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add trend indicators: '+2 this month' or '↑ 50% from last month' below main metric\\\",\\n        \\\"Include time context: 'Total Projects (All Time)' or 'Projects Created This Month'\\\",\\n        \\\"Add quick action link in each card: 'Create Project', 'Add Brand Kit', 'Find Inspiration'\\\",\\n        \\\"When count is 0-1, show educational tooltip: 'Why add inspirations?' with brief value prop\\\",\\n        \\\"Consider adding small sparkline charts showing project creation over time\\\",\\n        \\\"Use semantic colors for trends: green for positive, red for concerning, neutral for stable\\\",\\n        \\\"Add skeleton loading states for statistics to improve perceived performance\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"statistics-cards-section\\\",\\n        \\\"total-projects-card\\\",\\n        \\\"brand-kit-card\\\",\\n        \\\"inspirations-card\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Last Updated Timestamp to Project Cards\\\",\\n      \\\"description\\\": \\\"Display when each project was last modified to help users quickly identify active projects and prioritize their work. Use relative time formatting ('2 days ago') for recent updates and absolute dates for older projects. This improves project management capabilities and provides valuable context for project selection.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add timestamp below project description: 'Last updated 2 days ago' in smaller, muted text\\\",\\n        \\\"Use relative time for recent updates (<7 days): '2h ago', '3d ago'\\\",\\n        \\\"Use absolute dates for older projects: 'Updated Jan 15, 2026'\\\",\\n        \\\"Format timestamps consistently across the application (addresses site-wide issue)\\\",\\n        \\\"Use #6B7280 or #64748B color for timestamp to maintain visual hierarchy\\\",\\n        \\\"Add small clock icon before timestamp for visual clarity\\\",\\n        \\\"Ensure timestamp updates in real-time or on page refresh\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"project-card-component\\\",\\n        \\\"project-metadata-section\\\",\\n        \\\"timestamp-formatting-utility\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Implement Project Thumbnail Previews\\\",\\n      \\\"description\\\": \\\"Replace or augment the letter avatar with project thumbnail previews showing screenshots of the project's homepage or most recent design review. This provides richer visual context and makes project identification faster through visual recognition rather than text reading.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"significant\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Capture screenshot during project creation or first design review run\\\",\\n        \\\"Display thumbnail as background image with letter avatar overlay as fallback\\\",\\n        \\\"Use 16:9 or 4:3 aspect ratio for consistent card sizing\\\",\\n        \\\"Add subtle gradient overlay to ensure text readability on thumbnail\\\",\\n        \\\"Implement lazy loading for thumbnails to optimize page performance\\\",\\n        \\\"Store thumbnails in optimized format (WebP with JPEG fallback)\\\",\\n        \\\"Add 'Update Thumbnail' option in project settings for manual control\\\",\\n        \\\"Show placeholder pattern or brand colors when thumbnail is unavailable\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"project-card-avatar\\\",\\n        \\\"project-thumbnail-storage\\\",\\n        \\\"image-optimization-pipeline\\\",\\n        \\\"project-card-background\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Filtering and Sorting Controls for Multi-Project Scaling\\\",\\n      \\\"description\\\": \\\"Prepare the Projects page for scale by adding sorting (by name, date created, last updated, status) and filtering (by brand kit status, inspiration count) controls. Initially hide these controls and introduce them progressively as project count grows, similar to the search bar recommendation.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add sort dropdown in header: 'Sort by: Most Recent, Name A-Z, Oldest First'\\\",\\n        \\\"Implement filter chips: 'With Brand Kit', 'With Inspirations', 'Active', 'Archived'\\\",\\n        \\\"Use progressive disclosure: show sort when count >= 3, filters when count >= 5\\\",\\n        \\\"Store user preferences in localStorage to persist sort/filter selections\\\",\\n        \\\"Add visual indicator showing active filters/sort with count: 'Showing 5 of 12 projects'\\\",\\n        \\\"Include 'Clear Filters' button when any filters are active\\\",\\n        \\\"Consider grid/list view toggle for different project density preferences\\\",\\n        \\\"Implement URL parameter persistence for sharing filtered views\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"page-header-controls\\\",\\n        \\\"project-grid-container\\\",\\n        \\\"filter-state-management\\\",\\n        \\\"sort-dropdown-component\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Quick Actions Menu to Project Cards\\\",\\n      \\\"description\\\": \\\"Implement a dropdown menu or hover overlay with quick actions (Edit, Duplicate, Archive, Delete) directly on project cards for power users. This reduces clicks for common project management tasks and improves workflow efficiency without cluttering the default card UI.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add three-dot menu icon (⋮) in top-right corner of project card\\\",\\n        \\\"Show dropdown menu on click with actions: 'Edit Project', 'Duplicate', 'Archive', 'Delete'\\\",\\n        \\\"Use purple (#6366F1) for primary actions (Edit, Duplicate) and red (#EF4444) for destructive (Delete)\\\",\\n        \\\"Add keyboard shortcut hints in menu: 'Edit (E)', 'Duplicate (D)', etc.\\\",\\n        \\\"Implement confirmation modal for destructive actions: 'Are you sure you want to delete Corica?'\\\",\\n        \\\"Show toast notification after successful action: 'Project duplicated successfully'\\\",\\n        \\\"Consider adding 'Open in New Tab' option for multi-tasking workflows\\\",\\n        \\\"Track action usage to identify most valuable quick actions\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"project-card-component\\\",\\n        \\\"quick-actions-menu\\\",\\n        \\\"confirmation-modal\\\",\\n        \\\"toast-notification-system\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Standardize Purple Accent Color Across Site\\\",\\n      \\\"description\\\": \\\"As part of site-wide design system standardization, ensure the Projects page uses a single, consistent purple accent color. Currently, site-wide purple varies between #8B5CF6, #7C3AED, #6366F1, and #A855F7. Choose one primary purple (recommend #6366F1 as currently used on this page) and create Tailwind/CSS variables for consistent application.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Audit all purple color usage on Projects page and replace with single variable\\\",\\n        \\\"Update Tailwind config to define: --color-primary: #6366F1 and use throughout\\\",\\n        \\\"Replace hardcoded purple hex values with text-primary, bg-primary, border-primary classes\\\",\\n        \\\"Coordinate with site-wide design system effort to standardize across all 84 pages\\\",\\n        \\\"Document primary purple in design system as official brand color\\\",\\n        \\\"Create Figma/design tool color variable for designer handoff\\\",\\n        \\\"Add automated linting rule to prevent new hardcoded purple hex values\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"cta-button-component\\\",\\n        \\\"project-card-hover-states\\\",\\n        \\\"brand-color-dots\\\",\\n        \\\"tailwind-config\\\",\\n        \\\"css-custom-properties\\\"\\n      ]\\n    }\\n  ],\\n  \\\"priorityScore\\\": 72,\\n  \\\"quickWins\\\": [\\n    \\\"Hide search bar until project count >= 5 (progressive disclosure)\\\",\\n    \\\"Add hover state to project cards with purple border and subtle shadow elevation\\\",\\n    \\\"Increase footer text from 12px to 14px for better readability\\\",\\n    \\\"Add '+ Add Inspiration' CTA button to the '0 With Inspirations' statistics card\\\",\\n    \\\"Standardize purple accent color to #6366F1 across all elements on the page\\\"\\n  ]\\n}\\n```\",\"session_id\":\"29f6c2f0-a554-4c96-9111-316d9f42aa02\",\"total_cost_usd\":0.1761228,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":16350,\"cache_read_input_tokens\":30721,\"output_tokens\":7039,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":16350}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":3,\"outputTokens\":7039,\"cacheReadInputTokens\":30721,\"cacheCreationInputTokens\":16350,\"webSearchRequests\":0,\"costUSD\":0.1761228,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"5eee1b5f-cfa2-4b02-a4c9-b02c194c4509\"}"
+}

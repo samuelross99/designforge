@@ -1,0 +1,377 @@
+{
+  "pageId": "settings-crawler-tablet",
+  "url": "http://localhost:4000/settings/crawler",
+  "breakpoint": "tablet",
+  "timestamp": "2026-01-23T00:00:00.000Z",
+  "purpose": "This is a configuration page that allows technical users (developers/designers) to customize web crawler settings for the DesignForge application. The page enables users to control how the crawler discovers and analyzes pages during design review workflows.",
+  "targetAudience": "Primary audience is developers and technical designers using DesignForge for design reviews. These users need to configure crawler behavior, understand technical parameters like max depth and concurrent requests, and set appropriate crawl limits for their specific use cases.",
+  "conversionGoals": [
+    "Primary: Successfully save modified crawler configuration settings that enable effective design review workflows",
+    "Secondary: Understand crawler parameters well enough to optimize settings for their specific project needs",
+    "Tertiary: Navigate efficiently between different settings categories without friction"
+  ],
+  "strengths": [
+    {
+      "title": "Clean Visual Hierarchy with Clear Sectioning",
+      "description": "The page demonstrates excellent visual organization with a clear page title (Settings H1), section title (Crawler Settings H2), and well-structured form layout. The dual navigation system (primary top nav + settings tabs) creates logical information architecture that aligns with the site-wide dashboard pattern.",
+      "evidence": [
+        "H1 'Settings' at top establishes page context",
+        "H2 'Crawler Settings' clearly identifies current section",
+        "Horizontal tab navigation with active state (purple underline) shows current location",
+        "Form fields organized in logical vertical flow with consistent spacing"
+      ],
+      "businessImpact": "Reduces cognitive load and helps users quickly locate and modify the specific settings they need. Clear hierarchy improves task completion rates and reduces support requests about where to find settings."
+    },
+    {
+      "title": "Consistent Form Field Design with Helper Text",
+      "description": "All 4 form fields include descriptive labels and helper text that explain the purpose of each setting. The consistent styling (dark background, white text, adequate padding) aligns with the site-wide dark theme and creates a professional, polished appearance.",
+      "evidence": [
+        "Each input field has a clear label above it",
+        "Helper text below labels provides context",
+        "Consistent input field styling across all 4 fields",
+        "Adequate padding and spacing between form elements"
+      ],
+      "businessImpact": "Reduces user errors and support requests by providing inline guidance. Users can configure settings with confidence, leading to higher successful configuration rates and better crawler performance."
+    },
+    {
+      "title": "Strong Alignment with Site-Wide Design System",
+      "description": "The page correctly implements the established dark theme with the primary purple accent color (#8B5CF6) for active tab states. The typography system (Inter sans-serif), spacing patterns, and card-based layout match the site's 92% brand consistency score.",
+      "evidence": [
+        "Uses site-wide color palette (#1A1D2E background, #FFFFFF text, #8B5CF6 accent)",
+        "Typography matches site standard (32px H1, 24px H2, 16px body, 14px helper)",
+        "Active tab state uses consistent purple underline pattern",
+        "Card/panel layout consistent with other settings pages"
+      ],
+      "businessImpact": "Reinforces brand recognition and creates a cohesive user experience across the application. Consistency builds user confidence and reduces the learning curve when navigating between different sections."
+    },
+    {
+      "title": "Tablet-Optimized Layout with Good Touch Targets",
+      "description": "The horizontal tab navigation and form inputs appear appropriately sized for tablet interaction. The layout makes efficient use of tablet screen real estate without cramping elements or requiring excessive scrolling.",
+      "evidence": [
+        "Horizontal tabs provide adequate touch targets for tablet",
+        "Form inputs have sufficient height and spacing for touch interaction",
+        "Consistent spacing prevents accidental mis-taps",
+        "Layout maintains readability without horizontal scrolling"
+      ],
+      "businessImpact": "Ensures users can efficiently configure crawler settings on tablet devices, supporting the growing trend of admin/configuration tasks being performed on tablets during testing and design review sessions."
+    }
+  ],
+  "weaknesses": [
+    {
+      "title": "No Validation Feedback or Error States",
+      "description": "The form inputs show current values but provide no visual feedback about whether values are valid, have been modified, or have constraints. Users cannot tell if they've entered invalid values (e.g., negative numbers, values exceeding system limits) until attempting to save, creating frustration and potential data loss.",
+      "evidence": [
+        "No visual indicators for valid/invalid input states",
+        "No min/max value hints or range constraints shown",
+        "No error messages or validation feedback visible",
+        "Input fields lack focus/hover states for interaction feedback"
+      ],
+      "businessImpact": "Increases user frustration and support burden. Users may enter invalid configurations, fail to save, and not understand why. This directly impacts crawler effectiveness and may lead to failed design reviews if settings are misconfigured.",
+      "siteContextRelevance": "This is a critical site-wide issue affecting all settings pages and forms across the application. The site context identifies 'No visible validation feedback or error states shown for form inputs across the application' as a high-severity cross-page issue."
+    },
+    {
+      "title": "Missing Unsaved Changes Indicator",
+      "description": "Users have no visual feedback when form values are modified but not yet saved. There's no 'dirty state' indicator, no warning when navigating away with unsaved changes, and no clear distinction between saved and modified state. This can lead to accidental data loss and confusion about whether changes have been applied.",
+      "evidence": [
+        "No visual indicator when input values are modified",
+        "No 'unsaved changes' badge or notification",
+        "No warning dialog when navigating to different tab with unsaved changes",
+        "Footer timestamp shows 'Last updated' but doesn't clarify if current values are saved"
+      ],
+      "businessImpact": "Results in lost configuration changes and user frustration. Users may believe settings are saved when they're not, leading to incorrect crawler behavior and failed design reviews. Increases support requests about 'settings not saving.'",
+      "siteContextRelevance": "Site-wide medium-severity issue: 'No indication of unsaved changes when form values are modified across settings pages' affects all /settings/* pages. Also relates to the Configure Settings user journey friction point."
+    },
+    {
+      "title": "Lack of Contextual Help for Technical Parameters",
+      "description": "While helper text exists, there are no tooltips, info icons, or documentation links to explain what appropriate values are for technical parameters like 'max depth,' 'concurrent requests,' or 'max pages.' Users unfamiliar with web crawling concepts may struggle to configure optimal settings.",
+      "evidence": [
+        "No info icon tooltips next to field labels",
+        "No links to documentation explaining crawler concepts",
+        "No recommended/default value hints",
+        "No examples of common configurations",
+        "Helper text is minimal and doesn't explain implications of different values"
+      ],
+      "businessImpact": "Users may misconfigure crawler settings, leading to incomplete page discovery (too low) or performance issues (too high). Poor configuration directly impacts design review quality and may cause crawl timeouts or missed pages.",
+      "siteContextRelevance": "High-severity site-wide issue: 'Missing tooltips and help text for technical terms' affects multiple pages. Site context specifically calls out the need to 'Add tooltip components with info icons next to technical terms to provide contextual help.'"
+    },
+    {
+      "title": "Unclear Save/Reset Button Behavior and State",
+      "description": "While the page has Save/Reset buttons (implied from CTA patterns), their current state, availability, and behavior aren't clearly communicated. Users don't know if buttons are enabled, what will happen when clicked, or whether there's auto-save functionality.",
+      "evidence": [
+        "No visual indication of button enabled/disabled state",
+        "No confirmation message after successful save",
+        "No loading state when save is in progress",
+        "Reset button purpose unclear (reset to defaults? reset to last saved?)",
+        "No keyboard shortcut hints (e.g., Cmd+S to save)"
+      ],
+      "businessImpact": "Creates uncertainty about whether configuration changes are being applied. Users may click Save multiple times, not realize changes were saved, or accidentally reset their configuration. Reduces confidence in the settings interface.",
+      "siteContextRelevance": "Relates to site-wide missing feedback patterns and the accessibility issue 'No keyboard shortcuts visible or documented for common actions (save, reset, navigation).'"
+    },
+    {
+      "title": "Navigation Complexity with Three Levels",
+      "description": "The page implements three levels of navigation (primary top nav, settings category tabs, and implied sub-navigation). On tablet, this creates cognitive overload and consumes significant vertical space before users reach actual settings content.",
+      "evidence": [
+        "Primary horizontal navigation at top (Dashboard, Runs, Settings, Projects, Brand Kits)",
+        "Secondary horizontal tab navigation for settings categories (8 tabs)",
+        "Potential for tertiary navigation in Knowledge Base section",
+        "No breadcrumb navigation to show hierarchy clearly"
+      ],
+      "businessImpact": "Increases cognitive load and reduces usable content area on tablet screens. Users may get lost in deep navigation hierarchies and struggle to understand their current location within the settings structure.",
+      "siteContextRelevance": "High-severity site-wide issue: 'Three levels of navigation creates cognitive overload, especially on mobile and tablet.' The Configure Settings user journey specifically identifies this as a friction point. Site context recommends breadcrumb navigation as solution."
+    },
+    {
+      "title": "Tiny Footer Timestamp with Poor Visibility",
+      "description": "The 'Last updated' timestamp in the footer is very small (likely 12px), uses low-contrast gray text (#64748B or similar), and is easily missed. This critical metadata about settings freshness is effectively hidden from users.",
+      "evidence": [
+        "Footer text is 12px or smaller",
+        "Low contrast gray color on dark background",
+        "Positioned at bottom of page where it's easy to overlook",
+        "No visual prominence or emphasis",
+        "Page review notes it's 'very small and easy to miss'"
+      ],
+      "businessImpact": "Users can't easily determine when crawler settings were last modified or by whom. This is particularly problematic in team environments where multiple users may be configuring settings. Reduces accountability and traceability.",
+      "siteContextRelevance": "Part of site-wide accessibility issue: 'Small font sizes (12px or smaller) used extensively for metadata, timestamps, helper text, and footer content may be difficult to read' (medium severity). Also relates to footer inconsistency across pages."
+    },
+    {
+      "title": "Missing Preset Configurations or Recommended Defaults",
+      "description": "The form doesn't provide preset configurations for common use cases (e.g., 'Small Site,' 'Large Site,' 'Deep Analysis') or clear indicators of recommended default values. Users must determine appropriate values through trial and error.",
+      "evidence": [
+        "No preset/template dropdown or quick-select options",
+        "No 'Use Recommended Defaults' button",
+        "No indication of what values are system defaults vs user-modified",
+        "No examples of common configurations for different site types"
+      ],
+      "businessImpact": "Increases time to configure crawler and likelihood of suboptimal settings. Users without web crawling expertise may struggle to choose appropriate values, leading to poor review results or performance issues.",
+      "siteContextRelevance": "The page review specifically identifies this as an opportunity: 'Consider adding preset configurations or recommended defaults.' Aligns with site-wide pattern of needing better user guidance."
+    }
+  ],
+  "optimizationOpportunities": [
+    {
+      "title": "Implement Real-Time Inline Validation with Visual Feedback",
+      "description": "Add immediate validation feedback as users type or modify form values. Show green checkmarks for valid inputs, red error states with helpful messages for invalid inputs, and display min/max constraints inline. Include visual focus/hover states for better interaction feedback.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add onChange validation to each input field that checks value ranges",
+        "Display green checkmark icon on right side of input for valid values",
+        "Show red border and error message below input for invalid values (e.g., 'Max depth must be between 1-10')",
+        "Add subtle border color change on hover (#8B5CF6 with 50% opacity)",
+        "Show focused state with brighter purple border (#8B5CF6) and optional glow effect",
+        "Display range constraints in helper text (e.g., 'Max depth (1-10): Controls how deep...')",
+        "Ensure error text meets WCAG AA contrast requirements (4.5:1 minimum)",
+        "Add ARIA live regions to announce validation errors to screen readers"
+      ],
+      "relatedElements": [
+        "All 4 form input fields",
+        "Helper text sections",
+        "Form validation logic",
+        "Error message display areas"
+      ]
+    },
+    {
+      "title": "Add Unsaved Changes Tracking with Visual Indicators",
+      "description": "Implement dirty state detection that shows users when settings have been modified but not saved. Add visual badge, enable/disable save button based on state, and warn users before navigating away with unsaved changes.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Track original vs current form values in component state",
+        "Add orange/yellow badge next to 'Crawler Settings' heading when changes are unsaved (e.g., '• Unsaved Changes')",
+        "Enable Save button only when there are valid unsaved changes (disabled state when no changes)",
+        "Change Save button text to 'Saving...' during save operation with loading spinner",
+        "Show success toast notification after successful save: 'Crawler settings saved successfully'",
+        "Implement beforeunload warning dialog: 'You have unsaved changes. Are you sure you want to leave?'",
+        "Add visual indicator to modified fields (subtle left border in orange)",
+        "Update footer timestamp immediately after successful save"
+      ],
+      "relatedElements": [
+        "Form state management",
+        "Save/Reset buttons",
+        "Page heading area",
+        "Navigation event handlers",
+        "Footer timestamp",
+        "Toast notification system"
+      ]
+    },
+    {
+      "title": "Add Contextual Help Tooltips with Technical Guidance",
+      "description": "Implement info icon tooltips next to each field label that explain technical concepts, provide recommended value ranges, and show examples of common configurations. This helps users make informed decisions without cluttering the interface.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add info icon (ⓘ) next to each field label in subtle gray color",
+        "On hover/click, show tooltip with detailed explanation of parameter",
+        "Max Depth tooltip: 'Controls how many levels deep the crawler explores from the starting URL. Depth 1 = only the starting page. Depth 2 = starting page + directly linked pages. Recommended: 3-5 for most sites.'",
+        "Concurrent Requests tooltip: 'Number of pages crawled simultaneously. Higher values = faster crawling but more server load. Recommended: 3-5 for most servers, 1-2 for slower servers.'",
+        "Max Pages tooltip: 'Maximum total pages to crawl before stopping. Prevents infinite crawls on large sites. Recommended: 50-100 for quick reviews, 500+ for comprehensive analysis.'",
+        "Include 'Learn more' link in tooltip pointing to documentation",
+        "Ensure tooltips are accessible via keyboard (Tab to info icon, Enter to open)",
+        "Use consistent tooltip styling matching site-wide pattern (dark background, white text, subtle shadow)"
+      ],
+      "relatedElements": [
+        "Field labels",
+        "Tooltip component",
+        "Info icons",
+        "Documentation links"
+      ]
+    },
+    {
+      "title": "Add Breadcrumb Navigation to Reduce Cognitive Load",
+      "description": "Implement breadcrumb navigation above the page title to show hierarchy (Home > Settings > Crawler) and reduce the visual weight of three navigation levels. This helps users understand their location without relying solely on multiple tab bars.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add breadcrumb component above 'Settings' H1: 'Home > Settings > Crawler'",
+        "Use subtle gray text (#94A3B8) with purple hover state for links",
+        "Include chevron (›) or slash (/) separators between breadcrumb items",
+        "Make all breadcrumb items except current page clickable links",
+        "Current page (Crawler) should be non-clickable and slightly lighter color",
+        "Ensure adequate spacing (16px) between breadcrumb and page title",
+        "Add aria-label='Breadcrumb' to nav element for accessibility",
+        "Consider collapsing middle items on mobile ('Home > ... > Crawler') if breadcrumb becomes too long"
+      ],
+      "relatedElements": [
+        "Page header area",
+        "Navigation components",
+        "Layout structure"
+      ]
+    },
+    {
+      "title": "Enhance Footer Timestamp Visibility and Information",
+      "description": "Increase font size, improve contrast, and add more context to the 'Last updated' timestamp. Consider adding who made the last change and what was changed for better traceability in team environments.",
+      "expectedImpact": "low",
+      "effort": "quick-win",
+      "recommendations": [
+        "Increase footer font size from 12px to 14px for better readability",
+        "Change text color from low-contrast gray (#64748B) to higher contrast (#94A3B8 or #CBD5E1)",
+        "Add relative time format: 'Last updated 2 hours ago by [User Name]'",
+        "Include absolute timestamp on hover tooltip: 'January 23, 2026 at 2:45 PM'",
+        "Consider adding 'View change history' link if audit log exists",
+        "Ensure timestamp updates immediately after successful save",
+        "Add subtle icon (clock or calendar) before timestamp text for visual clarity"
+      ],
+      "relatedElements": [
+        "Footer component",
+        "Timestamp display",
+        "User context/session data"
+      ]
+    },
+    {
+      "title": "Add Preset Configuration Quick-Select Dropdown",
+      "description": "Provide preset configurations for common crawler scenarios (Small Site, Medium Site, Large Site, Deep Analysis) that auto-populate form values with recommended settings. Include a 'Reset to Defaults' option for easy recovery.",
+      "expectedImpact": "medium",
+      "effort": "moderate",
+      "recommendations": [
+        "Add dropdown above form fields labeled 'Quick Configuration'",
+        "Include presets: 'Custom' (current values), 'Small Site (1-50 pages)', 'Medium Site (50-500 pages)', 'Large Site (500+ pages)', 'Deep Analysis'",
+        "Small Site: Max Depth=3, Concurrent=3, Max Pages=50",
+        "Medium Site: Max Depth=4, Concurrent=5, Max Pages=200",
+        "Large Site: Max Depth=5, Concurrent=5, Max Pages=1000",
+        "Deep Analysis: Max Depth=7, Concurrent=3, Max Pages=500",
+        "Show confirmation dialog when selecting preset: 'Apply [Preset Name] configuration? This will overwrite current values.'",
+        "Keep dropdown at 'Custom' when user manually modifies any field",
+        "Add 'Reset to System Defaults' button that restores factory settings"
+      ],
+      "relatedElements": [
+        "Form header area",
+        "Dropdown component",
+        "Form value management",
+        "Confirmation dialog"
+      ]
+    },
+    {
+      "title": "Improve Button States and Keyboard Shortcuts",
+      "description": "Add clear visual states for Save/Reset buttons (enabled/disabled/loading), implement keyboard shortcuts for common actions, and show confirmation messages after successful operations.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Disable Save button with reduced opacity when no changes exist",
+        "Show loading spinner inside Save button during save operation",
+        "Display green success toast after save: 'Crawler settings saved successfully ✓'",
+        "Add keyboard shortcut Cmd/Ctrl+S for save action",
+        "Show keyboard hint in Save button tooltip: 'Save (⌘S)'",
+        "Reset button should show confirmation dialog: 'Reset all crawler settings to defaults?'",
+        "Add subtle animation to Save button on successful save (brief green flash or checkmark)",
+        "Ensure buttons meet minimum touch target size (44x44px) for tablet",
+        "Use consistent button styling matching site-wide primary CTA pattern (#8B5CF6)"
+      ],
+      "relatedElements": [
+        "Save button",
+        "Reset button",
+        "Keyboard event handlers",
+        "Toast notification system",
+        "Confirmation dialog"
+      ]
+    },
+    {
+      "title": "Add Help Documentation Link Prominent",
+      "description": "Include a clearly visible link to crawler documentation or help resources directly on the page, making it easy for users to learn more about crawler concepts and best practices.",
+      "expectedImpact": "low",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add 'Learn about crawler settings' link near page heading or in help section",
+        "Use info icon + text pattern: 'ⓘ Need help? Learn about crawler settings'",
+        "Link color should use purple accent (#8B5CF6) with underline on hover",
+        "Consider adding 'Help' icon/button in page header area",
+        "Link should open documentation in new tab or slide-in panel",
+        "Documentation should cover: what each parameter does, recommended values, common use cases, troubleshooting",
+        "Add contextual help link in each field tooltip as well"
+      ],
+      "relatedElements": [
+        "Page header area",
+        "Help icon/link",
+        "Documentation system"
+      ]
+    },
+    {
+      "title": "Standardize Color Palette to Eliminate Inconsistency",
+      "description": "Align this page's color usage with a standardized site-wide color system. Specifically, ensure purple accent uses consistent #8B5CF6 and background uses consistent dark theme values from the design system.",
+      "expectedImpact": "low",
+      "effort": "quick-win",
+      "recommendations": [
+        "Audit all color values on page against design system tokens",
+        "Replace any purple variants (#7C3AED, #6366F1, #A855F7) with standard #8B5CF6",
+        "Ensure background colors use consistent dark theme palette (#1A1D2E or #1E293B)",
+        "Create CSS custom properties/Tailwind config for standard colors",
+        "Active tab underline: #8B5CF6",
+        "Button primary: #8B5CF6",
+        "Focus states: #8B5CF6",
+        "Success states: #10B981",
+        "Error states: #EF4444",
+        "Helper text: #94A3B8 (improved from #64748B for better contrast)"
+      ],
+      "relatedElements": [
+        "All color-using components",
+        "Design system tokens",
+        "Tailwind/CSS configuration"
+      ]
+    },
+    {
+      "title": "Add Field-Level Reset Functionality",
+      "description": "Allow users to reset individual fields to default values without resetting the entire form, providing more granular control over configuration management.",
+      "expectedImpact": "low",
+      "effort": "moderate",
+      "recommendations": [
+        "Add small 'Reset' link or icon next to each field label",
+        "On click, restore that field to its default value",
+        "Show brief animation/flash to indicate field was reset",
+        "Keep other fields unchanged",
+        "Mark form as having unsaved changes after field reset",
+        "Use subtle styling to avoid visual clutter (small icon, light gray, appears on hover)"
+      ],
+      "relatedElements": [
+        "Field labels",
+        "Reset icons/links",
+        "Form value management"
+      ]
+    }
+  ],
+  "priorityScore": 78,
+  "quickWins": [
+    "Add breadcrumb navigation above page title (Home > Settings > Crawler) to improve orientation and reduce navigation cognitive load",
+    "Increase footer timestamp font size from 12px to 14px and improve color contrast (#94A3B8) for better readability",
+    "Add keyboard shortcut tooltip to Save button showing 'Save (⌘S)' to improve efficiency for power users",
+    "Display min/max value ranges in helper text (e.g., 'Max depth (1-10)') to guide users toward valid inputs",
+    "Add success toast notification after save ('Crawler settings saved successfully ✓') to confirm action completion"
+  ],
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":137099,\"duration_api_ms\":135996,\"num_turns\":1,\"result\":\"{\\n  \\\"pageId\\\": \\\"settings-crawler-tablet\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/settings/crawler\\\",\\n  \\\"breakpoint\\\": \\\"tablet\\\",\\n  \\\"timestamp\\\": \\\"2026-01-23T00:00:00.000Z\\\",\\n  \\\"purpose\\\": \\\"This is a configuration page that allows technical users (developers/designers) to customize web crawler settings for the DesignForge application. The page enables users to control how the crawler discovers and analyzes pages during design review workflows.\\\",\\n  \\\"targetAudience\\\": \\\"Primary audience is developers and technical designers using DesignForge for design reviews. These users need to configure crawler behavior, understand technical parameters like max depth and concurrent requests, and set appropriate crawl limits for their specific use cases.\\\",\\n  \\\"conversionGoals\\\": [\\n    \\\"Primary: Successfully save modified crawler configuration settings that enable effective design review workflows\\\",\\n    \\\"Secondary: Understand crawler parameters well enough to optimize settings for their specific project needs\\\",\\n    \\\"Tertiary: Navigate efficiently between different settings categories without friction\\\"\\n  ],\\n  \\\"strengths\\\": [\\n    {\\n      \\\"title\\\": \\\"Clean Visual Hierarchy with Clear Sectioning\\\",\\n      \\\"description\\\": \\\"The page demonstrates excellent visual organization with a clear page title (Settings H1), section title (Crawler Settings H2), and well-structured form layout. The dual navigation system (primary top nav + settings tabs) creates logical information architecture that aligns with the site-wide dashboard pattern.\\\",\\n      \\\"evidence\\\": [\\n        \\\"H1 'Settings' at top establishes page context\\\",\\n        \\\"H2 'Crawler Settings' clearly identifies current section\\\",\\n        \\\"Horizontal tab navigation with active state (purple underline) shows current location\\\",\\n        \\\"Form fields organized in logical vertical flow with consistent spacing\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces cognitive load and helps users quickly locate and modify the specific settings they need. Clear hierarchy improves task completion rates and reduces support requests about where to find settings.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Consistent Form Field Design with Helper Text\\\",\\n      \\\"description\\\": \\\"All 4 form fields include descriptive labels and helper text that explain the purpose of each setting. The consistent styling (dark background, white text, adequate padding) aligns with the site-wide dark theme and creates a professional, polished appearance.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Each input field has a clear label above it\\\",\\n        \\\"Helper text below labels provides context\\\",\\n        \\\"Consistent input field styling across all 4 fields\\\",\\n        \\\"Adequate padding and spacing between form elements\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces user errors and support requests by providing inline guidance. Users can configure settings with confidence, leading to higher successful configuration rates and better crawler performance.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Strong Alignment with Site-Wide Design System\\\",\\n      \\\"description\\\": \\\"The page correctly implements the established dark theme with the primary purple accent color (#8B5CF6) for active tab states. The typography system (Inter sans-serif), spacing patterns, and card-based layout match the site's 92% brand consistency score.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Uses site-wide color palette (#1A1D2E background, #FFFFFF text, #8B5CF6 accent)\\\",\\n        \\\"Typography matches site standard (32px H1, 24px H2, 16px body, 14px helper)\\\",\\n        \\\"Active tab state uses consistent purple underline pattern\\\",\\n        \\\"Card/panel layout consistent with other settings pages\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reinforces brand recognition and creates a cohesive user experience across the application. Consistency builds user confidence and reduces the learning curve when navigating between different sections.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Tablet-Optimized Layout with Good Touch Targets\\\",\\n      \\\"description\\\": \\\"The horizontal tab navigation and form inputs appear appropriately sized for tablet interaction. The layout makes efficient use of tablet screen real estate without cramping elements or requiring excessive scrolling.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Horizontal tabs provide adequate touch targets for tablet\\\",\\n        \\\"Form inputs have sufficient height and spacing for touch interaction\\\",\\n        \\\"Consistent spacing prevents accidental mis-taps\\\",\\n        \\\"Layout maintains readability without horizontal scrolling\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Ensures users can efficiently configure crawler settings on tablet devices, supporting the growing trend of admin/configuration tasks being performed on tablets during testing and design review sessions.\\\"\\n    }\\n  ],\\n  \\\"weaknesses\\\": [\\n    {\\n      \\\"title\\\": \\\"No Validation Feedback or Error States\\\",\\n      \\\"description\\\": \\\"The form inputs show current values but provide no visual feedback about whether values are valid, have been modified, or have constraints. Users cannot tell if they've entered invalid values (e.g., negative numbers, values exceeding system limits) until attempting to save, creating frustration and potential data loss.\\\",\\n      \\\"evidence\\\": [\\n        \\\"No visual indicators for valid/invalid input states\\\",\\n        \\\"No min/max value hints or range constraints shown\\\",\\n        \\\"No error messages or validation feedback visible\\\",\\n        \\\"Input fields lack focus/hover states for interaction feedback\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Increases user frustration and support burden. Users may enter invalid configurations, fail to save, and not understand why. This directly impacts crawler effectiveness and may lead to failed design reviews if settings are misconfigured.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is a critical site-wide issue affecting all settings pages and forms across the application. The site context identifies 'No visible validation feedback or error states shown for form inputs across the application' as a high-severity cross-page issue.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Missing Unsaved Changes Indicator\\\",\\n      \\\"description\\\": \\\"Users have no visual feedback when form values are modified but not yet saved. There's no 'dirty state' indicator, no warning when navigating away with unsaved changes, and no clear distinction between saved and modified state. This can lead to accidental data loss and confusion about whether changes have been applied.\\\",\\n      \\\"evidence\\\": [\\n        \\\"No visual indicator when input values are modified\\\",\\n        \\\"No 'unsaved changes' badge or notification\\\",\\n        \\\"No warning dialog when navigating to different tab with unsaved changes\\\",\\n        \\\"Footer timestamp shows 'Last updated' but doesn't clarify if current values are saved\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Results in lost configuration changes and user frustration. Users may believe settings are saved when they're not, leading to incorrect crawler behavior and failed design reviews. Increases support requests about 'settings not saving.'\\\",\\n      \\\"siteContextRelevance\\\": \\\"Site-wide medium-severity issue: 'No indication of unsaved changes when form values are modified across settings pages' affects all /settings/* pages. Also relates to the Configure Settings user journey friction point.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Lack of Contextual Help for Technical Parameters\\\",\\n      \\\"description\\\": \\\"While helper text exists, there are no tooltips, info icons, or documentation links to explain what appropriate values are for technical parameters like 'max depth,' 'concurrent requests,' or 'max pages.' Users unfamiliar with web crawling concepts may struggle to configure optimal settings.\\\",\\n      \\\"evidence\\\": [\\n        \\\"No info icon tooltips next to field labels\\\",\\n        \\\"No links to documentation explaining crawler concepts\\\",\\n        \\\"No recommended/default value hints\\\",\\n        \\\"No examples of common configurations\\\",\\n        \\\"Helper text is minimal and doesn't explain implications of different values\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Users may misconfigure crawler settings, leading to incomplete page discovery (too low) or performance issues (too high). Poor configuration directly impacts design review quality and may cause crawl timeouts or missed pages.\\\",\\n      \\\"siteContextRelevance\\\": \\\"High-severity site-wide issue: 'Missing tooltips and help text for technical terms' affects multiple pages. Site context specifically calls out the need to 'Add tooltip components with info icons next to technical terms to provide contextual help.'\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Unclear Save/Reset Button Behavior and State\\\",\\n      \\\"description\\\": \\\"While the page has Save/Reset buttons (implied from CTA patterns), their current state, availability, and behavior aren't clearly communicated. Users don't know if buttons are enabled, what will happen when clicked, or whether there's auto-save functionality.\\\",\\n      \\\"evidence\\\": [\\n        \\\"No visual indication of button enabled/disabled state\\\",\\n        \\\"No confirmation message after successful save\\\",\\n        \\\"No loading state when save is in progress\\\",\\n        \\\"Reset button purpose unclear (reset to defaults? reset to last saved?)\\\",\\n        \\\"No keyboard shortcut hints (e.g., Cmd+S to save)\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Creates uncertainty about whether configuration changes are being applied. Users may click Save multiple times, not realize changes were saved, or accidentally reset their configuration. Reduces confidence in the settings interface.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Relates to site-wide missing feedback patterns and the accessibility issue 'No keyboard shortcuts visible or documented for common actions (save, reset, navigation).'\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Navigation Complexity with Three Levels\\\",\\n      \\\"description\\\": \\\"The page implements three levels of navigation (primary top nav, settings category tabs, and implied sub-navigation). On tablet, this creates cognitive overload and consumes significant vertical space before users reach actual settings content.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Primary horizontal navigation at top (Dashboard, Runs, Settings, Projects, Brand Kits)\\\",\\n        \\\"Secondary horizontal tab navigation for settings categories (8 tabs)\\\",\\n        \\\"Potential for tertiary navigation in Knowledge Base section\\\",\\n        \\\"No breadcrumb navigation to show hierarchy clearly\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Increases cognitive load and reduces usable content area on tablet screens. Users may get lost in deep navigation hierarchies and struggle to understand their current location within the settings structure.\\\",\\n      \\\"siteContextRelevance\\\": \\\"High-severity site-wide issue: 'Three levels of navigation creates cognitive overload, especially on mobile and tablet.' The Configure Settings user journey specifically identifies this as a friction point. Site context recommends breadcrumb navigation as solution.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Tiny Footer Timestamp with Poor Visibility\\\",\\n      \\\"description\\\": \\\"The 'Last updated' timestamp in the footer is very small (likely 12px), uses low-contrast gray text (#64748B or similar), and is easily missed. This critical metadata about settings freshness is effectively hidden from users.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Footer text is 12px or smaller\\\",\\n        \\\"Low contrast gray color on dark background\\\",\\n        \\\"Positioned at bottom of page where it's easy to overlook\\\",\\n        \\\"No visual prominence or emphasis\\\",\\n        \\\"Page review notes it's 'very small and easy to miss'\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Users can't easily determine when crawler settings were last modified or by whom. This is particularly problematic in team environments where multiple users may be configuring settings. Reduces accountability and traceability.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Part of site-wide accessibility issue: 'Small font sizes (12px or smaller) used extensively for metadata, timestamps, helper text, and footer content may be difficult to read' (medium severity). Also relates to footer inconsistency across pages.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Missing Preset Configurations or Recommended Defaults\\\",\\n      \\\"description\\\": \\\"The form doesn't provide preset configurations for common use cases (e.g., 'Small Site,' 'Large Site,' 'Deep Analysis') or clear indicators of recommended default values. Users must determine appropriate values through trial and error.\\\",\\n      \\\"evidence\\\": [\\n        \\\"No preset/template dropdown or quick-select options\\\",\\n        \\\"No 'Use Recommended Defaults' button\\\",\\n        \\\"No indication of what values are system defaults vs user-modified\\\",\\n        \\\"No examples of common configurations for different site types\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Increases time to configure crawler and likelihood of suboptimal settings. Users without web crawling expertise may struggle to choose appropriate values, leading to poor review results or performance issues.\\\",\\n      \\\"siteContextRelevance\\\": \\\"The page review specifically identifies this as an opportunity: 'Consider adding preset configurations or recommended defaults.' Aligns with site-wide pattern of needing better user guidance.\\\"\\n    }\\n  ],\\n  \\\"optimizationOpportunities\\\": [\\n    {\\n      \\\"title\\\": \\\"Implement Real-Time Inline Validation with Visual Feedback\\\",\\n      \\\"description\\\": \\\"Add immediate validation feedback as users type or modify form values. Show green checkmarks for valid inputs, red error states with helpful messages for invalid inputs, and display min/max constraints inline. Include visual focus/hover states for better interaction feedback.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add onChange validation to each input field that checks value ranges\\\",\\n        \\\"Display green checkmark icon on right side of input for valid values\\\",\\n        \\\"Show red border and error message below input for invalid values (e.g., 'Max depth must be between 1-10')\\\",\\n        \\\"Add subtle border color change on hover (#8B5CF6 with 50% opacity)\\\",\\n        \\\"Show focused state with brighter purple border (#8B5CF6) and optional glow effect\\\",\\n        \\\"Display range constraints in helper text (e.g., 'Max depth (1-10): Controls how deep...')\\\",\\n        \\\"Ensure error text meets WCAG AA contrast requirements (4.5:1 minimum)\\\",\\n        \\\"Add ARIA live regions to announce validation errors to screen readers\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"All 4 form input fields\\\",\\n        \\\"Helper text sections\\\",\\n        \\\"Form validation logic\\\",\\n        \\\"Error message display areas\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Unsaved Changes Tracking with Visual Indicators\\\",\\n      \\\"description\\\": \\\"Implement dirty state detection that shows users when settings have been modified but not saved. Add visual badge, enable/disable save button based on state, and warn users before navigating away with unsaved changes.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Track original vs current form values in component state\\\",\\n        \\\"Add orange/yellow badge next to 'Crawler Settings' heading when changes are unsaved (e.g., '• Unsaved Changes')\\\",\\n        \\\"Enable Save button only when there are valid unsaved changes (disabled state when no changes)\\\",\\n        \\\"Change Save button text to 'Saving...' during save operation with loading spinner\\\",\\n        \\\"Show success toast notification after successful save: 'Crawler settings saved successfully'\\\",\\n        \\\"Implement beforeunload warning dialog: 'You have unsaved changes. Are you sure you want to leave?'\\\",\\n        \\\"Add visual indicator to modified fields (subtle left border in orange)\\\",\\n        \\\"Update footer timestamp immediately after successful save\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"Form state management\\\",\\n        \\\"Save/Reset buttons\\\",\\n        \\\"Page heading area\\\",\\n        \\\"Navigation event handlers\\\",\\n        \\\"Footer timestamp\\\",\\n        \\\"Toast notification system\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Contextual Help Tooltips with Technical Guidance\\\",\\n      \\\"description\\\": \\\"Implement info icon tooltips next to each field label that explain technical concepts, provide recommended value ranges, and show examples of common configurations. This helps users make informed decisions without cluttering the interface.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add info icon (ⓘ) next to each field label in subtle gray color\\\",\\n        \\\"On hover/click, show tooltip with detailed explanation of parameter\\\",\\n        \\\"Max Depth tooltip: 'Controls how many levels deep the crawler explores from the starting URL. Depth 1 = only the starting page. Depth 2 = starting page + directly linked pages. Recommended: 3-5 for most sites.'\\\",\\n        \\\"Concurrent Requests tooltip: 'Number of pages crawled simultaneously. Higher values = faster crawling but more server load. Recommended: 3-5 for most servers, 1-2 for slower servers.'\\\",\\n        \\\"Max Pages tooltip: 'Maximum total pages to crawl before stopping. Prevents infinite crawls on large sites. Recommended: 50-100 for quick reviews, 500+ for comprehensive analysis.'\\\",\\n        \\\"Include 'Learn more' link in tooltip pointing to documentation\\\",\\n        \\\"Ensure tooltips are accessible via keyboard (Tab to info icon, Enter to open)\\\",\\n        \\\"Use consistent tooltip styling matching site-wide pattern (dark background, white text, subtle shadow)\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"Field labels\\\",\\n        \\\"Tooltip component\\\",\\n        \\\"Info icons\\\",\\n        \\\"Documentation links\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Breadcrumb Navigation to Reduce Cognitive Load\\\",\\n      \\\"description\\\": \\\"Implement breadcrumb navigation above the page title to show hierarchy (Home > Settings > Crawler) and reduce the visual weight of three navigation levels. This helps users understand their location without relying solely on multiple tab bars.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add breadcrumb component above 'Settings' H1: 'Home > Settings > Crawler'\\\",\\n        \\\"Use subtle gray text (#94A3B8) with purple hover state for links\\\",\\n        \\\"Include chevron (›) or slash (/) separators between breadcrumb items\\\",\\n        \\\"Make all breadcrumb items except current page clickable links\\\",\\n        \\\"Current page (Crawler) should be non-clickable and slightly lighter color\\\",\\n        \\\"Ensure adequate spacing (16px) between breadcrumb and page title\\\",\\n        \\\"Add aria-label='Breadcrumb' to nav element for accessibility\\\",\\n        \\\"Consider collapsing middle items on mobile ('Home > ... > Crawler') if breadcrumb becomes too long\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"Page header area\\\",\\n        \\\"Navigation components\\\",\\n        \\\"Layout structure\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Enhance Footer Timestamp Visibility and Information\\\",\\n      \\\"description\\\": \\\"Increase font size, improve contrast, and add more context to the 'Last updated' timestamp. Consider adding who made the last change and what was changed for better traceability in team environments.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Increase footer font size from 12px to 14px for better readability\\\",\\n        \\\"Change text color from low-contrast gray (#64748B) to higher contrast (#94A3B8 or #CBD5E1)\\\",\\n        \\\"Add relative time format: 'Last updated 2 hours ago by [User Name]'\\\",\\n        \\\"Include absolute timestamp on hover tooltip: 'January 23, 2026 at 2:45 PM'\\\",\\n        \\\"Consider adding 'View change history' link if audit log exists\\\",\\n        \\\"Ensure timestamp updates immediately after successful save\\\",\\n        \\\"Add subtle icon (clock or calendar) before timestamp text for visual clarity\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"Footer component\\\",\\n        \\\"Timestamp display\\\",\\n        \\\"User context/session data\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Preset Configuration Quick-Select Dropdown\\\",\\n      \\\"description\\\": \\\"Provide preset configurations for common crawler scenarios (Small Site, Medium Site, Large Site, Deep Analysis) that auto-populate form values with recommended settings. Include a 'Reset to Defaults' option for easy recovery.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add dropdown above form fields labeled 'Quick Configuration'\\\",\\n        \\\"Include presets: 'Custom' (current values), 'Small Site (1-50 pages)', 'Medium Site (50-500 pages)', 'Large Site (500+ pages)', 'Deep Analysis'\\\",\\n        \\\"Small Site: Max Depth=3, Concurrent=3, Max Pages=50\\\",\\n        \\\"Medium Site: Max Depth=4, Concurrent=5, Max Pages=200\\\",\\n        \\\"Large Site: Max Depth=5, Concurrent=5, Max Pages=1000\\\",\\n        \\\"Deep Analysis: Max Depth=7, Concurrent=3, Max Pages=500\\\",\\n        \\\"Show confirmation dialog when selecting preset: 'Apply [Preset Name] configuration? This will overwrite current values.'\\\",\\n        \\\"Keep dropdown at 'Custom' when user manually modifies any field\\\",\\n        \\\"Add 'Reset to System Defaults' button that restores factory settings\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"Form header area\\\",\\n        \\\"Dropdown component\\\",\\n        \\\"Form value management\\\",\\n        \\\"Confirmation dialog\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Improve Button States and Keyboard Shortcuts\\\",\\n      \\\"description\\\": \\\"Add clear visual states for Save/Reset buttons (enabled/disabled/loading), implement keyboard shortcuts for common actions, and show confirmation messages after successful operations.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Disable Save button with reduced opacity when no changes exist\\\",\\n        \\\"Show loading spinner inside Save button during save operation\\\",\\n        \\\"Display green success toast after save: 'Crawler settings saved successfully ✓'\\\",\\n        \\\"Add keyboard shortcut Cmd/Ctrl+S for save action\\\",\\n        \\\"Show keyboard hint in Save button tooltip: 'Save (⌘S)'\\\",\\n        \\\"Reset button should show confirmation dialog: 'Reset all crawler settings to defaults?'\\\",\\n        \\\"Add subtle animation to Save button on successful save (brief green flash or checkmark)\\\",\\n        \\\"Ensure buttons meet minimum touch target size (44x44px) for tablet\\\",\\n        \\\"Use consistent button styling matching site-wide primary CTA pattern (#8B5CF6)\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"Save button\\\",\\n        \\\"Reset button\\\",\\n        \\\"Keyboard event handlers\\\",\\n        \\\"Toast notification system\\\",\\n        \\\"Confirmation dialog\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Help Documentation Link Prominent\\\",\\n      \\\"description\\\": \\\"Include a clearly visible link to crawler documentation or help resources directly on the page, making it easy for users to learn more about crawler concepts and best practices.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add 'Learn about crawler settings' link near page heading or in help section\\\",\\n        \\\"Use info icon + text pattern: 'ⓘ Need help? Learn about crawler settings'\\\",\\n        \\\"Link color should use purple accent (#8B5CF6) with underline on hover\\\",\\n        \\\"Consider adding 'Help' icon/button in page header area\\\",\\n        \\\"Link should open documentation in new tab or slide-in panel\\\",\\n        \\\"Documentation should cover: what each parameter does, recommended values, common use cases, troubleshooting\\\",\\n        \\\"Add contextual help link in each field tooltip as well\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"Page header area\\\",\\n        \\\"Help icon/link\\\",\\n        \\\"Documentation system\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Standardize Color Palette to Eliminate Inconsistency\\\",\\n      \\\"description\\\": \\\"Align this page's color usage with a standardized site-wide color system. Specifically, ensure purple accent uses consistent #8B5CF6 and background uses consistent dark theme values from the design system.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Audit all color values on page against design system tokens\\\",\\n        \\\"Replace any purple variants (#7C3AED, #6366F1, #A855F7) with standard #8B5CF6\\\",\\n        \\\"Ensure background colors use consistent dark theme palette (#1A1D2E or #1E293B)\\\",\\n        \\\"Create CSS custom properties/Tailwind config for standard colors\\\",\\n        \\\"Active tab underline: #8B5CF6\\\",\\n        \\\"Button primary: #8B5CF6\\\",\\n        \\\"Focus states: #8B5CF6\\\",\\n        \\\"Success states: #10B981\\\",\\n        \\\"Error states: #EF4444\\\",\\n        \\\"Helper text: #94A3B8 (improved from #64748B for better contrast)\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"All color-using components\\\",\\n        \\\"Design system tokens\\\",\\n        \\\"Tailwind/CSS configuration\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Field-Level Reset Functionality\\\",\\n      \\\"description\\\": \\\"Allow users to reset individual fields to default values without resetting the entire form, providing more granular control over configuration management.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add small 'Reset' link or icon next to each field label\\\",\\n        \\\"On click, restore that field to its default value\\\",\\n        \\\"Show brief animation/flash to indicate field was reset\\\",\\n        \\\"Keep other fields unchanged\\\",\\n        \\\"Mark form as having unsaved changes after field reset\\\",\\n        \\\"Use subtle styling to avoid visual clutter (small icon, light gray, appears on hover)\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"Field labels\\\",\\n        \\\"Reset icons/links\\\",\\n        \\\"Form value management\\\"\\n      ]\\n    }\\n  ],\\n  \\\"priorityScore\\\": 78,\\n  \\\"quickWins\\\": [\\n    \\\"Add breadcrumb navigation above page title (Home > Settings > Crawler) to improve orientation and reduce navigation cognitive load\\\",\\n    \\\"Increase footer timestamp font size from 12px to 14px and improve color contrast (#94A3B8) for better readability\\\",\\n    \\\"Add keyboard shortcut tooltip to Save button showing 'Save (⌘S)' to improve efficiency for power users\\\",\\n    \\\"Display min/max value ranges in helper text (e.g., 'Max depth (1-10)') to guide users toward valid inputs\\\",\\n    \\\"Add success toast notification after save ('Crawler settings saved successfully ✓') to confirm action completion\\\"\\n  ]\\n}\",\"session_id\":\"255afd99-ff5c-4bb1-84b6-5dbdc47f66fa\",\"total_cost_usd\":0.16085159999999998,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":16038,\"cache_read_input_tokens\":30817,\"output_tokens\":6097,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":16038}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":3,\"outputTokens\":6097,\"cacheReadInputTokens\":30817,\"cacheCreationInputTokens\":16038,\"webSearchRequests\":0,\"costUSD\":0.16085159999999998,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"9d0fd3ac-2a62-4311-ae0e-a8086b79d325\"}"
+}

@@ -1,0 +1,252 @@
+{
+  "timestamp": "2026-01-11T00:00:00.000Z",
+  "pagesAnalyzed": 1,
+  "baseUrl": "http://localhost:3000",
+  "siteStructure": {
+    "navigation": {
+      "primaryNav": [
+        {
+          "label": "Home",
+          "url": "/"
+        }
+      ],
+      "footerNav": [
+        {
+          "label": "Company info",
+          "url": "#footer"
+        },
+        {
+          "label": "Navigation links",
+          "url": "#footer-nav"
+        },
+        {
+          "label": "Copyright and legal links",
+          "url": "#footer-legal"
+        }
+      ],
+      "utilityNav": [
+        {
+          "label": "CTA button",
+          "url": "#",
+          "purpose": "Primary conversion action"
+        }
+      ]
+    },
+    "informationArchitecture": "The site follows a single-page scrolling architecture with distinct full-width sections. Content is organized hierarchically: Hero → Value Proposition → Capabilities → Services → Case Study → Testimonials → Blog Preview → Contact CTA. Each section uses centered content containers (max-width) within full-width dark backgrounds with topographic patterns. The structure emphasizes storytelling and progressive disclosure of expertise.",
+    "userJourneys": [
+      {
+        "name": "Visitor → Lead Conversion",
+        "description": "First-time visitor discovers the agency, understands capabilities, and initiates contact",
+        "steps": [
+          {
+            "page": "/",
+            "action": "Read hero value proposition and view primary CTAs",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Scroll through capabilities and services sections to understand offerings",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Review case study and testimonials for credibility",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Click CTA or navigate to contact section",
+            "nextPage": "/contact"
+          }
+        ],
+        "frictionPoints": [
+          "No visible contact form on homepage - user must click CTA to reach separate contact page",
+          "No lead capture mechanism (newsletter signup) in prominent position",
+          "Stats section lacks visual prominence - may be scrolled past without engagement"
+        ]
+      },
+      {
+        "name": "Industry Professional → Content Consumption",
+        "description": "Mining professional seeks thought leadership and industry insights",
+        "steps": [
+          {
+            "page": "/",
+            "action": "Identify as target audience through industry-specific messaging",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Scroll to 'Latest thinking' section to preview blog content",
+            "nextPage": "/blog"
+          },
+          {
+            "page": "/blog",
+            "action": "Read articles and explore resources"
+          }
+        ],
+        "frictionPoints": [
+          "Limited blog preview on homepage - may not provide enough context to click through",
+          "No clear content categorization or filtering visible from homepage preview"
+        ]
+      },
+      {
+        "name": "Investor/Partner → Due Diligence",
+        "description": "Potential client or partner evaluates agency credibility and expertise",
+        "steps": [
+          {
+            "page": "/",
+            "action": "Review trust signals in hero ('Trusted by mining companies, investors, and industry leaders')",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Examine detailed capabilities and signature services",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Read featured case study for proof of execution",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Review client testimonials for validation",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Navigate to footer for company information and contact details"
+          }
+        ],
+        "frictionPoints": [
+          "Client testimonials lack author photos and company logos - reduces credibility impact",
+          "No visible client logos in 'Trusted by' section - missed opportunity for immediate social proof",
+          "Case study is singular - portfolio breadth not immediately apparent"
+        ]
+      }
+    ]
+  },
+  "brandConsistency": {
+    "colorPalette": [
+      "#000000",
+      "#1A1A1A",
+      "#D4AF37",
+      "#FFFFFF",
+      "#666666",
+      "#333333"
+    ],
+    "typographySystem": "Serif headings (Playfair Display or similar elegant serif) paired with sans-serif body text (Inter or system font). Font scale ranges from 56px hero headlines down to 12px supporting text. Clear type hierarchy with consistent weight and spacing.",
+    "visualLanguage": "Premium, sophisticated design leveraging high contrast (black/white/gold), topographic pattern backgrounds, card-based content modules, and generous whitespace. Recurring design patterns include icon-header-description cards for services, full-bleed section backgrounds, and centered content containers. Gold accent color (#D4AF37) used strategically for CTAs and emphasis.",
+    "tone": "Professional, authoritative, and expertise-driven. Language emphasizes strategic outcomes ('Better decisions. Stronger contracts. Clearer stories.') rather than feature lists. Tone balances technical credibility with accessible communication, appropriate for mining industry C-suite and investor audiences.",
+    "consistencyScore": 95
+  },
+  "contentStrategy": {
+    "messagingThemes": [
+      "Strategic expertise in mining industry consulting and communications",
+      "Integration of three core capabilities: Mining Strategy, Digital Mastery, Brand & Communication",
+      "Technical depth combined with storytelling and narrative development",
+      "Trusted partner to mining companies, investors, and industry leaders",
+      "Long-term experience and proven track record (16+ years referenced in stats)"
+    ],
+    "ctaPatterns": [
+      "Primary CTA: 'Have a project in mind?' → Prominent placement in hero and final section",
+      "Secondary CTA: 'Learn More' → Implied through navigation links",
+      "Gold-colored CTA button in header navigation",
+      "Multiple conversion touchpoints without overwhelming user experience"
+    ],
+    "proofPoints": [
+      {
+        "type": "statistic",
+        "description": "16+ Years of industry experience",
+        "page": "/"
+      },
+      {
+        "type": "statistic",
+        "description": "6-Strike Rules methodology",
+        "page": "/"
+      },
+      {
+        "type": "statistic",
+        "description": "Global Reach",
+        "page": "/"
+      },
+      {
+        "type": "testimonial",
+        "description": "Client feedback quotes (unattributed)",
+        "page": "/"
+      },
+      {
+        "type": "case_study",
+        "description": "Underground Expansion for a West African Gold Producer - Featured project",
+        "page": "/"
+      }
+    ]
+  },
+  "crossPageIssues": [
+    {
+      "type": "accessibility",
+      "description": "Excessive use of H2 headings (11 H2s on homepage) creates semantic hierarchy issues. Many section headers should be demoted to H3 or use aria-label for proper document outline.",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "high",
+      "suggestedFix": "Audit heading structure: H1 (hero) → H2 (major sections like 'Capabilities', 'Work', 'Testimonials') → H3 (subsections within each). Use aria-labels for visual-only section breaks."
+    },
+    {
+      "type": "accessibility",
+      "description": "Gold text (#D4AF37) on dark backgrounds may fail WCAG AA contrast ratio requirements (4.5:1 for normal text, 3:1 for large text).",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "high",
+      "suggestedFix": "Run contrast checker on all gold text instances. If failing, increase luminosity of gold or use white/light gray for critical text with gold reserved for accents/borders."
+    },
+    {
+      "type": "content",
+      "description": "No visible lead capture mechanism (newsletter signup, resource download) in hero or prominent homepage position.",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "medium",
+      "suggestedFix": "Add newsletter signup form in footer or implement subtle slide-in/modal after scroll depth threshold. Consider gated content offer (e.g., 'Mining Industry Insights Report') in hero."
+    },
+    {
+      "type": "content",
+      "description": "Client testimonials lack attribution (photos, names, company logos), reducing credibility and trust impact.",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "medium",
+      "suggestedFix": "Add testimonial author headshots, full names, titles, and company logos. If anonymity required, use generic company types ('Senior VP, Major Gold Producer')."
+    },
+    {
+      "type": "content",
+      "description": "'Trusted by' section claims trust from mining companies, investors, and leaders but shows no logos or badges.",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "medium",
+      "suggestedFix": "Add client logo grid or industry association badges below the 'Trusted by' heading. If logos unavailable due to NDAs, add text list of company types or certifications."
+    },
+    {
+      "type": "performance",
+      "description": "No evidence of lazy loading for images or optimized image delivery (6 images on homepage).",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "low",
+      "suggestedFix": "Implement Next.js Image component with lazy loading, modern formats (WebP/AVIF), and responsive srcsets. Add blur placeholders for LCP improvement."
+    },
+    {
+      "type": "inconsistency",
+      "description": "Stats section (16+ Years, 6-Strike Rules, Global Reach) lacks visual prominence compared to other sections - may be overlooked during scroll.",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "low",
+      "suggestedFix": "Add scroll-triggered count-up animations, larger typography, or gold accent borders to draw attention. Consider repositioning closer to hero for immediate credibility."
+    }
+  ],
+  "overallAssessment": "The site demonstrates exceptional design execution with a sophisticated, premium brand identity perfectly suited to the mining industry's professional audience. The black/gold/white color scheme, elegant serif typography, and topographic pattern motifs create a cohesive visual language that communicates authority and expertise. The single-page scrolling structure effectively guides users through a logical narrative: value proposition → capabilities → proof → contact.\n\nKey Strengths:\n- Premium visual design with consistent brand execution (95/100 consistency score)\n- Clear content hierarchy and strategic messaging appropriate for C-suite/investor audiences\n- Strong use of whitespace and breathing room enhances readability and focus\n- Well-structured service offerings with clear differentiation between capabilities\n- Multiple conversion touchpoints without overwhelming user experience\n\nCritical Concerns:\n- Accessibility issues with heading structure (11 H2s) and potential color contrast failures\n- Missing social proof elements (client logos, testimonial attribution) significantly reduce credibility\n- No lead capture mechanism in prominent position - missed opportunity for nurture funnel\n- Limited portfolio visibility (single case study) may not demonstrate breadth of experience\n\nStrategic Recommendations (Prioritized):\n1. **FIX IMMEDIATELY**: Audit and correct heading hierarchy for WCAG compliance and SEO\n2. **FIX IMMEDIATELY**: Verify gold text contrast ratios and adjust if failing WCAG AA\n3. **HIGH PRIORITY**: Add client logos to 'Trusted by' section for immediate credibility boost\n4. **HIGH PRIORITY**: Add testimonial attribution (photos, names, companies) to validate feedback\n5. **MEDIUM PRIORITY**: Implement newsletter signup or gated content offer in hero/footer\n6. **MEDIUM PRIORITY**: Enhance stats section with animations or visual prominence\n7. **MEDIUM PRIORITY**: Expand case study preview or add portfolio page link for breadth demonstration\n8. **LOW PRIORITY**: Implement image lazy loading and Next.js Image optimization\n9. **ENHANCEMENT**: Add scroll-triggered animations for engagement (cards, stats counters)\n10. **ENHANCEMENT**: Consider video testimonials or project showcases for deeper engagement\n\nOverall Site Quality: 82/100 - Excellent design foundation with critical accessibility and social proof gaps that must be addressed before broader rollout. Once core issues resolved, this will be a best-in-class agency site for the mining sector.",
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":69482,\"duration_api_ms\":85220,\"num_turns\":1,\"result\":\"```json\\n{\\n  \\\"timestamp\\\": \\\"2026-01-11T00:00:00.000Z\\\",\\n  \\\"pagesAnalyzed\\\": 1,\\n  \\\"baseUrl\\\": \\\"http://localhost:3000\\\",\\n  \\\"siteStructure\\\": {\\n    \\\"navigation\\\": {\\n      \\\"primaryNav\\\": [\\n        {\\n          \\\"label\\\": \\\"Home\\\",\\n          \\\"url\\\": \\\"/\\\"\\n        }\\n      ],\\n      \\\"footerNav\\\": [\\n        {\\n          \\\"label\\\": \\\"Company info\\\",\\n          \\\"url\\\": \\\"#footer\\\"\\n        },\\n        {\\n          \\\"label\\\": \\\"Navigation links\\\",\\n          \\\"url\\\": \\\"#footer-nav\\\"\\n        },\\n        {\\n          \\\"label\\\": \\\"Copyright and legal links\\\",\\n          \\\"url\\\": \\\"#footer-legal\\\"\\n        }\\n      ],\\n      \\\"utilityNav\\\": [\\n        {\\n          \\\"label\\\": \\\"CTA button\\\",\\n          \\\"url\\\": \\\"#\\\",\\n          \\\"purpose\\\": \\\"Primary conversion action\\\"\\n        }\\n      ]\\n    },\\n    \\\"informationArchitecture\\\": \\\"The site follows a single-page scrolling architecture with distinct full-width sections. Content is organized hierarchically: Hero → Value Proposition → Capabilities → Services → Case Study → Testimonials → Blog Preview → Contact CTA. Each section uses centered content containers (max-width) within full-width dark backgrounds with topographic patterns. The structure emphasizes storytelling and progressive disclosure of expertise.\\\",\\n    \\\"userJourneys\\\": [\\n      {\\n        \\\"name\\\": \\\"Visitor → Lead Conversion\\\",\\n        \\\"description\\\": \\\"First-time visitor discovers the agency, understands capabilities, and initiates contact\\\",\\n        \\\"steps\\\": [\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Read hero value proposition and view primary CTAs\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Scroll through capabilities and services sections to understand offerings\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Review case study and testimonials for credibility\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Click CTA or navigate to contact section\\\",\\n            \\\"nextPage\\\": \\\"/contact\\\"\\n          }\\n        ],\\n        \\\"frictionPoints\\\": [\\n          \\\"No visible contact form on homepage - user must click CTA to reach separate contact page\\\",\\n          \\\"No lead capture mechanism (newsletter signup) in prominent position\\\",\\n          \\\"Stats section lacks visual prominence - may be scrolled past without engagement\\\"\\n        ]\\n      },\\n      {\\n        \\\"name\\\": \\\"Industry Professional → Content Consumption\\\",\\n        \\\"description\\\": \\\"Mining professional seeks thought leadership and industry insights\\\",\\n        \\\"steps\\\": [\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Identify as target audience through industry-specific messaging\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Scroll to 'Latest thinking' section to preview blog content\\\",\\n            \\\"nextPage\\\": \\\"/blog\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/blog\\\",\\n            \\\"action\\\": \\\"Read articles and explore resources\\\"\\n          }\\n        ],\\n        \\\"frictionPoints\\\": [\\n          \\\"Limited blog preview on homepage - may not provide enough context to click through\\\",\\n          \\\"No clear content categorization or filtering visible from homepage preview\\\"\\n        ]\\n      },\\n      {\\n        \\\"name\\\": \\\"Investor/Partner → Due Diligence\\\",\\n        \\\"description\\\": \\\"Potential client or partner evaluates agency credibility and expertise\\\",\\n        \\\"steps\\\": [\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Review trust signals in hero ('Trusted by mining companies, investors, and industry leaders')\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Examine detailed capabilities and signature services\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Read featured case study for proof of execution\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Review client testimonials for validation\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Navigate to footer for company information and contact details\\\"\\n          }\\n        ],\\n        \\\"frictionPoints\\\": [\\n          \\\"Client testimonials lack author photos and company logos - reduces credibility impact\\\",\\n          \\\"No visible client logos in 'Trusted by' section - missed opportunity for immediate social proof\\\",\\n          \\\"Case study is singular - portfolio breadth not immediately apparent\\\"\\n        ]\\n      }\\n    ]\\n  },\\n  \\\"brandConsistency\\\": {\\n    \\\"colorPalette\\\": [\\n      \\\"#000000\\\",\\n      \\\"#1A1A1A\\\",\\n      \\\"#D4AF37\\\",\\n      \\\"#FFFFFF\\\",\\n      \\\"#666666\\\",\\n      \\\"#333333\\\"\\n    ],\\n    \\\"typographySystem\\\": \\\"Serif headings (Playfair Display or similar elegant serif) paired with sans-serif body text (Inter or system font). Font scale ranges from 56px hero headlines down to 12px supporting text. Clear type hierarchy with consistent weight and spacing.\\\",\\n    \\\"visualLanguage\\\": \\\"Premium, sophisticated design leveraging high contrast (black/white/gold), topographic pattern backgrounds, card-based content modules, and generous whitespace. Recurring design patterns include icon-header-description cards for services, full-bleed section backgrounds, and centered content containers. Gold accent color (#D4AF37) used strategically for CTAs and emphasis.\\\",\\n    \\\"tone\\\": \\\"Professional, authoritative, and expertise-driven. Language emphasizes strategic outcomes ('Better decisions. Stronger contracts. Clearer stories.') rather than feature lists. Tone balances technical credibility with accessible communication, appropriate for mining industry C-suite and investor audiences.\\\",\\n    \\\"consistencyScore\\\": 95\\n  },\\n  \\\"contentStrategy\\\": {\\n    \\\"messagingThemes\\\": [\\n      \\\"Strategic expertise in mining industry consulting and communications\\\",\\n      \\\"Integration of three core capabilities: Mining Strategy, Digital Mastery, Brand & Communication\\\",\\n      \\\"Technical depth combined with storytelling and narrative development\\\",\\n      \\\"Trusted partner to mining companies, investors, and industry leaders\\\",\\n      \\\"Long-term experience and proven track record (16+ years referenced in stats)\\\"\\n    ],\\n    \\\"ctaPatterns\\\": [\\n      \\\"Primary CTA: 'Have a project in mind?' → Prominent placement in hero and final section\\\",\\n      \\\"Secondary CTA: 'Learn More' → Implied through navigation links\\\",\\n      \\\"Gold-colored CTA button in header navigation\\\",\\n      \\\"Multiple conversion touchpoints without overwhelming user experience\\\"\\n    ],\\n    \\\"proofPoints\\\": [\\n      {\\n        \\\"type\\\": \\\"statistic\\\",\\n        \\\"description\\\": \\\"16+ Years of industry experience\\\",\\n        \\\"page\\\": \\\"/\\\"\\n      },\\n      {\\n        \\\"type\\\": \\\"statistic\\\",\\n        \\\"description\\\": \\\"6-Strike Rules methodology\\\",\\n        \\\"page\\\": \\\"/\\\"\\n      },\\n      {\\n        \\\"type\\\": \\\"statistic\\\",\\n        \\\"description\\\": \\\"Global Reach\\\",\\n        \\\"page\\\": \\\"/\\\"\\n      },\\n      {\\n        \\\"type\\\": \\\"testimonial\\\",\\n        \\\"description\\\": \\\"Client feedback quotes (unattributed)\\\",\\n        \\\"page\\\": \\\"/\\\"\\n      },\\n      {\\n        \\\"type\\\": \\\"case_study\\\",\\n        \\\"description\\\": \\\"Underground Expansion for a West African Gold Producer - Featured project\\\",\\n        \\\"page\\\": \\\"/\\\"\\n      }\\n    ]\\n  },\\n  \\\"crossPageIssues\\\": [\\n    {\\n      \\\"type\\\": \\\"accessibility\\\",\\n      \\\"description\\\": \\\"Excessive use of H2 headings (11 H2s on homepage) creates semantic hierarchy issues. Many section headers should be demoted to H3 or use aria-label for proper document outline.\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"high\\\",\\n      \\\"suggestedFix\\\": \\\"Audit heading structure: H1 (hero) → H2 (major sections like 'Capabilities', 'Work', 'Testimonials') → H3 (subsections within each). Use aria-labels for visual-only section breaks.\\\"\\n    },\\n    {\\n      \\\"type\\\": \\\"accessibility\\\",\\n      \\\"description\\\": \\\"Gold text (#D4AF37) on dark backgrounds may fail WCAG AA contrast ratio requirements (4.5:1 for normal text, 3:1 for large text).\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"high\\\",\\n      \\\"suggestedFix\\\": \\\"Run contrast checker on all gold text instances. If failing, increase luminosity of gold or use white/light gray for critical text with gold reserved for accents/borders.\\\"\\n    },\\n    {\\n      \\\"type\\\": \\\"content\\\",\\n      \\\"description\\\": \\\"No visible lead capture mechanism (newsletter signup, resource download) in hero or prominent homepage position.\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"medium\\\",\\n      \\\"suggestedFix\\\": \\\"Add newsletter signup form in footer or implement subtle slide-in/modal after scroll depth threshold. Consider gated content offer (e.g., 'Mining Industry Insights Report') in hero.\\\"\\n    },\\n    {\\n      \\\"type\\\": \\\"content\\\",\\n      \\\"description\\\": \\\"Client testimonials lack attribution (photos, names, company logos), reducing credibility and trust impact.\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"medium\\\",\\n      \\\"suggestedFix\\\": \\\"Add testimonial author headshots, full names, titles, and company logos. If anonymity required, use generic company types ('Senior VP, Major Gold Producer').\\\"\\n    },\\n    {\\n      \\\"type\\\": \\\"content\\\",\\n      \\\"description\\\": \\\"'Trusted by' section claims trust from mining companies, investors, and leaders but shows no logos or badges.\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"medium\\\",\\n      \\\"suggestedFix\\\": \\\"Add client logo grid or industry association badges below the 'Trusted by' heading. If logos unavailable due to NDAs, add text list of company types or certifications.\\\"\\n    },\\n    {\\n      \\\"type\\\": \\\"performance\\\",\\n      \\\"description\\\": \\\"No evidence of lazy loading for images or optimized image delivery (6 images on homepage).\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"low\\\",\\n      \\\"suggestedFix\\\": \\\"Implement Next.js Image component with lazy loading, modern formats (WebP/AVIF), and responsive srcsets. Add blur placeholders for LCP improvement.\\\"\\n    },\\n    {\\n      \\\"type\\\": \\\"inconsistency\\\",\\n      \\\"description\\\": \\\"Stats section (16+ Years, 6-Strike Rules, Global Reach) lacks visual prominence compared to other sections - may be overlooked during scroll.\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"low\\\",\\n      \\\"suggestedFix\\\": \\\"Add scroll-triggered count-up animations, larger typography, or gold accent borders to draw attention. Consider repositioning closer to hero for immediate credibility.\\\"\\n    }\\n  ],\\n  \\\"overallAssessment\\\": \\\"The site demonstrates exceptional design execution with a sophisticated, premium brand identity perfectly suited to the mining industry's professional audience. The black/gold/white color scheme, elegant serif typography, and topographic pattern motifs create a cohesive visual language that communicates authority and expertise. The single-page scrolling structure effectively guides users through a logical narrative: value proposition → capabilities → proof → contact.\\\\n\\\\nKey Strengths:\\\\n- Premium visual design with consistent brand execution (95/100 consistency score)\\\\n- Clear content hierarchy and strategic messaging appropriate for C-suite/investor audiences\\\\n- Strong use of whitespace and breathing room enhances readability and focus\\\\n- Well-structured service offerings with clear differentiation between capabilities\\\\n- Multiple conversion touchpoints without overwhelming user experience\\\\n\\\\nCritical Concerns:\\\\n- Accessibility issues with heading structure (11 H2s) and potential color contrast failures\\\\n- Missing social proof elements (client logos, testimonial attribution) significantly reduce credibility\\\\n- No lead capture mechanism in prominent position - missed opportunity for nurture funnel\\\\n- Limited portfolio visibility (single case study) may not demonstrate breadth of experience\\\\n\\\\nStrategic Recommendations (Prioritized):\\\\n1. **FIX IMMEDIATELY**: Audit and correct heading hierarchy for WCAG compliance and SEO\\\\n2. **FIX IMMEDIATELY**: Verify gold text contrast ratios and adjust if failing WCAG AA\\\\n3. **HIGH PRIORITY**: Add client logos to 'Trusted by' section for immediate credibility boost\\\\n4. **HIGH PRIORITY**: Add testimonial attribution (photos, names, companies) to validate feedback\\\\n5. **MEDIUM PRIORITY**: Implement newsletter signup or gated content offer in hero/footer\\\\n6. **MEDIUM PRIORITY**: Enhance stats section with animations or visual prominence\\\\n7. **MEDIUM PRIORITY**: Expand case study preview or add portfolio page link for breadth demonstration\\\\n8. **LOW PRIORITY**: Implement image lazy loading and Next.js Image optimization\\\\n9. **ENHANCEMENT**: Add scroll-triggered animations for engagement (cards, stats counters)\\\\n10. **ENHANCEMENT**: Consider video testimonials or project showcases for deeper engagement\\\\n\\\\nOverall Site Quality: 82/100 - Excellent design foundation with critical accessibility and social proof gaps that must be addressed before broader rollout. Once core issues resolved, this will be a best-in-class agency site for the mining sector.\\\"\\n}\\n```\",\"session_id\":\"8eb4e071-816b-45d2-8efe-e06e3bbe792c\",\"total_cost_usd\":0.2907753,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":30809,\"cache_read_input_tokens\":14505,\"output_tokens\":3162,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":30809}},\"modelUsage\":{\"claude-haiku-4-5-20251001\":{\"inputTokens\":3,\"outputTokens\":229,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":22622,\"webSearchRequests\":0,\"costUSD\":0.0294255,\"contextWindow\":200000,\"maxOutputTokens\":64000},\"claude-sonnet-4-5-20250929\":{\"inputTokens\":9,\"outputTokens\":3496,\"cacheReadInputTokens\":26901,\"cacheCreationInputTokens\":53550,\"webSearchRequests\":0,\"costUSD\":0.2613498,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"1cf17e56-8bc9-4015-901a-df4eb0bf28c9\"}"
+}

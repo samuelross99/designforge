@@ -1,0 +1,119 @@
+{
+  "pageId": "home-desktop",
+  "url": "http://localhost:4000/",
+  "breakpoint": "desktop",
+  "screenshotPath": "C:/Users/samro/GitHub/designforge/qa/run-2026-01-22T09-27-57-370Z-h011t0/evidence/pack-dab2b0e1/home-desktop.png",
+  "timestamp": "2026-01-22T09:27:57.370Z",
+  "content": {
+    "headings": [
+      {
+        "level": 1,
+        "text": "Design Review Dashboard"
+      },
+      {
+        "level": 2,
+        "text": "Start New Review"
+      },
+      {
+        "level": 2,
+        "text": "Recent Runs"
+      }
+    ],
+    "paragraphCount": 3,
+    "estimatedWordCount": 45,
+    "images": [],
+    "links": [
+      {
+        "text": "Dashboard",
+        "href": "/dashboard",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Runs",
+        "href": "/runs",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Settings",
+        "href": "/settings",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Show Codebase Options",
+        "href": "#",
+        "purpose": "inline"
+      },
+      {
+        "text": "View All →",
+        "href": "/runs",
+        "purpose": "inline"
+      }
+    ],
+    "forms": [
+      {
+        "purpose": "Start new design review",
+        "fieldCount": 3,
+        "fieldTypes": [
+          "text",
+          "select",
+          "select"
+        ],
+        "hasValidation": false,
+        "hasSubmitCta": true
+      }
+    ],
+    "media": []
+  },
+  "ui": {
+    "layoutType": "Dashboard layout with header navigation, hero section, stats cards grid, and data table",
+    "visualHierarchy": "Top navigation bar, large H1 with subtitle, prominent form section, four-column stats grid, followed by data table with loading state",
+    "colorUsage": [
+      "#0F172A",
+      "#7C3AED",
+      "#FFFFFF",
+      "#1E293B",
+      "#DC2626",
+      "#10B981"
+    ],
+    "typography": {
+      "headingFont": "Sans-serif, appears to be Inter or similar modern sans-serif",
+      "bodyFont": "Sans-serif matching heading font",
+      "fontSizes": [
+        "32px",
+        "20px",
+        "16px",
+        "14px",
+        "12px"
+      ],
+      "readability": "excellent"
+    },
+    "spacing": "Consistent spacing with generous padding throughout, appears to use 16px/24px grid system",
+    "navigationType": "Horizontal header navigation with logo on left and nav items on right",
+    "footerType": "Minimal footer with version information and tagline"
+  },
+  "quality": {
+    "strengths": [
+      "Excellent dark theme implementation with strong contrast and readable text",
+      "Clear visual hierarchy with well-defined sections and card-based layout",
+      "Professional brand identity with cohesive purple accent color",
+      "Clean, modern interface with good use of whitespace and breathing room",
+      "Intuitive dashboard layout with key metrics prominently displayed"
+    ],
+    "concerns": [
+      "Form fields lack visible labels - relying solely on placeholder text reduces accessibility",
+      "Loading state shows 'Loading...' text without a proper spinner or skeleton screen",
+      "Stats cards show all zeros which may confuse first-time users (consider empty state messaging)",
+      "No visible validation feedback or helper text for form inputs",
+      "Recent Runs section appears empty with generic loading text (needs better empty state)"
+    ],
+    "opportunities": [
+      "Add form field labels above inputs for better accessibility and clarity",
+      "Implement skeleton loading states or animated spinners for better perceived performance",
+      "Create compelling empty state for new users with guidance on getting started",
+      "Add tooltips or help text to explain what each review mode and environment option does",
+      "Consider adding keyboard shortcuts or quick actions for power users",
+      "Display sample data or demo results to show users what to expect"
+    ]
+  },
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":21072,\"duration_api_ms\":18842,\"num_turns\":1,\"result\":\"{\\n  \\\"pageId\\\": \\\"home-desktop\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/\\\",\\n  \\\"breakpoint\\\": \\\"desktop\\\",\\n  \\\"screenshotPath\\\": \\\"C:/Users/samro/GitHub/designforge/qa/run-2026-01-22T09-27-57-370Z-h011t0/evidence/pack-dab2b0e1/home-desktop.png\\\",\\n  \\\"timestamp\\\": \\\"2026-01-22T09:27:57.370Z\\\",\\n  \\\"content\\\": {\\n    \\\"headings\\\": [\\n      { \\\"level\\\": 1, \\\"text\\\": \\\"Design Review Dashboard\\\" },\\n      { \\\"level\\\": 2, \\\"text\\\": \\\"Start New Review\\\" },\\n      { \\\"level\\\": 2, \\\"text\\\": \\\"Recent Runs\\\" }\\n    ],\\n    \\\"paragraphCount\\\": 3,\\n    \\\"estimatedWordCount\\\": 45,\\n    \\\"images\\\": [],\\n    \\\"links\\\": [\\n      { \\\"text\\\": \\\"Dashboard\\\", \\\"href\\\": \\\"/dashboard\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Runs\\\", \\\"href\\\": \\\"/runs\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Settings\\\", \\\"href\\\": \\\"/settings\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Show Codebase Options\\\", \\\"href\\\": \\\"#\\\", \\\"purpose\\\": \\\"inline\\\" },\\n      { \\\"text\\\": \\\"View All →\\\", \\\"href\\\": \\\"/runs\\\", \\\"purpose\\\": \\\"inline\\\" }\\n    ],\\n    \\\"forms\\\": [\\n      {\\n        \\\"purpose\\\": \\\"Start new design review\\\",\\n        \\\"fieldCount\\\": 3,\\n        \\\"fieldTypes\\\": [\\\"text\\\", \\\"select\\\", \\\"select\\\"],\\n        \\\"hasValidation\\\": false,\\n        \\\"hasSubmitCta\\\": true\\n      }\\n    ],\\n    \\\"media\\\": []\\n  },\\n  \\\"ui\\\": {\\n    \\\"layoutType\\\": \\\"Dashboard layout with header navigation, hero section, stats cards grid, and data table\\\",\\n    \\\"visualHierarchy\\\": \\\"Top navigation bar, large H1 with subtitle, prominent form section, four-column stats grid, followed by data table with loading state\\\",\\n    \\\"colorUsage\\\": [\\\"#0F172A\\\", \\\"#7C3AED\\\", \\\"#FFFFFF\\\", \\\"#1E293B\\\", \\\"#DC2626\\\", \\\"#10B981\\\"],\\n    \\\"typography\\\": {\\n      \\\"headingFont\\\": \\\"Sans-serif, appears to be Inter or similar modern sans-serif\\\",\\n      \\\"bodyFont\\\": \\\"Sans-serif matching heading font\\\",\\n      \\\"fontSizes\\\": [\\\"32px\\\", \\\"20px\\\", \\\"16px\\\", \\\"14px\\\", \\\"12px\\\"],\\n      \\\"readability\\\": \\\"excellent\\\"\\n    },\\n    \\\"spacing\\\": \\\"Consistent spacing with generous padding throughout, appears to use 16px/24px grid system\\\",\\n    \\\"navigationType\\\": \\\"Horizontal header navigation with logo on left and nav items on right\\\",\\n    \\\"footerType\\\": \\\"Minimal footer with version information and tagline\\\"\\n  },\\n  \\\"quality\\\": {\\n    \\\"strengths\\\": [\\n      \\\"Excellent dark theme implementation with strong contrast and readable text\\\",\\n      \\\"Clear visual hierarchy with well-defined sections and card-based layout\\\",\\n      \\\"Professional brand identity with cohesive purple accent color\\\",\\n      \\\"Clean, modern interface with good use of whitespace and breathing room\\\",\\n      \\\"Intuitive dashboard layout with key metrics prominently displayed\\\"\\n    ],\\n    \\\"concerns\\\": [\\n      \\\"Form fields lack visible labels - relying solely on placeholder text reduces accessibility\\\",\\n      \\\"Loading state shows 'Loading...' text without a proper spinner or skeleton screen\\\",\\n      \\\"Stats cards show all zeros which may confuse first-time users (consider empty state messaging)\\\",\\n      \\\"No visible validation feedback or helper text for form inputs\\\",\\n      \\\"Recent Runs section appears empty with generic loading text (needs better empty state)\\\"\\n    ],\\n    \\\"opportunities\\\": [\\n      \\\"Add form field labels above inputs for better accessibility and clarity\\\",\\n      \\\"Implement skeleton loading states or animated spinners for better perceived performance\\\",\\n      \\\"Create compelling empty state for new users with guidance on getting started\\\",\\n      \\\"Add tooltips or help text to explain what each review mode and environment option does\\\",\\n      \\\"Consider adding keyboard shortcuts or quick actions for power users\\\",\\n      \\\"Display sample data or demo results to show users what to expect\\\"\\n    ]\\n  }\\n}\",\"session_id\":\"2764f0d2-3330-42da-94a4-70437f8e9790\",\"total_cost_usd\":0.15658275000000002,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":37785,\"cache_read_input_tokens\":0,\"output_tokens\":992,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":37785}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":3,\"outputTokens\":992,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":37785,\"webSearchRequests\":0,\"costUSD\":0.15658275000000002,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"02c71d06-2127-42cb-9976-4a6a0dac89e5\"}"
+}

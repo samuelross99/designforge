@@ -1,0 +1,125 @@
+{
+  "pageId": "projects-wide",
+  "url": "http://localhost:4000/projects",
+  "breakpoint": "wide",
+  "screenshotPath": "C:/Users/samro/GitHub/designforge/qa/run-2026-01-23T11-20-59-179Z-sl2yd5/evidence/pack-462f0a81/projects-wide.png",
+  "timestamp": "2026-01-23T11:20:59.179Z",
+  "content": {
+    "headings": [
+      {
+        "level": 1,
+        "text": "Projects"
+      },
+      {
+        "level": 2,
+        "text": "Corica"
+      }
+    ],
+    "paragraphCount": 2,
+    "estimatedWordCount": 20,
+    "images": [],
+    "links": [
+      {
+        "text": "Dashboard",
+        "href": "/dashboard",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Runs",
+        "href": "/runs",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Settings",
+        "href": "/settings",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Dashboard",
+        "href": "/dashboard",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Projects",
+        "href": "/projects",
+        "purpose": "navigation"
+      },
+      {
+        "text": "+ New Project",
+        "href": "#",
+        "purpose": "cta"
+      },
+      {
+        "text": "Corica",
+        "href": "/projects/corica",
+        "purpose": "inline"
+      }
+    ],
+    "forms": [
+      {
+        "purpose": "Search projects",
+        "fieldCount": 1,
+        "fieldTypes": [
+          "search"
+        ],
+        "hasValidation": false,
+        "hasSubmitCta": false
+      }
+    ],
+    "media": []
+  },
+  "ui": {
+    "layoutType": "Dashboard layout with top navigation, breadcrumb trail, and card-based content grid",
+    "visualHierarchy": "Top navigation bar draws attention first, followed by page title and CTA button, then breadcrumb, search bar, and project cards. Statistics cards provide secondary information at bottom.",
+    "colorUsage": [
+      "#0F172A",
+      "#1E293B",
+      "#8B5CF6",
+      "#F97316",
+      "#EF4444",
+      "#EAB308",
+      "#10B981",
+      "#94A3B8",
+      "#64748B"
+    ],
+    "typography": {
+      "headingFont": "Sans-serif, likely Inter or similar modern system font",
+      "bodyFont": "Sans-serif system font matching headings",
+      "fontSizes": [
+        "32px",
+        "18px",
+        "16px",
+        "14px",
+        "12px"
+      ],
+      "readability": "excellent"
+    },
+    "spacing": "Consistent spacing system with generous padding. 24px-32px section gaps, 16-24px internal card padding. Good use of whitespace throughout.",
+    "navigationType": "Fixed horizontal header navigation with logo on left and primary nav items on right. Breadcrumb navigation below header.",
+    "footerType": "Minimal footer with version information and branding ('DesignForge v1.0.0 — AI-powered design review')"
+  },
+  "quality": {
+    "strengths": [
+      "Excellent dark theme implementation with strong contrast and readability",
+      "Clear visual hierarchy with prominent CTA button using accent color",
+      "Consistent design system with cohesive color palette for brand colors",
+      "Well-organized information architecture with breadcrumbs and clear navigation",
+      "Effective use of cards to organize project information with visual brand indicators"
+    ],
+    "concerns": [
+      "Search bar has very subtle styling that may be hard to notice against dark background",
+      "Project card shows 'Updated 1d ago' but unclear if this is clickable or just informational",
+      "Statistics cards (1 Total Projects, 1 With Brand Kit, 0 With Inspirations) may have low information density",
+      "Only one project visible - unclear if this is empty state handling or actual data",
+      "Brand colors display could benefit from labels or tooltips to explain their purpose"
+    ],
+    "opportunities": [
+      "Add hover states or visual feedback on project card to indicate interactivity",
+      "Include project thumbnails or preview images in cards to make them more visually engaging",
+      "Add filtering or sorting options beyond search (by date, brand kit status, etc.)",
+      "Consider adding quick actions on project cards (edit, duplicate, delete) without requiring navigation",
+      "Enhance empty state messaging if no projects exist, with onboarding guidance for creating first project"
+    ]
+  },
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":24627,\"duration_api_ms\":22910,\"num_turns\":1,\"result\":\"```json\\n{\\n  \\\"pageId\\\": \\\"projects-wide\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/projects\\\",\\n  \\\"breakpoint\\\": \\\"wide\\\",\\n  \\\"screenshotPath\\\": \\\"C:/Users/samro/GitHub/designforge/qa/run-2026-01-23T11-20-59-179Z-sl2yd5/evidence/pack-462f0a81/projects-wide.png\\\",\\n  \\\"timestamp\\\": \\\"2026-01-23T11:20:59.179Z\\\",\\n  \\\"content\\\": {\\n    \\\"headings\\\": [\\n      { \\\"level\\\": 1, \\\"text\\\": \\\"Projects\\\" },\\n      { \\\"level\\\": 2, \\\"text\\\": \\\"Corica\\\" }\\n    ],\\n    \\\"paragraphCount\\\": 2,\\n    \\\"estimatedWordCount\\\": 20,\\n    \\\"images\\\": [],\\n    \\\"links\\\": [\\n      { \\\"text\\\": \\\"Dashboard\\\", \\\"href\\\": \\\"/dashboard\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Runs\\\", \\\"href\\\": \\\"/runs\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Settings\\\", \\\"href\\\": \\\"/settings\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Dashboard\\\", \\\"href\\\": \\\"/dashboard\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Projects\\\", \\\"href\\\": \\\"/projects\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"+ New Project\\\", \\\"href\\\": \\\"#\\\", \\\"purpose\\\": \\\"cta\\\" },\\n      { \\\"text\\\": \\\"Corica\\\", \\\"href\\\": \\\"/projects/corica\\\", \\\"purpose\\\": \\\"inline\\\" }\\n    ],\\n    \\\"forms\\\": [\\n      {\\n        \\\"purpose\\\": \\\"Search projects\\\",\\n        \\\"fieldCount\\\": 1,\\n        \\\"fieldTypes\\\": [\\\"search\\\"],\\n        \\\"hasValidation\\\": false,\\n        \\\"hasSubmitCta\\\": false\\n      }\\n    ],\\n    \\\"media\\\": []\\n  },\\n  \\\"ui\\\": {\\n    \\\"layoutType\\\": \\\"Dashboard layout with top navigation, breadcrumb trail, and card-based content grid\\\",\\n    \\\"visualHierarchy\\\": \\\"Top navigation bar draws attention first, followed by page title and CTA button, then breadcrumb, search bar, and project cards. Statistics cards provide secondary information at bottom.\\\",\\n    \\\"colorUsage\\\": [\\\"#0F172A\\\", \\\"#1E293B\\\", \\\"#8B5CF6\\\", \\\"#F97316\\\", \\\"#EF4444\\\", \\\"#EAB308\\\", \\\"#10B981\\\", \\\"#94A3B8\\\", \\\"#64748B\\\"],\\n    \\\"typography\\\": {\\n      \\\"headingFont\\\": \\\"Sans-serif, likely Inter or similar modern system font\\\",\\n      \\\"bodyFont\\\": \\\"Sans-serif system font matching headings\\\",\\n      \\\"fontSizes\\\": [\\\"32px\\\", \\\"18px\\\", \\\"16px\\\", \\\"14px\\\", \\\"12px\\\"],\\n      \\\"readability\\\": \\\"excellent\\\"\\n    },\\n    \\\"spacing\\\": \\\"Consistent spacing system with generous padding. 24px-32px section gaps, 16-24px internal card padding. Good use of whitespace throughout.\\\",\\n    \\\"navigationType\\\": \\\"Fixed horizontal header navigation with logo on left and primary nav items on right. Breadcrumb navigation below header.\\\",\\n    \\\"footerType\\\": \\\"Minimal footer with version information and branding ('DesignForge v1.0.0 — AI-powered design review')\\\"\\n  },\\n  \\\"quality\\\": {\\n    \\\"strengths\\\": [\\n      \\\"Excellent dark theme implementation with strong contrast and readability\\\",\\n      \\\"Clear visual hierarchy with prominent CTA button using accent color\\\",\\n      \\\"Consistent design system with cohesive color palette for brand colors\\\",\\n      \\\"Well-organized information architecture with breadcrumbs and clear navigation\\\",\\n      \\\"Effective use of cards to organize project information with visual brand indicators\\\"\\n    ],\\n    \\\"concerns\\\": [\\n      \\\"Search bar has very subtle styling that may be hard to notice against dark background\\\",\\n      \\\"Project card shows 'Updated 1d ago' but unclear if this is clickable or just informational\\\",\\n      \\\"Statistics cards (1 Total Projects, 1 With Brand Kit, 0 With Inspirations) may have low information density\\\",\\n      \\\"Only one project visible - unclear if this is empty state handling or actual data\\\",\\n      \\\"Brand colors display could benefit from labels or tooltips to explain their purpose\\\"\\n    ],\\n    \\\"opportunities\\\": [\\n      \\\"Add hover states or visual feedback on project card to indicate interactivity\\\",\\n      \\\"Include project thumbnails or preview images in cards to make them more visually engaging\\\",\\n      \\\"Add filtering or sorting options beyond search (by date, brand kit status, etc.)\\\",\\n      \\\"Consider adding quick actions on project cards (edit, duplicate, delete) without requiring navigation\\\",\\n      \\\"Enhance empty state messaging if no projects exist, with onboarding guidance for creating first project\\\"\\n    ]\\n  }\\n}\\n```\",\"session_id\":\"e8db77f7-7e9f-4d61-86dc-13a60e00f18f\",\"total_cost_usd\":0.06430079999999999,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":10556,\"cache_read_input_tokens\":26806,\"output_tokens\":1111,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":10556}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":3,\"outputTokens\":1111,\"cacheReadInputTokens\":26806,\"cacheCreationInputTokens\":10556,\"webSearchRequests\":0,\"costUSD\":0.06430079999999999,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"bc512f37-acd3-4af8-a480-acb353f749f2\"}"
+}

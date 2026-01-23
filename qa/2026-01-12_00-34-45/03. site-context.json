@@ -1,0 +1,263 @@
+{
+  "timestamp": "2026-01-12T00:00:00.000Z",
+  "pagesAnalyzed": 1,
+  "baseUrl": "http://localhost:3000",
+  "siteStructure": {
+    "navigation": {
+      "primaryNav": [
+        {
+          "label": "Home",
+          "url": "/"
+        }
+      ],
+      "footerNav": [
+        {
+          "label": "Company Info",
+          "url": "#"
+        },
+        {
+          "label": "Legal Links",
+          "url": "#"
+        }
+      ],
+      "utilityNav": [
+        {
+          "label": "CTA Button",
+          "url": "#",
+          "purpose": "Primary conversion action"
+        }
+      ]
+    },
+    "informationArchitecture": "The site follows a service-focused architecture with clear segmentation: client types (Mining Companies, Investors, Technical Providers, Government Entities), service offerings organized into three core capabilities (Mining Strategy, Digital Revamp, Brand & Communication), signature services (9 distinct offerings), project portfolio showcase, social proof (testimonials), and thought leadership content. The structure prioritizes audience segmentation first, then capabilities, creating a consultative hierarchy that guides different stakeholders to relevant services.",
+    "userJourneys": [
+      {
+        "name": "Mining Company → Service Inquiry",
+        "description": "Mining company discovers relevant services and initiates contact for engagement",
+        "steps": [
+          {
+            "page": "/",
+            "action": "Land on hero, identify as mining company stakeholder",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Review 'Three integrated capabilities' section to understand service model",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Explore signature capabilities grid to find specific service fit",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Review featured project as proof of delivery capability",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Submit inquiry via 'Have a project in mind?' form"
+          }
+        ],
+        "frictionPoints": [
+          "No clear differentiation between similar service cards makes selection difficult",
+          "Newsletter form lacks validation feedback",
+          "No direct pricing or timeline indicators to qualify engagement scope"
+        ]
+      },
+      {
+        "name": "Investor → Equity Development Discovery",
+        "description": "Investor explores equity and investor development services to understand firm capabilities",
+        "steps": [
+          {
+            "page": "/",
+            "action": "Identify 'Investors' in client type section",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Navigate to 'Equity & Investor Development' card in signature capabilities",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Review related services: Investor Presentations, Indices & Market Advisory",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Read testimonials for credibility validation",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Contact via footer or main CTA"
+          }
+        ],
+        "frictionPoints": [
+          "Missing client logos in 'Trusted by' section reduces social proof",
+          "Testimonials lack attribution details (photos, company logos)",
+          "No case studies specific to investor services"
+        ]
+      },
+      {
+        "name": "Thought Leadership Consumer → Content Exploration",
+        "description": "Industry professional discovers insights and establishes firm as thought leader",
+        "steps": [
+          {
+            "page": "/",
+            "action": "Scroll to 'Latest thinking' section",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Browse three featured articles on mining industry topics",
+            "nextPage": "#article-page"
+          },
+          {
+            "page": "#article-page",
+            "action": "Read full article, engage with content"
+          }
+        ],
+        "frictionPoints": [
+          "Only 3 articles visible - no 'View All' or blog archive link",
+          "No author attribution or publication dates visible",
+          "Missing newsletter signup CTA within article context"
+        ]
+      }
+    ]
+  },
+  "brandConsistency": {
+    "colorPalette": [
+      "#000000",
+      "#D4AF37",
+      "#FFFFFF",
+      "#1A1A1A",
+      "#2A2A2A"
+    ],
+    "typographySystem": "Sophisticated serif/sans-serif pairing with likely Playfair Display or similar elegant serif for headings (64px-24px range) and modern grotesque sans-serif (Inter or similar) for body text (18px-14px range). Clear hierarchy with 7 distinct font sizes creating strong visual rhythm.",
+    "visualLanguage": "Premium, sophisticated design language leveraging mining industry motifs. Topographic pattern serves as visual connective tissue. Card-based layouts with grid systems, generous whitespace, and subtle shadows. Color-blocked sections alternate between dark and light backgrounds. Gold accent color (#D4AF37) used sparingly for emphasis, creating luxury aesthetic associated with precious metals.",
+    "tone": "Authoritative yet accessible. Professional consultative voice that balances technical expertise with clear communication. Emphasis on integrated capabilities, industry knowledge, and client outcomes. Language suggests partnership rather than vendor relationship.",
+    "consistencyScore": 95
+  },
+  "contentStrategy": {
+    "messagingThemes": [
+      "Integrated capabilities model (three core service pillars working together)",
+      "Industry specialization and deep mining sector expertise",
+      "Client outcome focus ('Better decisions. Stronger contracts. Clearer stories.')",
+      "Stakeholder diversity (Mining Companies, Investors, Technical Providers, Government Entities)",
+      "Technical depth combined with strategic insight",
+      "Sustainability and modern mining practices (ESG themes in thought leadership)"
+    ],
+    "ctaPatterns": [
+      "Primary: 'Have a project in mind?' inquiry form at page bottom",
+      "Secondary: Navigation CTA button (far right of header)",
+      "Tertiary: Newsletter signup in footer",
+      "Implicit: Service cards likely clickable for detail pages",
+      "Thought leadership: Article cards for content engagement"
+    ],
+    "proofPoints": [
+      {
+        "type": "testimonial",
+        "description": "Client testimonials in 'What clients say' section",
+        "page": "/"
+      },
+      {
+        "type": "case_study",
+        "description": "Featured project: Underground Expansion for a West African Gold Producer",
+        "page": "/"
+      },
+      {
+        "type": "expertise",
+        "description": "9 signature capabilities across 3 integrated service pillars",
+        "page": "/"
+      },
+      {
+        "type": "thought_leadership",
+        "description": "3 articles on modern mining practices, ESG, and exploration",
+        "page": "/"
+      },
+      {
+        "type": "social_proof",
+        "description": "'Trusted by mining companies, investors, and industry leaders' headline",
+        "page": "/"
+      }
+    ]
+  },
+  "crossPageIssues": [
+    {
+      "type": "accessibility",
+      "description": "Gold text (#D4AF37) on dark backgrounds may not meet WCAG AA contrast ratio requirements (4.5:1 for normal text, 3:1 for large text)",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "high",
+      "suggestedFix": "Test contrast ratios and consider lightening gold to #E5C158 or darker backgrounds to ensure WCAG AA compliance"
+    },
+    {
+      "type": "content",
+      "description": "Small body text (14px) may affect readability, especially for older users or mobile devices",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "medium",
+      "suggestedFix": "Increase minimum body text size to 16px for improved readability and accessibility"
+    },
+    {
+      "type": "content",
+      "description": "Service cards have similar descriptions making quick scanning and differentiation difficult",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "medium",
+      "suggestedFix": "Rewrite service card descriptions to lead with unique value proposition; consider adding icons or visual differentiators"
+    },
+    {
+      "type": "inconsistency",
+      "description": "Newsletter form in footer lacks visible validation states or error handling",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "medium",
+      "suggestedFix": "Add inline validation with success/error states using shadcn/ui Form components for consistency"
+    },
+    {
+      "type": "content",
+      "description": "Testimonial cards lack visual differentiation and attribution details (photos, company logos, titles)",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "low",
+      "suggestedFix": "Add headshots, company logos, and full attribution (Name, Title, Company) to testimonials for enhanced credibility"
+    },
+    {
+      "type": "branding",
+      "description": "'Trusted by' section lacks visual proof (client logos) to support the claim",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "medium",
+      "suggestedFix": "Add client company logos in a logo carousel or static grid to provide tangible social proof"
+    },
+    {
+      "type": "performance",
+      "description": "7 images on homepage without apparent lazy loading implementation",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "low",
+      "suggestedFix": "Implement lazy loading for images below the fold using Next.js Image component with loading='lazy'"
+    },
+    {
+      "type": "navigation",
+      "description": "No breadcrumbs or section indicators for orientation on long scrolling page",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "low",
+      "suggestedFix": "Add scroll spy navigation indicators or breadcrumbs for better wayfinding"
+    }
+  ],
+  "overallAssessment": "The site demonstrates exceptional design sophistication with a premium brand aesthetic perfectly aligned with the mining consultancy positioning. The black-gold-white color palette, serif/sans-serif typography pairing, and topographic pattern motif create a distinctive, memorable brand experience that avoids generic 'AI slop' aesthetics.\n\nKey Strengths:\n- Sophisticated visual hierarchy that guides users naturally through content\n- Strong brand consistency with thoughtful color palette and typography system\n- Clear service architecture with three-pillar integrated capabilities model\n- Effective use of industry-specific visual language (topographic patterns)\n- Well-structured information architecture supporting multiple user journeys\n- Professional tone balancing expertise with accessibility\n\nKey Concerns:\n- Accessibility issues with contrast ratios (gold on dark) need immediate attention\n- Small body text (14px) may hinder readability\n- Weak social proof execution (missing client logos, incomplete testimonial attribution)\n- Service differentiation challenges due to similar card descriptions\n- Form validation and error states need improvement\n- Missing engagement hooks (hover states, animations, floating CTAs)\n\nStrategic Recommendations (Prioritized):\n1. CRITICAL: Fix accessibility contrast issues to meet WCAG AA standards\n2. HIGH: Add client logos to 'Trusted by' section for tangible social proof\n3. HIGH: Enhance testimonials with photos, logos, and full attribution\n4. HIGH: Increase body text size to 16px minimum for readability\n5. MEDIUM: Differentiate service cards with unique copy and visual elements\n6. MEDIUM: Implement comprehensive form validation with shadcn/ui components\n7. MEDIUM: Add hover states and micro-interactions for enhanced interactivity\n8. LOW: Implement lazy loading for below-fold images\n9. LOW: Add scroll indicators or sticky navigation for long pages\n10. LOW: Consider animated statistics counter for engagement\n\nOverall Site Quality: 85/100 - Excellent design foundation with minor accessibility and content optimization opportunities. The site successfully establishes premium brand positioning but needs tactical improvements in social proof, accessibility, and user engagement mechanisms to fully realize its potential.",
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":60086,\"duration_api_ms\":80322,\"num_turns\":1,\"result\":\"```json\\n{\\n  \\\"timestamp\\\": \\\"2026-01-12T00:00:00.000Z\\\",\\n  \\\"pagesAnalyzed\\\": 1,\\n  \\\"baseUrl\\\": \\\"http://localhost:3000\\\",\\n  \\\"siteStructure\\\": {\\n    \\\"navigation\\\": {\\n      \\\"primaryNav\\\": [\\n        {\\n          \\\"label\\\": \\\"Home\\\",\\n          \\\"url\\\": \\\"/\\\"\\n        }\\n      ],\\n      \\\"footerNav\\\": [\\n        {\\n          \\\"label\\\": \\\"Company Info\\\",\\n          \\\"url\\\": \\\"#\\\"\\n        },\\n        {\\n          \\\"label\\\": \\\"Legal Links\\\",\\n          \\\"url\\\": \\\"#\\\"\\n        }\\n      ],\\n      \\\"utilityNav\\\": [\\n        {\\n          \\\"label\\\": \\\"CTA Button\\\",\\n          \\\"url\\\": \\\"#\\\",\\n          \\\"purpose\\\": \\\"Primary conversion action\\\"\\n        }\\n      ]\\n    },\\n    \\\"informationArchitecture\\\": \\\"The site follows a service-focused architecture with clear segmentation: client types (Mining Companies, Investors, Technical Providers, Government Entities), service offerings organized into three core capabilities (Mining Strategy, Digital Revamp, Brand & Communication), signature services (9 distinct offerings), project portfolio showcase, social proof (testimonials), and thought leadership content. The structure prioritizes audience segmentation first, then capabilities, creating a consultative hierarchy that guides different stakeholders to relevant services.\\\",\\n    \\\"userJourneys\\\": [\\n      {\\n        \\\"name\\\": \\\"Mining Company → Service Inquiry\\\",\\n        \\\"description\\\": \\\"Mining company discovers relevant services and initiates contact for engagement\\\",\\n        \\\"steps\\\": [\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Land on hero, identify as mining company stakeholder\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Review 'Three integrated capabilities' section to understand service model\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Explore signature capabilities grid to find specific service fit\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Review featured project as proof of delivery capability\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Submit inquiry via 'Have a project in mind?' form\\\"\\n          }\\n        ],\\n        \\\"frictionPoints\\\": [\\n          \\\"No clear differentiation between similar service cards makes selection difficult\\\",\\n          \\\"Newsletter form lacks validation feedback\\\",\\n          \\\"No direct pricing or timeline indicators to qualify engagement scope\\\"\\n        ]\\n      },\\n      {\\n        \\\"name\\\": \\\"Investor → Equity Development Discovery\\\",\\n        \\\"description\\\": \\\"Investor explores equity and investor development services to understand firm capabilities\\\",\\n        \\\"steps\\\": [\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Identify 'Investors' in client type section\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Navigate to 'Equity & Investor Development' card in signature capabilities\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Review related services: Investor Presentations, Indices & Market Advisory\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Read testimonials for credibility validation\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Contact via footer or main CTA\\\"\\n          }\\n        ],\\n        \\\"frictionPoints\\\": [\\n          \\\"Missing client logos in 'Trusted by' section reduces social proof\\\",\\n          \\\"Testimonials lack attribution details (photos, company logos)\\\",\\n          \\\"No case studies specific to investor services\\\"\\n        ]\\n      },\\n      {\\n        \\\"name\\\": \\\"Thought Leadership Consumer → Content Exploration\\\",\\n        \\\"description\\\": \\\"Industry professional discovers insights and establishes firm as thought leader\\\",\\n        \\\"steps\\\": [\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Scroll to 'Latest thinking' section\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Browse three featured articles on mining industry topics\\\",\\n            \\\"nextPage\\\": \\\"#article-page\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"#article-page\\\",\\n            \\\"action\\\": \\\"Read full article, engage with content\\\"\\n          }\\n        ],\\n        \\\"frictionPoints\\\": [\\n          \\\"Only 3 articles visible - no 'View All' or blog archive link\\\",\\n          \\\"No author attribution or publication dates visible\\\",\\n          \\\"Missing newsletter signup CTA within article context\\\"\\n        ]\\n      }\\n    ]\\n  },\\n  \\\"brandConsistency\\\": {\\n    \\\"colorPalette\\\": [\\n      \\\"#000000\\\",\\n      \\\"#D4AF37\\\",\\n      \\\"#FFFFFF\\\",\\n      \\\"#1A1A1A\\\",\\n      \\\"#2A2A2A\\\"\\n    ],\\n    \\\"typographySystem\\\": \\\"Sophisticated serif/sans-serif pairing with likely Playfair Display or similar elegant serif for headings (64px-24px range) and modern grotesque sans-serif (Inter or similar) for body text (18px-14px range). Clear hierarchy with 7 distinct font sizes creating strong visual rhythm.\\\",\\n    \\\"visualLanguage\\\": \\\"Premium, sophisticated design language leveraging mining industry motifs. Topographic pattern serves as visual connective tissue. Card-based layouts with grid systems, generous whitespace, and subtle shadows. Color-blocked sections alternate between dark and light backgrounds. Gold accent color (#D4AF37) used sparingly for emphasis, creating luxury aesthetic associated with precious metals.\\\",\\n    \\\"tone\\\": \\\"Authoritative yet accessible. Professional consultative voice that balances technical expertise with clear communication. Emphasis on integrated capabilities, industry knowledge, and client outcomes. Language suggests partnership rather than vendor relationship.\\\",\\n    \\\"consistencyScore\\\": 95\\n  },\\n  \\\"contentStrategy\\\": {\\n    \\\"messagingThemes\\\": [\\n      \\\"Integrated capabilities model (three core service pillars working together)\\\",\\n      \\\"Industry specialization and deep mining sector expertise\\\",\\n      \\\"Client outcome focus ('Better decisions. Stronger contracts. Clearer stories.')\\\",\\n      \\\"Stakeholder diversity (Mining Companies, Investors, Technical Providers, Government Entities)\\\",\\n      \\\"Technical depth combined with strategic insight\\\",\\n      \\\"Sustainability and modern mining practices (ESG themes in thought leadership)\\\"\\n    ],\\n    \\\"ctaPatterns\\\": [\\n      \\\"Primary: 'Have a project in mind?' inquiry form at page bottom\\\",\\n      \\\"Secondary: Navigation CTA button (far right of header)\\\",\\n      \\\"Tertiary: Newsletter signup in footer\\\",\\n      \\\"Implicit: Service cards likely clickable for detail pages\\\",\\n      \\\"Thought leadership: Article cards for content engagement\\\"\\n    ],\\n    \\\"proofPoints\\\": [\\n      {\\n        \\\"type\\\": \\\"testimonial\\\",\\n        \\\"description\\\": \\\"Client testimonials in 'What clients say' section\\\",\\n        \\\"page\\\": \\\"/\\\"\\n      },\\n      {\\n        \\\"type\\\": \\\"case_study\\\",\\n        \\\"description\\\": \\\"Featured project: Underground Expansion for a West African Gold Producer\\\",\\n        \\\"page\\\": \\\"/\\\"\\n      },\\n      {\\n        \\\"type\\\": \\\"expertise\\\",\\n        \\\"description\\\": \\\"9 signature capabilities across 3 integrated service pillars\\\",\\n        \\\"page\\\": \\\"/\\\"\\n      },\\n      {\\n        \\\"type\\\": \\\"thought_leadership\\\",\\n        \\\"description\\\": \\\"3 articles on modern mining practices, ESG, and exploration\\\",\\n        \\\"page\\\": \\\"/\\\"\\n      },\\n      {\\n        \\\"type\\\": \\\"social_proof\\\",\\n        \\\"description\\\": \\\"'Trusted by mining companies, investors, and industry leaders' headline\\\",\\n        \\\"page\\\": \\\"/\\\"\\n      }\\n    ]\\n  },\\n  \\\"crossPageIssues\\\": [\\n    {\\n      \\\"type\\\": \\\"accessibility\\\",\\n      \\\"description\\\": \\\"Gold text (#D4AF37) on dark backgrounds may not meet WCAG AA contrast ratio requirements (4.5:1 for normal text, 3:1 for large text)\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"high\\\",\\n      \\\"suggestedFix\\\": \\\"Test contrast ratios and consider lightening gold to #E5C158 or darker backgrounds to ensure WCAG AA compliance\\\"\\n    },\\n    {\\n      \\\"type\\\": \\\"content\\\",\\n      \\\"description\\\": \\\"Small body text (14px) may affect readability, especially for older users or mobile devices\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"medium\\\",\\n      \\\"suggestedFix\\\": \\\"Increase minimum body text size to 16px for improved readability and accessibility\\\"\\n    },\\n    {\\n      \\\"type\\\": \\\"content\\\",\\n      \\\"description\\\": \\\"Service cards have similar descriptions making quick scanning and differentiation difficult\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"medium\\\",\\n      \\\"suggestedFix\\\": \\\"Rewrite service card descriptions to lead with unique value proposition; consider adding icons or visual differentiators\\\"\\n    },\\n    {\\n      \\\"type\\\": \\\"inconsistency\\\",\\n      \\\"description\\\": \\\"Newsletter form in footer lacks visible validation states or error handling\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"medium\\\",\\n      \\\"suggestedFix\\\": \\\"Add inline validation with success/error states using shadcn/ui Form components for consistency\\\"\\n    },\\n    {\\n      \\\"type\\\": \\\"content\\\",\\n      \\\"description\\\": \\\"Testimonial cards lack visual differentiation and attribution details (photos, company logos, titles)\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"low\\\",\\n      \\\"suggestedFix\\\": \\\"Add headshots, company logos, and full attribution (Name, Title, Company) to testimonials for enhanced credibility\\\"\\n    },\\n    {\\n      \\\"type\\\": \\\"branding\\\",\\n      \\\"description\\\": \\\"'Trusted by' section lacks visual proof (client logos) to support the claim\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"medium\\\",\\n      \\\"suggestedFix\\\": \\\"Add client company logos in a logo carousel or static grid to provide tangible social proof\\\"\\n    },\\n    {\\n      \\\"type\\\": \\\"performance\\\",\\n      \\\"description\\\": \\\"7 images on homepage without apparent lazy loading implementation\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"low\\\",\\n      \\\"suggestedFix\\\": \\\"Implement lazy loading for images below the fold using Next.js Image component with loading='lazy'\\\"\\n    },\\n    {\\n      \\\"type\\\": \\\"navigation\\\",\\n      \\\"description\\\": \\\"No breadcrumbs or section indicators for orientation on long scrolling page\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"low\\\",\\n      \\\"suggestedFix\\\": \\\"Add scroll spy navigation indicators or breadcrumbs for better wayfinding\\\"\\n    }\\n  ],\\n  \\\"overallAssessment\\\": \\\"The site demonstrates exceptional design sophistication with a premium brand aesthetic perfectly aligned with the mining consultancy positioning. The black-gold-white color palette, serif/sans-serif typography pairing, and topographic pattern motif create a distinctive, memorable brand experience that avoids generic 'AI slop' aesthetics.\\\\n\\\\nKey Strengths:\\\\n- Sophisticated visual hierarchy that guides users naturally through content\\\\n- Strong brand consistency with thoughtful color palette and typography system\\\\n- Clear service architecture with three-pillar integrated capabilities model\\\\n- Effective use of industry-specific visual language (topographic patterns)\\\\n- Well-structured information architecture supporting multiple user journeys\\\\n- Professional tone balancing expertise with accessibility\\\\n\\\\nKey Concerns:\\\\n- Accessibility issues with contrast ratios (gold on dark) need immediate attention\\\\n- Small body text (14px) may hinder readability\\\\n- Weak social proof execution (missing client logos, incomplete testimonial attribution)\\\\n- Service differentiation challenges due to similar card descriptions\\\\n- Form validation and error states need improvement\\\\n- Missing engagement hooks (hover states, animations, floating CTAs)\\\\n\\\\nStrategic Recommendations (Prioritized):\\\\n1. CRITICAL: Fix accessibility contrast issues to meet WCAG AA standards\\\\n2. HIGH: Add client logos to 'Trusted by' section for tangible social proof\\\\n3. HIGH: Enhance testimonials with photos, logos, and full attribution\\\\n4. HIGH: Increase body text size to 16px minimum for readability\\\\n5. MEDIUM: Differentiate service cards with unique copy and visual elements\\\\n6. MEDIUM: Implement comprehensive form validation with shadcn/ui components\\\\n7. MEDIUM: Add hover states and micro-interactions for enhanced interactivity\\\\n8. LOW: Implement lazy loading for below-fold images\\\\n9. LOW: Add scroll indicators or sticky navigation for long pages\\\\n10. LOW: Consider animated statistics counter for engagement\\\\n\\\\nOverall Site Quality: 85/100 - Excellent design foundation with minor accessibility and content optimization opportunities. The site successfully establishes premium brand positioning but needs tactical improvements in social proof, accessibility, and user engagement mechanisms to fully realize its potential.\\\"\\n}\\n```\",\"session_id\":\"bf019077-e06a-48aa-bce8-0a855499d27a\",\"total_cost_usd\":0.29213365,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":30796,\"cache_read_input_tokens\":14505,\"output_tokens\":3062,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":30796}},\"modelUsage\":{\"claude-haiku-4-5-20251001\":{\"inputTokens\":3,\"outputTokens\":167,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":22779,\"webSearchRequests\":0,\"costUSD\":0.029311749999999998,\"contextWindow\":200000,\"maxOutputTokens\":64000},\"claude-sonnet-4-5-20250929\":{\"inputTokens\":9,\"outputTokens\":3555,\"cacheReadInputTokens\":27058,\"cacheCreationInputTokens\":53694,\"webSearchRequests\":0,\"costUSD\":0.26282190000000005,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"494fcf98-7a22-4b15-b557-55853b1a7089\"}"
+}

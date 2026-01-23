@@ -1,0 +1,401 @@
+{
+  "pageId": "settings-projects-mobile",
+  "url": "http://localhost:4000/settings/projects",
+  "breakpoint": "mobile",
+  "timestamp": "2026-01-23T00:00:00.000Z",
+  "purpose": "Enable users to manage their design review projects, including viewing existing projects and creating new ones from templates. The page serves as a central hub for project configuration within the Settings section.",
+  "targetAudience": "Developers and designers using DesignForge who need to organize design reviews into discrete projects. Users are likely technical professionals familiar with project management concepts and looking to configure their workspace.",
+  "conversionGoals": [
+    "Create new projects to organize design reviews",
+    "Select and apply project templates to accelerate setup",
+    "Configure project settings to customize review workflows"
+  ],
+  "strengths": [
+    {
+      "title": "Clear Visual Hierarchy with Strong Typography",
+      "description": "The page implements a well-structured visual hierarchy starting with the Settings H1, followed by Projects H2, and clear H3/H4 headings for content sections. Typography is consistent with the site-wide sans-serif system using appropriate font sizes (40px, 28px, 20px, 16px, 14px).",
+      "evidence": [
+        "Logical heading structure from H1 'Settings' to H2 'Projects' to H3 'All Projects' and 'Project Templates'",
+        "Distinct font size progression that creates clear content hierarchy",
+        "Consistent spacing (16-24px padding) between sections reinforces structure"
+      ],
+      "businessImpact": "Strong visual hierarchy reduces cognitive load and helps users quickly understand the page structure, improving task completion rates and reducing support requests about where to find project management features."
+    },
+    {
+      "title": "Consistent Brand Application with Purple Accent",
+      "description": "The page correctly applies the DesignForge brand identity with the purple accent color (#7C3AED) used consistently for interactive elements and active states, maintaining the 92% brand consistency score seen across the site.",
+      "evidence": [
+        "Purple underline on active tab matches navigation patterns",
+        "Consistent use of #7C3AED for interactive elements",
+        "Dark background (#0A0A0F) aligns with site-wide dark theme"
+      ],
+      "businessImpact": "Consistent branding strengthens product recognition and professionalism, building trust with users and reinforcing DesignForge's identity as a modern, polished design tool."
+    },
+    {
+      "title": "Helpful Project Templates with Descriptive Subtitles",
+      "description": "The Project Templates section provides clear H4 headings (SaaS Landing Page, E-commerce Site, Marketing Site) that help users quickly identify relevant starting points for their work.",
+      "evidence": [
+        "Three distinct template options with clear labels",
+        "Organized as H4 headings within the templates section",
+        "Card-based layout separates templates visually"
+      ],
+      "businessImpact": "Clear templates reduce time-to-value by providing starting configurations, potentially increasing feature adoption and user satisfaction by lowering the barrier to getting started with projects."
+    },
+    {
+      "title": "Loading State Provides User Feedback",
+      "description": "The page displays 'Loading projects...' message, providing feedback to users while content is being retrieved rather than showing a blank or frozen interface.",
+      "evidence": [
+        "Explicit 'Loading projects...' text visible in All Projects section",
+        "User receives feedback that the system is working"
+      ],
+      "businessImpact": "Loading feedback reduces user anxiety and perceived wait time, decreasing bounce rate during data fetching and improving overall user experience perception."
+    },
+    {
+      "title": "Logical Information Architecture with Tabbed Navigation",
+      "description": "The tabbed navigation structure (with Projects as one of multiple settings categories) provides logical organization that aligns with the site's deep settings architecture, making features discoverable.",
+      "evidence": [
+        "Icon-based tabs for settings sections",
+        "Active tab indicated with purple underline",
+        "Clear section separation between navigation and content"
+      ],
+      "businessImpact": "Well-organized navigation helps users locate project settings efficiently, reducing time spent searching and improving user confidence in the application's structure."
+    }
+  ],
+  "weaknesses": [
+    {
+      "title": "Minimal Loading State Without Skeleton UI",
+      "description": "The page shows only text-based 'Loading projects...' message without skeleton screens or visual placeholders that would indicate the expected content structure. This is a site-wide issue affecting /brand-kits, /settings/projects, and /settings/knowledge-base/design-inspiration.",
+      "evidence": [
+        "Simple text message 'Loading projects...' in All Projects section",
+        "No skeleton loading cards or placeholder UI",
+        "No indication of how long loading might take"
+      ],
+      "businessImpact": "Basic loading states contribute to poor perceived performance, potentially increasing bounce rates during slow network conditions and reducing user confidence in the application's responsiveness.",
+      "siteContextRelevance": "This weakness is identified as a medium-severity site-wide performance issue. The site context recommends implementing skeleton loading UI patterns across all pages to show expected content structure and improve perceived performance."
+    },
+    {
+      "title": "Potential Contrast Accessibility Issues with Gray Text",
+      "description": "The page uses gray text (#64748B) on a very dark background (#0A0A0F), which may not meet WCAG AA contrast ratio requirements of 4.5:1 for small text. This is a high-severity site-wide accessibility issue affecting all pages.",
+      "evidence": [
+        "Dark background color #0A0A0F",
+        "Gray text color #64748B used for secondary content",
+        "No evidence of contrast testing or remediation"
+      ],
+      "businessImpact": "Insufficient contrast reduces readability for all users and creates accessibility barriers for users with visual impairments, potentially violating WCAG standards and limiting the product's market reach to organizations requiring accessibility compliance.",
+      "siteContextRelevance": "Site context identifies this as a critical accessibility issue affecting all pages. The recommended fix is to audit all text color combinations and increase contrast for secondary/helper text to meet WCAG AA minimum, considering #94A3B8 or lighter shades."
+    },
+    {
+      "title": "Destructive Button Placement Risk",
+      "description": "The 'Reset to Defaults' button is positioned directly next to 'Save Settings', creating a risk of accidental clicks that could discard user changes. This proximity doesn't follow standard destructive action patterns.",
+      "evidence": [
+        "Reset to Defaults and Save Settings buttons appear adjacent",
+        "No visual separation or confirmation step mentioned",
+        "Equal visual weight suggests equal importance"
+      ],
+      "businessImpact": "Poor destructive action placement increases risk of user errors, potentially causing frustration and data loss if users accidentally reset settings instead of saving them, reducing trust and satisfaction.",
+      "siteContextRelevance": "While not explicitly called out in site-wide issues, this relates to the site-wide problem of inconsistent button styling and the lack of error prevention mechanisms across forms and settings pages."
+    },
+    {
+      "title": "Empty Project List Without Helpful Empty State",
+      "description": "The All Projects section shows only 'Loading projects...' and a single avatar with letter 'N', providing no context about what to do if there are no projects or how to get started. This aligns with site-wide empty state issues.",
+      "evidence": [
+        "No visible project data beyond single 'N' avatar",
+        "No empty state illustration or guidance",
+        "Missing clear CTA to create first project from this section"
+      ],
+      "businessImpact": "Weak empty states fail to guide users toward productive actions, potentially increasing user confusion and reducing feature adoption as new users don't understand next steps.",
+      "siteContextRelevance": "This is a medium-severity site-wide content issue. Site context notes that empty states across multiple pages lack actionable CTAs, showing only instructional text and icons without prominent buttons. The recommended fix is to add prominent CTA buttons like 'Add Inspiration', 'Run Analysis', 'Generate Palette' to guide users to next actions."
+    },
+    {
+      "title": "Missing Tooltips for Project Template Descriptions",
+      "description": "The project templates (SaaS Landing Page, E-commerce Site, Marketing Site) lack tooltips or help text explaining what each template includes, what settings are pre-configured, or when to use each option. This relates to the site-wide missing tooltips issue.",
+      "evidence": [
+        "Template H4 headings without additional context",
+        "No info icons or help text visible",
+        "Users must guess what differentiates each template"
+      ],
+      "businessImpact": "Lack of contextual help forces users to guess or experiment with templates, potentially leading to wrong choices that require reconfiguration, reducing efficiency and increasing support burden.",
+      "siteContextRelevance": "This is part of a high-severity site-wide content issue where technical terms and features lack tooltips. Site context identifies missing tooltips for terms like 'Code-Aware Analysis', 'Review Mode', 'Transformer AI' across /settings/general, /settings/knowledge-base/competitor-analysis, /brand-kits/inspire. The recommended fix is to add tooltip components with info icons next to technical terms."
+    },
+    {
+      "title": "Stale Footer Timestamp",
+      "description": "The footer shows 'Last updated 2 days ago', which may indicate outdated information or create uncertainty about whether settings have been properly saved.",
+      "evidence": [
+        "Footer timestamp shows '2d ago'",
+        "No clear indication of what was last updated",
+        "Potentially stale information display"
+      ],
+      "businessImpact": "Ambiguous or stale timestamp information can reduce user trust in the system's data freshness and create uncertainty about whether recent changes have been saved.",
+      "siteContextRelevance": "This relates to the site-wide inconsistency in date/time formatting (low severity). Site context notes that some pages use DD/MM/YYYY while others use relative time like '1d ago', '2m ago', with future dates appearing in test data. The recommended fix is to standardize using relative time for recent events (<7 days) and ISO or localized format for older dates."
+    },
+    {
+      "title": "No Visual Indication of Unsaved Changes",
+      "description": "There's no mention of dirty state indicators or unsaved changes warnings, which is a site-wide medium-severity issue across all settings pages that could lead to accidental data loss.",
+      "evidence": [
+        "Save Settings button present but no dirty state indicator mentioned",
+        "No warning about unsaved changes when navigating away",
+        "No auto-save status display"
+      ],
+      "businessImpact": "Lack of unsaved change indicators can lead to accidental data loss when users navigate away or refresh, causing frustration and requiring users to redo configuration work.",
+      "siteContextRelevance": "Site context identifies this as a medium-severity issue across /settings/* pages. The recommended fix is to add visual indicators for 'dirty' state (modified but not saved) and consider warning dialogs when navigating away with unsaved changes."
+    },
+    {
+      "title": "Potentially Overwhelming Three-Level Navigation on Mobile",
+      "description": "The page uses three levels of navigation (main header nav, settings tabs, knowledge base sub-tabs in other sections), which creates cognitive overload especially on mobile where screen real estate is limited. This is a high-severity site-wide navigation issue.",
+      "evidence": [
+        "Primary header navigation visible",
+        "Icon-based settings tabs layer",
+        "Limited mobile screen space (mobile breakpoint)"
+      ],
+      "businessImpact": "Complex multi-level navigation on mobile increases cognitive load, makes it harder to understand current location, and consumes valuable screen space that could be used for content, potentially reducing mobile task completion rates.",
+      "siteContextRelevance": "Site context identifies this as a high-severity navigation issue affecting /settings and /settings/knowledge-base/* pages. The recommended fix is to add breadcrumb navigation for deep hierarchies and consider collapsible/hamburger menus on mobile to reduce tab navigation layers."
+    }
+  ],
+  "optimizationOpportunities": [
+    {
+      "title": "Implement Skeleton Loading UI for Projects List",
+      "description": "Replace the text-based 'Loading projects...' message with skeleton screens showing placeholder cards/rows that match the expected project list layout. This provides visual context about what content is loading and improves perceived performance.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Create skeleton component with 2-3 placeholder project cards showing avatar, title, and metadata areas",
+        "Use subtle shimmer/pulse animation on skeleton elements",
+        "Match skeleton card dimensions to actual project card layout",
+        "Ensure skeleton respects mobile breakpoint constraints",
+        "Replace 'Loading projects...' text with skeleton on initial load"
+      ],
+      "relatedElements": [
+        "All Projects section",
+        "project-list-container",
+        "loading-state-display"
+      ]
+    },
+    {
+      "title": "Audit and Fix Text Contrast for Accessibility Compliance",
+      "description": "Measure the contrast ratio between #64748B gray text and #0A0A0F background, then adjust to meet WCAG AA standards (4.5:1 minimum). Consider using #94A3B8 or lighter gray shades for secondary text.",
+      "expectedImpact": "high",
+      "effort": "quick-win",
+      "recommendations": [
+        "Use contrast checker tool to verify current #64748B on #0A0A0F ratio (likely ~3.2:1)",
+        "Replace #64748B with #94A3B8 (should achieve ~4.5:1) for descriptive text and subtitles",
+        "Test adjusted colors across all text sizes on the page",
+        "Document approved color combinations in design system",
+        "Apply consistent contrast fixes site-wide as part of accessibility remediation"
+      ],
+      "relatedElements": [
+        "subtitle-text",
+        "template-descriptions",
+        "helper-text",
+        "footer-content"
+      ]
+    },
+    {
+      "title": "Separate Destructive and Primary Actions with Visual Design",
+      "description": "Redesign the button layout to clearly differentiate 'Reset to Defaults' (destructive) from 'Save Settings' (primary) through spacing, color, and positioning to prevent accidental clicks.",
+      "expectedImpact": "high",
+      "effort": "quick-win",
+      "recommendations": [
+        "Move 'Reset to Defaults' to left side of button group, 'Save Settings' to right",
+        "Add 24px minimum horizontal spacing between buttons",
+        "Style 'Reset to Defaults' as secondary/outlined button (not solid purple)",
+        "Consider moving 'Reset to Defaults' to a separate settings menu or footer area",
+        "Add confirmation dialog for Reset action with explicit warning message",
+        "Make 'Save Settings' button more prominent with solid purple background"
+      ],
+      "relatedElements": [
+        "save-settings-button",
+        "reset-to-defaults-button",
+        "settings-form-actions"
+      ]
+    },
+    {
+      "title": "Create Engaging Empty State for Projects List",
+      "description": "When no projects exist, replace the minimal loading display with a helpful empty state that includes an illustration, clear explanation, and prominent CTA to create the first project.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Design empty state illustration (folder icon, project grid, or simple graphic)",
+        "Add headline: 'No projects yet' with supportive subtext explaining project benefits",
+        "Include prominent '+ Create Your First Project' CTA button (purple, centered)",
+        "Add 2-3 bullet points explaining what projects enable ('Organize reviews', 'Apply templates', 'Track history')",
+        "Consider showing preview of 1-2 template options directly in empty state",
+        "Ensure empty state is visually distinct from loading state"
+      ],
+      "relatedElements": [
+        "all-projects-section",
+        "empty-state-container",
+        "create-project-cta"
+      ]
+    },
+    {
+      "title": "Add Tooltips to Project Templates with Feature Previews",
+      "description": "Implement info icon tooltips next to each project template (SaaS Landing Page, E-commerce Site, Marketing Site) that explain what settings, configurations, or features are included in each template.",
+      "expectedImpact": "medium",
+      "effort": "moderate",
+      "recommendations": [
+        "Add small info icon (ⓘ) next to each template H4 heading",
+        "Create tooltip component with ~150-200 character description per template",
+        "Include bullet list in tooltip: pre-configured settings, typical use cases, included features",
+        "Example tooltip for 'SaaS Landing Page': 'Optimized for product signups. Includes: conversion-focused layout, pricing page templates, CTA optimization, feature comparison sections'",
+        "Consider adding 'Learn more' link in tooltip to detailed template documentation",
+        "Use consistent tooltip styling across all settings pages"
+      ],
+      "relatedElements": [
+        "saas-landing-page-template",
+        "ecommerce-site-template",
+        "marketing-site-template",
+        "project-templates-section"
+      ]
+    },
+    {
+      "title": "Enhance '+ New Project' Button Visibility on Mobile",
+      "description": "Make the primary action of creating a new project more prominent through icon addition, increased size, or improved positioning to ensure it's immediately visible and tappable on mobile.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Increase button size to minimum 48x48px touch target for mobile",
+        "Add folder-plus or project icon to left of '+ New Project' text",
+        "Consider making button full-width on mobile for maximum visibility",
+        "Use solid purple background (#7C3AED) to ensure prominence",
+        "Position button as sticky element at top of content area or floating action button",
+        "Add subtle drop shadow to elevate button visually"
+      ],
+      "relatedElements": [
+        "new-project-button",
+        "page-header-actions",
+        "mobile-cta-button"
+      ]
+    },
+    {
+      "title": "Add Unsaved Changes Indicator and Warning",
+      "description": "Implement visual feedback when form values are modified (dirty state) and add browser/navigation warning to prevent accidental data loss when leaving the page with unsaved changes.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add asterisk or 'Unsaved changes' badge next to 'Save Settings' button when form is dirty",
+        "Change 'Save Settings' button color/state when there are unsaved changes",
+        "Implement beforeunload browser event to warn when navigating away",
+        "Show inline warning message: 'You have unsaved changes' above action buttons",
+        "Consider auto-save functionality with 'Last saved: [timestamp]' indicator",
+        "Disable 'Reset to Defaults' when no changes have been made"
+      ],
+      "relatedElements": [
+        "settings-form",
+        "save-settings-button",
+        "form-dirty-state-indicator",
+        "navigation-warning"
+      ]
+    },
+    {
+      "title": "Implement Breadcrumb Navigation for Mobile Context",
+      "description": "Add breadcrumb navigation showing 'Settings > Projects' to help users understand their location in the deep settings hierarchy and provide easy back navigation on mobile.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add breadcrumb component above page title: 'Settings > Projects'",
+        "Make breadcrumb segments tappable for quick navigation",
+        "Use chevron (>) or slash (/) separators between segments",
+        "Style breadcrumbs with lighter gray text (#94A3B8) and smaller font (14px)",
+        "On mobile, consider collapsing to just back arrow with parent label: '← Settings'",
+        "Ensure breadcrumb is part of standardized component used across all settings pages"
+      ],
+      "relatedElements": [
+        "page-header",
+        "breadcrumb-navigation",
+        "mobile-back-button"
+      ]
+    },
+    {
+      "title": "Standardize Footer Timestamp with Meaningful Context",
+      "description": "Update the footer timestamp to provide clear, actionable information about what was last updated and when, using consistent relative time formatting for recent updates.",
+      "expectedImpact": "low",
+      "effort": "quick-win",
+      "recommendations": [
+        "Change 'Last updated 2d ago' to 'Settings saved 2 days ago' for clarity",
+        "Use relative time for recent updates (<7 days): 'X minutes/hours/days ago'",
+        "Switch to absolute date for older updates: 'Last saved on Jan 21, 2026'",
+        "Consider removing timestamp if it refers to default settings rather than user changes",
+        "Add tooltip on hover showing exact timestamp in ISO format or local time",
+        "Ensure timestamp updates immediately after save action completes"
+      ],
+      "relatedElements": [
+        "page-footer",
+        "last-updated-timestamp",
+        "footer-metadata"
+      ]
+    },
+    {
+      "title": "Add Search/Filter Functionality with Progressive Disclosure",
+      "description": "Implement search/filter for the project list that only appears when the user has multiple projects (5+), following progressive disclosure principles to avoid cluttering the interface for new users.",
+      "expectedImpact": "low",
+      "effort": "significant",
+      "recommendations": [
+        "Hide search bar when project count < 5",
+        "Show search input above project list when count >= 5",
+        "Implement instant search filtering by project name, template type, or tags",
+        "Add filter dropdown for template type, creation date, or status",
+        "Use debounced input (300ms) to avoid excessive filtering",
+        "Show result count: 'Showing X of Y projects'",
+        "Add clear/reset button when filters are active"
+      ],
+      "relatedElements": [
+        "project-list-header",
+        "search-input",
+        "filter-controls",
+        "project-grid"
+      ]
+    },
+    {
+      "title": "Improve Template Card Interaction with Preview on Tap",
+      "description": "Enhance project template cards with preview functionality or 'Learn more' expandable section that shows example screenshots, included features, or typical configurations before selection.",
+      "expectedImpact": "medium",
+      "effort": "significant",
+      "recommendations": [
+        "Add 'Preview' button or expandable accordion to each template card",
+        "Show 2-3 example screenshots of pages generated from this template",
+        "List included features: 'Hero section, Pricing table, Feature grid, Testimonials, FAQ'",
+        "Display typical use cases: 'Best for: B2B SaaS, Product launches, Lead generation'",
+        "Consider modal overlay with full template details on card tap",
+        "Add 'Use Template' primary CTA within preview",
+        "Track template preview engagement for future optimization"
+      ],
+      "relatedElements": [
+        "template-cards",
+        "template-preview-modal",
+        "saas-template-card",
+        "ecommerce-template-card",
+        "marketing-template-card"
+      ]
+    },
+    {
+      "title": "Increase Minimum Font Size to 14px for Mobile Readability",
+      "description": "Audit all text on the page and ensure minimum 14px font size for body text and helper content, reserving 12px only for non-critical tertiary information like version numbers.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Identify all instances of 12px or smaller text on the page",
+        "Increase template subtitles/descriptions to 14px minimum",
+        "Increase footer text to 14px (except version number which can remain 12px)",
+        "Update any helper text, labels, or metadata to 14px",
+        "Test readability on actual mobile devices (not just browser DevTools)",
+        "Document 14px minimum as design system standard for mobile"
+      ],
+      "relatedElements": [
+        "body-text",
+        "helper-text",
+        "template-descriptions",
+        "footer-text",
+        "metadata-labels"
+      ]
+    }
+  ],
+  "priorityScore": 78,
+  "quickWins": [
+    "Increase text contrast by changing #64748B to #94A3B8 for WCAG AA compliance",
+    "Separate 'Reset to Defaults' and 'Save Settings' buttons with 24px spacing and different button styles",
+    "Increase '+ New Project' button size to 48x48px minimum touch target and add icon",
+    "Add breadcrumb navigation showing 'Settings > Projects' above page title for mobile context",
+    "Implement skeleton loading UI with 2-3 placeholder project cards instead of text-only loading message"
+  ],
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":132161,\"duration_api_ms\":131296,\"num_turns\":1,\"result\":\"I need to analyze the Settings/Projects page on mobile and generate optimization recommendations based on the page review and site context.\\n\\nLet me structure a comprehensive analysis:\\n\\n```json\\n{\\n  \\\"pageId\\\": \\\"settings-projects-mobile\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/settings/projects\\\",\\n  \\\"breakpoint\\\": \\\"mobile\\\",\\n  \\\"timestamp\\\": \\\"2026-01-23T00:00:00.000Z\\\",\\n  \\\"purpose\\\": \\\"Enable users to manage their design review projects, including viewing existing projects and creating new ones from templates. The page serves as a central hub for project configuration within the Settings section.\\\",\\n  \\\"targetAudience\\\": \\\"Developers and designers using DesignForge who need to organize design reviews into discrete projects. Users are likely technical professionals familiar with project management concepts and looking to configure their workspace.\\\",\\n  \\\"conversionGoals\\\": [\\n    \\\"Create new projects to organize design reviews\\\",\\n    \\\"Select and apply project templates to accelerate setup\\\",\\n    \\\"Configure project settings to customize review workflows\\\"\\n  ],\\n  \\\"strengths\\\": [\\n    {\\n      \\\"title\\\": \\\"Clear Visual Hierarchy with Strong Typography\\\",\\n      \\\"description\\\": \\\"The page implements a well-structured visual hierarchy starting with the Settings H1, followed by Projects H2, and clear H3/H4 headings for content sections. Typography is consistent with the site-wide sans-serif system using appropriate font sizes (40px, 28px, 20px, 16px, 14px).\\\",\\n      \\\"evidence\\\": [\\n        \\\"Logical heading structure from H1 'Settings' to H2 'Projects' to H3 'All Projects' and 'Project Templates'\\\",\\n        \\\"Distinct font size progression that creates clear content hierarchy\\\",\\n        \\\"Consistent spacing (16-24px padding) between sections reinforces structure\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Strong visual hierarchy reduces cognitive load and helps users quickly understand the page structure, improving task completion rates and reducing support requests about where to find project management features.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Consistent Brand Application with Purple Accent\\\",\\n      \\\"description\\\": \\\"The page correctly applies the DesignForge brand identity with the purple accent color (#7C3AED) used consistently for interactive elements and active states, maintaining the 92% brand consistency score seen across the site.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Purple underline on active tab matches navigation patterns\\\",\\n        \\\"Consistent use of #7C3AED for interactive elements\\\",\\n        \\\"Dark background (#0A0A0F) aligns with site-wide dark theme\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Consistent branding strengthens product recognition and professionalism, building trust with users and reinforcing DesignForge's identity as a modern, polished design tool.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Helpful Project Templates with Descriptive Subtitles\\\",\\n      \\\"description\\\": \\\"The Project Templates section provides clear H4 headings (SaaS Landing Page, E-commerce Site, Marketing Site) that help users quickly identify relevant starting points for their work.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Three distinct template options with clear labels\\\",\\n        \\\"Organized as H4 headings within the templates section\\\",\\n        \\\"Card-based layout separates templates visually\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Clear templates reduce time-to-value by providing starting configurations, potentially increasing feature adoption and user satisfaction by lowering the barrier to getting started with projects.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Loading State Provides User Feedback\\\",\\n      \\\"description\\\": \\\"The page displays 'Loading projects...' message, providing feedback to users while content is being retrieved rather than showing a blank or frozen interface.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Explicit 'Loading projects...' text visible in All Projects section\\\",\\n        \\\"User receives feedback that the system is working\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Loading feedback reduces user anxiety and perceived wait time, decreasing bounce rate during data fetching and improving overall user experience perception.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Logical Information Architecture with Tabbed Navigation\\\",\\n      \\\"description\\\": \\\"The tabbed navigation structure (with Projects as one of multiple settings categories) provides logical organization that aligns with the site's deep settings architecture, making features discoverable.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Icon-based tabs for settings sections\\\",\\n        \\\"Active tab indicated with purple underline\\\",\\n        \\\"Clear section separation between navigation and content\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Well-organized navigation helps users locate project settings efficiently, reducing time spent searching and improving user confidence in the application's structure.\\\"\\n    }\\n  ],\\n  \\\"weaknesses\\\": [\\n    {\\n      \\\"title\\\": \\\"Minimal Loading State Without Skeleton UI\\\",\\n      \\\"description\\\": \\\"The page shows only text-based 'Loading projects...' message without skeleton screens or visual placeholders that would indicate the expected content structure. This is a site-wide issue affecting /brand-kits, /settings/projects, and /settings/knowledge-base/design-inspiration.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Simple text message 'Loading projects...' in All Projects section\\\",\\n        \\\"No skeleton loading cards or placeholder UI\\\",\\n        \\\"No indication of how long loading might take\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Basic loading states contribute to poor perceived performance, potentially increasing bounce rates during slow network conditions and reducing user confidence in the application's responsiveness.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This weakness is identified as a medium-severity site-wide performance issue. The site context recommends implementing skeleton loading UI patterns across all pages to show expected content structure and improve perceived performance.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Potential Contrast Accessibility Issues with Gray Text\\\",\\n      \\\"description\\\": \\\"The page uses gray text (#64748B) on a very dark background (#0A0A0F), which may not meet WCAG AA contrast ratio requirements of 4.5:1 for small text. This is a high-severity site-wide accessibility issue affecting all pages.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Dark background color #0A0A0F\\\",\\n        \\\"Gray text color #64748B used for secondary content\\\",\\n        \\\"No evidence of contrast testing or remediation\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Insufficient contrast reduces readability for all users and creates accessibility barriers for users with visual impairments, potentially violating WCAG standards and limiting the product's market reach to organizations requiring accessibility compliance.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Site context identifies this as a critical accessibility issue affecting all pages. The recommended fix is to audit all text color combinations and increase contrast for secondary/helper text to meet WCAG AA minimum, considering #94A3B8 or lighter shades.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Destructive Button Placement Risk\\\",\\n      \\\"description\\\": \\\"The 'Reset to Defaults' button is positioned directly next to 'Save Settings', creating a risk of accidental clicks that could discard user changes. This proximity doesn't follow standard destructive action patterns.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Reset to Defaults and Save Settings buttons appear adjacent\\\",\\n        \\\"No visual separation or confirmation step mentioned\\\",\\n        \\\"Equal visual weight suggests equal importance\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Poor destructive action placement increases risk of user errors, potentially causing frustration and data loss if users accidentally reset settings instead of saving them, reducing trust and satisfaction.\\\",\\n      \\\"siteContextRelevance\\\": \\\"While not explicitly called out in site-wide issues, this relates to the site-wide problem of inconsistent button styling and the lack of error prevention mechanisms across forms and settings pages.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Empty Project List Without Helpful Empty State\\\",\\n      \\\"description\\\": \\\"The All Projects section shows only 'Loading projects...' and a single avatar with letter 'N', providing no context about what to do if there are no projects or how to get started. This aligns with site-wide empty state issues.\\\",\\n      \\\"evidence\\\": [\\n        \\\"No visible project data beyond single 'N' avatar\\\",\\n        \\\"No empty state illustration or guidance\\\",\\n        \\\"Missing clear CTA to create first project from this section\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Weak empty states fail to guide users toward productive actions, potentially increasing user confusion and reducing feature adoption as new users don't understand next steps.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is a medium-severity site-wide content issue. Site context notes that empty states across multiple pages lack actionable CTAs, showing only instructional text and icons without prominent buttons. The recommended fix is to add prominent CTA buttons like 'Add Inspiration', 'Run Analysis', 'Generate Palette' to guide users to next actions.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Missing Tooltips for Project Template Descriptions\\\",\\n      \\\"description\\\": \\\"The project templates (SaaS Landing Page, E-commerce Site, Marketing Site) lack tooltips or help text explaining what each template includes, what settings are pre-configured, or when to use each option. This relates to the site-wide missing tooltips issue.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Template H4 headings without additional context\\\",\\n        \\\"No info icons or help text visible\\\",\\n        \\\"Users must guess what differentiates each template\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Lack of contextual help forces users to guess or experiment with templates, potentially leading to wrong choices that require reconfiguration, reducing efficiency and increasing support burden.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is part of a high-severity site-wide content issue where technical terms and features lack tooltips. Site context identifies missing tooltips for terms like 'Code-Aware Analysis', 'Review Mode', 'Transformer AI' across /settings/general, /settings/knowledge-base/competitor-analysis, /brand-kits/inspire. The recommended fix is to add tooltip components with info icons next to technical terms.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Stale Footer Timestamp\\\",\\n      \\\"description\\\": \\\"The footer shows 'Last updated 2 days ago', which may indicate outdated information or create uncertainty about whether settings have been properly saved.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Footer timestamp shows '2d ago'\\\",\\n        \\\"No clear indication of what was last updated\\\",\\n        \\\"Potentially stale information display\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Ambiguous or stale timestamp information can reduce user trust in the system's data freshness and create uncertainty about whether recent changes have been saved.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This relates to the site-wide inconsistency in date/time formatting (low severity). Site context notes that some pages use DD/MM/YYYY while others use relative time like '1d ago', '2m ago', with future dates appearing in test data. The recommended fix is to standardize using relative time for recent events (<7 days) and ISO or localized format for older dates.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"No Visual Indication of Unsaved Changes\\\",\\n      \\\"description\\\": \\\"There's no mention of dirty state indicators or unsaved changes warnings, which is a site-wide medium-severity issue across all settings pages that could lead to accidental data loss.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Save Settings button present but no dirty state indicator mentioned\\\",\\n        \\\"No warning about unsaved changes when navigating away\\\",\\n        \\\"No auto-save status display\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Lack of unsaved change indicators can lead to accidental data loss when users navigate away or refresh, causing frustration and requiring users to redo configuration work.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Site context identifies this as a medium-severity issue across /settings/* pages. The recommended fix is to add visual indicators for 'dirty' state (modified but not saved) and consider warning dialogs when navigating away with unsaved changes.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Potentially Overwhelming Three-Level Navigation on Mobile\\\",\\n      \\\"description\\\": \\\"The page uses three levels of navigation (main header nav, settings tabs, knowledge base sub-tabs in other sections), which creates cognitive overload especially on mobile where screen real estate is limited. This is a high-severity site-wide navigation issue.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Primary header navigation visible\\\",\\n        \\\"Icon-based settings tabs layer\\\",\\n        \\\"Limited mobile screen space (mobile breakpoint)\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Complex multi-level navigation on mobile increases cognitive load, makes it harder to understand current location, and consumes valuable screen space that could be used for content, potentially reducing mobile task completion rates.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Site context identifies this as a high-severity navigation issue affecting /settings and /settings/knowledge-base/* pages. The recommended fix is to add breadcrumb navigation for deep hierarchies and consider collapsible/hamburger menus on mobile to reduce tab navigation layers.\\\"\\n    }\\n  ],\\n  \\\"optimizationOpportunities\\\": [\\n    {\\n      \\\"title\\\": \\\"Implement Skeleton Loading UI for Projects List\\\",\\n      \\\"description\\\": \\\"Replace the text-based 'Loading projects...' message with skeleton screens showing placeholder cards/rows that match the expected project list layout. This provides visual context about what content is loading and improves perceived performance.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Create skeleton component with 2-3 placeholder project cards showing avatar, title, and metadata areas\\\",\\n        \\\"Use subtle shimmer/pulse animation on skeleton elements\\\",\\n        \\\"Match skeleton card dimensions to actual project card layout\\\",\\n        \\\"Ensure skeleton respects mobile breakpoint constraints\\\",\\n        \\\"Replace 'Loading projects...' text with skeleton on initial load\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"All Projects section\\\",\\n        \\\"project-list-container\\\",\\n        \\\"loading-state-display\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Audit and Fix Text Contrast for Accessibility Compliance\\\",\\n      \\\"description\\\": \\\"Measure the contrast ratio between #64748B gray text and #0A0A0F background, then adjust to meet WCAG AA standards (4.5:1 minimum). Consider using #94A3B8 or lighter gray shades for secondary text.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Use contrast checker tool to verify current #64748B on #0A0A0F ratio (likely ~3.2:1)\\\",\\n        \\\"Replace #64748B with #94A3B8 (should achieve ~4.5:1) for descriptive text and subtitles\\\",\\n        \\\"Test adjusted colors across all text sizes on the page\\\",\\n        \\\"Document approved color combinations in design system\\\",\\n        \\\"Apply consistent contrast fixes site-wide as part of accessibility remediation\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"subtitle-text\\\",\\n        \\\"template-descriptions\\\",\\n        \\\"helper-text\\\",\\n        \\\"footer-content\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Separate Destructive and Primary Actions with Visual Design\\\",\\n      \\\"description\\\": \\\"Redesign the button layout to clearly differentiate 'Reset to Defaults' (destructive) from 'Save Settings' (primary) through spacing, color, and positioning to prevent accidental clicks.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Move 'Reset to Defaults' to left side of button group, 'Save Settings' to right\\\",\\n        \\\"Add 24px minimum horizontal spacing between buttons\\\",\\n        \\\"Style 'Reset to Defaults' as secondary/outlined button (not solid purple)\\\",\\n        \\\"Consider moving 'Reset to Defaults' to a separate settings menu or footer area\\\",\\n        \\\"Add confirmation dialog for Reset action with explicit warning message\\\",\\n        \\\"Make 'Save Settings' button more prominent with solid purple background\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"save-settings-button\\\",\\n        \\\"reset-to-defaults-button\\\",\\n        \\\"settings-form-actions\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Create Engaging Empty State for Projects List\\\",\\n      \\\"description\\\": \\\"When no projects exist, replace the minimal loading display with a helpful empty state that includes an illustration, clear explanation, and prominent CTA to create the first project.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Design empty state illustration (folder icon, project grid, or simple graphic)\\\",\\n        \\\"Add headline: 'No projects yet' with supportive subtext explaining project benefits\\\",\\n        \\\"Include prominent '+ Create Your First Project' CTA button (purple, centered)\\\",\\n        \\\"Add 2-3 bullet points explaining what projects enable ('Organize reviews', 'Apply templates', 'Track history')\\\",\\n        \\\"Consider showing preview of 1-2 template options directly in empty state\\\",\\n        \\\"Ensure empty state is visually distinct from loading state\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"all-projects-section\\\",\\n        \\\"empty-state-container\\\",\\n        \\\"create-project-cta\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Tooltips to Project Templates with Feature Previews\\\",\\n      \\\"description\\\": \\\"Implement info icon tooltips next to each project template (SaaS Landing Page, E-commerce Site, Marketing Site) that explain what settings, configurations, or features are included in each template.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add small info icon (ⓘ) next to each template H4 heading\\\",\\n        \\\"Create tooltip component with ~150-200 character description per template\\\",\\n        \\\"Include bullet list in tooltip: pre-configured settings, typical use cases, included features\\\",\\n        \\\"Example tooltip for 'SaaS Landing Page': 'Optimized for product signups. Includes: conversion-focused layout, pricing page templates, CTA optimization, feature comparison sections'\\\",\\n        \\\"Consider adding 'Learn more' link in tooltip to detailed template documentation\\\",\\n        \\\"Use consistent tooltip styling across all settings pages\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"saas-landing-page-template\\\",\\n        \\\"ecommerce-site-template\\\",\\n        \\\"marketing-site-template\\\",\\n        \\\"project-templates-section\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Enhance '+ New Project' Button Visibility on Mobile\\\",\\n      \\\"description\\\": \\\"Make the primary action of creating a new project more prominent through icon addition, increased size, or improved positioning to ensure it's immediately visible and tappable on mobile.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Increase button size to minimum 48x48px touch target for mobile\\\",\\n        \\\"Add folder-plus or project icon to left of '+ New Project' text\\\",\\n        \\\"Consider making button full-width on mobile for maximum visibility\\\",\\n        \\\"Use solid purple background (#7C3AED) to ensure prominence\\\",\\n        \\\"Position button as sticky element at top of content area or floating action button\\\",\\n        \\\"Add subtle drop shadow to elevate button visually\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"new-project-button\\\",\\n        \\\"page-header-actions\\\",\\n        \\\"mobile-cta-button\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Unsaved Changes Indicator and Warning\\\",\\n      \\\"description\\\": \\\"Implement visual feedback when form values are modified (dirty state) and add browser/navigation warning to prevent accidental data loss when leaving the page with unsaved changes.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add asterisk or 'Unsaved changes' badge next to 'Save Settings' button when form is dirty\\\",\\n        \\\"Change 'Save Settings' button color/state when there are unsaved changes\\\",\\n        \\\"Implement beforeunload browser event to warn when navigating away\\\",\\n        \\\"Show inline warning message: 'You have unsaved changes' above action buttons\\\",\\n        \\\"Consider auto-save functionality with 'Last saved: [timestamp]' indicator\\\",\\n        \\\"Disable 'Reset to Defaults' when no changes have been made\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"settings-form\\\",\\n        \\\"save-settings-button\\\",\\n        \\\"form-dirty-state-indicator\\\",\\n        \\\"navigation-warning\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Implement Breadcrumb Navigation for Mobile Context\\\",\\n      \\\"description\\\": \\\"Add breadcrumb navigation showing 'Settings > Projects' to help users understand their location in the deep settings hierarchy and provide easy back navigation on mobile.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add breadcrumb component above page title: 'Settings > Projects'\\\",\\n        \\\"Make breadcrumb segments tappable for quick navigation\\\",\\n        \\\"Use chevron (>) or slash (/) separators between segments\\\",\\n        \\\"Style breadcrumbs with lighter gray text (#94A3B8) and smaller font (14px)\\\",\\n        \\\"On mobile, consider collapsing to just back arrow with parent label: '← Settings'\\\",\\n        \\\"Ensure breadcrumb is part of standardized component used across all settings pages\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"page-header\\\",\\n        \\\"breadcrumb-navigation\\\",\\n        \\\"mobile-back-button\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Standardize Footer Timestamp with Meaningful Context\\\",\\n      \\\"description\\\": \\\"Update the footer timestamp to provide clear, actionable information about what was last updated and when, using consistent relative time formatting for recent updates.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Change 'Last updated 2d ago' to 'Settings saved 2 days ago' for clarity\\\",\\n        \\\"Use relative time for recent updates (<7 days): 'X minutes/hours/days ago'\\\",\\n        \\\"Switch to absolute date for older updates: 'Last saved on Jan 21, 2026'\\\",\\n        \\\"Consider removing timestamp if it refers to default settings rather than user changes\\\",\\n        \\\"Add tooltip on hover showing exact timestamp in ISO format or local time\\\",\\n        \\\"Ensure timestamp updates immediately after save action completes\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"page-footer\\\",\\n        \\\"last-updated-timestamp\\\",\\n        \\\"footer-metadata\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Search/Filter Functionality with Progressive Disclosure\\\",\\n      \\\"description\\\": \\\"Implement search/filter for the project list that only appears when the user has multiple projects (5+), following progressive disclosure principles to avoid cluttering the interface for new users.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"significant\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Hide search bar when project count < 5\\\",\\n        \\\"Show search input above project list when count >= 5\\\",\\n        \\\"Implement instant search filtering by project name, template type, or tags\\\",\\n        \\\"Add filter dropdown for template type, creation date, or status\\\",\\n        \\\"Use debounced input (300ms) to avoid excessive filtering\\\",\\n        \\\"Show result count: 'Showing X of Y projects'\\\",\\n        \\\"Add clear/reset button when filters are active\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"project-list-header\\\",\\n        \\\"search-input\\\",\\n        \\\"filter-controls\\\",\\n        \\\"project-grid\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Improve Template Card Interaction with Preview on Tap\\\",\\n      \\\"description\\\": \\\"Enhance project template cards with preview functionality or 'Learn more' expandable section that shows example screenshots, included features, or typical configurations before selection.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"significant\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add 'Preview' button or expandable accordion to each template card\\\",\\n        \\\"Show 2-3 example screenshots of pages generated from this template\\\",\\n        \\\"List included features: 'Hero section, Pricing table, Feature grid, Testimonials, FAQ'\\\",\\n        \\\"Display typical use cases: 'Best for: B2B SaaS, Product launches, Lead generation'\\\",\\n        \\\"Consider modal overlay with full template details on card tap\\\",\\n        \\\"Add 'Use Template' primary CTA within preview\\\",\\n        \\\"Track template preview engagement for future optimization\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"template-cards\\\",\\n        \\\"template-preview-modal\\\",\\n        \\\"saas-template-card\\\",\\n        \\\"ecommerce-template-card\\\",\\n        \\\"marketing-template-card\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Increase Minimum Font Size to 14px for Mobile Readability\\\",\\n      \\\"description\\\": \\\"Audit all text on the page and ensure minimum 14px font size for body text and helper content, reserving 12px only for non-critical tertiary information like version numbers.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Identify all instances of 12px or smaller text on the page\\\",\\n        \\\"Increase template subtitles/descriptions to 14px minimum\\\",\\n        \\\"Increase footer text to 14px (except version number which can remain 12px)\\\",\\n        \\\"Update any helper text, labels, or metadata to 14px\\\",\\n        \\\"Test readability on actual mobile devices (not just browser DevTools)\\\",\\n        \\\"Document 14px minimum as design system standard for mobile\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"body-text\\\",\\n        \\\"helper-text\\\",\\n        \\\"template-descriptions\\\",\\n        \\\"footer-text\\\",\\n        \\\"metadata-labels\\\"\\n      ]\\n    }\\n  ],\\n  \\\"priorityScore\\\": 78,\\n  \\\"quickWins\\\": [\\n    \\\"Increase text contrast by changing #64748B to #94A3B8 for WCAG AA compliance\\\",\\n    \\\"Separate 'Reset to Defaults' and 'Save Settings' buttons with 24px spacing and different button styles\\\",\\n    \\\"Increase '+ New Project' button size to 48x48px minimum touch target and add icon\\\",\\n    \\\"Add breadcrumb navigation showing 'Settings > Projects' above page title for mobile context\\\",\\n    \\\"Implement skeleton loading UI with 2-3 placeholder project cards instead of text-only loading message\\\"\\n  ]\\n}\\n```\",\"session_id\":\"97c6fb08-a67c-4ba6-8a5d-9e15d7eb7ac5\",\"total_cost_usd\":0.1637691,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":16536,\"cache_read_input_tokens\":30817,\"output_tokens\":6167,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":16536}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":3,\"outputTokens\":6167,\"cacheReadInputTokens\":30817,\"cacheCreationInputTokens\":16536,\"webSearchRequests\":0,\"costUSD\":0.1637691,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"4687608f-444e-482f-8c7b-8b77a4c7fbe1\"}"
+}

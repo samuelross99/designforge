@@ -1,0 +1,476 @@
+{
+  "pageId": "settings-workflow-tablet",
+  "url": "http://localhost:4000/settings/workflow",
+  "breakpoint": "tablet",
+  "timestamp": "2026-01-23T00:00:00.000Z",
+  "purpose": "Enable users to configure the multi-phase workflow settings for DesignForge design reviews, including research phase parameters, approval gates, designer phase options, and export settings. This page serves as the central control panel for customizing how the AI-powered design review process operates.",
+  "targetAudience": "Technical users (developers, designers, design ops teams) who need to customize DesignForge's workflow behavior to match their team's review process and quality standards. These users understand technical concepts like AI models, code-aware analysis, and workflow orchestration.",
+  "conversionGoals": [
+    "Successfully configure workflow settings to match team requirements",
+    "Save configuration changes and apply them to future design review runs",
+    "Understand available workflow options through clear labels and descriptions"
+  ],
+  "strengths": [
+    {
+      "title": "Excellent Logical Organization by Workflow Phase",
+      "description": "The page organizes 19 configuration fields into clear phase-based sections (Research Phase, Approval Gates, Designer Phase, Export Settings) that directly map to the DesignForge workflow. This organization aligns with the site's messaging theme of 'Multi-phase workflow with research, design, and developer handoff'.",
+      "evidence": [
+        "H2 headings clearly label each workflow phase (Phase 5, Phase 7, Phase 8)",
+        "28 paragraphs of descriptive text provide context for each setting",
+        "Vertical stacking of sections follows the chronological workflow sequence"
+      ],
+      "businessImpact": "Reduces cognitive load for users configuring complex workflows, increasing successful configuration completion rates and reducing support requests about workflow customization"
+    },
+    {
+      "title": "Comprehensive Descriptive Text for Settings",
+      "description": "Each configuration option includes helpful descriptive text that explains its purpose and impact, addressing the technical nature of the target audience who needs to understand implications of their choices.",
+      "evidence": [
+        "28 paragraphs of explanatory text across the form",
+        "Descriptive text appears consistently under each setting option",
+        "Text explains technical concepts like 'Code-Aware Analysis' and workflow phases"
+      ],
+      "businessImpact": "Reduces configuration errors, builds user confidence in their choices, and decreases time-to-value by eliminating guesswork about settings impact"
+    },
+    {
+      "title": "Strong Visual Hierarchy with Consistent Spacing",
+      "description": "The page employs a well-defined spacing system (24-32px between sections, 12-16px within sections) following a 4px/8px grid that creates clear visual groupings and makes the long form scannable despite its 6000+ pixel height.",
+      "evidence": [
+        "Generous padding between major sections (24-32px)",
+        "Consistent internal spacing within sections (12-16px)",
+        "Clear heading hierarchy (H1: 28px, H2: 18px, body: 14-16px)"
+      ],
+      "businessImpact": "Improves form completion rates by making the lengthy settings page more approachable and easier to navigate visually, reducing user fatigue"
+    },
+    {
+      "title": "Effective Toggle and Input Control Design",
+      "description": "The page uses appropriate control types (toggle switches, number inputs, checkboxes) with good visual feedback for interaction states, making it clear which settings are enabled/disabled.",
+      "evidence": [
+        "Toggle switches provide clear ON/OFF visual states",
+        "Number input fields for quantitative settings (iteration counts, delays)",
+        "Checkbox groups for multi-select options in Approval Gates"
+      ],
+      "businessImpact": "Reduces configuration errors and provides clear feedback about current settings state, increasing user confidence and reducing need to test settings repeatedly"
+    },
+    {
+      "title": "Alignment with Site-Wide Dark Theme and Design System",
+      "description": "The page consistently applies the site's dark theme color palette (#0F0F23, #1A1A2E, purple accents #6366F1, #8B5CF6) and maintains the 92% brand consistency score observed site-wide.",
+      "evidence": [
+        "Consistent use of dark backgrounds (#0F0F23, #1A1A2E)",
+        "Purple accent colors for interactive elements match site palette",
+        "Typography follows site-wide system (sans-serif, likely Inter)",
+        "Card-based layout pattern consistent with other settings pages"
+      ],
+      "businessImpact": "Reinforces brand identity, builds user trust through consistency, and leverages learned patterns from other pages to reduce cognitive load"
+    }
+  ],
+  "weaknesses": [
+    {
+      "title": "Extreme Vertical Scroll Distance Without Navigation Aids",
+      "description": "The page requires over 6000 pixels of vertical scrolling to access all settings, with no sticky header, table of contents, or anchor navigation to jump between sections. This creates significant friction for users who need to access specific settings quickly or compare settings across phases.",
+      "evidence": [
+        "6000+ pixel page height noted in quality concerns",
+        "No sticky header for quick navigation",
+        "No table of contents or anchor links",
+        "5 major sections require full scroll to traverse"
+      ],
+      "businessImpact": "Increases task completion time, creates user frustration, and may lead to configuration errors when users can't easily review their choices across different sections",
+      "siteContextRelevance": "This issue is particularly severe in the Settings section where the site context notes 'Three levels of navigation creates cognitive overload' - this page compounds that problem with extreme vertical length"
+    },
+    {
+      "title": "Low Contrast Gray Descriptive Text on Dark Background",
+      "description": "Descriptive text uses gray colors (#6B7280, #374151) on dark backgrounds, matching a site-wide accessibility issue where 'gray descriptive text on dark backgrounds may not meet WCAG AA standards' for the required 4.5:1 contrast ratio for small text.",
+      "evidence": [
+        "Color usage includes #6B7280 and #374151 for text on #0F0F23/#1A1A2E backgrounds",
+        "Quality concerns note 'Some descriptive text has low contrast on dark background'",
+        "Font sizes include 14px and 12px for descriptive text"
+      ],
+      "businessImpact": "Reduces readability for users with visual impairments or in non-optimal lighting conditions, potentially causing users to misconfigure settings due to unread descriptions, and creates legal/compliance risk for accessibility standards",
+      "siteContextRelevance": "This is a high-severity site-wide issue affecting all pages. Site context recommends: 'Audit all text color combinations and increase contrast for secondary/helper text to meet WCAG AA minimum (4.5:1)'"
+    },
+    {
+      "title": "Missing Tooltips for Technical Terminology",
+      "description": "Complex technical terms and settings lack tooltip help icons or expandable explanations, leaving users uncertain about implications of choices like specific AI models, approval gate types, or export format options.",
+      "evidence": [
+        "No tooltip indicators visible despite technical terminology",
+        "Quality opportunities suggest 'Include tooltips or help icons for more complex settings'",
+        "Workflow mode, AI models, and phase-specific settings lack contextual help"
+      ],
+      "businessImpact": "Increases learning curve, may lead to suboptimal configurations, and increases support burden as users need external documentation to understand settings",
+      "siteContextRelevance": "High-severity site-wide issue noted in cross-page issues: 'Missing tooltips and help text for technical terms like Code-Aware Analysis, Review Mode, Discovery Mode' affects multiple pages including this one"
+    },
+    {
+      "title": "No Unsaved Changes Indicator",
+      "description": "The page lacks visual feedback when users modify settings but haven't saved them, matching the site-wide issue where 'No indication of unsaved changes when form values are modified across settings pages'.",
+      "evidence": [
+        "No visible 'dirty state' indicator mentioned in review",
+        "Site context friction point: 'No visible indication of unsaved changes or auto-save status' for Configure Settings journey",
+        "Save Settings button doesn't show modified state"
+      ],
+      "businessImpact": "Risk of data loss when users navigate away without saving, creates user frustration and wasted configuration time, reduces confidence in the application",
+      "siteContextRelevance": "Medium-severity site-wide issue affecting all settings pages (/settings/*). Site context recommends: 'Add visual indicator for dirty state (modified but not saved) and consider warning dialog when navigating away'"
+    },
+    {
+      "title": "Unclear Checkbox Selection State in Approval Gates",
+      "description": "Checkbox options in the Approval Gates section use purple borders as the selection indicator, which may not clearly communicate selected vs. unselected state, especially for users with color vision deficiencies.",
+      "evidence": [
+        "Quality concern notes: 'Checkbox options in Approval Gates section use purple borders which may not clearly indicate selection state'",
+        "Purple accent colors (#6366F1, #8B5CF6) used for interactive state"
+      ],
+      "businessImpact": "May lead to incorrect approval gate configurations, causing workflow runs to skip critical review steps or create unnecessary approval friction",
+      "siteContextRelevance": "Related to site-wide issue where 'Toggle switches lack clear ON/OFF labels or state indicators beyond position and color' - the site over-relies on color for state indication"
+    },
+    {
+      "title": "Dark Input Field Backgrounds Reduce Value Visibility",
+      "description": "Number input fields use dark backgrounds that may reduce the visibility of entered values, making it harder for users to verify their configuration choices at a glance.",
+      "evidence": [
+        "Quality concern: 'Input fields for numbers use dark backgrounds that may reduce visibility of entered values'",
+        "Color usage shows dark backgrounds #0F0F23, #1A1A2E for input fields"
+      ],
+      "businessImpact": "Increases cognitive load when reviewing settings, may lead to configuration errors due to misread values, particularly for users quickly scanning settings",
+      "siteContextRelevance": "Part of broader site-wide accessibility concerns with contrast and readability"
+    },
+    {
+      "title": "No Keyboard Shortcut for Save Settings Action",
+      "description": "The lengthy form lacks keyboard shortcuts for the critical 'Save Settings' action, requiring users to scroll to the bottom or manually navigate to save their changes.",
+      "evidence": [
+        "Quality opportunities suggest: 'Add keyboard shortcuts for common actions like Save Settings'",
+        "Site-wide issue: 'No keyboard shortcuts visible or documented for common actions (save, reset, navigation)'"
+      ],
+      "businessImpact": "Slows down power users who configure settings frequently, increases friction in workflow customization, and reduces accessibility for keyboard-only users",
+      "siteContextRelevance": "Site-wide accessibility issue affecting all pages. Site context recommends: 'Implement keyboard shortcuts (e.g., Cmd/Ctrl+S for save)'"
+    },
+    {
+      "title": "No Visual Workflow Phase Connection Indicator",
+      "description": "While sections are labeled by phase number (Phase 5, 7, 8), there's no visual representation of how these phases connect in the overall workflow sequence, or what phases 1-4 and 6 are.",
+      "evidence": [
+        "Quality opportunities suggest: 'Consider adding a preview or visual indicator of how workflow phases connect'",
+        "Sections show Phase 5, Phase 7, Phase 8 without context for missing phases",
+        "No workflow diagram or phase relationship visualization"
+      ],
+      "businessImpact": "Users may struggle to understand how their configuration choices affect the overall workflow, potentially leading to misconfigurations that break the workflow sequence",
+      "siteContextRelevance": "Unique to this page but related to site messaging theme of 'Multi-phase workflow' - users need to see the big picture"
+    }
+  ],
+  "optimizationOpportunities": [
+    {
+      "title": "Add Sticky Table of Contents with Anchor Navigation",
+      "description": "Implement a sticky sidebar or top-of-page table of contents showing all workflow phase sections (Workflow Mode, Research Phase, Approval Gates, Designer Phase, Export Settings) with anchor links. Make the TOC scroll-aware to highlight the current section.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Create a sticky navigation component positioned on the left side (tablet) or top (mobile) showing all 5 major sections",
+        "Implement scroll-spy functionality to highlight the current section in the TOC",
+        "Add smooth scroll behavior when clicking anchor links",
+        "Include a 'Back to top' floating button for quick return to page start",
+        "Consider collapsing the TOC into a hamburger menu on smaller tablet sizes"
+      ],
+      "relatedElements": [
+        "page-header",
+        "section-headings",
+        "sidebar-navigation",
+        "workflow-mode-section",
+        "research-phase-section",
+        "approval-gates-section",
+        "designer-phase-section",
+        "export-settings-section"
+      ]
+    },
+    {
+      "title": "Implement Collapsible Sections to Reduce Page Height",
+      "description": "Make each workflow phase section (Research Phase, Approval Gates, Designer Phase, Export Settings) collapsible with expand/collapse controls. Default to all expanded on first visit, but remember user preferences. This reduces cognitive load and allows users to focus on one section at a time.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add expand/collapse chevron icons to each H2 section heading",
+        "Implement smooth animation (300ms) for expand/collapse transitions",
+        "Store expansion state in localStorage to remember user preferences",
+        "Add 'Expand All' / 'Collapse All' buttons at page top",
+        "Ensure keyboard accessibility (Enter/Space to toggle, arrow keys to navigate)",
+        "Consider defaulting to collapsed state for sections after Workflow Mode to reduce initial page height"
+      ],
+      "relatedElements": [
+        "research-phase-section",
+        "approval-gates-section",
+        "designer-phase-section",
+        "export-settings-section",
+        "section-headings"
+      ]
+    },
+    {
+      "title": "Fix Text Contrast to Meet WCAG AA Standards",
+      "description": "Increase contrast ratio of gray descriptive text to meet WCAG AA minimum of 4.5:1. Replace #6B7280 and #374151 with lighter shades like #94A3B8 or #CBD5E1 for text on dark backgrounds. This addresses a critical site-wide accessibility issue.",
+      "expectedImpact": "high",
+      "effort": "quick-win",
+      "recommendations": [
+        "Replace descriptive text color #6B7280 with #94A3B8 (contrast ratio ~6.8:1 on #0F0F23)",
+        "Replace secondary text color #374151 with #CBD5E1 (contrast ratio ~10.5:1 on #0F0F23)",
+        "Audit all text colors using browser devtools or automated accessibility checker",
+        "Update design system variables to apply fix site-wide",
+        "Add automated contrast ratio checks to CI/CD pipeline to prevent regression"
+      ],
+      "relatedElements": [
+        "descriptive-text-paragraphs",
+        "form-labels",
+        "helper-text",
+        "section-descriptions"
+      ]
+    },
+    {
+      "title": "Add Tooltips with Info Icons for Technical Terms",
+      "description": "Add info icon buttons next to technical terms (workflow modes, AI model names, approval gate types, export formats) that trigger tooltips with plain-language explanations. This reduces the learning curve without cluttering the interface.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Create a reusable Tooltip component with info icon (circle with 'i' or question mark)",
+        "Add tooltips for: Workflow Mode options, Research Phase settings, AI model selections, Approval Gate types, Designer Phase options, Export format choices",
+        "Keep tooltip text concise (2-3 sentences max) with optional 'Learn more' links to documentation",
+        "Position tooltips to avoid covering related content, with fallback positioning",
+        "Ensure tooltips are keyboard accessible (show on focus, dismiss with Escape)",
+        "Use consistent purple accent color (#6366F1) for info icons to match brand"
+      ],
+      "relatedElements": [
+        "workflow-mode-options",
+        "research-phase-settings",
+        "approval-gates-checkboxes",
+        "designer-phase-controls",
+        "export-settings-fields",
+        "technical-terminology-labels"
+      ]
+    },
+    {
+      "title": "Implement Unsaved Changes Detection and Warning",
+      "description": "Add visual indicator when form values are modified but not saved (dirty state), and show a confirmation dialog if users attempt to navigate away with unsaved changes. This prevents accidental data loss and increases user confidence.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add an asterisk (*) or 'Unsaved changes' badge next to the page title when form is modified",
+        "Change 'Save Settings' button color/style to indicate unsaved changes (e.g., pulsing purple glow)",
+        "Implement beforeunload event handler to show browser confirmation dialog when navigating away",
+        "Add a custom modal dialog for in-app navigation (clicking sidebar links) asking 'Save changes before leaving?'",
+        "Track form dirty state using form library (React Hook Form, Formik) or custom state management",
+        "Clear dirty state only after successful save API response",
+        "Add auto-save option with visual feedback ('Saving...' → 'Saved at HH:MM')"
+      ],
+      "relatedElements": [
+        "page-title",
+        "save-settings-button",
+        "form-inputs",
+        "navigation-links"
+      ]
+    },
+    {
+      "title": "Improve Input Field Contrast and Readability",
+      "description": "Lighten the background color of number input fields and add subtle borders to improve visibility of entered values. Use a slightly lighter background (#1E293B or #334155) instead of the darkest shade (#0F0F23) to create visual separation and improve value readability.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Change input field background from #0F0F23 to #1E293B or #334155",
+        "Add 1px border in #475569 (subtle gray) to define input boundaries",
+        "Ensure input text color is #FFFFFF or #F1F5F9 for maximum contrast",
+        "Add focus state with purple border (#6366F1) at 2px width",
+        "Include error state with red border (#EF4444) for validation feedback",
+        "Test with various number lengths to ensure values remain clearly visible"
+      ],
+      "relatedElements": [
+        "number-input-fields",
+        "research-phase-inputs",
+        "designer-phase-inputs",
+        "export-settings-inputs"
+      ]
+    },
+    {
+      "title": "Enhance Checkbox Selection State Clarity",
+      "description": "Improve the visual design of checkboxes in the Approval Gates section to make selected vs. unselected state unmistakably clear through multiple visual cues beyond just color (checkmark icon, background fill, border).",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add white checkmark icon (✓) inside selected checkboxes",
+        "Fill selected checkbox background with purple (#6366F1) instead of just purple border",
+        "Keep unselected checkboxes with dark background (#1E293B) and gray border (#475569)",
+        "Increase checkbox size slightly (20px → 24px) for easier clicking on tablet",
+        "Add subtle hover state (border color change to #8B5CF6) for better interactivity feedback",
+        "Ensure focus state has visible outline for keyboard navigation"
+      ],
+      "relatedElements": [
+        "approval-gates-checkboxes",
+        "checkbox-input-controls"
+      ]
+    },
+    {
+      "title": "Add Keyboard Shortcut for Save Settings (Cmd/Ctrl+S)",
+      "description": "Implement a keyboard shortcut (Cmd+S on Mac, Ctrl+S on Windows/Linux) to save settings, matching common save shortcuts across applications. Add a subtle hint about this shortcut near the Save Settings button or in a keyboard shortcuts help modal.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add keyboard event listener for Cmd/Ctrl+S that prevents default browser save behavior and triggers form submit",
+        "Show toast notification on first use: 'Tip: Use Cmd/Ctrl+S to save settings'",
+        "Add keyboard shortcut hint in button tooltip: 'Save Settings (Cmd/Ctrl+S)'",
+        "Consider adding Cmd/Ctrl+R for 'Reset to Defaults' action",
+        "Create a keyboard shortcuts help modal accessible via '?' key or help icon showing all shortcuts",
+        "Ensure shortcut works regardless of which form field has focus"
+      ],
+      "relatedElements": [
+        "save-settings-button",
+        "reset-to-defaults-button",
+        "form-container"
+      ]
+    },
+    {
+      "title": "Add Workflow Phase Visualization Diagram",
+      "description": "Create a visual diagram showing all workflow phases (1-8) with the current page's phases (5, 7, 8) highlighted. This helps users understand how their settings fit into the overall DesignForge workflow and provides context for the phase numbers.",
+      "expectedImpact": "medium",
+      "effort": "moderate",
+      "recommendations": [
+        "Design a horizontal workflow phase diagram showing phases 1-8 with labels: '1. Capture → 2. Sitemap → 3. Context → 4. Copy → 5. Research → 6. Critique → 7. Design → 8. Export'",
+        "Highlight phases 5, 7, 8 with purple accent color to show they're configurable on this page",
+        "Make the diagram sticky or place it at top of page for constant reference",
+        "Consider making each phase clickable to navigate to relevant settings section (if multiple phases shown)",
+        "Add subtle animation (fade-in, slide-in) when scrolling to each phase section",
+        "Ensure diagram is responsive - stack vertically or scroll horizontally on smaller tablets"
+      ],
+      "relatedElements": [
+        "page-header",
+        "workflow-visualization-container",
+        "research-phase-section",
+        "designer-phase-section",
+        "export-settings-section"
+      ]
+    },
+    {
+      "title": "Add Search/Filter Functionality for Settings",
+      "description": "Implement a search input at the top of the page that filters visible settings based on keywords, helping users quickly find specific configuration options without scrolling through all sections.",
+      "expectedImpact": "medium",
+      "effort": "moderate",
+      "recommendations": [
+        "Add a search input field at top of page with placeholder 'Search settings...'",
+        "Implement real-time filtering that searches setting labels and descriptions",
+        "Auto-expand collapsed sections containing matching results",
+        "Highlight matching text in search results using purple background or bold",
+        "Show 'No results found' message with suggestion to clear search when no matches",
+        "Add keyboard shortcut (Cmd/Ctrl+K or /) to focus search field",
+        "Track search analytics to understand which settings users look for most often"
+      ],
+      "relatedElements": [
+        "page-header",
+        "settings-search-input",
+        "all-form-sections",
+        "section-headings",
+        "setting-labels",
+        "descriptive-text"
+      ]
+    },
+    {
+      "title": "Group Related Settings with Visual Cards",
+      "description": "Wrap related settings within each phase section in subtle card containers with borders to create stronger visual grouping and improve scannability of the long form.",
+      "expectedImpact": "low",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add card containers (div with border, padding, border-radius) around logically related settings groups",
+        "Use subtle border color (#1E293B or #334155) to define card boundaries without overwhelming the design",
+        "Add 16px padding inside cards, maintain 24px gap between cards",
+        "Keep card background same as page background (#0F0F23) or slightly lighter (#0F172A) for subtle distinction",
+        "Ensure cards don't add unnecessary visual weight - keep borders thin (1px)",
+        "Consider adding card titles (H3 level) for complex setting groups"
+      ],
+      "relatedElements": [
+        "research-phase-section",
+        "approval-gates-section",
+        "designer-phase-section",
+        "export-settings-section",
+        "setting-groups"
+      ]
+    },
+    {
+      "title": "Add Inline Validation with Success/Error States",
+      "description": "Implement real-time validation for number inputs (e.g., max iterations, delays) showing success checkmarks for valid values and error messages for invalid entries, addressing the site-wide issue of missing form validation feedback.",
+      "expectedImpact": "medium",
+      "effort": "moderate",
+      "recommendations": [
+        "Add validation rules for number inputs (min/max bounds, integer vs. decimal)",
+        "Show green checkmark icon on right side of input when value is valid",
+        "Display red error message below input with specific guidance (e.g., 'Must be between 1-10')",
+        "Validate on blur (leaving field) and on submit, not on every keystroke to avoid annoying users",
+        "Add field-level error states with red border (#EF4444) and error text color",
+        "Include success state with green border (#10B981) for recently validated fields",
+        "Prevent form submission if any validation errors exist and scroll to first error"
+      ],
+      "relatedElements": [
+        "number-input-fields",
+        "research-phase-inputs",
+        "designer-phase-inputs",
+        "save-settings-button",
+        "form-container"
+      ]
+    },
+    {
+      "title": "Standardize Purple Accent Color Across Interactive Elements",
+      "description": "Address the site-wide inconsistency where purple accent varies between #8B5CF6, #7C3AED, #6366F1 by selecting a single primary purple (#6366F1 recommended) and using it consistently for all interactive elements on this page.",
+      "expectedImpact": "low",
+      "effort": "quick-win",
+      "recommendations": [
+        "Audit all purple color usage on page (buttons, toggles, checkboxes, links, borders)",
+        "Replace all instances with single primary purple: #6366F1",
+        "Define hover state as slightly lighter: #818CF8",
+        "Define active/pressed state as slightly darker: #4F46E5",
+        "Update design system variables to enforce consistency site-wide",
+        "Create CSS custom properties: --color-primary: #6366F1, --color-primary-hover: #818CF8, --color-primary-active: #4F46E5"
+      ],
+      "relatedElements": [
+        "save-settings-button",
+        "toggle-switches",
+        "checkboxes",
+        "interactive-elements",
+        "navigation-tabs"
+      ]
+    },
+    {
+      "title": "Add Setting Default Value Indicators",
+      "description": "Show users which settings are using default values vs. custom values by adding subtle indicators (e.g., 'Default' badge or reset icon) next to each setting, making it easier to understand current configuration state.",
+      "expectedImpact": "low",
+      "effort": "moderate",
+      "recommendations": [
+        "Add 'Default' text badge in gray next to settings using default values",
+        "Add small reset icon (↺) next to modified settings that allows quick reset to default",
+        "Consider adding tooltip on hover showing 'Default: [value]' vs. 'Current: [value]'",
+        "Make reset icon clickable to reset individual setting to default",
+        "Track which settings have been modified from defaults for analytics",
+        "Add 'Reset All to Defaults' button with confirmation dialog for bulk reset"
+      ],
+      "relatedElements": [
+        "all-form-inputs",
+        "setting-labels",
+        "reset-to-defaults-button"
+      ]
+    },
+    {
+      "title": "Increase Minimum Font Size for Descriptive Text",
+      "description": "Address the site-wide accessibility issue where 12px font is used extensively by increasing minimum font size to 14px for all descriptive/helper text on this page, improving readability especially on tablet.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Audit all text elements and identify instances of 12px font size",
+        "Increase descriptive text from 12px to 14px throughout the page",
+        "Reserve 12px only for truly non-critical tertiary information (e.g., footer timestamps)",
+        "Increase line-height proportionally (from 1.4 to 1.5) to maintain readability",
+        "Test on actual tablet devices to ensure improved readability",
+        "Update design system to set minimum font size policy site-wide"
+      ],
+      "relatedElements": [
+        "descriptive-text-paragraphs",
+        "helper-text",
+        "form-labels",
+        "setting-descriptions"
+      ]
+    }
+  ],
+  "priorityScore": 78,
+  "quickWins": [
+    "Fix text contrast: Replace #6B7280 with #94A3B8 for descriptive text to meet WCAG AA (4.5:1 contrast ratio)",
+    "Improve input visibility: Change number input backgrounds from #0F0F23 to #1E293B with 1px #475569 border",
+    "Enhance checkbox clarity: Add white checkmark icons and purple background fill (#6366F1) to selected checkboxes",
+    "Add keyboard shortcut: Implement Cmd/Ctrl+S to save settings with toast notification hint",
+    "Standardize purple accent: Replace all purple variants with consistent #6366F1 for interactive elements",
+    "Increase font size: Change descriptive text from 12px to 14px for better tablet readability"
+  ],
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":156620,\"duration_api_ms\":155790,\"num_turns\":1,\"result\":\"```json\\n{\\n  \\\"pageId\\\": \\\"settings-workflow-tablet\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/settings/workflow\\\",\\n  \\\"breakpoint\\\": \\\"tablet\\\",\\n  \\\"timestamp\\\": \\\"2026-01-23T00:00:00.000Z\\\",\\n  \\\"purpose\\\": \\\"Enable users to configure the multi-phase workflow settings for DesignForge design reviews, including research phase parameters, approval gates, designer phase options, and export settings. This page serves as the central control panel for customizing how the AI-powered design review process operates.\\\",\\n  \\\"targetAudience\\\": \\\"Technical users (developers, designers, design ops teams) who need to customize DesignForge's workflow behavior to match their team's review process and quality standards. These users understand technical concepts like AI models, code-aware analysis, and workflow orchestration.\\\",\\n  \\\"conversionGoals\\\": [\\n    \\\"Successfully configure workflow settings to match team requirements\\\",\\n    \\\"Save configuration changes and apply them to future design review runs\\\",\\n    \\\"Understand available workflow options through clear labels and descriptions\\\"\\n  ],\\n  \\\"strengths\\\": [\\n    {\\n      \\\"title\\\": \\\"Excellent Logical Organization by Workflow Phase\\\",\\n      \\\"description\\\": \\\"The page organizes 19 configuration fields into clear phase-based sections (Research Phase, Approval Gates, Designer Phase, Export Settings) that directly map to the DesignForge workflow. This organization aligns with the site's messaging theme of 'Multi-phase workflow with research, design, and developer handoff'.\\\",\\n      \\\"evidence\\\": [\\n        \\\"H2 headings clearly label each workflow phase (Phase 5, Phase 7, Phase 8)\\\",\\n        \\\"28 paragraphs of descriptive text provide context for each setting\\\",\\n        \\\"Vertical stacking of sections follows the chronological workflow sequence\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces cognitive load for users configuring complex workflows, increasing successful configuration completion rates and reducing support requests about workflow customization\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Comprehensive Descriptive Text for Settings\\\",\\n      \\\"description\\\": \\\"Each configuration option includes helpful descriptive text that explains its purpose and impact, addressing the technical nature of the target audience who needs to understand implications of their choices.\\\",\\n      \\\"evidence\\\": [\\n        \\\"28 paragraphs of explanatory text across the form\\\",\\n        \\\"Descriptive text appears consistently under each setting option\\\",\\n        \\\"Text explains technical concepts like 'Code-Aware Analysis' and workflow phases\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces configuration errors, builds user confidence in their choices, and decreases time-to-value by eliminating guesswork about settings impact\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Strong Visual Hierarchy with Consistent Spacing\\\",\\n      \\\"description\\\": \\\"The page employs a well-defined spacing system (24-32px between sections, 12-16px within sections) following a 4px/8px grid that creates clear visual groupings and makes the long form scannable despite its 6000+ pixel height.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Generous padding between major sections (24-32px)\\\",\\n        \\\"Consistent internal spacing within sections (12-16px)\\\",\\n        \\\"Clear heading hierarchy (H1: 28px, H2: 18px, body: 14-16px)\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Improves form completion rates by making the lengthy settings page more approachable and easier to navigate visually, reducing user fatigue\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Effective Toggle and Input Control Design\\\",\\n      \\\"description\\\": \\\"The page uses appropriate control types (toggle switches, number inputs, checkboxes) with good visual feedback for interaction states, making it clear which settings are enabled/disabled.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Toggle switches provide clear ON/OFF visual states\\\",\\n        \\\"Number input fields for quantitative settings (iteration counts, delays)\\\",\\n        \\\"Checkbox groups for multi-select options in Approval Gates\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces configuration errors and provides clear feedback about current settings state, increasing user confidence and reducing need to test settings repeatedly\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Alignment with Site-Wide Dark Theme and Design System\\\",\\n      \\\"description\\\": \\\"The page consistently applies the site's dark theme color palette (#0F0F23, #1A1A2E, purple accents #6366F1, #8B5CF6) and maintains the 92% brand consistency score observed site-wide.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Consistent use of dark backgrounds (#0F0F23, #1A1A2E)\\\",\\n        \\\"Purple accent colors for interactive elements match site palette\\\",\\n        \\\"Typography follows site-wide system (sans-serif, likely Inter)\\\",\\n        \\\"Card-based layout pattern consistent with other settings pages\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reinforces brand identity, builds user trust through consistency, and leverages learned patterns from other pages to reduce cognitive load\\\"\\n    }\\n  ],\\n  \\\"weaknesses\\\": [\\n    {\\n      \\\"title\\\": \\\"Extreme Vertical Scroll Distance Without Navigation Aids\\\",\\n      \\\"description\\\": \\\"The page requires over 6000 pixels of vertical scrolling to access all settings, with no sticky header, table of contents, or anchor navigation to jump between sections. This creates significant friction for users who need to access specific settings quickly or compare settings across phases.\\\",\\n      \\\"evidence\\\": [\\n        \\\"6000+ pixel page height noted in quality concerns\\\",\\n        \\\"No sticky header for quick navigation\\\",\\n        \\\"No table of contents or anchor links\\\",\\n        \\\"5 major sections require full scroll to traverse\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Increases task completion time, creates user frustration, and may lead to configuration errors when users can't easily review their choices across different sections\\\",\\n      \\\"siteContextRelevance\\\": \\\"This issue is particularly severe in the Settings section where the site context notes 'Three levels of navigation creates cognitive overload' - this page compounds that problem with extreme vertical length\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Low Contrast Gray Descriptive Text on Dark Background\\\",\\n      \\\"description\\\": \\\"Descriptive text uses gray colors (#6B7280, #374151) on dark backgrounds, matching a site-wide accessibility issue where 'gray descriptive text on dark backgrounds may not meet WCAG AA standards' for the required 4.5:1 contrast ratio for small text.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Color usage includes #6B7280 and #374151 for text on #0F0F23/#1A1A2E backgrounds\\\",\\n        \\\"Quality concerns note 'Some descriptive text has low contrast on dark background'\\\",\\n        \\\"Font sizes include 14px and 12px for descriptive text\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces readability for users with visual impairments or in non-optimal lighting conditions, potentially causing users to misconfigure settings due to unread descriptions, and creates legal/compliance risk for accessibility standards\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is a high-severity site-wide issue affecting all pages. Site context recommends: 'Audit all text color combinations and increase contrast for secondary/helper text to meet WCAG AA minimum (4.5:1)'\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Missing Tooltips for Technical Terminology\\\",\\n      \\\"description\\\": \\\"Complex technical terms and settings lack tooltip help icons or expandable explanations, leaving users uncertain about implications of choices like specific AI models, approval gate types, or export format options.\\\",\\n      \\\"evidence\\\": [\\n        \\\"No tooltip indicators visible despite technical terminology\\\",\\n        \\\"Quality opportunities suggest 'Include tooltips or help icons for more complex settings'\\\",\\n        \\\"Workflow mode, AI models, and phase-specific settings lack contextual help\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Increases learning curve, may lead to suboptimal configurations, and increases support burden as users need external documentation to understand settings\\\",\\n      \\\"siteContextRelevance\\\": \\\"High-severity site-wide issue noted in cross-page issues: 'Missing tooltips and help text for technical terms like Code-Aware Analysis, Review Mode, Discovery Mode' affects multiple pages including this one\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"No Unsaved Changes Indicator\\\",\\n      \\\"description\\\": \\\"The page lacks visual feedback when users modify settings but haven't saved them, matching the site-wide issue where 'No indication of unsaved changes when form values are modified across settings pages'.\\\",\\n      \\\"evidence\\\": [\\n        \\\"No visible 'dirty state' indicator mentioned in review\\\",\\n        \\\"Site context friction point: 'No visible indication of unsaved changes or auto-save status' for Configure Settings journey\\\",\\n        \\\"Save Settings button doesn't show modified state\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Risk of data loss when users navigate away without saving, creates user frustration and wasted configuration time, reduces confidence in the application\\\",\\n      \\\"siteContextRelevance\\\": \\\"Medium-severity site-wide issue affecting all settings pages (/settings/*). Site context recommends: 'Add visual indicator for dirty state (modified but not saved) and consider warning dialog when navigating away'\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Unclear Checkbox Selection State in Approval Gates\\\",\\n      \\\"description\\\": \\\"Checkbox options in the Approval Gates section use purple borders as the selection indicator, which may not clearly communicate selected vs. unselected state, especially for users with color vision deficiencies.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Quality concern notes: 'Checkbox options in Approval Gates section use purple borders which may not clearly indicate selection state'\\\",\\n        \\\"Purple accent colors (#6366F1, #8B5CF6) used for interactive state\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"May lead to incorrect approval gate configurations, causing workflow runs to skip critical review steps or create unnecessary approval friction\\\",\\n      \\\"siteContextRelevance\\\": \\\"Related to site-wide issue where 'Toggle switches lack clear ON/OFF labels or state indicators beyond position and color' - the site over-relies on color for state indication\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Dark Input Field Backgrounds Reduce Value Visibility\\\",\\n      \\\"description\\\": \\\"Number input fields use dark backgrounds that may reduce the visibility of entered values, making it harder for users to verify their configuration choices at a glance.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Quality concern: 'Input fields for numbers use dark backgrounds that may reduce visibility of entered values'\\\",\\n        \\\"Color usage shows dark backgrounds #0F0F23, #1A1A2E for input fields\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Increases cognitive load when reviewing settings, may lead to configuration errors due to misread values, particularly for users quickly scanning settings\\\",\\n      \\\"siteContextRelevance\\\": \\\"Part of broader site-wide accessibility concerns with contrast and readability\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"No Keyboard Shortcut for Save Settings Action\\\",\\n      \\\"description\\\": \\\"The lengthy form lacks keyboard shortcuts for the critical 'Save Settings' action, requiring users to scroll to the bottom or manually navigate to save their changes.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Quality opportunities suggest: 'Add keyboard shortcuts for common actions like Save Settings'\\\",\\n        \\\"Site-wide issue: 'No keyboard shortcuts visible or documented for common actions (save, reset, navigation)'\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Slows down power users who configure settings frequently, increases friction in workflow customization, and reduces accessibility for keyboard-only users\\\",\\n      \\\"siteContextRelevance\\\": \\\"Site-wide accessibility issue affecting all pages. Site context recommends: 'Implement keyboard shortcuts (e.g., Cmd/Ctrl+S for save)'\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"No Visual Workflow Phase Connection Indicator\\\",\\n      \\\"description\\\": \\\"While sections are labeled by phase number (Phase 5, 7, 8), there's no visual representation of how these phases connect in the overall workflow sequence, or what phases 1-4 and 6 are.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Quality opportunities suggest: 'Consider adding a preview or visual indicator of how workflow phases connect'\\\",\\n        \\\"Sections show Phase 5, Phase 7, Phase 8 without context for missing phases\\\",\\n        \\\"No workflow diagram or phase relationship visualization\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Users may struggle to understand how their configuration choices affect the overall workflow, potentially leading to misconfigurations that break the workflow sequence\\\",\\n      \\\"siteContextRelevance\\\": \\\"Unique to this page but related to site messaging theme of 'Multi-phase workflow' - users need to see the big picture\\\"\\n    }\\n  ],\\n  \\\"optimizationOpportunities\\\": [\\n    {\\n      \\\"title\\\": \\\"Add Sticky Table of Contents with Anchor Navigation\\\",\\n      \\\"description\\\": \\\"Implement a sticky sidebar or top-of-page table of contents showing all workflow phase sections (Workflow Mode, Research Phase, Approval Gates, Designer Phase, Export Settings) with anchor links. Make the TOC scroll-aware to highlight the current section.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Create a sticky navigation component positioned on the left side (tablet) or top (mobile) showing all 5 major sections\\\",\\n        \\\"Implement scroll-spy functionality to highlight the current section in the TOC\\\",\\n        \\\"Add smooth scroll behavior when clicking anchor links\\\",\\n        \\\"Include a 'Back to top' floating button for quick return to page start\\\",\\n        \\\"Consider collapsing the TOC into a hamburger menu on smaller tablet sizes\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"page-header\\\",\\n        \\\"section-headings\\\",\\n        \\\"sidebar-navigation\\\",\\n        \\\"workflow-mode-section\\\",\\n        \\\"research-phase-section\\\",\\n        \\\"approval-gates-section\\\",\\n        \\\"designer-phase-section\\\",\\n        \\\"export-settings-section\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Implement Collapsible Sections to Reduce Page Height\\\",\\n      \\\"description\\\": \\\"Make each workflow phase section (Research Phase, Approval Gates, Designer Phase, Export Settings) collapsible with expand/collapse controls. Default to all expanded on first visit, but remember user preferences. This reduces cognitive load and allows users to focus on one section at a time.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add expand/collapse chevron icons to each H2 section heading\\\",\\n        \\\"Implement smooth animation (300ms) for expand/collapse transitions\\\",\\n        \\\"Store expansion state in localStorage to remember user preferences\\\",\\n        \\\"Add 'Expand All' / 'Collapse All' buttons at page top\\\",\\n        \\\"Ensure keyboard accessibility (Enter/Space to toggle, arrow keys to navigate)\\\",\\n        \\\"Consider defaulting to collapsed state for sections after Workflow Mode to reduce initial page height\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"research-phase-section\\\",\\n        \\\"approval-gates-section\\\",\\n        \\\"designer-phase-section\\\",\\n        \\\"export-settings-section\\\",\\n        \\\"section-headings\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Fix Text Contrast to Meet WCAG AA Standards\\\",\\n      \\\"description\\\": \\\"Increase contrast ratio of gray descriptive text to meet WCAG AA minimum of 4.5:1. Replace #6B7280 and #374151 with lighter shades like #94A3B8 or #CBD5E1 for text on dark backgrounds. This addresses a critical site-wide accessibility issue.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Replace descriptive text color #6B7280 with #94A3B8 (contrast ratio ~6.8:1 on #0F0F23)\\\",\\n        \\\"Replace secondary text color #374151 with #CBD5E1 (contrast ratio ~10.5:1 on #0F0F23)\\\",\\n        \\\"Audit all text colors using browser devtools or automated accessibility checker\\\",\\n        \\\"Update design system variables to apply fix site-wide\\\",\\n        \\\"Add automated contrast ratio checks to CI/CD pipeline to prevent regression\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"descriptive-text-paragraphs\\\",\\n        \\\"form-labels\\\",\\n        \\\"helper-text\\\",\\n        \\\"section-descriptions\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Tooltips with Info Icons for Technical Terms\\\",\\n      \\\"description\\\": \\\"Add info icon buttons next to technical terms (workflow modes, AI model names, approval gate types, export formats) that trigger tooltips with plain-language explanations. This reduces the learning curve without cluttering the interface.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Create a reusable Tooltip component with info icon (circle with 'i' or question mark)\\\",\\n        \\\"Add tooltips for: Workflow Mode options, Research Phase settings, AI model selections, Approval Gate types, Designer Phase options, Export format choices\\\",\\n        \\\"Keep tooltip text concise (2-3 sentences max) with optional 'Learn more' links to documentation\\\",\\n        \\\"Position tooltips to avoid covering related content, with fallback positioning\\\",\\n        \\\"Ensure tooltips are keyboard accessible (show on focus, dismiss with Escape)\\\",\\n        \\\"Use consistent purple accent color (#6366F1) for info icons to match brand\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"workflow-mode-options\\\",\\n        \\\"research-phase-settings\\\",\\n        \\\"approval-gates-checkboxes\\\",\\n        \\\"designer-phase-controls\\\",\\n        \\\"export-settings-fields\\\",\\n        \\\"technical-terminology-labels\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Implement Unsaved Changes Detection and Warning\\\",\\n      \\\"description\\\": \\\"Add visual indicator when form values are modified but not saved (dirty state), and show a confirmation dialog if users attempt to navigate away with unsaved changes. This prevents accidental data loss and increases user confidence.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add an asterisk (*) or 'Unsaved changes' badge next to the page title when form is modified\\\",\\n        \\\"Change 'Save Settings' button color/style to indicate unsaved changes (e.g., pulsing purple glow)\\\",\\n        \\\"Implement beforeunload event handler to show browser confirmation dialog when navigating away\\\",\\n        \\\"Add a custom modal dialog for in-app navigation (clicking sidebar links) asking 'Save changes before leaving?'\\\",\\n        \\\"Track form dirty state using form library (React Hook Form, Formik) or custom state management\\\",\\n        \\\"Clear dirty state only after successful save API response\\\",\\n        \\\"Add auto-save option with visual feedback ('Saving...' → 'Saved at HH:MM')\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"page-title\\\",\\n        \\\"save-settings-button\\\",\\n        \\\"form-inputs\\\",\\n        \\\"navigation-links\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Improve Input Field Contrast and Readability\\\",\\n      \\\"description\\\": \\\"Lighten the background color of number input fields and add subtle borders to improve visibility of entered values. Use a slightly lighter background (#1E293B or #334155) instead of the darkest shade (#0F0F23) to create visual separation and improve value readability.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Change input field background from #0F0F23 to #1E293B or #334155\\\",\\n        \\\"Add 1px border in #475569 (subtle gray) to define input boundaries\\\",\\n        \\\"Ensure input text color is #FFFFFF or #F1F5F9 for maximum contrast\\\",\\n        \\\"Add focus state with purple border (#6366F1) at 2px width\\\",\\n        \\\"Include error state with red border (#EF4444) for validation feedback\\\",\\n        \\\"Test with various number lengths to ensure values remain clearly visible\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"number-input-fields\\\",\\n        \\\"research-phase-inputs\\\",\\n        \\\"designer-phase-inputs\\\",\\n        \\\"export-settings-inputs\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Enhance Checkbox Selection State Clarity\\\",\\n      \\\"description\\\": \\\"Improve the visual design of checkboxes in the Approval Gates section to make selected vs. unselected state unmistakably clear through multiple visual cues beyond just color (checkmark icon, background fill, border).\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add white checkmark icon (✓) inside selected checkboxes\\\",\\n        \\\"Fill selected checkbox background with purple (#6366F1) instead of just purple border\\\",\\n        \\\"Keep unselected checkboxes with dark background (#1E293B) and gray border (#475569)\\\",\\n        \\\"Increase checkbox size slightly (20px → 24px) for easier clicking on tablet\\\",\\n        \\\"Add subtle hover state (border color change to #8B5CF6) for better interactivity feedback\\\",\\n        \\\"Ensure focus state has visible outline for keyboard navigation\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"approval-gates-checkboxes\\\",\\n        \\\"checkbox-input-controls\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Keyboard Shortcut for Save Settings (Cmd/Ctrl+S)\\\",\\n      \\\"description\\\": \\\"Implement a keyboard shortcut (Cmd+S on Mac, Ctrl+S on Windows/Linux) to save settings, matching common save shortcuts across applications. Add a subtle hint about this shortcut near the Save Settings button or in a keyboard shortcuts help modal.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add keyboard event listener for Cmd/Ctrl+S that prevents default browser save behavior and triggers form submit\\\",\\n        \\\"Show toast notification on first use: 'Tip: Use Cmd/Ctrl+S to save settings'\\\",\\n        \\\"Add keyboard shortcut hint in button tooltip: 'Save Settings (Cmd/Ctrl+S)'\\\",\\n        \\\"Consider adding Cmd/Ctrl+R for 'Reset to Defaults' action\\\",\\n        \\\"Create a keyboard shortcuts help modal accessible via '?' key or help icon showing all shortcuts\\\",\\n        \\\"Ensure shortcut works regardless of which form field has focus\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"save-settings-button\\\",\\n        \\\"reset-to-defaults-button\\\",\\n        \\\"form-container\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Workflow Phase Visualization Diagram\\\",\\n      \\\"description\\\": \\\"Create a visual diagram showing all workflow phases (1-8) with the current page's phases (5, 7, 8) highlighted. This helps users understand how their settings fit into the overall DesignForge workflow and provides context for the phase numbers.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Design a horizontal workflow phase diagram showing phases 1-8 with labels: '1. Capture → 2. Sitemap → 3. Context → 4. Copy → 5. Research → 6. Critique → 7. Design → 8. Export'\\\",\\n        \\\"Highlight phases 5, 7, 8 with purple accent color to show they're configurable on this page\\\",\\n        \\\"Make the diagram sticky or place it at top of page for constant reference\\\",\\n        \\\"Consider making each phase clickable to navigate to relevant settings section (if multiple phases shown)\\\",\\n        \\\"Add subtle animation (fade-in, slide-in) when scrolling to each phase section\\\",\\n        \\\"Ensure diagram is responsive - stack vertically or scroll horizontally on smaller tablets\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"page-header\\\",\\n        \\\"workflow-visualization-container\\\",\\n        \\\"research-phase-section\\\",\\n        \\\"designer-phase-section\\\",\\n        \\\"export-settings-section\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Search/Filter Functionality for Settings\\\",\\n      \\\"description\\\": \\\"Implement a search input at the top of the page that filters visible settings based on keywords, helping users quickly find specific configuration options without scrolling through all sections.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add a search input field at top of page with placeholder 'Search settings...'\\\",\\n        \\\"Implement real-time filtering that searches setting labels and descriptions\\\",\\n        \\\"Auto-expand collapsed sections containing matching results\\\",\\n        \\\"Highlight matching text in search results using purple background or bold\\\",\\n        \\\"Show 'No results found' message with suggestion to clear search when no matches\\\",\\n        \\\"Add keyboard shortcut (Cmd/Ctrl+K or /) to focus search field\\\",\\n        \\\"Track search analytics to understand which settings users look for most often\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"page-header\\\",\\n        \\\"settings-search-input\\\",\\n        \\\"all-form-sections\\\",\\n        \\\"section-headings\\\",\\n        \\\"setting-labels\\\",\\n        \\\"descriptive-text\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Group Related Settings with Visual Cards\\\",\\n      \\\"description\\\": \\\"Wrap related settings within each phase section in subtle card containers with borders to create stronger visual grouping and improve scannability of the long form.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add card containers (div with border, padding, border-radius) around logically related settings groups\\\",\\n        \\\"Use subtle border color (#1E293B or #334155) to define card boundaries without overwhelming the design\\\",\\n        \\\"Add 16px padding inside cards, maintain 24px gap between cards\\\",\\n        \\\"Keep card background same as page background (#0F0F23) or slightly lighter (#0F172A) for subtle distinction\\\",\\n        \\\"Ensure cards don't add unnecessary visual weight - keep borders thin (1px)\\\",\\n        \\\"Consider adding card titles (H3 level) for complex setting groups\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"research-phase-section\\\",\\n        \\\"approval-gates-section\\\",\\n        \\\"designer-phase-section\\\",\\n        \\\"export-settings-section\\\",\\n        \\\"setting-groups\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Inline Validation with Success/Error States\\\",\\n      \\\"description\\\": \\\"Implement real-time validation for number inputs (e.g., max iterations, delays) showing success checkmarks for valid values and error messages for invalid entries, addressing the site-wide issue of missing form validation feedback.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add validation rules for number inputs (min/max bounds, integer vs. decimal)\\\",\\n        \\\"Show green checkmark icon on right side of input when value is valid\\\",\\n        \\\"Display red error message below input with specific guidance (e.g., 'Must be between 1-10')\\\",\\n        \\\"Validate on blur (leaving field) and on submit, not on every keystroke to avoid annoying users\\\",\\n        \\\"Add field-level error states with red border (#EF4444) and error text color\\\",\\n        \\\"Include success state with green border (#10B981) for recently validated fields\\\",\\n        \\\"Prevent form submission if any validation errors exist and scroll to first error\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"number-input-fields\\\",\\n        \\\"research-phase-inputs\\\",\\n        \\\"designer-phase-inputs\\\",\\n        \\\"save-settings-button\\\",\\n        \\\"form-container\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Standardize Purple Accent Color Across Interactive Elements\\\",\\n      \\\"description\\\": \\\"Address the site-wide inconsistency where purple accent varies between #8B5CF6, #7C3AED, #6366F1 by selecting a single primary purple (#6366F1 recommended) and using it consistently for all interactive elements on this page.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Audit all purple color usage on page (buttons, toggles, checkboxes, links, borders)\\\",\\n        \\\"Replace all instances with single primary purple: #6366F1\\\",\\n        \\\"Define hover state as slightly lighter: #818CF8\\\",\\n        \\\"Define active/pressed state as slightly darker: #4F46E5\\\",\\n        \\\"Update design system variables to enforce consistency site-wide\\\",\\n        \\\"Create CSS custom properties: --color-primary: #6366F1, --color-primary-hover: #818CF8, --color-primary-active: #4F46E5\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"save-settings-button\\\",\\n        \\\"toggle-switches\\\",\\n        \\\"checkboxes\\\",\\n        \\\"interactive-elements\\\",\\n        \\\"navigation-tabs\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Setting Default Value Indicators\\\",\\n      \\\"description\\\": \\\"Show users which settings are using default values vs. custom values by adding subtle indicators (e.g., 'Default' badge or reset icon) next to each setting, making it easier to understand current configuration state.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add 'Default' text badge in gray next to settings using default values\\\",\\n        \\\"Add small reset icon (↺) next to modified settings that allows quick reset to default\\\",\\n        \\\"Consider adding tooltip on hover showing 'Default: [value]' vs. 'Current: [value]'\\\",\\n        \\\"Make reset icon clickable to reset individual setting to default\\\",\\n        \\\"Track which settings have been modified from defaults for analytics\\\",\\n        \\\"Add 'Reset All to Defaults' button with confirmation dialog for bulk reset\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"all-form-inputs\\\",\\n        \\\"setting-labels\\\",\\n        \\\"reset-to-defaults-button\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Increase Minimum Font Size for Descriptive Text\\\",\\n      \\\"description\\\": \\\"Address the site-wide accessibility issue where 12px font is used extensively by increasing minimum font size to 14px for all descriptive/helper text on this page, improving readability especially on tablet.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Audit all text elements and identify instances of 12px font size\\\",\\n        \\\"Increase descriptive text from 12px to 14px throughout the page\\\",\\n        \\\"Reserve 12px only for truly non-critical tertiary information (e.g., footer timestamps)\\\",\\n        \\\"Increase line-height proportionally (from 1.4 to 1.5) to maintain readability\\\",\\n        \\\"Test on actual tablet devices to ensure improved readability\\\",\\n        \\\"Update design system to set minimum font size policy site-wide\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"descriptive-text-paragraphs\\\",\\n        \\\"helper-text\\\",\\n        \\\"form-labels\\\",\\n        \\\"setting-descriptions\\\"\\n      ]\\n    }\\n  ],\\n  \\\"priorityScore\\\": 78,\\n  \\\"quickWins\\\": [\\n    \\\"Fix text contrast: Replace #6B7280 with #94A3B8 for descriptive text to meet WCAG AA (4.5:1 contrast ratio)\\\",\\n    \\\"Improve input visibility: Change number input backgrounds from #0F0F23 to #1E293B with 1px #475569 border\\\",\\n    \\\"Enhance checkbox clarity: Add white checkmark icons and purple background fill (#6366F1) to selected checkboxes\\\",\\n    \\\"Add keyboard shortcut: Implement Cmd/Ctrl+S to save settings with toast notification hint\\\",\\n    \\\"Standardize purple accent: Replace all purple variants with consistent #6366F1 for interactive elements\\\",\\n    \\\"Increase font size: Change descriptive text from 12px to 14px for better tablet readability\\\"\\n  ]\\n}\\n```\",\"session_id\":\"15f113eb-6f16-4930-87ac-0b611bd6c56c\",\"total_cost_usd\":0.18337409999999998,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":16460,\"cache_read_input_tokens\":30817,\"output_tokens\":7493,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":16460}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":3,\"outputTokens\":7493,\"cacheReadInputTokens\":30817,\"cacheCreationInputTokens\":16460,\"webSearchRequests\":0,\"costUSD\":0.18337409999999998,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"cb6ab3d2-af97-4014-b9c4-f5694e1282d6\"}"
+}

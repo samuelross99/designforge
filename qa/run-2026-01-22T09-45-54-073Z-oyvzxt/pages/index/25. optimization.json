@@ -1,0 +1,373 @@
+{
+  "pageId": "home-desktop",
+  "url": "http://localhost:4000/",
+  "breakpoint": "desktop",
+  "timestamp": "2026-01-22T00:00:00Z",
+  "purpose": "The homepage serves as the primary entry point for initiating design reviews. It allows users to configure and launch automated quality assurance checks on websites by providing a URL and customizing review parameters (design inspiration, competitor analysis, code-aware analysis, codebase configuration). This is the critical first step in the 'Design Review Workflow' user journey.",
+  "targetAudience": "Designers and developers working on web projects who need automated design quality assurance and comprehensive site reviews. The technical language (Code-Aware Analysis, Generation Model, Git repository configuration) suggests users are comfortable with development concepts. The form-first design indicates users arrive with intent to start a review immediately.",
+  "conversionGoals": [
+    "Primary: Submit the design review form to initiate a new review run",
+    "Secondary: Navigate to existing review runs dashboard to check past results",
+    "Secondary: Access Brand Kits or Settings to configure project defaults"
+  ],
+  "strengths": [
+    {
+      "title": "Clean, Professional Dark Theme Implementation",
+      "description": "The page successfully implements a modern dark theme with strong visual appeal and good contrast on primary elements. The use of #0F172A, #1E293B, and #334155 creates depth while maintaining readability. Purple accent colors (#A78BFA, #818CF8) provide distinctive branding that aligns with the site-wide visual language.",
+      "evidence": [
+        "Consistent dark blue background palette (#0F172A, #1E293B, #334155)",
+        "Purple accent colors for interactive elements and branding",
+        "Good use of whitespace with 16-24px padding creating breathing room",
+        "Readability score marked as 'good' in typography assessment"
+      ],
+      "businessImpact": "Professional aesthetic builds trust with technical users and reduces eye strain during extended dashboard usage, supporting longer session times and repeat visits."
+    },
+    {
+      "title": "Clear Visual Hierarchy and Form Organization",
+      "description": "The page establishes an excellent visual hierarchy with the H1 'Design Review Dashboard' prominently displayed, followed by the H2 'Start New Review' section heading, and then well-organized form fields. Related fields are grouped logically (basic config, optional features, advanced codebase options), making the form easy to scan and complete.",
+      "evidence": [
+        "Prominent H1 at 32px establishing page purpose immediately",
+        "H2 at 20px clearly delineating the form section",
+        "Logical field grouping: URL entry → optional toggles → advanced codebase config",
+        "Labeled sections with clear visual separation between field groups"
+      ],
+      "businessImpact": "Clear hierarchy reduces cognitive load and time-to-completion for the primary conversion goal (form submission), directly supporting higher conversion rates and user satisfaction."
+    },
+    {
+      "title": "Generous Whitespace and Section Separation",
+      "description": "The page makes excellent use of vertical spacing between sections and consistent padding around containers. This creates a focused, uncluttered experience that guides attention through the form flow naturally.",
+      "evidence": [
+        "16-24px padding on form containers",
+        "Generous vertical spacing between form sections",
+        "Clear separation between header navigation and main content area",
+        "Centered single-column layout prevents visual overwhelm"
+      ],
+      "businessImpact": "Reduces form abandonment by making the multi-field form feel manageable rather than overwhelming, improving task completion rates."
+    },
+    {
+      "title": "Minimal Navigation Design Reduces Distraction",
+      "description": "The horizontal header navigation with only 4 primary links (Dashboard, Brand Kits, Runs, Settings) keeps focus on the primary conversion goal without overwhelming users with options. This aligns perfectly with the dashboard's tool-focused approach.",
+      "evidence": [
+        "Clean horizontal header with logo and 4 text links",
+        "No footer navigation competing for attention",
+        "Minimal link count (4 total) keeps user focused on form",
+        "Consistent navigation pattern matches site-wide dashboard aesthetic"
+      ],
+      "businessImpact": "Minimizes navigation-based abandonment and keeps users focused on completing the review configuration, supporting the primary conversion goal."
+    }
+  ],
+  "weaknesses": [
+    {
+      "title": "Missing Primary Submit Button (Critical)",
+      "description": "The form completely lacks a visible submit button or call-to-action to initiate the design review. This is the single most critical usability failure on the page, as it prevents users from completing the primary conversion goal. Users are left confused about how to actually start the review after configuring options.",
+      "evidence": [
+        "Page review explicitly notes: 'Form lacks visible submit button or clear call-to-action to start the review'",
+        "Site context identifies this as a friction point: 'No visible submit button on homepage form - unclear how to start review'",
+        "6-field form with no apparent completion mechanism",
+        "No visual indication of what happens after form configuration"
+      ],
+      "businessImpact": "Prevents conversion entirely. Users cannot complete the primary action regardless of intent, leading to 100% abandonment rate for new users and massive frustration for returning users who expect standard form patterns.",
+      "siteContextRelevance": "This is a critical site-wide issue affecting forms across multiple pages. Site context notes: 'Form validation and feedback mechanisms are missing across all forms - no visible error states, success states, or inline validation indicators on any page.'"
+    },
+    {
+      "title": "No Form Validation or Error State Feedback",
+      "description": "The form provides no visual feedback about field validation, required fields, format expectations, or errors. Users cannot tell if they've entered valid data (especially for the Target URL field) or what will happen if they submit invalid information.",
+      "evidence": [
+        "Page review notes: 'No visible validation indicators or error states for form fields'",
+        "Site context identifies this as critical: 'Form validation and feedback mechanisms are missing across all forms'",
+        "No indication of required vs. optional fields",
+        "No format hints for URL field (http/https requirement, subdomain handling, etc.)"
+      ],
+      "businessImpact": "Increases form abandonment and creates frustration when submissions fail. Users waste time entering invalid data and lose trust in the tool's reliability. This directly impacts conversion rates and user retention.",
+      "siteContextRelevance": "This is a critical site-wide problem affecting all forms across /, /brand-kits/create, /brand-kits/import, /brand-kits/inspire, /runs, and /settings. Site context calls this 'critical severity' requiring immediate attention."
+    },
+    {
+      "title": "Unclear Radio Button Selection States",
+      "description": "The radio button options for 'Design Inspiration' and 'Competitor Analysis' lack clear visual indicators showing which option is selected. Users cannot confidently tell what state these toggles are in, creating uncertainty about their configuration choices.",
+      "evidence": [
+        "Page review notes: 'Radio button options for Design Inspiration and Competitor Analysis have very similar visual styling, making selection state unclear'",
+        "Site context identifies: 'Radio button and selection state styling lacks clear visual distinction across forms, making it difficult to see what's selected'",
+        "Both pages (/, /runs) affected by this issue"
+      ],
+      "businessImpact": "Users may unknowingly submit incorrect configurations, leading to unexpected review results and requiring re-runs. This wastes user time and system resources while reducing confidence in the tool's accuracy.",
+      "siteContextRelevance": "Affects homepage and /runs page. Site context recommends: 'Enhance radio button selected states with stronger visual indicators - consider background fills, border thickness changes, or checkmark icons.'"
+    },
+    {
+      "title": "Insufficient Contrast on Muted Text",
+      "description": "Some text elements use muted gray colors on dark backgrounds that may fail WCAG AA accessibility standards. This affects readability, especially for users with visual impairments or in non-ideal lighting conditions.",
+      "evidence": [
+        "Page review notes: 'Some text may have insufficient contrast against dark backgrounds (appears slightly muted)'",
+        "Site context identifies this as high severity: 'Contrast issues with muted gray text on dark backgrounds appear across multiple pages, potentially failing WCAG AA standards'",
+        "Affects homepage and multiple other pages (/brand-kits/recolorize, /settings)"
+      ],
+      "businessImpact": "Reduces accessibility and may violate compliance requirements. Users with low vision struggle to read critical form labels and instructions, increasing errors and abandonment. Potential legal exposure for accessibility violations.",
+      "siteContextRelevance": "High severity site-wide accessibility issue. Site context recommends: 'Audit all text colors against dark backgrounds to ensure minimum 4.5:1 contrast ratio for body text and 3:1 for large text per WCAG AA guidelines.'"
+    },
+    {
+      "title": "Unclear Purpose of 'Hide Codebase Options' Toggle",
+      "description": "The 'Hide Codebase Options' link uses purple color (suggesting it's clickable/interactive) but provides no clear indication of its current state, what will happen when clicked, or why a user would want to toggle it. The purple color creates visual confusion with other CTAs.",
+      "evidence": [
+        "Page review notes: \"The 'Hide Codebase Options' link uses purple color but its purpose and toggle state are unclear\"",
+        "No visual indication whether codebase options are currently shown or hidden",
+        "No preview of what content will be revealed/hidden"
+      ],
+      "businessImpact": "Users unsure whether they need codebase configuration may abandon the form rather than risk providing incorrect information. Advanced users wanting code-aware analysis may miss this critical option if it's hidden by default.",
+      "siteContextRelevance": "Part of broader site-wide pattern of missing tooltips and help text. Site context notes: 'Tooltips and help icons are inconsistently used - some complex features lack explanation (Code-Aware Analysis, Generation Model, Lock Colors).'"
+    },
+    {
+      "title": "No Onboarding or Contextual Help",
+      "description": "The form presents technical options (Code-Aware Analysis, Generation Model, Git configuration) without tooltips, help icons, or contextual guidance. First-time users have no way to understand what these options do or when to enable them.",
+      "evidence": [
+        "Page review opportunity: 'Add helper text or tooltips to explain form options (especially Code-Aware Analysis toggle)'",
+        "Site context notes missing tooltips for: Code-Aware Analysis, Generation Model, Lock Colors, and other technical features",
+        "No example URLs or format hints in Target URL field"
+      ],
+      "businessImpact": "New users make suboptimal configuration choices, leading to reviews that don't meet their needs. This requires re-runs, wastes time, and creates perception that the tool is confusing or unreliable. Reduces new user activation rates.",
+      "siteContextRelevance": "Site-wide onboarding gap. Site context recommends: 'Audit all technical terms and advanced features, adding tooltips or info icons with clear explanations where users may need guidance.'"
+    },
+    {
+      "title": "No Footer or Secondary Navigation Path",
+      "description": "The homepage has no visible footer, missing an opportunity to provide secondary navigation, support links, documentation, or version information. This breaks consistency with some other pages and leaves users without fallback navigation options.",
+      "evidence": [
+        "Page review notes: 'footerType: None visible'",
+        "Site context identifies inconsistency: 'Footer implementation varies dramatically - homepage has no visible footer at all'",
+        "Affects /, /brand-kits, /brand-kits/bootstrap, and others with varying footer treatments"
+      ],
+      "businessImpact": "Users looking for help documentation, API docs, or support information have no clear path. Missed opportunity for secondary conversion goals like community links, documentation, or status page access.",
+      "siteContextRelevance": "Low severity but site-wide inconsistency. Site context recommends: 'Create a standardized footer component with consistent branding, version information, and tagline across all pages.'"
+    }
+  ],
+  "optimizationOpportunities": [
+    {
+      "title": "Add Prominent Submit Button to Form",
+      "description": "Add a large, visually prominent submit button at the bottom of the form with clear labeling like 'Start Design Review' or 'Launch Review'. Use the purple accent color (#8B5CF6) for the button background with white text, and ensure minimum 44×44px touch target size. Position it with generous padding (24-32px) above and below to separate it from the form fields.",
+      "expectedImpact": "high",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add <button type='submit'> element with text 'Start Design Review' at bottom of form",
+        "Style with background: #8B5CF6, color: #FFFFFF, padding: 12px 32px, border-radius: 8px",
+        "Add hover state with background: #7C3AED for interactive feedback",
+        "Ensure button is full-width on mobile, centered with max-width: 320px on desktop",
+        "Add loading state (spinner + disabled) when review is being initiated",
+        "Position with margin-top: 32px to separate from last form field"
+      ],
+      "relatedElements": [
+        "review-configuration-form",
+        "form-submit-section",
+        "primary-cta-button"
+      ]
+    },
+    {
+      "title": "Implement Comprehensive Form Validation",
+      "description": "Add real-time validation for all form fields with inline error messages, success states, and clear visual feedback. Validate URL format (require http/https protocol), check repository URL format for Git fields, and provide helpful error messages that guide users to correct inputs.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add required field indicators (*) to Target URL field label",
+        "Implement URL validation with regex: /^https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b/",
+        "Show inline error message below field: 'Please enter a valid URL starting with http:// or https://'",
+        "Add success state (green checkmark icon) when URL is valid",
+        "Validate Git repository URL format when codebase options are expanded",
+        "Add helper text below URL field: 'Example: https://example.com or https://staging.myapp.com'",
+        "Disable submit button until required fields are valid",
+        "Show error summary at top of form if submission fails"
+      ],
+      "relatedElements": [
+        "target-url-input",
+        "repository-url-input",
+        "form-validation-messages",
+        "submit-button"
+      ]
+    },
+    {
+      "title": "Enhance Radio Button Visual States",
+      "description": "Redesign radio button selected states with much stronger visual indicators. Use filled background color, checkmark icons, border thickness changes, or toggle switch patterns to make selection state immediately obvious at a glance.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add background color to selected option: background: rgba(139, 92, 246, 0.1), border: 2px solid #8B5CF6",
+        "Keep unselected state subtle: background: transparent, border: 1px solid #334155",
+        "Add checkmark icon or radio dot that appears only in selected state",
+        "Increase border thickness from 1px to 2px on selection",
+        "Add subtle shadow on selected option: box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1)",
+        "Ensure 3:1 contrast ratio between selected and unselected states",
+        "Add hover state distinct from selected state to prevent confusion"
+      ],
+      "relatedElements": [
+        "design-inspiration-toggle",
+        "competitor-analysis-toggle",
+        "radio-button-group"
+      ]
+    },
+    {
+      "title": "Improve Text Contrast for Accessibility",
+      "description": "Audit all text colors on the page and increase contrast ratios to meet WCAG AA standards (4.5:1 for body text, 3:1 for large text). Focus on form labels, helper text, and any muted gray text that currently appears too subtle against dark backgrounds.",
+      "expectedImpact": "high",
+      "effort": "quick-win",
+      "recommendations": [
+        "Replace muted gray text colors with #CBD5E1 or #E2E8F0 for minimum 4.5:1 contrast against #0F172A",
+        "Test all text colors with contrast checker: https://webaim.org/resources/contrastchecker/",
+        "Update form labels to use #F1F5F9 for maximum readability",
+        "Use #94A3B8 only for truly de-emphasized text, never for critical labels",
+        "Add text shadows (text-shadow: 0 1px 2px rgba(0,0,0,0.3)) if needed to boost perceived contrast",
+        "Document color system in design tokens: --text-primary: #F1F5F9, --text-secondary: #CBD5E1, --text-muted: #94A3B8"
+      ],
+      "relatedElements": [
+        "form-labels",
+        "helper-text",
+        "section-descriptions",
+        "navigation-links"
+      ]
+    },
+    {
+      "title": "Add Tooltips and Contextual Help for Technical Options",
+      "description": "Implement tooltip system with info icons (ⓘ) next to technical form options like 'Code-Aware Analysis', 'Generation Model', and Git configuration fields. Tooltips should explain what each option does, when to use it, and any prerequisites or limitations.",
+      "expectedImpact": "medium",
+      "effort": "moderate",
+      "recommendations": [
+        "Add info icon (ⓘ) button next to 'Code-Aware Analysis' label with tooltip: 'Analyzes your website's source code in addition to visual design. Requires providing a Git repository URL below.'",
+        "Add tooltip to 'Generation Model' explaining: 'Choose the AI model for design critique generation. GPT-4o provides more detailed analysis, GPT-4o-mini is faster.'",
+        "Add tooltip to Git Repository URL field: 'Provide the Git clone URL for your project. Example: https://github.com/username/repo.git or git@github.com:username/repo.git'",
+        "Implement tooltip component with: position: absolute, background: #1E293B, border: 1px solid #475569, padding: 8px 12px, max-width: 280px",
+        "Add keyboard accessibility: show tooltip on focus, hide on blur/escape",
+        "Position tooltips above label on desktop, below on mobile to prevent viewport overflow"
+      ],
+      "relatedElements": [
+        "code-aware-analysis-label",
+        "generation-model-label",
+        "git-repository-url-field",
+        "tooltip-component"
+      ]
+    },
+    {
+      "title": "Clarify and Improve Codebase Options Toggle",
+      "description": "Redesign the 'Hide Codebase Options' toggle to clearly show its current state (expanded/collapsed), use more intuitive labeling, and provide visual feedback when toggled. Consider using a standard accordion pattern or chevron icon to indicate expandable content.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Replace 'Hide Codebase Options' text link with button component including chevron icon",
+        "Use dynamic labeling: 'Show Advanced Codebase Options' when collapsed, 'Hide Advanced Codebase Options' when expanded",
+        "Add chevron-down icon (▼) that rotates to chevron-up (▲) when expanded",
+        "Animate accordion expansion with smooth transition: max-height 300ms ease-in-out",
+        "Add subtle background color to expanded section: background: rgba(139, 92, 246, 0.05)",
+        "Position toggle button aligned left with form fields, not styled as inline link",
+        "Add aria-expanded attribute for screen reader accessibility"
+      ],
+      "relatedElements": [
+        "codebase-options-toggle",
+        "advanced-configuration-section",
+        "accordion-component"
+      ]
+    },
+    {
+      "title": "Add Example URL and Format Hints to Target URL Field",
+      "description": "Provide inline placeholder text, helper text below the field, or example URLs to guide users on the expected format. This reduces errors and speeds up form completion for first-time users.",
+      "expectedImpact": "low",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add placeholder text to input: placeholder='https://example.com'",
+        "Add helper text below field: 'Enter the full URL of the website you want to review, including http:// or https://'",
+        "Style helper text: color: #94A3B8, font-size: 14px, margin-top: 4px",
+        "Provide common examples in tooltip: 'Examples: https://myapp.com, https://staging.example.com, http://localhost:3000'",
+        "Auto-prepend 'https://' if user enters domain without protocol",
+        "Show format hint on focus, hide on blur if field has valid value"
+      ],
+      "relatedElements": [
+        "target-url-input",
+        "url-helper-text",
+        "url-format-hint"
+      ]
+    },
+    {
+      "title": "Add Success State and Navigation After Form Submission",
+      "description": "After successful form submission, show a clear success message and automatically navigate the user to the review dashboard (/runs) where they can monitor progress. Provide visual feedback during the submission process with loading states.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Show loading spinner in submit button with text changing to 'Starting Review...'",
+        "Disable all form fields during submission to prevent duplicate submissions",
+        "Display success toast notification: 'Review started successfully! Redirecting to dashboard...'",
+        "Use green checkmark icon in success message for positive reinforcement",
+        "Auto-redirect to /runs after 2 seconds with review ID in URL: /runs?id=abc123",
+        "Add option to 'Stay on this page' link in success message for power users starting multiple reviews",
+        "Store form values in localStorage to pre-fill on return for repeat reviews of same site"
+      ],
+      "relatedElements": [
+        "submit-button",
+        "success-notification-toast",
+        "loading-state-overlay",
+        "review-dashboard-link"
+      ]
+    },
+    {
+      "title": "Standardize Footer Across Site",
+      "description": "Add a consistent footer component to the homepage matching the pattern that should be established site-wide. Include version information, helpful links (documentation, API, support), and branding elements.",
+      "expectedImpact": "low",
+      "effort": "moderate",
+      "recommendations": [
+        "Create footer component with dark background (#1E293B) and light text (#CBD5E1)",
+        "Include: 'DesignForge v1.0.0' branding, links to Documentation, API Docs, GitHub, Support",
+        "Add single-line tagline: 'AI-powered design review and page generation toolkit'",
+        "Style with: padding: 16px 24px, border-top: 1px solid #334155, font-size: 14px",
+        "Position footer as sticky bottom element or standard page bottom",
+        "Ensure footer matches design on /settings and other pages with footers",
+        "Add social links if applicable: GitHub, Twitter/X, Discord community"
+      ],
+      "relatedElements": [
+        "page-footer",
+        "footer-navigation",
+        "footer-branding"
+      ]
+    },
+    {
+      "title": "Implement Multi-Step Form Progress Indicator",
+      "description": "Consider breaking the long 6-field form into a multi-step wizard with progress indicators. This reduces cognitive load and makes the form feel less overwhelming, particularly for new users unfamiliar with the configuration options.",
+      "expectedImpact": "medium",
+      "effort": "significant",
+      "recommendations": [
+        "Split form into 3 steps: (1) Basic Info (Target URL, Design Inspiration, Competitor Analysis), (2) AI Configuration (Code-Aware Analysis toggle, Generation Model), (3) Advanced Options (Git repository, branch, path)",
+        "Add step indicator at top: '1 of 3: Basic Configuration' with visual progress bar",
+        "Use 'Next' button for steps 1-2, 'Start Review' for final step 3",
+        "Allow users to skip step 3 (Advanced Options) with 'Skip' button",
+        "Add 'Back' button on steps 2-3 to return to previous step",
+        "Store progress in localStorage to prevent loss on accidental navigation",
+        "Show summary of all selections on final step before submission",
+        "Consider single-page alternative with collapsible sections instead of true multi-step"
+      ],
+      "relatedElements": [
+        "form-wizard-container",
+        "progress-indicator",
+        "step-navigation-buttons",
+        "form-steps"
+      ]
+    },
+    {
+      "title": "Add Link to Review Runs Dashboard",
+      "description": "Add a clear navigational link or secondary CTA that allows users to view their existing review runs without starting a new review. This addresses the site context friction point: 'No clear navigation path from homepage to runs dashboard'.",
+      "expectedImpact": "low",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add text link below form: 'View your existing review runs →' linking to /runs",
+        "Style as secondary action: color: #A78BFA, text-decoration: underline, font-size: 14px",
+        "Position with margin-top: 24px below submit button",
+        "Add hover state: color: #C4B5FD",
+        "Include review count if available: 'View your 5 existing reviews →'",
+        "Consider adding small card/section above form showing 'Recent Reviews' with last 2-3 runs as quick access"
+      ],
+      "relatedElements": [
+        "runs-dashboard-link",
+        "secondary-navigation",
+        "recent-reviews-section"
+      ]
+    }
+  ],
+  "priorityScore": 92,
+  "quickWins": [
+    "Add prominent submit button ('Start Design Review') at bottom of form with purple background (#8B5CF6) and white text",
+    "Enhance radio button selected states with filled background (rgba(139, 92, 246, 0.1)) and 2px purple border (#8B5CF6)",
+    "Add placeholder text to Target URL field: 'https://example.com'",
+    "Improve text contrast by replacing muted grays with #CBD5E1 for minimum 4.5:1 ratio against dark backgrounds",
+    "Add helper text below Target URL field: 'Enter the full URL including http:// or https://'"
+  ],
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":141954,\"duration_api_ms\":140925,\"num_turns\":1,\"result\":\"```json\\n{\\n  \\\"pageId\\\": \\\"home-desktop\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/\\\",\\n  \\\"breakpoint\\\": \\\"desktop\\\",\\n  \\\"timestamp\\\": \\\"2026-01-22T00:00:00Z\\\",\\n  \\\"purpose\\\": \\\"The homepage serves as the primary entry point for initiating design reviews. It allows users to configure and launch automated quality assurance checks on websites by providing a URL and customizing review parameters (design inspiration, competitor analysis, code-aware analysis, codebase configuration). This is the critical first step in the 'Design Review Workflow' user journey.\\\",\\n  \\\"targetAudience\\\": \\\"Designers and developers working on web projects who need automated design quality assurance and comprehensive site reviews. The technical language (Code-Aware Analysis, Generation Model, Git repository configuration) suggests users are comfortable with development concepts. The form-first design indicates users arrive with intent to start a review immediately.\\\",\\n  \\\"conversionGoals\\\": [\\n    \\\"Primary: Submit the design review form to initiate a new review run\\\",\\n    \\\"Secondary: Navigate to existing review runs dashboard to check past results\\\",\\n    \\\"Secondary: Access Brand Kits or Settings to configure project defaults\\\"\\n  ],\\n  \\\"strengths\\\": [\\n    {\\n      \\\"title\\\": \\\"Clean, Professional Dark Theme Implementation\\\",\\n      \\\"description\\\": \\\"The page successfully implements a modern dark theme with strong visual appeal and good contrast on primary elements. The use of #0F172A, #1E293B, and #334155 creates depth while maintaining readability. Purple accent colors (#A78BFA, #818CF8) provide distinctive branding that aligns with the site-wide visual language.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Consistent dark blue background palette (#0F172A, #1E293B, #334155)\\\",\\n        \\\"Purple accent colors for interactive elements and branding\\\",\\n        \\\"Good use of whitespace with 16-24px padding creating breathing room\\\",\\n        \\\"Readability score marked as 'good' in typography assessment\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Professional aesthetic builds trust with technical users and reduces eye strain during extended dashboard usage, supporting longer session times and repeat visits.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Clear Visual Hierarchy and Form Organization\\\",\\n      \\\"description\\\": \\\"The page establishes an excellent visual hierarchy with the H1 'Design Review Dashboard' prominently displayed, followed by the H2 'Start New Review' section heading, and then well-organized form fields. Related fields are grouped logically (basic config, optional features, advanced codebase options), making the form easy to scan and complete.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Prominent H1 at 32px establishing page purpose immediately\\\",\\n        \\\"H2 at 20px clearly delineating the form section\\\",\\n        \\\"Logical field grouping: URL entry → optional toggles → advanced codebase config\\\",\\n        \\\"Labeled sections with clear visual separation between field groups\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Clear hierarchy reduces cognitive load and time-to-completion for the primary conversion goal (form submission), directly supporting higher conversion rates and user satisfaction.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Generous Whitespace and Section Separation\\\",\\n      \\\"description\\\": \\\"The page makes excellent use of vertical spacing between sections and consistent padding around containers. This creates a focused, uncluttered experience that guides attention through the form flow naturally.\\\",\\n      \\\"evidence\\\": [\\n        \\\"16-24px padding on form containers\\\",\\n        \\\"Generous vertical spacing between form sections\\\",\\n        \\\"Clear separation between header navigation and main content area\\\",\\n        \\\"Centered single-column layout prevents visual overwhelm\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces form abandonment by making the multi-field form feel manageable rather than overwhelming, improving task completion rates.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Minimal Navigation Design Reduces Distraction\\\",\\n      \\\"description\\\": \\\"The horizontal header navigation with only 4 primary links (Dashboard, Brand Kits, Runs, Settings) keeps focus on the primary conversion goal without overwhelming users with options. This aligns perfectly with the dashboard's tool-focused approach.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Clean horizontal header with logo and 4 text links\\\",\\n        \\\"No footer navigation competing for attention\\\",\\n        \\\"Minimal link count (4 total) keeps user focused on form\\\",\\n        \\\"Consistent navigation pattern matches site-wide dashboard aesthetic\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Minimizes navigation-based abandonment and keeps users focused on completing the review configuration, supporting the primary conversion goal.\\\"\\n    }\\n  ],\\n  \\\"weaknesses\\\": [\\n    {\\n      \\\"title\\\": \\\"Missing Primary Submit Button (Critical)\\\",\\n      \\\"description\\\": \\\"The form completely lacks a visible submit button or call-to-action to initiate the design review. This is the single most critical usability failure on the page, as it prevents users from completing the primary conversion goal. Users are left confused about how to actually start the review after configuring options.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review explicitly notes: 'Form lacks visible submit button or clear call-to-action to start the review'\\\",\\n        \\\"Site context identifies this as a friction point: 'No visible submit button on homepage form - unclear how to start review'\\\",\\n        \\\"6-field form with no apparent completion mechanism\\\",\\n        \\\"No visual indication of what happens after form configuration\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Prevents conversion entirely. Users cannot complete the primary action regardless of intent, leading to 100% abandonment rate for new users and massive frustration for returning users who expect standard form patterns.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is a critical site-wide issue affecting forms across multiple pages. Site context notes: 'Form validation and feedback mechanisms are missing across all forms - no visible error states, success states, or inline validation indicators on any page.'\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"No Form Validation or Error State Feedback\\\",\\n      \\\"description\\\": \\\"The form provides no visual feedback about field validation, required fields, format expectations, or errors. Users cannot tell if they've entered valid data (especially for the Target URL field) or what will happen if they submit invalid information.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review notes: 'No visible validation indicators or error states for form fields'\\\",\\n        \\\"Site context identifies this as critical: 'Form validation and feedback mechanisms are missing across all forms'\\\",\\n        \\\"No indication of required vs. optional fields\\\",\\n        \\\"No format hints for URL field (http/https requirement, subdomain handling, etc.)\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Increases form abandonment and creates frustration when submissions fail. Users waste time entering invalid data and lose trust in the tool's reliability. This directly impacts conversion rates and user retention.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is a critical site-wide problem affecting all forms across /, /brand-kits/create, /brand-kits/import, /brand-kits/inspire, /runs, and /settings. Site context calls this 'critical severity' requiring immediate attention.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Unclear Radio Button Selection States\\\",\\n      \\\"description\\\": \\\"The radio button options for 'Design Inspiration' and 'Competitor Analysis' lack clear visual indicators showing which option is selected. Users cannot confidently tell what state these toggles are in, creating uncertainty about their configuration choices.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review notes: 'Radio button options for Design Inspiration and Competitor Analysis have very similar visual styling, making selection state unclear'\\\",\\n        \\\"Site context identifies: 'Radio button and selection state styling lacks clear visual distinction across forms, making it difficult to see what's selected'\\\",\\n        \\\"Both pages (/, /runs) affected by this issue\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Users may unknowingly submit incorrect configurations, leading to unexpected review results and requiring re-runs. This wastes user time and system resources while reducing confidence in the tool's accuracy.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Affects homepage and /runs page. Site context recommends: 'Enhance radio button selected states with stronger visual indicators - consider background fills, border thickness changes, or checkmark icons.'\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Insufficient Contrast on Muted Text\\\",\\n      \\\"description\\\": \\\"Some text elements use muted gray colors on dark backgrounds that may fail WCAG AA accessibility standards. This affects readability, especially for users with visual impairments or in non-ideal lighting conditions.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review notes: 'Some text may have insufficient contrast against dark backgrounds (appears slightly muted)'\\\",\\n        \\\"Site context identifies this as high severity: 'Contrast issues with muted gray text on dark backgrounds appear across multiple pages, potentially failing WCAG AA standards'\\\",\\n        \\\"Affects homepage and multiple other pages (/brand-kits/recolorize, /settings)\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces accessibility and may violate compliance requirements. Users with low vision struggle to read critical form labels and instructions, increasing errors and abandonment. Potential legal exposure for accessibility violations.\\\",\\n      \\\"siteContextRelevance\\\": \\\"High severity site-wide accessibility issue. Site context recommends: 'Audit all text colors against dark backgrounds to ensure minimum 4.5:1 contrast ratio for body text and 3:1 for large text per WCAG AA guidelines.'\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Unclear Purpose of 'Hide Codebase Options' Toggle\\\",\\n      \\\"description\\\": \\\"The 'Hide Codebase Options' link uses purple color (suggesting it's clickable/interactive) but provides no clear indication of its current state, what will happen when clicked, or why a user would want to toggle it. The purple color creates visual confusion with other CTAs.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review notes: \\\\\\\"The 'Hide Codebase Options' link uses purple color but its purpose and toggle state are unclear\\\\\\\"\\\",\\n        \\\"No visual indication whether codebase options are currently shown or hidden\\\",\\n        \\\"No preview of what content will be revealed/hidden\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Users unsure whether they need codebase configuration may abandon the form rather than risk providing incorrect information. Advanced users wanting code-aware analysis may miss this critical option if it's hidden by default.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Part of broader site-wide pattern of missing tooltips and help text. Site context notes: 'Tooltips and help icons are inconsistently used - some complex features lack explanation (Code-Aware Analysis, Generation Model, Lock Colors).'\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"No Onboarding or Contextual Help\\\",\\n      \\\"description\\\": \\\"The form presents technical options (Code-Aware Analysis, Generation Model, Git configuration) without tooltips, help icons, or contextual guidance. First-time users have no way to understand what these options do or when to enable them.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review opportunity: 'Add helper text or tooltips to explain form options (especially Code-Aware Analysis toggle)'\\\",\\n        \\\"Site context notes missing tooltips for: Code-Aware Analysis, Generation Model, Lock Colors, and other technical features\\\",\\n        \\\"No example URLs or format hints in Target URL field\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"New users make suboptimal configuration choices, leading to reviews that don't meet their needs. This requires re-runs, wastes time, and creates perception that the tool is confusing or unreliable. Reduces new user activation rates.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Site-wide onboarding gap. Site context recommends: 'Audit all technical terms and advanced features, adding tooltips or info icons with clear explanations where users may need guidance.'\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"No Footer or Secondary Navigation Path\\\",\\n      \\\"description\\\": \\\"The homepage has no visible footer, missing an opportunity to provide secondary navigation, support links, documentation, or version information. This breaks consistency with some other pages and leaves users without fallback navigation options.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review notes: 'footerType: None visible'\\\",\\n        \\\"Site context identifies inconsistency: 'Footer implementation varies dramatically - homepage has no visible footer at all'\\\",\\n        \\\"Affects /, /brand-kits, /brand-kits/bootstrap, and others with varying footer treatments\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Users looking for help documentation, API docs, or support information have no clear path. Missed opportunity for secondary conversion goals like community links, documentation, or status page access.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Low severity but site-wide inconsistency. Site context recommends: 'Create a standardized footer component with consistent branding, version information, and tagline across all pages.'\\\"\\n    }\\n  ],\\n  \\\"optimizationOpportunities\\\": [\\n    {\\n      \\\"title\\\": \\\"Add Prominent Submit Button to Form\\\",\\n      \\\"description\\\": \\\"Add a large, visually prominent submit button at the bottom of the form with clear labeling like 'Start Design Review' or 'Launch Review'. Use the purple accent color (#8B5CF6) for the button background with white text, and ensure minimum 44×44px touch target size. Position it with generous padding (24-32px) above and below to separate it from the form fields.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add <button type='submit'> element with text 'Start Design Review' at bottom of form\\\",\\n        \\\"Style with background: #8B5CF6, color: #FFFFFF, padding: 12px 32px, border-radius: 8px\\\",\\n        \\\"Add hover state with background: #7C3AED for interactive feedback\\\",\\n        \\\"Ensure button is full-width on mobile, centered with max-width: 320px on desktop\\\",\\n        \\\"Add loading state (spinner + disabled) when review is being initiated\\\",\\n        \\\"Position with margin-top: 32px to separate from last form field\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"review-configuration-form\\\",\\n        \\\"form-submit-section\\\",\\n        \\\"primary-cta-button\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Implement Comprehensive Form Validation\\\",\\n      \\\"description\\\": \\\"Add real-time validation for all form fields with inline error messages, success states, and clear visual feedback. Validate URL format (require http/https protocol), check repository URL format for Git fields, and provide helpful error messages that guide users to correct inputs.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add required field indicators (*) to Target URL field label\\\",\\n        \\\"Implement URL validation with regex: /^https?:\\\\\\\\/\\\\\\\\/(www\\\\\\\\.)?[-a-zA-Z0-9@:%._\\\\\\\\+~#=]{1,256}\\\\\\\\.[a-zA-Z0-9()]{1,6}\\\\\\\\b/\\\",\\n        \\\"Show inline error message below field: 'Please enter a valid URL starting with http:// or https://'\\\",\\n        \\\"Add success state (green checkmark icon) when URL is valid\\\",\\n        \\\"Validate Git repository URL format when codebase options are expanded\\\",\\n        \\\"Add helper text below URL field: 'Example: https://example.com or https://staging.myapp.com'\\\",\\n        \\\"Disable submit button until required fields are valid\\\",\\n        \\\"Show error summary at top of form if submission fails\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"target-url-input\\\",\\n        \\\"repository-url-input\\\",\\n        \\\"form-validation-messages\\\",\\n        \\\"submit-button\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Enhance Radio Button Visual States\\\",\\n      \\\"description\\\": \\\"Redesign radio button selected states with much stronger visual indicators. Use filled background color, checkmark icons, border thickness changes, or toggle switch patterns to make selection state immediately obvious at a glance.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add background color to selected option: background: rgba(139, 92, 246, 0.1), border: 2px solid #8B5CF6\\\",\\n        \\\"Keep unselected state subtle: background: transparent, border: 1px solid #334155\\\",\\n        \\\"Add checkmark icon or radio dot that appears only in selected state\\\",\\n        \\\"Increase border thickness from 1px to 2px on selection\\\",\\n        \\\"Add subtle shadow on selected option: box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1)\\\",\\n        \\\"Ensure 3:1 contrast ratio between selected and unselected states\\\",\\n        \\\"Add hover state distinct from selected state to prevent confusion\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"design-inspiration-toggle\\\",\\n        \\\"competitor-analysis-toggle\\\",\\n        \\\"radio-button-group\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Improve Text Contrast for Accessibility\\\",\\n      \\\"description\\\": \\\"Audit all text colors on the page and increase contrast ratios to meet WCAG AA standards (4.5:1 for body text, 3:1 for large text). Focus on form labels, helper text, and any muted gray text that currently appears too subtle against dark backgrounds.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Replace muted gray text colors with #CBD5E1 or #E2E8F0 for minimum 4.5:1 contrast against #0F172A\\\",\\n        \\\"Test all text colors with contrast checker: https://webaim.org/resources/contrastchecker/\\\",\\n        \\\"Update form labels to use #F1F5F9 for maximum readability\\\",\\n        \\\"Use #94A3B8 only for truly de-emphasized text, never for critical labels\\\",\\n        \\\"Add text shadows (text-shadow: 0 1px 2px rgba(0,0,0,0.3)) if needed to boost perceived contrast\\\",\\n        \\\"Document color system in design tokens: --text-primary: #F1F5F9, --text-secondary: #CBD5E1, --text-muted: #94A3B8\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"form-labels\\\",\\n        \\\"helper-text\\\",\\n        \\\"section-descriptions\\\",\\n        \\\"navigation-links\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Tooltips and Contextual Help for Technical Options\\\",\\n      \\\"description\\\": \\\"Implement tooltip system with info icons (ⓘ) next to technical form options like 'Code-Aware Analysis', 'Generation Model', and Git configuration fields. Tooltips should explain what each option does, when to use it, and any prerequisites or limitations.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add info icon (ⓘ) button next to 'Code-Aware Analysis' label with tooltip: 'Analyzes your website's source code in addition to visual design. Requires providing a Git repository URL below.'\\\",\\n        \\\"Add tooltip to 'Generation Model' explaining: 'Choose the AI model for design critique generation. GPT-4o provides more detailed analysis, GPT-4o-mini is faster.'\\\",\\n        \\\"Add tooltip to Git Repository URL field: 'Provide the Git clone URL for your project. Example: https://github.com/username/repo.git or git@github.com:username/repo.git'\\\",\\n        \\\"Implement tooltip component with: position: absolute, background: #1E293B, border: 1px solid #475569, padding: 8px 12px, max-width: 280px\\\",\\n        \\\"Add keyboard accessibility: show tooltip on focus, hide on blur/escape\\\",\\n        \\\"Position tooltips above label on desktop, below on mobile to prevent viewport overflow\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"code-aware-analysis-label\\\",\\n        \\\"generation-model-label\\\",\\n        \\\"git-repository-url-field\\\",\\n        \\\"tooltip-component\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Clarify and Improve Codebase Options Toggle\\\",\\n      \\\"description\\\": \\\"Redesign the 'Hide Codebase Options' toggle to clearly show its current state (expanded/collapsed), use more intuitive labeling, and provide visual feedback when toggled. Consider using a standard accordion pattern or chevron icon to indicate expandable content.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Replace 'Hide Codebase Options' text link with button component including chevron icon\\\",\\n        \\\"Use dynamic labeling: 'Show Advanced Codebase Options' when collapsed, 'Hide Advanced Codebase Options' when expanded\\\",\\n        \\\"Add chevron-down icon (▼) that rotates to chevron-up (▲) when expanded\\\",\\n        \\\"Animate accordion expansion with smooth transition: max-height 300ms ease-in-out\\\",\\n        \\\"Add subtle background color to expanded section: background: rgba(139, 92, 246, 0.05)\\\",\\n        \\\"Position toggle button aligned left with form fields, not styled as inline link\\\",\\n        \\\"Add aria-expanded attribute for screen reader accessibility\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"codebase-options-toggle\\\",\\n        \\\"advanced-configuration-section\\\",\\n        \\\"accordion-component\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Example URL and Format Hints to Target URL Field\\\",\\n      \\\"description\\\": \\\"Provide inline placeholder text, helper text below the field, or example URLs to guide users on the expected format. This reduces errors and speeds up form completion for first-time users.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add placeholder text to input: placeholder='https://example.com'\\\",\\n        \\\"Add helper text below field: 'Enter the full URL of the website you want to review, including http:// or https://'\\\",\\n        \\\"Style helper text: color: #94A3B8, font-size: 14px, margin-top: 4px\\\",\\n        \\\"Provide common examples in tooltip: 'Examples: https://myapp.com, https://staging.example.com, http://localhost:3000'\\\",\\n        \\\"Auto-prepend 'https://' if user enters domain without protocol\\\",\\n        \\\"Show format hint on focus, hide on blur if field has valid value\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"target-url-input\\\",\\n        \\\"url-helper-text\\\",\\n        \\\"url-format-hint\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Success State and Navigation After Form Submission\\\",\\n      \\\"description\\\": \\\"After successful form submission, show a clear success message and automatically navigate the user to the review dashboard (/runs) where they can monitor progress. Provide visual feedback during the submission process with loading states.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Show loading spinner in submit button with text changing to 'Starting Review...'\\\",\\n        \\\"Disable all form fields during submission to prevent duplicate submissions\\\",\\n        \\\"Display success toast notification: 'Review started successfully! Redirecting to dashboard...'\\\",\\n        \\\"Use green checkmark icon in success message for positive reinforcement\\\",\\n        \\\"Auto-redirect to /runs after 2 seconds with review ID in URL: /runs?id=abc123\\\",\\n        \\\"Add option to 'Stay on this page' link in success message for power users starting multiple reviews\\\",\\n        \\\"Store form values in localStorage to pre-fill on return for repeat reviews of same site\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"submit-button\\\",\\n        \\\"success-notification-toast\\\",\\n        \\\"loading-state-overlay\\\",\\n        \\\"review-dashboard-link\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Standardize Footer Across Site\\\",\\n      \\\"description\\\": \\\"Add a consistent footer component to the homepage matching the pattern that should be established site-wide. Include version information, helpful links (documentation, API, support), and branding elements.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Create footer component with dark background (#1E293B) and light text (#CBD5E1)\\\",\\n        \\\"Include: 'DesignForge v1.0.0' branding, links to Documentation, API Docs, GitHub, Support\\\",\\n        \\\"Add single-line tagline: 'AI-powered design review and page generation toolkit'\\\",\\n        \\\"Style with: padding: 16px 24px, border-top: 1px solid #334155, font-size: 14px\\\",\\n        \\\"Position footer as sticky bottom element or standard page bottom\\\",\\n        \\\"Ensure footer matches design on /settings and other pages with footers\\\",\\n        \\\"Add social links if applicable: GitHub, Twitter/X, Discord community\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"page-footer\\\",\\n        \\\"footer-navigation\\\",\\n        \\\"footer-branding\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Implement Multi-Step Form Progress Indicator\\\",\\n      \\\"description\\\": \\\"Consider breaking the long 6-field form into a multi-step wizard with progress indicators. This reduces cognitive load and makes the form feel less overwhelming, particularly for new users unfamiliar with the configuration options.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"significant\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Split form into 3 steps: (1) Basic Info (Target URL, Design Inspiration, Competitor Analysis), (2) AI Configuration (Code-Aware Analysis toggle, Generation Model), (3) Advanced Options (Git repository, branch, path)\\\",\\n        \\\"Add step indicator at top: '1 of 3: Basic Configuration' with visual progress bar\\\",\\n        \\\"Use 'Next' button for steps 1-2, 'Start Review' for final step 3\\\",\\n        \\\"Allow users to skip step 3 (Advanced Options) with 'Skip' button\\\",\\n        \\\"Add 'Back' button on steps 2-3 to return to previous step\\\",\\n        \\\"Store progress in localStorage to prevent loss on accidental navigation\\\",\\n        \\\"Show summary of all selections on final step before submission\\\",\\n        \\\"Consider single-page alternative with collapsible sections instead of true multi-step\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"form-wizard-container\\\",\\n        \\\"progress-indicator\\\",\\n        \\\"step-navigation-buttons\\\",\\n        \\\"form-steps\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Link to Review Runs Dashboard\\\",\\n      \\\"description\\\": \\\"Add a clear navigational link or secondary CTA that allows users to view their existing review runs without starting a new review. This addresses the site context friction point: 'No clear navigation path from homepage to runs dashboard'.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add text link below form: 'View your existing review runs →' linking to /runs\\\",\\n        \\\"Style as secondary action: color: #A78BFA, text-decoration: underline, font-size: 14px\\\",\\n        \\\"Position with margin-top: 24px below submit button\\\",\\n        \\\"Add hover state: color: #C4B5FD\\\",\\n        \\\"Include review count if available: 'View your 5 existing reviews →'\\\",\\n        \\\"Consider adding small card/section above form showing 'Recent Reviews' with last 2-3 runs as quick access\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"runs-dashboard-link\\\",\\n        \\\"secondary-navigation\\\",\\n        \\\"recent-reviews-section\\\"\\n      ]\\n    }\\n  ],\\n  \\\"priorityScore\\\": 92,\\n  \\\"quickWins\\\": [\\n    \\\"Add prominent submit button ('Start Design Review') at bottom of form with purple background (#8B5CF6) and white text\\\",\\n    \\\"Enhance radio button selected states with filled background (rgba(139, 92, 246, 0.1)) and 2px purple border (#8B5CF6)\\\",\\n    \\\"Add placeholder text to Target URL field: 'https://example.com'\\\",\\n    \\\"Improve text contrast by replacing muted grays with #CBD5E1 for minimum 4.5:1 ratio against dark backgrounds\\\",\\n    \\\"Add helper text below Target URL field: 'Enter the full URL including http:// or https://'\\\"\\n  ]\\n}\\n```\",\"session_id\":\"94795104-a53a-4041-a27d-1a55bbe70cc7\",\"total_cost_usd\":0.2144466,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":29240,\"cache_read_input_tokens\":15592,\"output_tokens\":6674,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":29240}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":3,\"outputTokens\":6674,\"cacheReadInputTokens\":15592,\"cacheCreationInputTokens\":29240,\"webSearchRequests\":0,\"costUSD\":0.2144466,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"c363dd94-4024-487b-995b-f17e4ab6af15\"}"
+}

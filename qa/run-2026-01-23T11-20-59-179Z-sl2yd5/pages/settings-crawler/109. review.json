@@ -1,0 +1,161 @@
+{
+  "pageId": "settings-crawler-desktop",
+  "url": "http://localhost:4000/settings/crawler",
+  "breakpoint": "desktop",
+  "screenshotPath": "C:/Users/samro/GitHub/designforge/qa/run-2026-01-23T11-20-59-179Z-sl2yd5/evidence/pack-462f0a81/settings-crawler-desktop.png",
+  "timestamp": "2026-01-23T11:21:00.000Z",
+  "content": {
+    "headings": [
+      {
+        "level": 1,
+        "text": "Settings"
+      },
+      {
+        "level": 2,
+        "text": "Crawler Settings"
+      }
+    ],
+    "paragraphCount": 5,
+    "estimatedWordCount": 45,
+    "images": [
+      {
+        "src": "DesignForge logo",
+        "purpose": "logo",
+        "dimensions": {
+          "width": 48,
+          "height": 48
+        },
+        "quality": "high"
+      }
+    ],
+    "links": [
+      {
+        "text": "Dashboard",
+        "href": "/",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Runs",
+        "href": "/runs",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Settings",
+        "href": "/settings",
+        "purpose": "navigation"
+      },
+      {
+        "text": "General",
+        "href": "/settings/general",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Projects",
+        "href": "/settings/projects",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Workflow",
+        "href": "/settings/workflow",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Crawler",
+        "href": "/settings/crawler",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Capture",
+        "href": "/settings/capture",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Analysis",
+        "href": "/settings/analysis",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Knowledge Base",
+        "href": "/settings/knowledge-base",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Reset to Defaults",
+        "href": "#",
+        "purpose": "inline"
+      },
+      {
+        "text": "Save Settings",
+        "href": "#",
+        "purpose": "cta"
+      }
+    ],
+    "forms": [
+      {
+        "purpose": "Crawler configuration settings",
+        "fieldCount": 4,
+        "fieldTypes": [
+          "number",
+          "number",
+          "number",
+          "number"
+        ],
+        "hasValidation": false,
+        "hasSubmitCta": true
+      }
+    ],
+    "media": []
+  },
+  "ui": {
+    "layoutType": "Dashboard layout with top navigation, horizontal tab navigation, and main content area with form inputs",
+    "visualHierarchy": "Top navigation bar, page heading with action buttons, horizontal tab menu, content section with form fields in vertical stack",
+    "colorUsage": [
+      "#0F172A",
+      "#1E293B",
+      "#7C3AED",
+      "#64748B",
+      "#FFFFFF"
+    ],
+    "typography": {
+      "headingFont": "Sans-serif, likely Inter or system UI font",
+      "bodyFont": "Sans-serif, system UI font",
+      "fontSizes": [
+        "32px",
+        "18px",
+        "16px",
+        "14px",
+        "12px"
+      ],
+      "readability": "excellent"
+    },
+    "spacing": "Consistent spacing with generous padding, appears to use 8px or 16px grid system with good vertical rhythm between form fields",
+    "navigationType": "Horizontal top navigation with secondary horizontal tab navigation for settings sections",
+    "footerType": "Minimal footer with version information and tagline"
+  },
+  "quality": {
+    "strengths": [
+      "Clear visual hierarchy with prominent heading and well-organized tabs",
+      "Excellent contrast with dark background and light text",
+      "Consistent spacing and alignment across all form elements",
+      "Clear labeling with helpful descriptions for each setting",
+      "Good use of color to indicate active tab and primary actions"
+    ],
+    "concerns": [
+      "Form inputs have low contrast between background and border (dark on dark)",
+      "No visible validation feedback or constraints shown on number inputs",
+      "Settings timestamp at bottom is very small and hard to read",
+      "No clear indication of required vs optional fields",
+      "No confirmation pattern for Reset to Defaults action which could be destructive"
+    ],
+    "opportunities": [
+      "Add input validation with visual feedback (min/max ranges, error states)",
+      "Include helper text or tooltips explaining the impact of each setting",
+      "Add a confirmation modal for Reset to Defaults action",
+      "Show current values vs default values for better context",
+      "Consider adding a preview or test mode to validate crawler settings before saving",
+      "Add success/error toast notifications after save or reset actions",
+      "Include units or context in the labels (e.g., 'Maximum Depth (levels)' instead of just 'Maximum Depth')"
+    ]
+  },
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":23037,\"duration_api_ms\":21394,\"num_turns\":1,\"result\":\"```json\\n{\\n  \\\"pageId\\\": \\\"settings-crawler-desktop\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/settings/crawler\\\",\\n  \\\"breakpoint\\\": \\\"desktop\\\",\\n  \\\"screenshotPath\\\": \\\"C:/Users/samro/GitHub/designforge/qa/run-2026-01-23T11-20-59-179Z-sl2yd5/evidence/pack-462f0a81/settings-crawler-desktop.png\\\",\\n  \\\"timestamp\\\": \\\"2026-01-23T11:21:00.000Z\\\",\\n  \\\"content\\\": {\\n    \\\"headings\\\": [\\n      { \\\"level\\\": 1, \\\"text\\\": \\\"Settings\\\" },\\n      { \\\"level\\\": 2, \\\"text\\\": \\\"Crawler Settings\\\" }\\n    ],\\n    \\\"paragraphCount\\\": 5,\\n    \\\"estimatedWordCount\\\": 45,\\n    \\\"images\\\": [\\n      {\\n        \\\"src\\\": \\\"DesignForge logo\\\",\\n        \\\"purpose\\\": \\\"logo\\\",\\n        \\\"quality\\\": \\\"high\\\",\\n        \\\"dimensions\\\": { \\\"width\\\": 48, \\\"height\\\": 48 }\\n      }\\n    ],\\n    \\\"links\\\": [\\n      { \\\"text\\\": \\\"Dashboard\\\", \\\"href\\\": \\\"/\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Runs\\\", \\\"href\\\": \\\"/runs\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Settings\\\", \\\"href\\\": \\\"/settings\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"General\\\", \\\"href\\\": \\\"/settings/general\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Projects\\\", \\\"href\\\": \\\"/settings/projects\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Workflow\\\", \\\"href\\\": \\\"/settings/workflow\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Crawler\\\", \\\"href\\\": \\\"/settings/crawler\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Capture\\\", \\\"href\\\": \\\"/settings/capture\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Analysis\\\", \\\"href\\\": \\\"/settings/analysis\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Knowledge Base\\\", \\\"href\\\": \\\"/settings/knowledge-base\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Reset to Defaults\\\", \\\"href\\\": \\\"#\\\", \\\"purpose\\\": \\\"inline\\\" },\\n      { \\\"text\\\": \\\"Save Settings\\\", \\\"href\\\": \\\"#\\\", \\\"purpose\\\": \\\"cta\\\" }\\n    ],\\n    \\\"forms\\\": [\\n      {\\n        \\\"purpose\\\": \\\"Crawler configuration settings\\\",\\n        \\\"fieldCount\\\": 4,\\n        \\\"fieldTypes\\\": [\\\"number\\\", \\\"number\\\", \\\"number\\\", \\\"number\\\"],\\n        \\\"hasValidation\\\": false,\\n        \\\"hasSubmitCta\\\": true\\n      }\\n    ],\\n    \\\"media\\\": []\\n  },\\n  \\\"ui\\\": {\\n    \\\"layoutType\\\": \\\"Dashboard layout with top navigation, horizontal tab navigation, and main content area with form inputs\\\",\\n    \\\"visualHierarchy\\\": \\\"Top navigation bar, page heading with action buttons, horizontal tab menu, content section with form fields in vertical stack\\\",\\n    \\\"colorUsage\\\": [\\\"#0F172A\\\", \\\"#1E293B\\\", \\\"#7C3AED\\\", \\\"#64748B\\\", \\\"#FFFFFF\\\"],\\n    \\\"typography\\\": {\\n      \\\"headingFont\\\": \\\"Sans-serif, likely Inter or system UI font\\\",\\n      \\\"bodyFont\\\": \\\"Sans-serif, system UI font\\\",\\n      \\\"fontSizes\\\": [\\\"32px\\\", \\\"18px\\\", \\\"16px\\\", \\\"14px\\\", \\\"12px\\\"],\\n      \\\"readability\\\": \\\"excellent\\\"\\n    },\\n    \\\"spacing\\\": \\\"Consistent spacing with generous padding, appears to use 8px or 16px grid system with good vertical rhythm between form fields\\\",\\n    \\\"navigationType\\\": \\\"Horizontal top navigation with secondary horizontal tab navigation for settings sections\\\",\\n    \\\"footerType\\\": \\\"Minimal footer with version information and tagline\\\"\\n  },\\n  \\\"quality\\\": {\\n    \\\"strengths\\\": [\\n      \\\"Clear visual hierarchy with prominent heading and well-organized tabs\\\",\\n      \\\"Excellent contrast with dark background and light text\\\",\\n      \\\"Consistent spacing and alignment across all form elements\\\",\\n      \\\"Clear labeling with helpful descriptions for each setting\\\",\\n      \\\"Good use of color to indicate active tab and primary actions\\\"\\n    ],\\n    \\\"concerns\\\": [\\n      \\\"Form inputs have low contrast between background and border (dark on dark)\\\",\\n      \\\"No visible validation feedback or constraints shown on number inputs\\\",\\n      \\\"Settings timestamp at bottom is very small and hard to read\\\",\\n      \\\"No clear indication of required vs optional fields\\\",\\n      \\\"No confirmation pattern for Reset to Defaults action which could be destructive\\\"\\n    ],\\n    \\\"opportunities\\\": [\\n      \\\"Add input validation with visual feedback (min/max ranges, error states)\\\",\\n      \\\"Include helper text or tooltips explaining the impact of each setting\\\",\\n      \\\"Add a confirmation modal for Reset to Defaults action\\\",\\n      \\\"Show current values vs default values for better context\\\",\\n      \\\"Consider adding a preview or test mode to validate crawler settings before saving\\\",\\n      \\\"Add success/error toast notifications after save or reset actions\\\",\\n      \\\"Include units or context in the labels (e.g., 'Maximum Depth (levels)' instead of just 'Maximum Depth')\\\"\\n    ]\\n  }\\n}\\n```\",\"session_id\":\"381cd3f4-2d4f-4f4b-b010-35fbbde61962\",\"total_cost_usd\":0.05195954999999999,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":6567,\"cache_read_input_tokens\":30631,\"output_tokens\":1209,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":6567}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":3,\"outputTokens\":1209,\"cacheReadInputTokens\":30631,\"cacheCreationInputTokens\":6567,\"webSearchRequests\":0,\"costUSD\":0.05195954999999999,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"3058ada2-926e-4416-8d59-aeb641c5d26b\"}"
+}

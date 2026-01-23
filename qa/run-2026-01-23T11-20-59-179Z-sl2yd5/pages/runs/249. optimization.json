@@ -1,0 +1,382 @@
+{
+  "pageId": "runs-wide",
+  "url": "http://localhost:4000/runs",
+  "breakpoint": "wide",
+  "timestamp": "2026-01-23T00:00:00.000Z",
+  "purpose": "To provide users with a comprehensive overview of all design review runs, enabling them to monitor execution status, review results, identify issues, and initiate new reviews. The page serves as the central hub for tracking design review history and accessing detailed run reports.",
+  "targetAudience": "Developers and designers using DesignForge to conduct design reviews, quality audits, and performance checks on their web applications. Users are likely technical professionals familiar with design review processes who need to track multiple runs, identify critical issues, and monitor success rates over time.",
+  "conversionGoals": [
+    "Initiate new design review runs via the 'Start New Run' CTA",
+    "Access detailed run reports by clicking on individual run entries",
+    "Filter and search runs to find specific results efficiently"
+  ],
+  "strengths": [
+    {
+      "title": "Excellent Data Density and Information Hierarchy",
+      "description": "The page presents comprehensive run information in a well-organized, scannable table format that balances data density with readability. The visual hierarchy flows logically from summary statistics to filtering controls to detailed run data.",
+      "evidence": [
+        "Stats summary cards prominently display Total Runs (19), Successful (18), Issues Found (22), and Critical (7)",
+        "Table includes all critical metadata: run name, URL, mode, status, duration, pages analyzed, and issue counts",
+        "Clear visual hierarchy: navigation → title with CTA → stats cards → filters → data table"
+      ],
+      "businessImpact": "Users can quickly assess overall system health via summary metrics and drill down to specific runs without unnecessary navigation. This reduces time-to-insight and improves workflow efficiency for monitoring design review operations."
+    },
+    {
+      "title": "Strong Status Communication with Color-Coded Badges",
+      "description": "The page uses semantic color-coding for status indicators (green for Success, red for critical issues, blue for Running status) that allows users to instantly identify run states and severity levels without reading text labels.",
+      "evidence": [
+        "Status badges use semantic colors: green (#10B981) for success, red (#DC2626) for critical issues",
+        "Mode badges (Review/Audit/Smoke) provide context for run type",
+        "Issue counts displayed with color emphasis for critical items"
+      ],
+      "businessImpact": "Visual status indicators enable rapid scanning of run history to identify failures or critical issues, reducing mean time to resolution for design problems and improving user confidence in system reliability."
+    },
+    {
+      "title": "Prominent Call-to-Action for Primary User Flow",
+      "description": "The 'Start New Run' button is positioned prominently in the page header, making the primary conversion action immediately accessible without requiring users to scroll or search.",
+      "evidence": [
+        "Primary CTA 'Start New Run' positioned in top-right header area",
+        "Button uses purple accent color (#7C3AED) consistent with site-wide CTA patterns",
+        "Clear visual distinction from other interactive elements"
+      ],
+      "businessImpact": "Reduces friction in initiating new design reviews, encouraging frequent usage and increasing overall platform engagement. Aligns with site-wide CTA pattern of using purple for primary actions."
+    },
+    {
+      "title": "Consistent Dark Theme with Good Primary Contrast",
+      "description": "The page maintains the application's professional dark theme (#0A0E1A, #1A1F2E) with excellent contrast on primary text elements and interactive components.",
+      "evidence": [
+        "Primary headings and body text use white (#FFFFFF) on dark backgrounds",
+        "Interactive elements maintain consistent purple accent color",
+        "Card-based layout with subtle borders and shadows creates clear component separation"
+      ],
+      "businessImpact": "Reinforces brand consistency across the application (92% consistency score site-wide) and provides comfortable viewing for technical users who may spend extended periods reviewing run data."
+    }
+  ],
+  "weaknesses": [
+    {
+      "title": "Critical Accessibility Issue: Insufficient Contrast on Secondary Text",
+      "description": "The red '(1 critical)' text and gray secondary information (#6B7280) may have insufficient contrast against dark backgrounds, failing WCAG AA standards (4.5:1 minimum for small text). This is part of a site-wide accessibility issue affecting all 84 pages.",
+      "evidence": [
+        "Red critical issue text (#DC2626) on dark background (#0A0E1A)",
+        "Gray secondary text (#6B7280) used for timestamps and metadata",
+        "Site context identifies this as a high-severity issue across all pages"
+      ],
+      "businessImpact": "Users with visual impairments or color blindness may not be able to identify critical issues or read important metadata, potentially missing urgent design problems that require immediate attention. This creates accessibility compliance risk and excludes users with disabilities.",
+      "siteContextRelevance": "This weakness is consistent with the site-wide accessibility issue: 'Low contrast text throughout the application - gray descriptive text (#64748B, #6B7280) on dark backgrounds may not meet WCAG AA standards' affecting all pages with high severity."
+    },
+    {
+      "title": "Missing Tooltips for Technical Terms and Mode Badges",
+      "description": "Mode badges (Review/Audit/Smoke) and technical terms lack explanatory tooltips, leaving new users uncertain about their meanings. This is consistent with the site-wide issue of missing contextual help.",
+      "evidence": [
+        "Mode badges show only abbreviated labels without hover states or tooltips",
+        "Issue count displays like '(1 critical)' lack explanation of severity levels",
+        "No visible help icons or information tooltips anywhere on the page"
+      ],
+      "businessImpact": "New users must guess the meaning of mode types and severity classifications, increasing learning curve and potentially leading to incorrect interpretation of run results. This reduces platform accessibility for non-expert users.",
+      "siteContextRelevance": "Aligns with site-wide high-severity issue: 'Missing tooltips and help text for technical terms like 'Code-Aware Analysis', 'Review Mode', 'Discovery Mode'' affecting multiple pages including this one."
+    },
+    {
+      "title": "No Pagination Controls for Scalability",
+      "description": "The table displays all 19 runs without pagination controls, which will create usability problems as the number of runs grows. With heavy platform usage, this list could become unwieldy and slow to render.",
+      "evidence": [
+        "No visible pagination controls at bottom of table",
+        "All 19 runs displayed simultaneously",
+        "No indication of items-per-page settings or page navigation"
+      ],
+      "businessImpact": "As users accumulate dozens or hundreds of runs, page load performance will degrade and finding specific runs will become difficult. This limits platform scalability and creates future UX debt.",
+      "siteContextRelevance": "While not identified in site-wide issues, this is a common data table pattern problem that affects user experience as data scales."
+    },
+    {
+      "title": "Inconsistent Timestamp Format Without Exact Date/Time",
+      "description": "Timestamps use relative format ('1m ago', '1d ago', '2d ago') without showing exact date/time on hover, making it impossible to determine precise run execution times. This is part of the site-wide date formatting inconsistency.",
+      "evidence": [
+        "Timestamps show only relative time format",
+        "No hover tooltip revealing exact date/time",
+        "Site context shows inconsistent date formatting across pages (DD/MM/YYYY vs relative time)"
+      ],
+      "businessImpact": "Users cannot determine exact run timestamps for detailed analysis, reporting, or troubleshooting. This makes it difficult to correlate runs with external events or create accurate audit trails.",
+      "siteContextRelevance": "Consistent with site-wide low-severity issue: 'Date and time formatting inconsistent across the application - some use DD/MM/YYYY, others use relative time' affecting all pages with timestamps."
+    },
+    {
+      "title": "Horizontal Table Density Creates Scanning Challenges",
+      "description": "The table includes many columns (run name, URL, mode, status, duration, pages, issues) which creates horizontal scrolling challenges and makes it difficult to scan across rows efficiently, especially on narrower wide displays.",
+      "evidence": [
+        "Table displays 7+ columns of information",
+        "Long URLs consume significant horizontal space",
+        "No column prioritization or responsive hiding of less critical data"
+      ],
+      "businessImpact": "Users may struggle to correlate information across columns, particularly when comparing status and issue counts. This increases cognitive load and slows down the process of identifying problematic runs.",
+      "siteContextRelevance": "While not identified as a site-wide issue, this reflects the general lack of responsive design optimization for complex data tables across the application."
+    },
+    {
+      "title": "Small Font Sizes on Metadata Reduce Readability",
+      "description": "Timestamp and secondary metadata appear to use 12px font size, which is below the recommended 14px minimum for accessibility and comfortable reading, especially for older users.",
+      "evidence": [
+        "Typography system shows font sizes including 12px for small text",
+        "Timestamps and metadata appear in smaller font size",
+        "Site context identifies small font sizes (12px or smaller) as medium-severity accessibility issue"
+      ],
+      "businessImpact": "Reduces readability of important temporal information, making it harder for users to quickly scan run history. This particularly affects users with visual impairments or those viewing on high-DPI displays.",
+      "siteContextRelevance": "Consistent with site-wide medium-severity issue: 'Small font sizes (12px or smaller) used extensively for metadata, timestamps, helper text, and footer content may be difficult to read' affecting all pages."
+    }
+  ],
+  "optimizationOpportunities": [
+    {
+      "title": "Implement Sortable Column Headers",
+      "description": "Add click-to-sort functionality on table column headers to allow users to organize runs by status, duration, date, pages analyzed, or issue count. Include visual indicators (up/down arrows) to show current sort state.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add sort icons (↑↓) to column headers for Status, Duration, Started, Pages, and Issues columns",
+        "Implement ascending/descending sort toggle on click",
+        "Highlight active sort column with purple accent color (#7C3AED)",
+        "Default to 'Started' column sorted by most recent first",
+        "Show active sort state with directional arrow (↑ or ↓) next to column name",
+        "Persist sort preference in localStorage or URL query parameters"
+      ],
+      "relatedElements": [
+        "table-header-row",
+        "column-headers",
+        "table-data-rows"
+      ]
+    },
+    {
+      "title": "Add Tooltips for Mode Badges and Issue Severity",
+      "description": "Implement hover tooltips on mode badges (Review/Audit/Smoke) and issue severity indicators to explain their meanings and help new users understand run types and severity classifications.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add tooltip component with info icon or hover state on mode badges",
+        "Review mode tooltip: 'Comprehensive design review with multi-phase analysis'",
+        "Audit mode tooltip: 'Quality-focused audit checking accessibility, SEO, and performance'",
+        "Smoke mode tooltip: 'Quick validation check for basic functionality'",
+        "Add tooltip to critical issue counts explaining severity levels",
+        "Use consistent tooltip styling matching site-wide design system",
+        "Implement keyboard-accessible tooltips (show on focus for screen readers)"
+      ],
+      "relatedElements": [
+        "mode-badges",
+        "issue-count-indicators",
+        "critical-issue-text"
+      ]
+    },
+    {
+      "title": "Fix Color Contrast for WCAG AA Compliance",
+      "description": "Increase contrast ratio for red critical issue text and gray secondary information to meet WCAG AA minimum standard (4.5:1 for small text). This addresses the site-wide accessibility issue.",
+      "expectedImpact": "high",
+      "effort": "quick-win",
+      "recommendations": [
+        "Change critical issue text color from #DC2626 to #EF4444 or add background badge for better contrast",
+        "Update gray secondary text from #6B7280 to #94A3B8 for improved readability",
+        "Test all color combinations with contrast checker to ensure 4.5:1 minimum ratio",
+        "Consider adding subtle background color to critical badges (e.g., dark red background with lighter text)",
+        "Document new color values in design system for site-wide application",
+        "Run automated accessibility audit to verify compliance"
+      ],
+      "relatedElements": [
+        "critical-issue-text",
+        "timestamp-text",
+        "secondary-metadata",
+        "table-cell-text"
+      ]
+    },
+    {
+      "title": "Implement Pagination with Configurable Page Size",
+      "description": "Add pagination controls at the bottom of the table to handle large numbers of runs efficiently. Allow users to configure items per page (10, 25, 50, 100) and navigate between pages.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add pagination controls below table showing current page and total pages",
+        "Implement Previous/Next navigation buttons",
+        "Add page number buttons for quick access (show 5 pages at a time with ellipsis)",
+        "Include items-per-page dropdown with options: 10, 25, 50, 100",
+        "Default to 25 items per page for optimal balance of data density and performance",
+        "Show total count: 'Showing 1-25 of 19 runs'",
+        "Persist pagination preferences in localStorage",
+        "Update URL with pagination parameters for shareable links"
+      ],
+      "relatedElements": [
+        "runs-table",
+        "table-footer",
+        "pagination-controls"
+      ]
+    },
+    {
+      "title": "Add Exact Timestamp on Hover",
+      "description": "Enhance relative timestamps ('1m ago', '1d ago') with exact date/time tooltips on hover to provide precise temporal information for reporting and troubleshooting.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add title attribute or tooltip to timestamp elements",
+        "Display exact timestamp in format: 'January 23, 2026 at 3:45 PM EST'",
+        "Include timezone information for clarity",
+        "Consider adding ISO 8601 format for technical users: '2026-01-23T15:45:00-05:00'",
+        "Maintain relative time as primary display for quick scanning",
+        "Implement consistent timestamp tooltip pattern across all pages"
+      ],
+      "relatedElements": [
+        "timestamp-cells",
+        "started-column"
+      ]
+    },
+    {
+      "title": "Implement Bulk Actions for Multi-Run Operations",
+      "description": "Add checkbox selection to table rows enabling users to select multiple runs for comparison, export, or deletion. This improves workflow efficiency for managing large numbers of runs.",
+      "expectedImpact": "medium",
+      "effort": "significant",
+      "recommendations": [
+        "Add checkbox column as first column in table",
+        "Include 'Select All' checkbox in header row",
+        "Show action bar when runs are selected with count: '3 runs selected'",
+        "Provide bulk actions: 'Compare Selected', 'Export to CSV', 'Delete Selected'",
+        "Implement confirmation dialog for destructive actions (delete)",
+        "Add keyboard shortcuts: Shift+click for range selection, Cmd/Ctrl+click for individual selection",
+        "Highlight selected rows with subtle background color (#7C3AED with 10% opacity)",
+        "Clear selection after action completion or when navigating away"
+      ],
+      "relatedElements": [
+        "table-rows",
+        "table-header",
+        "bulk-action-bar"
+      ]
+    },
+    {
+      "title": "Add CSV/JSON Export Functionality",
+      "description": "Provide export button to download run history data as CSV or JSON files for external analysis, reporting, or archival purposes.",
+      "expectedImpact": "medium",
+      "effort": "moderate",
+      "recommendations": [
+        "Add 'Export' button next to search/filter controls",
+        "Provide format options: CSV (for spreadsheets) and JSON (for programmatic access)",
+        "Include all table columns plus additional metadata (run ID, configuration, error details)",
+        "Export filtered results when filters are active",
+        "Export selected runs when bulk selection is active",
+        "Show download progress indicator for large exports",
+        "Generate filename with timestamp: 'designforge-runs-2026-01-23.csv'",
+        "Consider adding scheduled export or API endpoint for integration"
+      ],
+      "relatedElements": [
+        "filter-controls",
+        "export-button",
+        "bulk-action-bar"
+      ]
+    },
+    {
+      "title": "Implement Keyboard Navigation for Power Users",
+      "description": "Add keyboard shortcuts and arrow key navigation for the data table to enable power users to navigate efficiently without mouse interaction.",
+      "expectedImpact": "low",
+      "effort": "moderate",
+      "recommendations": [
+        "Enable arrow key navigation: ↑/↓ to move between rows, Enter to open run details",
+        "Highlight focused row with subtle border or background color",
+        "Add keyboard shortcuts: 'n' for new run, '/' to focus search, 'Esc' to clear filters",
+        "Implement Space bar to select/deselect rows when bulk selection is enabled",
+        "Add Cmd/Ctrl+A to select all visible rows",
+        "Show keyboard shortcut hints in tooltips or help modal (? key to open)",
+        "Ensure focus indicators meet WCAG 2.4.7 (visible focus)",
+        "Document keyboard shortcuts in help documentation"
+      ],
+      "relatedElements": [
+        "table-rows",
+        "search-input",
+        "filter-controls",
+        "keyboard-shortcut-modal"
+      ]
+    },
+    {
+      "title": "Add Quick Filters and Saved Filter Presets",
+      "description": "Provide one-click quick filters for common queries (e.g., 'Critical Issues', 'Failed Runs', 'Last 24 Hours') and allow users to save custom filter combinations as presets.",
+      "expectedImpact": "medium",
+      "effort": "moderate",
+      "recommendations": [
+        "Add quick filter pills above table: 'Has Critical Issues', 'Failed', 'Running', 'Last 24h', 'Last 7d'",
+        "Highlight active quick filters with purple accent color",
+        "Allow combining quick filters with existing search/filter controls",
+        "Add 'Save Filter Preset' button when custom filters are applied",
+        "Store saved presets in localStorage or user profile",
+        "Show saved presets in dropdown menu for quick access",
+        "Include preset management: rename, delete, set as default",
+        "Clear all filters with single 'Reset Filters' button"
+      ],
+      "relatedElements": [
+        "filter-controls",
+        "quick-filter-pills",
+        "preset-dropdown"
+      ]
+    },
+    {
+      "title": "Show Live Progress Indicators for Running Status",
+      "description": "Add real-time progress visualization for runs with 'Running' status to show completion percentage and current phase, improving transparency and user confidence.",
+      "expectedImpact": "medium",
+      "effort": "significant",
+      "recommendations": [
+        "Replace static 'Running' badge with progress bar showing completion percentage",
+        "Display current phase: 'Running: Page Design (3/5 phases)'",
+        "Update progress in real-time using WebSocket or polling",
+        "Show estimated time remaining based on historical averages",
+        "Add subtle animation to progress bar to indicate active processing",
+        "Include 'Cancel' action for running processes if supported",
+        "Show last update timestamp for transparency: 'Updated 5s ago'",
+        "Consider adding expandable detail view showing per-phase progress"
+      ],
+      "relatedElements": [
+        "status-column",
+        "running-status-badge",
+        "progress-indicator"
+      ]
+    },
+    {
+      "title": "Increase Minimum Font Size to 14px",
+      "description": "Update metadata, timestamps, and secondary text from 12px to 14px minimum font size to improve readability and meet accessibility best practices. This addresses the site-wide font size issue.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Update timestamp font size from 12px to 14px",
+        "Increase secondary metadata text to 14px",
+        "Adjust line-height proportionally (1.5x for body text)",
+        "Test layout to ensure increased font size doesn't break table structure",
+        "Reserve 12px only for truly non-critical tertiary information (e.g., footer copyright)",
+        "Update design system typography scale to enforce 14px minimum",
+        "Apply change consistently across all pages site-wide",
+        "Verify readability on high-DPI displays and at recommended browser zoom levels (up to 200%)"
+      ],
+      "relatedElements": [
+        "timestamp-text",
+        "metadata-text",
+        "table-cell-secondary-text",
+        "footer-text"
+      ]
+    },
+    {
+      "title": "Optimize Table Column Responsiveness",
+      "description": "Implement responsive column prioritization to hide less critical columns on narrower wide displays and provide expandable row details for hidden information.",
+      "expectedImpact": "medium",
+      "effort": "moderate",
+      "recommendations": [
+        "Define column priority: Critical (Name, Status, Issues), High (Started, Duration), Medium (Mode, Pages, URL)",
+        "Hide Medium priority columns on narrower displays (e.g., < 1400px wide)",
+        "Add expandable row detail view accessed by clicking row or chevron icon",
+        "Show all data including hidden columns in expanded view",
+        "Implement horizontal scrolling as fallback for very dense data",
+        "Add column visibility toggle in table settings allowing users to customize visible columns",
+        "Persist column visibility preferences in localStorage",
+        "Ensure critical information (status, issues) always remains visible"
+      ],
+      "relatedElements": [
+        "table-columns",
+        "table-rows",
+        "row-detail-expansion",
+        "column-settings"
+      ]
+    }
+  ],
+  "priorityScore": 82,
+  "quickWins": [
+    "Increase critical issue text contrast from #DC2626 to #EF4444 and gray text from #6B7280 to #94A3B8 for WCAG AA compliance",
+    "Add tooltips to mode badges explaining Review/Audit/Smoke meanings and issue severity levels",
+    "Implement exact timestamp tooltips on hover showing full date/time with timezone",
+    "Increase minimum font size for timestamps and metadata from 12px to 14px",
+    "Add sort icons to table column headers (implementation can follow, but visual affordance is quick)"
+  ],
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":128707,\"duration_api_ms\":126493,\"num_turns\":1,\"result\":\"```json\\n{\\n  \\\"pageId\\\": \\\"runs-wide\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/runs\\\",\\n  \\\"breakpoint\\\": \\\"wide\\\",\\n  \\\"timestamp\\\": \\\"2026-01-23T00:00:00.000Z\\\",\\n  \\\"purpose\\\": \\\"To provide users with a comprehensive overview of all design review runs, enabling them to monitor execution status, review results, identify issues, and initiate new reviews. The page serves as the central hub for tracking design review history and accessing detailed run reports.\\\",\\n  \\\"targetAudience\\\": \\\"Developers and designers using DesignForge to conduct design reviews, quality audits, and performance checks on their web applications. Users are likely technical professionals familiar with design review processes who need to track multiple runs, identify critical issues, and monitor success rates over time.\\\",\\n  \\\"conversionGoals\\\": [\\n    \\\"Initiate new design review runs via the 'Start New Run' CTA\\\",\\n    \\\"Access detailed run reports by clicking on individual run entries\\\",\\n    \\\"Filter and search runs to find specific results efficiently\\\"\\n  ],\\n  \\\"strengths\\\": [\\n    {\\n      \\\"title\\\": \\\"Excellent Data Density and Information Hierarchy\\\",\\n      \\\"description\\\": \\\"The page presents comprehensive run information in a well-organized, scannable table format that balances data density with readability. The visual hierarchy flows logically from summary statistics to filtering controls to detailed run data.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Stats summary cards prominently display Total Runs (19), Successful (18), Issues Found (22), and Critical (7)\\\",\\n        \\\"Table includes all critical metadata: run name, URL, mode, status, duration, pages analyzed, and issue counts\\\",\\n        \\\"Clear visual hierarchy: navigation → title with CTA → stats cards → filters → data table\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Users can quickly assess overall system health via summary metrics and drill down to specific runs without unnecessary navigation. This reduces time-to-insight and improves workflow efficiency for monitoring design review operations.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Strong Status Communication with Color-Coded Badges\\\",\\n      \\\"description\\\": \\\"The page uses semantic color-coding for status indicators (green for Success, red for critical issues, blue for Running status) that allows users to instantly identify run states and severity levels without reading text labels.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Status badges use semantic colors: green (#10B981) for success, red (#DC2626) for critical issues\\\",\\n        \\\"Mode badges (Review/Audit/Smoke) provide context for run type\\\",\\n        \\\"Issue counts displayed with color emphasis for critical items\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Visual status indicators enable rapid scanning of run history to identify failures or critical issues, reducing mean time to resolution for design problems and improving user confidence in system reliability.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Prominent Call-to-Action for Primary User Flow\\\",\\n      \\\"description\\\": \\\"The 'Start New Run' button is positioned prominently in the page header, making the primary conversion action immediately accessible without requiring users to scroll or search.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Primary CTA 'Start New Run' positioned in top-right header area\\\",\\n        \\\"Button uses purple accent color (#7C3AED) consistent with site-wide CTA patterns\\\",\\n        \\\"Clear visual distinction from other interactive elements\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces friction in initiating new design reviews, encouraging frequent usage and increasing overall platform engagement. Aligns with site-wide CTA pattern of using purple for primary actions.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Consistent Dark Theme with Good Primary Contrast\\\",\\n      \\\"description\\\": \\\"The page maintains the application's professional dark theme (#0A0E1A, #1A1F2E) with excellent contrast on primary text elements and interactive components.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Primary headings and body text use white (#FFFFFF) on dark backgrounds\\\",\\n        \\\"Interactive elements maintain consistent purple accent color\\\",\\n        \\\"Card-based layout with subtle borders and shadows creates clear component separation\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reinforces brand consistency across the application (92% consistency score site-wide) and provides comfortable viewing for technical users who may spend extended periods reviewing run data.\\\"\\n    }\\n  ],\\n  \\\"weaknesses\\\": [\\n    {\\n      \\\"title\\\": \\\"Critical Accessibility Issue: Insufficient Contrast on Secondary Text\\\",\\n      \\\"description\\\": \\\"The red '(1 critical)' text and gray secondary information (#6B7280) may have insufficient contrast against dark backgrounds, failing WCAG AA standards (4.5:1 minimum for small text). This is part of a site-wide accessibility issue affecting all 84 pages.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Red critical issue text (#DC2626) on dark background (#0A0E1A)\\\",\\n        \\\"Gray secondary text (#6B7280) used for timestamps and metadata\\\",\\n        \\\"Site context identifies this as a high-severity issue across all pages\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Users with visual impairments or color blindness may not be able to identify critical issues or read important metadata, potentially missing urgent design problems that require immediate attention. This creates accessibility compliance risk and excludes users with disabilities.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This weakness is consistent with the site-wide accessibility issue: 'Low contrast text throughout the application - gray descriptive text (#64748B, #6B7280) on dark backgrounds may not meet WCAG AA standards' affecting all pages with high severity.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Missing Tooltips for Technical Terms and Mode Badges\\\",\\n      \\\"description\\\": \\\"Mode badges (Review/Audit/Smoke) and technical terms lack explanatory tooltips, leaving new users uncertain about their meanings. This is consistent with the site-wide issue of missing contextual help.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Mode badges show only abbreviated labels without hover states or tooltips\\\",\\n        \\\"Issue count displays like '(1 critical)' lack explanation of severity levels\\\",\\n        \\\"No visible help icons or information tooltips anywhere on the page\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"New users must guess the meaning of mode types and severity classifications, increasing learning curve and potentially leading to incorrect interpretation of run results. This reduces platform accessibility for non-expert users.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Aligns with site-wide high-severity issue: 'Missing tooltips and help text for technical terms like 'Code-Aware Analysis', 'Review Mode', 'Discovery Mode'' affecting multiple pages including this one.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"No Pagination Controls for Scalability\\\",\\n      \\\"description\\\": \\\"The table displays all 19 runs without pagination controls, which will create usability problems as the number of runs grows. With heavy platform usage, this list could become unwieldy and slow to render.\\\",\\n      \\\"evidence\\\": [\\n        \\\"No visible pagination controls at bottom of table\\\",\\n        \\\"All 19 runs displayed simultaneously\\\",\\n        \\\"No indication of items-per-page settings or page navigation\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"As users accumulate dozens or hundreds of runs, page load performance will degrade and finding specific runs will become difficult. This limits platform scalability and creates future UX debt.\\\",\\n      \\\"siteContextRelevance\\\": \\\"While not identified in site-wide issues, this is a common data table pattern problem that affects user experience as data scales.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Inconsistent Timestamp Format Without Exact Date/Time\\\",\\n      \\\"description\\\": \\\"Timestamps use relative format ('1m ago', '1d ago', '2d ago') without showing exact date/time on hover, making it impossible to determine precise run execution times. This is part of the site-wide date formatting inconsistency.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Timestamps show only relative time format\\\",\\n        \\\"No hover tooltip revealing exact date/time\\\",\\n        \\\"Site context shows inconsistent date formatting across pages (DD/MM/YYYY vs relative time)\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Users cannot determine exact run timestamps for detailed analysis, reporting, or troubleshooting. This makes it difficult to correlate runs with external events or create accurate audit trails.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Consistent with site-wide low-severity issue: 'Date and time formatting inconsistent across the application - some use DD/MM/YYYY, others use relative time' affecting all pages with timestamps.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Horizontal Table Density Creates Scanning Challenges\\\",\\n      \\\"description\\\": \\\"The table includes many columns (run name, URL, mode, status, duration, pages, issues) which creates horizontal scrolling challenges and makes it difficult to scan across rows efficiently, especially on narrower wide displays.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Table displays 7+ columns of information\\\",\\n        \\\"Long URLs consume significant horizontal space\\\",\\n        \\\"No column prioritization or responsive hiding of less critical data\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Users may struggle to correlate information across columns, particularly when comparing status and issue counts. This increases cognitive load and slows down the process of identifying problematic runs.\\\",\\n      \\\"siteContextRelevance\\\": \\\"While not identified as a site-wide issue, this reflects the general lack of responsive design optimization for complex data tables across the application.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Small Font Sizes on Metadata Reduce Readability\\\",\\n      \\\"description\\\": \\\"Timestamp and secondary metadata appear to use 12px font size, which is below the recommended 14px minimum for accessibility and comfortable reading, especially for older users.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Typography system shows font sizes including 12px for small text\\\",\\n        \\\"Timestamps and metadata appear in smaller font size\\\",\\n        \\\"Site context identifies small font sizes (12px or smaller) as medium-severity accessibility issue\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces readability of important temporal information, making it harder for users to quickly scan run history. This particularly affects users with visual impairments or those viewing on high-DPI displays.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Consistent with site-wide medium-severity issue: 'Small font sizes (12px or smaller) used extensively for metadata, timestamps, helper text, and footer content may be difficult to read' affecting all pages.\\\"\\n    }\\n  ],\\n  \\\"optimizationOpportunities\\\": [\\n    {\\n      \\\"title\\\": \\\"Implement Sortable Column Headers\\\",\\n      \\\"description\\\": \\\"Add click-to-sort functionality on table column headers to allow users to organize runs by status, duration, date, pages analyzed, or issue count. Include visual indicators (up/down arrows) to show current sort state.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add sort icons (↑↓) to column headers for Status, Duration, Started, Pages, and Issues columns\\\",\\n        \\\"Implement ascending/descending sort toggle on click\\\",\\n        \\\"Highlight active sort column with purple accent color (#7C3AED)\\\",\\n        \\\"Default to 'Started' column sorted by most recent first\\\",\\n        \\\"Show active sort state with directional arrow (↑ or ↓) next to column name\\\",\\n        \\\"Persist sort preference in localStorage or URL query parameters\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"table-header-row\\\",\\n        \\\"column-headers\\\",\\n        \\\"table-data-rows\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Tooltips for Mode Badges and Issue Severity\\\",\\n      \\\"description\\\": \\\"Implement hover tooltips on mode badges (Review/Audit/Smoke) and issue severity indicators to explain their meanings and help new users understand run types and severity classifications.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add tooltip component with info icon or hover state on mode badges\\\",\\n        \\\"Review mode tooltip: 'Comprehensive design review with multi-phase analysis'\\\",\\n        \\\"Audit mode tooltip: 'Quality-focused audit checking accessibility, SEO, and performance'\\\",\\n        \\\"Smoke mode tooltip: 'Quick validation check for basic functionality'\\\",\\n        \\\"Add tooltip to critical issue counts explaining severity levels\\\",\\n        \\\"Use consistent tooltip styling matching site-wide design system\\\",\\n        \\\"Implement keyboard-accessible tooltips (show on focus for screen readers)\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"mode-badges\\\",\\n        \\\"issue-count-indicators\\\",\\n        \\\"critical-issue-text\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Fix Color Contrast for WCAG AA Compliance\\\",\\n      \\\"description\\\": \\\"Increase contrast ratio for red critical issue text and gray secondary information to meet WCAG AA minimum standard (4.5:1 for small text). This addresses the site-wide accessibility issue.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Change critical issue text color from #DC2626 to #EF4444 or add background badge for better contrast\\\",\\n        \\\"Update gray secondary text from #6B7280 to #94A3B8 for improved readability\\\",\\n        \\\"Test all color combinations with contrast checker to ensure 4.5:1 minimum ratio\\\",\\n        \\\"Consider adding subtle background color to critical badges (e.g., dark red background with lighter text)\\\",\\n        \\\"Document new color values in design system for site-wide application\\\",\\n        \\\"Run automated accessibility audit to verify compliance\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"critical-issue-text\\\",\\n        \\\"timestamp-text\\\",\\n        \\\"secondary-metadata\\\",\\n        \\\"table-cell-text\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Implement Pagination with Configurable Page Size\\\",\\n      \\\"description\\\": \\\"Add pagination controls at the bottom of the table to handle large numbers of runs efficiently. Allow users to configure items per page (10, 25, 50, 100) and navigate between pages.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add pagination controls below table showing current page and total pages\\\",\\n        \\\"Implement Previous/Next navigation buttons\\\",\\n        \\\"Add page number buttons for quick access (show 5 pages at a time with ellipsis)\\\",\\n        \\\"Include items-per-page dropdown with options: 10, 25, 50, 100\\\",\\n        \\\"Default to 25 items per page for optimal balance of data density and performance\\\",\\n        \\\"Show total count: 'Showing 1-25 of 19 runs'\\\",\\n        \\\"Persist pagination preferences in localStorage\\\",\\n        \\\"Update URL with pagination parameters for shareable links\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"runs-table\\\",\\n        \\\"table-footer\\\",\\n        \\\"pagination-controls\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Exact Timestamp on Hover\\\",\\n      \\\"description\\\": \\\"Enhance relative timestamps ('1m ago', '1d ago') with exact date/time tooltips on hover to provide precise temporal information for reporting and troubleshooting.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add title attribute or tooltip to timestamp elements\\\",\\n        \\\"Display exact timestamp in format: 'January 23, 2026 at 3:45 PM EST'\\\",\\n        \\\"Include timezone information for clarity\\\",\\n        \\\"Consider adding ISO 8601 format for technical users: '2026-01-23T15:45:00-05:00'\\\",\\n        \\\"Maintain relative time as primary display for quick scanning\\\",\\n        \\\"Implement consistent timestamp tooltip pattern across all pages\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"timestamp-cells\\\",\\n        \\\"started-column\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Implement Bulk Actions for Multi-Run Operations\\\",\\n      \\\"description\\\": \\\"Add checkbox selection to table rows enabling users to select multiple runs for comparison, export, or deletion. This improves workflow efficiency for managing large numbers of runs.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"significant\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add checkbox column as first column in table\\\",\\n        \\\"Include 'Select All' checkbox in header row\\\",\\n        \\\"Show action bar when runs are selected with count: '3 runs selected'\\\",\\n        \\\"Provide bulk actions: 'Compare Selected', 'Export to CSV', 'Delete Selected'\\\",\\n        \\\"Implement confirmation dialog for destructive actions (delete)\\\",\\n        \\\"Add keyboard shortcuts: Shift+click for range selection, Cmd/Ctrl+click for individual selection\\\",\\n        \\\"Highlight selected rows with subtle background color (#7C3AED with 10% opacity)\\\",\\n        \\\"Clear selection after action completion or when navigating away\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"table-rows\\\",\\n        \\\"table-header\\\",\\n        \\\"bulk-action-bar\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add CSV/JSON Export Functionality\\\",\\n      \\\"description\\\": \\\"Provide export button to download run history data as CSV or JSON files for external analysis, reporting, or archival purposes.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add 'Export' button next to search/filter controls\\\",\\n        \\\"Provide format options: CSV (for spreadsheets) and JSON (for programmatic access)\\\",\\n        \\\"Include all table columns plus additional metadata (run ID, configuration, error details)\\\",\\n        \\\"Export filtered results when filters are active\\\",\\n        \\\"Export selected runs when bulk selection is active\\\",\\n        \\\"Show download progress indicator for large exports\\\",\\n        \\\"Generate filename with timestamp: 'designforge-runs-2026-01-23.csv'\\\",\\n        \\\"Consider adding scheduled export or API endpoint for integration\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"filter-controls\\\",\\n        \\\"export-button\\\",\\n        \\\"bulk-action-bar\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Implement Keyboard Navigation for Power Users\\\",\\n      \\\"description\\\": \\\"Add keyboard shortcuts and arrow key navigation for the data table to enable power users to navigate efficiently without mouse interaction.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Enable arrow key navigation: ↑/↓ to move between rows, Enter to open run details\\\",\\n        \\\"Highlight focused row with subtle border or background color\\\",\\n        \\\"Add keyboard shortcuts: 'n' for new run, '/' to focus search, 'Esc' to clear filters\\\",\\n        \\\"Implement Space bar to select/deselect rows when bulk selection is enabled\\\",\\n        \\\"Add Cmd/Ctrl+A to select all visible rows\\\",\\n        \\\"Show keyboard shortcut hints in tooltips or help modal (? key to open)\\\",\\n        \\\"Ensure focus indicators meet WCAG 2.4.7 (visible focus)\\\",\\n        \\\"Document keyboard shortcuts in help documentation\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"table-rows\\\",\\n        \\\"search-input\\\",\\n        \\\"filter-controls\\\",\\n        \\\"keyboard-shortcut-modal\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Quick Filters and Saved Filter Presets\\\",\\n      \\\"description\\\": \\\"Provide one-click quick filters for common queries (e.g., 'Critical Issues', 'Failed Runs', 'Last 24 Hours') and allow users to save custom filter combinations as presets.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add quick filter pills above table: 'Has Critical Issues', 'Failed', 'Running', 'Last 24h', 'Last 7d'\\\",\\n        \\\"Highlight active quick filters with purple accent color\\\",\\n        \\\"Allow combining quick filters with existing search/filter controls\\\",\\n        \\\"Add 'Save Filter Preset' button when custom filters are applied\\\",\\n        \\\"Store saved presets in localStorage or user profile\\\",\\n        \\\"Show saved presets in dropdown menu for quick access\\\",\\n        \\\"Include preset management: rename, delete, set as default\\\",\\n        \\\"Clear all filters with single 'Reset Filters' button\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"filter-controls\\\",\\n        \\\"quick-filter-pills\\\",\\n        \\\"preset-dropdown\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Show Live Progress Indicators for Running Status\\\",\\n      \\\"description\\\": \\\"Add real-time progress visualization for runs with 'Running' status to show completion percentage and current phase, improving transparency and user confidence.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"significant\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Replace static 'Running' badge with progress bar showing completion percentage\\\",\\n        \\\"Display current phase: 'Running: Page Design (3/5 phases)'\\\",\\n        \\\"Update progress in real-time using WebSocket or polling\\\",\\n        \\\"Show estimated time remaining based on historical averages\\\",\\n        \\\"Add subtle animation to progress bar to indicate active processing\\\",\\n        \\\"Include 'Cancel' action for running processes if supported\\\",\\n        \\\"Show last update timestamp for transparency: 'Updated 5s ago'\\\",\\n        \\\"Consider adding expandable detail view showing per-phase progress\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"status-column\\\",\\n        \\\"running-status-badge\\\",\\n        \\\"progress-indicator\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Increase Minimum Font Size to 14px\\\",\\n      \\\"description\\\": \\\"Update metadata, timestamps, and secondary text from 12px to 14px minimum font size to improve readability and meet accessibility best practices. This addresses the site-wide font size issue.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Update timestamp font size from 12px to 14px\\\",\\n        \\\"Increase secondary metadata text to 14px\\\",\\n        \\\"Adjust line-height proportionally (1.5x for body text)\\\",\\n        \\\"Test layout to ensure increased font size doesn't break table structure\\\",\\n        \\\"Reserve 12px only for truly non-critical tertiary information (e.g., footer copyright)\\\",\\n        \\\"Update design system typography scale to enforce 14px minimum\\\",\\n        \\\"Apply change consistently across all pages site-wide\\\",\\n        \\\"Verify readability on high-DPI displays and at recommended browser zoom levels (up to 200%)\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"timestamp-text\\\",\\n        \\\"metadata-text\\\",\\n        \\\"table-cell-secondary-text\\\",\\n        \\\"footer-text\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Optimize Table Column Responsiveness\\\",\\n      \\\"description\\\": \\\"Implement responsive column prioritization to hide less critical columns on narrower wide displays and provide expandable row details for hidden information.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Define column priority: Critical (Name, Status, Issues), High (Started, Duration), Medium (Mode, Pages, URL)\\\",\\n        \\\"Hide Medium priority columns on narrower displays (e.g., < 1400px wide)\\\",\\n        \\\"Add expandable row detail view accessed by clicking row or chevron icon\\\",\\n        \\\"Show all data including hidden columns in expanded view\\\",\\n        \\\"Implement horizontal scrolling as fallback for very dense data\\\",\\n        \\\"Add column visibility toggle in table settings allowing users to customize visible columns\\\",\\n        \\\"Persist column visibility preferences in localStorage\\\",\\n        \\\"Ensure critical information (status, issues) always remains visible\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"table-columns\\\",\\n        \\\"table-rows\\\",\\n        \\\"row-detail-expansion\\\",\\n        \\\"column-settings\\\"\\n      ]\\n    }\\n  ],\\n  \\\"priorityScore\\\": 82,\\n  \\\"quickWins\\\": [\\n    \\\"Increase critical issue text contrast from #DC2626 to #EF4444 and gray text from #6B7280 to #94A3B8 for WCAG AA compliance\\\",\\n    \\\"Add tooltips to mode badges explaining Review/Audit/Smoke meanings and issue severity levels\\\",\\n    \\\"Implement exact timestamp tooltips on hover showing full date/time with timezone\\\",\\n    \\\"Increase minimum font size for timestamps and metadata from 12px to 14px\\\",\\n    \\\"Add sort icons to table column headers (implementation can follow, but visual affordance is quick)\\\"\\n  ]\\n}\\n```\",\"session_id\":\"9b4cbd84-e210-4fcb-b2fe-94b83d0e636b\",\"total_cost_usd\":0.2022294,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":29802,\"cache_read_input_tokens\":17343,\"output_tokens\":5684,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":29802}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":3,\"outputTokens\":5684,\"cacheReadInputTokens\":17343,\"cacheCreationInputTokens\":29802,\"webSearchRequests\":0,\"costUSD\":0.2022294,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"26cf5dfd-ec7c-4e6b-9bd7-726915d2cc7e\"}"
+}

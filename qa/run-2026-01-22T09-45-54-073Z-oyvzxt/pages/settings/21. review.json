@@ -1,0 +1,154 @@
+{
+  "pageId": "settings-desktop",
+  "url": "http://localhost:4000/settings#projects",
+  "breakpoint": "desktop",
+  "screenshotPath": "C:/Users/samro/GitHub/designforge/qa/run-2026-01-22T09-45-54-073Z-oyvzxt/evidence/pack-7e99f366/settings#projects-desktop.png",
+  "timestamp": "2026-01-22T09:45:54.073Z",
+  "content": {
+    "headings": [
+      {
+        "level": 1,
+        "text": "Settings"
+      },
+      {
+        "level": 2,
+        "text": "Projects"
+      },
+      {
+        "level": 3,
+        "text": "All Projects"
+      },
+      {
+        "level": 3,
+        "text": "Project Templates"
+      },
+      {
+        "level": 4,
+        "text": "Corica"
+      },
+      {
+        "level": 4,
+        "text": "SaaS Landing Page"
+      },
+      {
+        "level": 4,
+        "text": "E-commerce Site"
+      },
+      {
+        "level": 4,
+        "text": "Marketing Site"
+      }
+    ],
+    "paragraphCount": 6,
+    "estimatedWordCount": 85,
+    "images": [],
+    "links": [
+      {
+        "text": "Dashboard",
+        "href": "/dashboard",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Runs",
+        "href": "/runs",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Settings",
+        "href": "/settings",
+        "purpose": "navigation"
+      },
+      {
+        "text": "General",
+        "href": "/settings#general",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Projects",
+        "href": "/settings#projects",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Workflow",
+        "href": "/settings#workflow",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Crawler",
+        "href": "/settings#crawler",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Capture",
+        "href": "/settings#capture",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Analysis",
+        "href": "/settings#analysis",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Knowledge Base",
+        "href": "/settings#knowledge-base",
+        "purpose": "navigation"
+      }
+    ],
+    "forms": [],
+    "media": []
+  },
+  "ui": {
+    "layoutType": "Dashboard layout with horizontal top nav, tabbed sub-navigation, and main content area with card-based sections",
+    "visualHierarchy": "Top navigation bar with branding, followed by large H1 'Settings' with subtitle, horizontal tab navigation, then two distinct card sections for existing projects and templates",
+    "colorUsage": [
+      "#0F172A",
+      "#1E293B",
+      "#334155",
+      "#64748B",
+      "#8B5CF6",
+      "#A78BFA",
+      "#FFFFFF"
+    ],
+    "typography": {
+      "headingFont": "Sans-serif, appears to be Inter or similar modern geometric sans",
+      "bodyFont": "Sans-serif, matching heading font family",
+      "fontSizes": [
+        "32px",
+        "18px",
+        "16px",
+        "14px",
+        "12px"
+      ],
+      "readability": "excellent"
+    },
+    "spacing": "Consistent spacing system with generous padding, appears to use 16px/24px base units with section gaps of 48-64px",
+    "navigationType": "Horizontal header navigation with secondary tabbed navigation for settings sections",
+    "footerType": "Minimal footer with version information and branding tagline"
+  },
+  "quality": {
+    "strengths": [
+      "Excellent dark mode implementation with strong contrast and visual hierarchy",
+      "Clear information architecture with logical tabbed navigation for settings sections",
+      "Consistent spacing and alignment throughout the interface",
+      "Well-designed card components with clear visual grouping for projects and templates",
+      "Effective use of purple accent color (#8B5CF6) for interactive elements and branding"
+    ],
+    "concerns": [
+      "The 'Corica' project card has minimal information - only name and last updated date, missing context about what the project contains",
+      "No visible search or filter functionality for projects, which could become problematic as project count grows",
+      "The 'Reset to Defaults' button placement could lead to accidental clicks being too close to 'Save Settings'",
+      "Project templates lack clear affordance for interaction - unclear if they're clickable or informational",
+      "Missing visual feedback or loading states for the '+ New Project' button interaction"
+    ],
+    "opportunities": [
+      "Add quick stats or metadata to project cards (number of pages, last run status, etc.)",
+      "Implement search/filter functionality for the 'All Projects' section",
+      "Add preview thumbnails to project templates to better communicate what each template includes",
+      "Include a confirmation dialog for 'Reset to Defaults' to prevent accidental data loss",
+      "Add project actions menu (edit, duplicate, delete) as hover state or dropdown on project cards",
+      "Consider adding empty state messaging if no projects exist",
+      "Include keyboard shortcuts for common actions like creating new projects"
+    ]
+  },
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":23726,\"duration_api_ms\":22648,\"num_turns\":1,\"result\":\"Looking at the Settings Projects page, I need to analyze the desktop screenshot and provide a comprehensive inventory.\\n\\n```json\\n{\\n  \\\"pageId\\\": \\\"settings-desktop\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/settings#projects\\\",\\n  \\\"breakpoint\\\": \\\"desktop\\\",\\n  \\\"screenshotPath\\\": \\\"C:/Users/samro/GitHub/designforge/qa/run-2026-01-22T09-45-54-073Z-oyvzxt/evidence/pack-7e99f366/settings#projects-desktop.png\\\",\\n  \\\"timestamp\\\": \\\"2026-01-22T09:45:54.073Z\\\",\\n  \\\"content\\\": {\\n    \\\"headings\\\": [\\n      { \\\"level\\\": 1, \\\"text\\\": \\\"Settings\\\" },\\n      { \\\"level\\\": 2, \\\"text\\\": \\\"Projects\\\" },\\n      { \\\"level\\\": 3, \\\"text\\\": \\\"All Projects\\\" },\\n      { \\\"level\\\": 3, \\\"text\\\": \\\"Project Templates\\\" },\\n      { \\\"level\\\": 4, \\\"text\\\": \\\"Corica\\\" },\\n      { \\\"level\\\": 4, \\\"text\\\": \\\"SaaS Landing Page\\\" },\\n      { \\\"level\\\": 4, \\\"text\\\": \\\"E-commerce Site\\\" },\\n      { \\\"level\\\": 4, \\\"text\\\": \\\"Marketing Site\\\" }\\n    ],\\n    \\\"paragraphCount\\\": 6,\\n    \\\"estimatedWordCount\\\": 85,\\n    \\\"images\\\": [],\\n    \\\"links\\\": [\\n      { \\\"text\\\": \\\"Dashboard\\\", \\\"href\\\": \\\"/dashboard\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Runs\\\", \\\"href\\\": \\\"/runs\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Settings\\\", \\\"href\\\": \\\"/settings\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"General\\\", \\\"href\\\": \\\"/settings#general\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Projects\\\", \\\"href\\\": \\\"/settings#projects\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Workflow\\\", \\\"href\\\": \\\"/settings#workflow\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Crawler\\\", \\\"href\\\": \\\"/settings#crawler\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Capture\\\", \\\"href\\\": \\\"/settings#capture\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Analysis\\\", \\\"href\\\": \\\"/settings#analysis\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Knowledge Base\\\", \\\"href\\\": \\\"/settings#knowledge-base\\\", \\\"purpose\\\": \\\"navigation\\\" }\\n    ],\\n    \\\"forms\\\": [],\\n    \\\"media\\\": []\\n  },\\n  \\\"ui\\\": {\\n    \\\"layoutType\\\": \\\"Dashboard layout with horizontal top nav, tabbed sub-navigation, and main content area with card-based sections\\\",\\n    \\\"visualHierarchy\\\": \\\"Top navigation bar with branding, followed by large H1 'Settings' with subtitle, horizontal tab navigation, then two distinct card sections for existing projects and templates\\\",\\n    \\\"colorUsage\\\": [\\\"#0F172A\\\", \\\"#1E293B\\\", \\\"#334155\\\", \\\"#64748B\\\", \\\"#8B5CF6\\\", \\\"#A78BFA\\\", \\\"#FFFFFF\\\"],\\n    \\\"typography\\\": {\\n      \\\"headingFont\\\": \\\"Sans-serif, appears to be Inter or similar modern geometric sans\\\",\\n      \\\"bodyFont\\\": \\\"Sans-serif, matching heading font family\\\",\\n      \\\"fontSizes\\\": [\\\"32px\\\", \\\"18px\\\", \\\"16px\\\", \\\"14px\\\", \\\"12px\\\"],\\n      \\\"readability\\\": \\\"excellent\\\"\\n    },\\n    \\\"spacing\\\": \\\"Consistent spacing system with generous padding, appears to use 16px/24px base units with section gaps of 48-64px\\\",\\n    \\\"navigationType\\\": \\\"Horizontal header navigation with secondary tabbed navigation for settings sections\\\",\\n    \\\"footerType\\\": \\\"Minimal footer with version information and branding tagline\\\"\\n  },\\n  \\\"quality\\\": {\\n    \\\"strengths\\\": [\\n      \\\"Excellent dark mode implementation with strong contrast and visual hierarchy\\\",\\n      \\\"Clear information architecture with logical tabbed navigation for settings sections\\\",\\n      \\\"Consistent spacing and alignment throughout the interface\\\",\\n      \\\"Well-designed card components with clear visual grouping for projects and templates\\\",\\n      \\\"Effective use of purple accent color (#8B5CF6) for interactive elements and branding\\\"\\n    ],\\n    \\\"concerns\\\": [\\n      \\\"The 'Corica' project card has minimal information - only name and last updated date, missing context about what the project contains\\\",\\n      \\\"No visible search or filter functionality for projects, which could become problematic as project count grows\\\",\\n      \\\"The 'Reset to Defaults' button placement could lead to accidental clicks being too close to 'Save Settings'\\\",\\n      \\\"Project templates lack clear affordance for interaction - unclear if they're clickable or informational\\\",\\n      \\\"Missing visual feedback or loading states for the '+ New Project' button interaction\\\"\\n    ],\\n    \\\"opportunities\\\": [\\n      \\\"Add quick stats or metadata to project cards (number of pages, last run status, etc.)\\\",\\n      \\\"Implement search/filter functionality for the 'All Projects' section\\\",\\n      \\\"Add preview thumbnails to project templates to better communicate what each template includes\\\",\\n      \\\"Include a confirmation dialog for 'Reset to Defaults' to prevent accidental data loss\\\",\\n      \\\"Add project actions menu (edit, duplicate, delete) as hover state or dropdown on project cards\\\",\\n      \\\"Consider adding empty state messaging if no projects exist\\\",\\n      \\\"Include keyboard shortcuts for common actions like creating new projects\\\"\\n    ]\\n  }\\n}\\n```\",\"session_id\":\"57ca1534-de33-492e-a0b7-e40d9468087a\",\"total_cost_usd\":0.05555879999999999,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":7324,\"cache_read_input_tokens\":30416,\"output_tokens\":1264,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":7324}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":3,\"outputTokens\":1264,\"cacheReadInputTokens\":30416,\"cacheCreationInputTokens\":7324,\"webSearchRequests\":0,\"costUSD\":0.05555879999999999,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"22cf3daf-6b04-4b45-bcb7-bc27c4120e76\"}"
+}

@@ -1,0 +1,376 @@
+{
+  "pageId": "settings-analysis-tablet",
+  "url": "http://localhost:4000/settings/analysis",
+  "breakpoint": "tablet",
+  "timestamp": "2026-01-23T10:51:14Z",
+  "purpose": "Configure AI-powered review and analysis settings for DesignForge, including multi-phase AI review options, copy analysis, inspiration comparison, and quality checking preferences. This is a critical configuration hub that controls the depth and scope of automated design reviews.",
+  "targetAudience": "Technical users (designers, developers, product managers) who need to customize DesignForge's automated review capabilities for their specific projects. Users are expected to understand technical terms like 'code-aware analysis', 'WCAG compliance', and quality checking methodologies.",
+  "conversionGoals": [
+    "Primary: Successfully configure analysis settings and save preferences to customize review behavior",
+    "Secondary: Understand available quality checkers and enable appropriate validations for their use case",
+    "Tertiary: Navigate efficiently between settings categories to complete full application configuration"
+  ],
+  "strengths": [
+    {
+      "title": "Clear Section Organization with Progressive Disclosure",
+      "description": "The page effectively organizes complex configuration options into logical sections (Multi-Phase AI Review, Copy Analysis, Inspiration Comparison, Quality Checkers) with clear H3/H4 heading hierarchy. Each section groups related settings together, reducing cognitive load.",
+      "evidence": [
+        "Three major sections with H3 headings: Multi-Phase AI Review, Copy Analysis, Inspiration Comparison",
+        "Quality Checkers subsection uses H4 headings for six distinct validators (Accessibility, Contrast, Touch Targets, Heading Structure, SEO, Console Errors)",
+        "Consistent toggle switch interface for binary enable/disable options"
+      ],
+      "businessImpact": "Improves user comprehension and reduces configuration errors by grouping related settings logically. Users can quickly scan and understand available options without feeling overwhelmed by complexity."
+    },
+    {
+      "title": "Strong Visual Hierarchy with Dark Theme Execution",
+      "description": "The page demonstrates excellent visual hierarchy with clear differentiation between navigation, page title, section headings, form controls, and action buttons. The dark theme implementation (#1A1D29 background) with purple accent colors (#7C3AED, #6366F1, #8B5CF6) creates professional, modern aesthetic that aligns with the DesignForge brand.",
+      "evidence": [
+        "Large, prominent H1 'Settings' title (36px) establishes page context",
+        "H2 'Review & Analysis' (24px) clearly identifies the active settings category",
+        "Consistent purple accent color for active states and interactive elements",
+        "Clean card-based UI for Quality Checkers section with grid layout"
+      ],
+      "businessImpact": "Strong visual design builds user trust and confidence in the application. Consistent branding reinforces DesignForge identity and creates cohesive experience across the 92% brand consistency score site-wide."
+    },
+    {
+      "title": "Comprehensive Quality Checker Coverage",
+      "description": "The page offers six distinct quality validation categories (Accessibility, Contrast, Touch Targets, Heading Structure, SEO, Console Errors), demonstrating DesignForge's commitment to comprehensive design review. This positions the product as enterprise-grade quality assurance tool.",
+      "evidence": [
+        "Six specialized quality checkers covering accessibility, visual design, UX, and technical SEO",
+        "Each checker presented as card with clear icon and title",
+        "Grid layout (likely 2-column on tablet) for easy scanning"
+      ],
+      "businessImpact": "Comprehensive quality checking options serve as key product differentiator and proof point. Users can enable granular validation appropriate for their quality standards, increasing perceived product value and justifying premium positioning."
+    },
+    {
+      "title": "Consistent Toggle Switch Interface Pattern",
+      "description": "Toggle switches provide clear, binary on/off interface for enabling/disabling features. This interaction pattern is appropriate for settings context and aligns with modern dashboard conventions.",
+      "evidence": [
+        "Consistent toggle switch UI across all enable/disable options",
+        "Visual position (left/right) and color change indicate state",
+        "Descriptive text accompanies each toggle to explain setting purpose"
+      ],
+      "businessImpact": "Familiar interaction pattern reduces learning curve and configuration errors. Users can quickly enable/disable features without confusion about how to interact with controls."
+    }
+  ],
+  "weaknesses": [
+    {
+      "title": "Critical Accessibility Issue: Low Contrast Description Text",
+      "description": "Description text under toggle switches uses gray color (#64748B or similar) on dark background (#1A1D29), creating insufficient contrast that likely falls below WCAG AA 4.5:1 minimum for small text. This is particularly problematic on a settings page where users need to read detailed explanations to make informed configuration decisions.",
+      "evidence": [
+        "Gray descriptive text appears under each toggle switch",
+        "Page review notes: 'Description text under toggle switches has lower contrast (gray on dark background) which may affect readability'",
+        "Site context identifies this as high-severity site-wide issue: 'Low contrast text throughout the application - gray descriptive text (#64748B, #6B7280) on dark backgrounds may not meet WCAG AA standards'"
+      ],
+      "businessImpact": "Reduces usability for users with visual impairments or viewing in suboptimal lighting conditions. Users may misconfigure settings because they cannot read explanatory text. Ironically, this accessibility issue appears on the page that controls accessibility validation settings, undermining product credibility.",
+      "siteContextRelevance": "This is a critical site-wide accessibility issue affecting all pages. The site context marks this as 'high severity' and notes it appears throughout the application. Addressing it here would be part of systemic accessibility remediation effort."
+    },
+    {
+      "title": "Missing Contextual Help for Technical Terms",
+      "description": "Technical terminology like 'Multi-Phase AI Review', 'Copy Analysis', 'Inspiration Comparison', 'Code-Aware Analysis', and quality checker types are presented without tooltips, info icons, or contextual help. Users unfamiliar with these concepts have no way to learn what they mean without leaving the page.",
+      "evidence": [
+        "Page review opportunity: 'Add tooltips or help text icons to explain what each setting does in detail'",
+        "Site context high-severity issue: 'Missing tooltips and help text for technical terms like 'Code-Aware Analysis', 'Review Mode', 'Discovery Mode''",
+        "No visible info icons (?) or help triggers adjacent to technical terms"
+      ],
+      "businessImpact": "Creates barrier to effective configuration for new users or non-technical stakeholders. Users may enable/disable settings without understanding implications, leading to suboptimal review outputs and potential support burden. Reduces product accessibility to broader audience.",
+      "siteContextRelevance": "This is a high-severity site-wide content issue affecting onboarding and user education across multiple user journeys including 'Run Design Review' and 'Configure Settings'."
+    },
+    {
+      "title": "No Visible State Indication for Quality Checkers",
+      "description": "Quality Checker cards in the grid layout do not show which validators are currently enabled or disabled. Users cannot determine current configuration state without interacting with each card, making it difficult to audit current settings at a glance.",
+      "evidence": [
+        "Page review concern: 'No visible indication of which quality checkers are currently selected/enabled'",
+        "Cards appear uniform without visual distinction between enabled/disabled states",
+        "Likely requires clicking or hovering on each card to see toggle state"
+      ],
+      "businessImpact": "Increases cognitive load and time required to understand current configuration. Users must click through each quality checker to audit settings, making configuration verification tedious. May lead to misconfiguration if users don't realize certain validators are disabled.",
+      "siteContextRelevance": "This aligns with site-wide feedback issue: 'No visible validation feedback or error states shown for form inputs across the application'. The application lacks persistent visual state indicators for user selections."
+    },
+    {
+      "title": "Missing Unsaved Changes Indicator",
+      "description": "The page provides no visual feedback when settings are modified but not yet saved. Users cannot tell if they have unsaved changes and risk losing configuration work if they navigate away from the page.",
+      "evidence": [
+        "Site context medium-severity issue affecting /settings/*: 'No indication of unsaved changes when form values are modified across settings pages'",
+        "User journey friction point for 'Configure Settings': 'No visible indication of unsaved changes or auto-save status'",
+        "Standard 'Save Settings' button pattern suggests manual save is required"
+      ],
+      "businessImpact": "Risk of lost work if users navigate away without saving, leading to frustration and potential abandonment of configuration task. Users may also be uncertain whether changes were applied, leading to confusion about application behavior.",
+      "siteContextRelevance": "This is a medium-severity site-wide issue affecting all settings pages (/settings/*). Implementing dirty state tracking here would be part of broader form feedback improvement."
+    },
+    {
+      "title": "Truncated Tab Label in Navigation",
+      "description": "The Analysis tab in the settings sub-navigation appears truncated, showing only 'K' instead of the full label. This indicates responsive design breakdown on tablet breakpoint that hinders navigation comprehension.",
+      "evidence": [
+        "Page review concern: 'The Analysis tab appears to be truncated in the navigation (showing 'K' instead of full label)'",
+        "Affects tablet breakpoint (768px-1024px viewport range)",
+        "Suggests tab navigation doesn't adapt properly to constrained horizontal space"
+      ],
+      "businessImpact": "Reduces navigation usability on tablet devices. Users cannot identify which settings category they're in or where to navigate, potentially causing disorientation and navigation errors. Particularly problematic given the deep nested navigation structure (3 levels).",
+      "siteContextRelevance": "This relates to the high-severity site-wide navigation issue: 'Three levels of navigation (primary header nav, settings tabs, knowledge base tabs) creates cognitive overload, especially on mobile and tablet'. The truncation suggests the multi-level navigation doesn't scale well to tablet viewports."
+    },
+    {
+      "title": "Subtle Card Borders May Not Be Visible",
+      "description": "Quality Checker cards use subtle borders that may not provide sufficient visual separation, particularly for users with visual impairments or on lower-quality displays. This reduces scannability of the grid layout.",
+      "evidence": [
+        "Page review concern: 'Card borders in Quality Checkers section are subtle and may not be visible to all users'",
+        "Dark theme with minimal contrast between card background and page background",
+        "Grid layout relies on borders to delineate clickable regions"
+      ],
+      "businessImpact": "Reduces interface clarity and may cause users to miss Quality Checker options if cards blend into background. Users with visual impairments may struggle to distinguish interactive regions, reducing accessibility.",
+      "siteContextRelevance": "This is part of the broader accessibility and visual consistency issues site-wide. The site context notes subtle contrast issues and recommends standardizing component styling for better visual separation."
+    },
+    {
+      "title": "Timestamp Has Poor Readability",
+      "description": "The footer timestamp 'Settings last updated: 22/01/2026, 10:51:14' uses very small font size (likely 12px) with low contrast, making it difficult to read. While this is tertiary information, it provides valuable context about configuration freshness.",
+      "evidence": [
+        "Page review concern: 'Timestamp at bottom is very small and low contrast'",
+        "Site context medium-severity issue: 'Small font sizes (12px or smaller) used extensively for metadata, timestamps, helper text, and footer content may be difficult to read'",
+        "Footer uses minimal styling consistent with de-emphasized content"
+      ],
+      "businessImpact": "Users cannot easily determine when settings were last modified, which may be important for collaborative environments where multiple team members adjust configuration. Timestamp serves audit trail function that's undermined by poor readability.",
+      "siteContextRelevance": "This is part of the site-wide small font size accessibility issue affecting all pages. The site context recommends increasing minimum font size to 14px for better readability."
+    }
+  ],
+  "optimizationOpportunities": [
+    {
+      "title": "Increase Description Text Contrast to Meet WCAG AA",
+      "description": "Update all descriptive text colors from #64748B to #94A3B8 or lighter to achieve minimum 4.5:1 contrast ratio against #1A1D29 dark background. This affects toggle switch descriptions and any helper text throughout the settings form.",
+      "expectedImpact": "high",
+      "effort": "quick-win",
+      "recommendations": [
+        "Audit current contrast ratio using browser dev tools or contrast checker",
+        "Update CSS variable for secondary text color from #64748B to #94A3B8 or #CBD5E1",
+        "Verify 4.5:1 contrast ratio with updated color",
+        "Apply consistently to all descriptive text under form controls",
+        "Test with screen readers to ensure text remains properly associated with controls"
+      ],
+      "relatedElements": [
+        "toggle-description-text",
+        "form-helper-text",
+        "section-descriptions",
+        "quality-checker-descriptions"
+      ]
+    },
+    {
+      "title": "Add Tooltip Icons for Technical Terms",
+      "description": "Implement info icon (?) components adjacent to technical terms like 'Multi-Phase AI Review', 'Copy Analysis', 'Code-Aware Analysis', and each quality checker type. Tooltips should appear on hover/focus with concise explanations (50-100 words) of what each feature does and when to use it.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Create reusable Tooltip component with info icon trigger",
+        "Write clear, concise explanations for each technical term (focus on benefits and use cases)",
+        "Position info icons immediately after term or heading, with 4px-8px spacing",
+        "Use purple accent color (#7C3AED) for info icons to maintain brand consistency",
+        "Ensure tooltips are keyboard-accessible (show on focus) and work with screen readers",
+        "Consider adding 'Learn More' links in tooltips to detailed documentation if available"
+      ],
+      "relatedElements": [
+        "section-headings",
+        "toggle-labels",
+        "quality-checker-cards",
+        "form-field-labels"
+      ]
+    },
+    {
+      "title": "Add Visual State Indicators to Quality Checker Cards",
+      "description": "Display enabled/disabled state directly on Quality Checker cards without requiring interaction. Use visual cues like colored badge, checkbox overlay, or border accent to indicate which validators are currently active.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add small badge or checkmark icon in top-right corner of enabled checker cards",
+        "Use purple accent color (#7C3AED) for enabled state indicator",
+        "Consider subtle opacity reduction (60-70%) for disabled cards to show inactive state",
+        "Add 2px colored border (purple) to enabled cards for additional visual distinction",
+        "Ensure state indicators are visible without hover/interaction",
+        "Update card hover state to preview what enabling/disabling would look like"
+      ],
+      "relatedElements": [
+        "quality-checker-cards",
+        "quality-checker-grid",
+        "card-enable-toggles"
+      ]
+    },
+    {
+      "title": "Implement Unsaved Changes Warning",
+      "description": "Add visual indicator when form values are modified but not saved, and implement warning dialog if user attempts to navigate away with unsaved changes. This prevents accidental loss of configuration work.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Track 'dirty' state when any form control value changes from saved state",
+        "Add visual indicator near 'Save Settings' button (e.g., orange dot or asterisk with 'Unsaved changes' text)",
+        "Enable 'Save Settings' button only when changes exist (disabled/gray when no changes)",
+        "Implement browser beforeunload event to warn when navigating away with unsaved changes",
+        "Show modal dialog: 'You have unsaved changes. Are you sure you want to leave?' with 'Save and Continue' / 'Discard Changes' / 'Cancel' options",
+        "Consider auto-save with debounce (2-3 seconds after last change) as alternative to manual save"
+      ],
+      "relatedElements": [
+        "settings-form",
+        "save-button",
+        "form-controls",
+        "navigation-links"
+      ]
+    },
+    {
+      "title": "Fix Truncated Tab Label on Tablet",
+      "description": "Resolve responsive design issue causing 'Analysis' tab label to truncate to 'K' on tablet breakpoint. Implement responsive tab navigation that adapts to available horizontal space.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Audit tab navigation CSS at tablet breakpoint (768px-1024px)",
+        "Reduce tab padding from 24px to 16px on tablet to create more space",
+        "Use responsive font size (clamp or media query) to reduce tab text from 16px to 14px on tablet if needed",
+        "Consider abbreviated labels for tablet ('Analysis' → 'Analyze' or use icon + shortened text)",
+        "Implement horizontal scrolling for tabs if space is insufficient rather than truncating",
+        "Test all settings tabs (General, Workflow, Crawler, Capture, Analysis, Projects, Knowledge Base) to ensure none truncate"
+      ],
+      "relatedElements": [
+        "settings-tab-navigation",
+        "analysis-tab",
+        "tab-labels"
+      ]
+    },
+    {
+      "title": "Increase Quality Checker Card Border Contrast",
+      "description": "Strengthen card borders in Quality Checkers grid from subtle gray to more visible border color, improving visual separation and making interactive regions clearer.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Increase border color lightness from current subtle gray (likely #1E293B) to #334155 or #475569",
+        "Consider 1.5px border width instead of 1px for better visibility",
+        "Add subtle box-shadow (0 1px 3px rgba(0,0,0,0.3)) to lift cards from background",
+        "Implement hover state with purple border (#7C3AED) and slight elevation to indicate interactivity",
+        "Ensure cards remain accessible with sufficient contrast between background, border, and text"
+      ],
+      "relatedElements": [
+        "quality-checker-cards",
+        "card-borders",
+        "grid-layout"
+      ]
+    },
+    {
+      "title": "Improve Footer Timestamp Readability",
+      "description": "Increase font size and contrast of 'Settings last updated' timestamp in footer to meet accessibility standards while maintaining visual hierarchy that indicates secondary importance.",
+      "expectedImpact": "low",
+      "effort": "quick-win",
+      "recommendations": [
+        "Increase font size from 12px to 14px minimum",
+        "Update text color from current low-contrast gray to #94A3B8 for better readability",
+        "Consider using relative time format ('Last updated 2 hours ago') instead of absolute timestamp for better comprehension",
+        "Align with site-wide date/time formatting standards (use relative time for <7 days, ISO format for older)",
+        "Position timestamp consistently in footer across all settings pages"
+      ],
+      "relatedElements": [
+        "footer-timestamp",
+        "footer-content"
+      ]
+    },
+    {
+      "title": "Add Breadcrumb Navigation",
+      "description": "Implement breadcrumb navigation above the page title showing 'Settings > Analysis' to provide context within the deep information architecture and offer quick navigation back to parent levels.",
+      "expectedImpact": "medium",
+      "effort": "moderate",
+      "recommendations": [
+        "Add breadcrumb component above 'Settings' H1 title",
+        "Show hierarchy: 'Settings > Review & Analysis' with clickable links",
+        "Use subtle gray color (#94A3B8) with purple accent on hover (#7C3AED)",
+        "Add chevron separator (›) between breadcrumb levels",
+        "Implement consistently across all settings sub-pages",
+        "On tablet/mobile, consider collapsing breadcrumbs to show only immediate parent level"
+      ],
+      "relatedElements": [
+        "page-header",
+        "navigation-breadcrumbs",
+        "settings-navigation"
+      ]
+    },
+    {
+      "title": "Enhance Toggle Switch Accessibility",
+      "description": "Add 'ON'/'OFF' text labels within or adjacent to toggle switches to provide state indication beyond position and color, improving accessibility for users who cannot perceive color differences or visual position clearly.",
+      "expectedImpact": "medium",
+      "effort": "moderate",
+      "recommendations": [
+        "Add small 'ON' text label inside toggle when enabled (purple background)",
+        "Add small 'OFF' text label inside toggle when disabled (gray background)",
+        "Use 10px-12px font size for labels to fit within toggle switch",
+        "Ensure labels have sufficient contrast (white on purple, dark gray on light background)",
+        "Update toggle component aria-label to announce 'enabled' or 'disabled' state to screen readers",
+        "Consider showing state text adjacent to toggle ('Multi-Phase AI Review: Enabled') as alternative to inline labels"
+      ],
+      "relatedElements": [
+        "toggle-switches",
+        "form-controls",
+        "switch-labels"
+      ]
+    },
+    {
+      "title": "Add Keyboard Shortcuts for Power Users",
+      "description": "Implement keyboard shortcuts for common actions (Cmd/Ctrl+S to save, Cmd/Ctrl+R to reset) and show hints in tooltips or help modal to improve efficiency for power users.",
+      "expectedImpact": "low",
+      "effort": "moderate",
+      "recommendations": [
+        "Implement Cmd/Ctrl+S keyboard shortcut to trigger 'Save Settings' action",
+        "Add Cmd/Ctrl+R to trigger 'Reset to Defaults' action (with confirmation dialog)",
+        "Use Cmd/Ctrl+K to open settings search/filter if implemented",
+        "Show keyboard shortcut hints in button tooltips ('Save Settings (⌘S)')",
+        "Add keyboard shortcuts help modal accessible via '?' key press",
+        "Ensure shortcuts don't conflict with browser defaults",
+        "Announce keyboard shortcuts to screen readers"
+      ],
+      "relatedElements": [
+        "save-button",
+        "reset-button",
+        "keyboard-event-handlers",
+        "tooltips"
+      ]
+    },
+    {
+      "title": "Add Preview/Impact Description for Each Setting",
+      "description": "Enhance setting descriptions to explain what impact enabling/disabling each option has on the design review output, helping users make informed configuration decisions.",
+      "expectedImpact": "medium",
+      "effort": "significant",
+      "recommendations": [
+        "Expand each toggle description to include 'What this does' and 'When to enable' guidance",
+        "Add example output or screenshot showing what each quality checker validates",
+        "For Multi-Phase AI Review options, explain which agents run and what deliverables are produced",
+        "Include estimated time/cost impact for enabling resource-intensive analysis options",
+        "Consider adding 'Recommended' badge to suggested default settings",
+        "Link to detailed documentation for each setting in expanded info sections"
+      ],
+      "relatedElements": [
+        "toggle-descriptions",
+        "setting-help-text",
+        "quality-checker-descriptions"
+      ]
+    },
+    {
+      "title": "Implement Settings Search/Filter",
+      "description": "Add search input at top of settings page to allow users to quickly find specific settings as the configuration options grow, reducing cognitive load from scanning long forms.",
+      "expectedImpact": "low",
+      "effort": "significant",
+      "recommendations": [
+        "Add search input field below 'Review & Analysis' heading",
+        "Implement real-time filtering that highlights matching sections and hides non-matching content",
+        "Search across setting names, descriptions, and section headings",
+        "Show count of matching results ('3 settings found')",
+        "Use purple accent color to highlight search matches",
+        "Add clear/reset button to exit search mode and restore full view",
+        "Consider keyboard shortcut (Cmd/Ctrl+F or Cmd/Ctrl+K) to focus search input"
+      ],
+      "relatedElements": [
+        "settings-header",
+        "search-input",
+        "filterable-sections"
+      ]
+    }
+  ],
+  "priorityScore": 82,
+  "quickWins": [
+    "Increase description text contrast from #64748B to #94A3B8 for WCAG AA compliance",
+    "Fix truncated 'Analysis' tab label on tablet breakpoint by reducing padding or font size",
+    "Increase Quality Checker card border contrast from subtle gray to #334155 or #475569",
+    "Improve footer timestamp readability: increase font size from 12px to 14px and color to #94A3B8",
+    "Add visual state indicators (purple checkmark or badge) to enabled Quality Checker cards"
+  ],
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":127981,\"duration_api_ms\":126850,\"num_turns\":1,\"result\":\"```json\\n{\\n  \\\"pageId\\\": \\\"settings-analysis-tablet\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/settings/analysis\\\",\\n  \\\"breakpoint\\\": \\\"tablet\\\",\\n  \\\"timestamp\\\": \\\"2026-01-23T10:51:14Z\\\",\\n  \\\"purpose\\\": \\\"Configure AI-powered review and analysis settings for DesignForge, including multi-phase AI review options, copy analysis, inspiration comparison, and quality checking preferences. This is a critical configuration hub that controls the depth and scope of automated design reviews.\\\",\\n  \\\"targetAudience\\\": \\\"Technical users (designers, developers, product managers) who need to customize DesignForge's automated review capabilities for their specific projects. Users are expected to understand technical terms like 'code-aware analysis', 'WCAG compliance', and quality checking methodologies.\\\",\\n  \\\"conversionGoals\\\": [\\n    \\\"Primary: Successfully configure analysis settings and save preferences to customize review behavior\\\",\\n    \\\"Secondary: Understand available quality checkers and enable appropriate validations for their use case\\\",\\n    \\\"Tertiary: Navigate efficiently between settings categories to complete full application configuration\\\"\\n  ],\\n  \\\"strengths\\\": [\\n    {\\n      \\\"title\\\": \\\"Clear Section Organization with Progressive Disclosure\\\",\\n      \\\"description\\\": \\\"The page effectively organizes complex configuration options into logical sections (Multi-Phase AI Review, Copy Analysis, Inspiration Comparison, Quality Checkers) with clear H3/H4 heading hierarchy. Each section groups related settings together, reducing cognitive load.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Three major sections with H3 headings: Multi-Phase AI Review, Copy Analysis, Inspiration Comparison\\\",\\n        \\\"Quality Checkers subsection uses H4 headings for six distinct validators (Accessibility, Contrast, Touch Targets, Heading Structure, SEO, Console Errors)\\\",\\n        \\\"Consistent toggle switch interface for binary enable/disable options\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Improves user comprehension and reduces configuration errors by grouping related settings logically. Users can quickly scan and understand available options without feeling overwhelmed by complexity.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Strong Visual Hierarchy with Dark Theme Execution\\\",\\n      \\\"description\\\": \\\"The page demonstrates excellent visual hierarchy with clear differentiation between navigation, page title, section headings, form controls, and action buttons. The dark theme implementation (#1A1D29 background) with purple accent colors (#7C3AED, #6366F1, #8B5CF6) creates professional, modern aesthetic that aligns with the DesignForge brand.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Large, prominent H1 'Settings' title (36px) establishes page context\\\",\\n        \\\"H2 'Review & Analysis' (24px) clearly identifies the active settings category\\\",\\n        \\\"Consistent purple accent color for active states and interactive elements\\\",\\n        \\\"Clean card-based UI for Quality Checkers section with grid layout\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Strong visual design builds user trust and confidence in the application. Consistent branding reinforces DesignForge identity and creates cohesive experience across the 92% brand consistency score site-wide.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Comprehensive Quality Checker Coverage\\\",\\n      \\\"description\\\": \\\"The page offers six distinct quality validation categories (Accessibility, Contrast, Touch Targets, Heading Structure, SEO, Console Errors), demonstrating DesignForge's commitment to comprehensive design review. This positions the product as enterprise-grade quality assurance tool.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Six specialized quality checkers covering accessibility, visual design, UX, and technical SEO\\\",\\n        \\\"Each checker presented as card with clear icon and title\\\",\\n        \\\"Grid layout (likely 2-column on tablet) for easy scanning\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Comprehensive quality checking options serve as key product differentiator and proof point. Users can enable granular validation appropriate for their quality standards, increasing perceived product value and justifying premium positioning.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Consistent Toggle Switch Interface Pattern\\\",\\n      \\\"description\\\": \\\"Toggle switches provide clear, binary on/off interface for enabling/disabling features. This interaction pattern is appropriate for settings context and aligns with modern dashboard conventions.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Consistent toggle switch UI across all enable/disable options\\\",\\n        \\\"Visual position (left/right) and color change indicate state\\\",\\n        \\\"Descriptive text accompanies each toggle to explain setting purpose\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Familiar interaction pattern reduces learning curve and configuration errors. Users can quickly enable/disable features without confusion about how to interact with controls.\\\"\\n    }\\n  ],\\n  \\\"weaknesses\\\": [\\n    {\\n      \\\"title\\\": \\\"Critical Accessibility Issue: Low Contrast Description Text\\\",\\n      \\\"description\\\": \\\"Description text under toggle switches uses gray color (#64748B or similar) on dark background (#1A1D29), creating insufficient contrast that likely falls below WCAG AA 4.5:1 minimum for small text. This is particularly problematic on a settings page where users need to read detailed explanations to make informed configuration decisions.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Gray descriptive text appears under each toggle switch\\\",\\n        \\\"Page review notes: 'Description text under toggle switches has lower contrast (gray on dark background) which may affect readability'\\\",\\n        \\\"Site context identifies this as high-severity site-wide issue: 'Low contrast text throughout the application - gray descriptive text (#64748B, #6B7280) on dark backgrounds may not meet WCAG AA standards'\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces usability for users with visual impairments or viewing in suboptimal lighting conditions. Users may misconfigure settings because they cannot read explanatory text. Ironically, this accessibility issue appears on the page that controls accessibility validation settings, undermining product credibility.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is a critical site-wide accessibility issue affecting all pages. The site context marks this as 'high severity' and notes it appears throughout the application. Addressing it here would be part of systemic accessibility remediation effort.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Missing Contextual Help for Technical Terms\\\",\\n      \\\"description\\\": \\\"Technical terminology like 'Multi-Phase AI Review', 'Copy Analysis', 'Inspiration Comparison', 'Code-Aware Analysis', and quality checker types are presented without tooltips, info icons, or contextual help. Users unfamiliar with these concepts have no way to learn what they mean without leaving the page.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review opportunity: 'Add tooltips or help text icons to explain what each setting does in detail'\\\",\\n        \\\"Site context high-severity issue: 'Missing tooltips and help text for technical terms like 'Code-Aware Analysis', 'Review Mode', 'Discovery Mode''\\\",\\n        \\\"No visible info icons (?) or help triggers adjacent to technical terms\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Creates barrier to effective configuration for new users or non-technical stakeholders. Users may enable/disable settings without understanding implications, leading to suboptimal review outputs and potential support burden. Reduces product accessibility to broader audience.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is a high-severity site-wide content issue affecting onboarding and user education across multiple user journeys including 'Run Design Review' and 'Configure Settings'.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"No Visible State Indication for Quality Checkers\\\",\\n      \\\"description\\\": \\\"Quality Checker cards in the grid layout do not show which validators are currently enabled or disabled. Users cannot determine current configuration state without interacting with each card, making it difficult to audit current settings at a glance.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review concern: 'No visible indication of which quality checkers are currently selected/enabled'\\\",\\n        \\\"Cards appear uniform without visual distinction between enabled/disabled states\\\",\\n        \\\"Likely requires clicking or hovering on each card to see toggle state\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Increases cognitive load and time required to understand current configuration. Users must click through each quality checker to audit settings, making configuration verification tedious. May lead to misconfiguration if users don't realize certain validators are disabled.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This aligns with site-wide feedback issue: 'No visible validation feedback or error states shown for form inputs across the application'. The application lacks persistent visual state indicators for user selections.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Missing Unsaved Changes Indicator\\\",\\n      \\\"description\\\": \\\"The page provides no visual feedback when settings are modified but not yet saved. Users cannot tell if they have unsaved changes and risk losing configuration work if they navigate away from the page.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Site context medium-severity issue affecting /settings/*: 'No indication of unsaved changes when form values are modified across settings pages'\\\",\\n        \\\"User journey friction point for 'Configure Settings': 'No visible indication of unsaved changes or auto-save status'\\\",\\n        \\\"Standard 'Save Settings' button pattern suggests manual save is required\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Risk of lost work if users navigate away without saving, leading to frustration and potential abandonment of configuration task. Users may also be uncertain whether changes were applied, leading to confusion about application behavior.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is a medium-severity site-wide issue affecting all settings pages (/settings/*). Implementing dirty state tracking here would be part of broader form feedback improvement.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Truncated Tab Label in Navigation\\\",\\n      \\\"description\\\": \\\"The Analysis tab in the settings sub-navigation appears truncated, showing only 'K' instead of the full label. This indicates responsive design breakdown on tablet breakpoint that hinders navigation comprehension.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review concern: 'The Analysis tab appears to be truncated in the navigation (showing 'K' instead of full label)'\\\",\\n        \\\"Affects tablet breakpoint (768px-1024px viewport range)\\\",\\n        \\\"Suggests tab navigation doesn't adapt properly to constrained horizontal space\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces navigation usability on tablet devices. Users cannot identify which settings category they're in or where to navigate, potentially causing disorientation and navigation errors. Particularly problematic given the deep nested navigation structure (3 levels).\\\",\\n      \\\"siteContextRelevance\\\": \\\"This relates to the high-severity site-wide navigation issue: 'Three levels of navigation (primary header nav, settings tabs, knowledge base tabs) creates cognitive overload, especially on mobile and tablet'. The truncation suggests the multi-level navigation doesn't scale well to tablet viewports.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Subtle Card Borders May Not Be Visible\\\",\\n      \\\"description\\\": \\\"Quality Checker cards use subtle borders that may not provide sufficient visual separation, particularly for users with visual impairments or on lower-quality displays. This reduces scannability of the grid layout.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review concern: 'Card borders in Quality Checkers section are subtle and may not be visible to all users'\\\",\\n        \\\"Dark theme with minimal contrast between card background and page background\\\",\\n        \\\"Grid layout relies on borders to delineate clickable regions\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces interface clarity and may cause users to miss Quality Checker options if cards blend into background. Users with visual impairments may struggle to distinguish interactive regions, reducing accessibility.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is part of the broader accessibility and visual consistency issues site-wide. The site context notes subtle contrast issues and recommends standardizing component styling for better visual separation.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Timestamp Has Poor Readability\\\",\\n      \\\"description\\\": \\\"The footer timestamp 'Settings last updated: 22/01/2026, 10:51:14' uses very small font size (likely 12px) with low contrast, making it difficult to read. While this is tertiary information, it provides valuable context about configuration freshness.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review concern: 'Timestamp at bottom is very small and low contrast'\\\",\\n        \\\"Site context medium-severity issue: 'Small font sizes (12px or smaller) used extensively for metadata, timestamps, helper text, and footer content may be difficult to read'\\\",\\n        \\\"Footer uses minimal styling consistent with de-emphasized content\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Users cannot easily determine when settings were last modified, which may be important for collaborative environments where multiple team members adjust configuration. Timestamp serves audit trail function that's undermined by poor readability.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is part of the site-wide small font size accessibility issue affecting all pages. The site context recommends increasing minimum font size to 14px for better readability.\\\"\\n    }\\n  ],\\n  \\\"optimizationOpportunities\\\": [\\n    {\\n      \\\"title\\\": \\\"Increase Description Text Contrast to Meet WCAG AA\\\",\\n      \\\"description\\\": \\\"Update all descriptive text colors from #64748B to #94A3B8 or lighter to achieve minimum 4.5:1 contrast ratio against #1A1D29 dark background. This affects toggle switch descriptions and any helper text throughout the settings form.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Audit current contrast ratio using browser dev tools or contrast checker\\\",\\n        \\\"Update CSS variable for secondary text color from #64748B to #94A3B8 or #CBD5E1\\\",\\n        \\\"Verify 4.5:1 contrast ratio with updated color\\\",\\n        \\\"Apply consistently to all descriptive text under form controls\\\",\\n        \\\"Test with screen readers to ensure text remains properly associated with controls\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"toggle-description-text\\\",\\n        \\\"form-helper-text\\\",\\n        \\\"section-descriptions\\\",\\n        \\\"quality-checker-descriptions\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Tooltip Icons for Technical Terms\\\",\\n      \\\"description\\\": \\\"Implement info icon (?) components adjacent to technical terms like 'Multi-Phase AI Review', 'Copy Analysis', 'Code-Aware Analysis', and each quality checker type. Tooltips should appear on hover/focus with concise explanations (50-100 words) of what each feature does and when to use it.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Create reusable Tooltip component with info icon trigger\\\",\\n        \\\"Write clear, concise explanations for each technical term (focus on benefits and use cases)\\\",\\n        \\\"Position info icons immediately after term or heading, with 4px-8px spacing\\\",\\n        \\\"Use purple accent color (#7C3AED) for info icons to maintain brand consistency\\\",\\n        \\\"Ensure tooltips are keyboard-accessible (show on focus) and work with screen readers\\\",\\n        \\\"Consider adding 'Learn More' links in tooltips to detailed documentation if available\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"section-headings\\\",\\n        \\\"toggle-labels\\\",\\n        \\\"quality-checker-cards\\\",\\n        \\\"form-field-labels\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Visual State Indicators to Quality Checker Cards\\\",\\n      \\\"description\\\": \\\"Display enabled/disabled state directly on Quality Checker cards without requiring interaction. Use visual cues like colored badge, checkbox overlay, or border accent to indicate which validators are currently active.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add small badge or checkmark icon in top-right corner of enabled checker cards\\\",\\n        \\\"Use purple accent color (#7C3AED) for enabled state indicator\\\",\\n        \\\"Consider subtle opacity reduction (60-70%) for disabled cards to show inactive state\\\",\\n        \\\"Add 2px colored border (purple) to enabled cards for additional visual distinction\\\",\\n        \\\"Ensure state indicators are visible without hover/interaction\\\",\\n        \\\"Update card hover state to preview what enabling/disabling would look like\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"quality-checker-cards\\\",\\n        \\\"quality-checker-grid\\\",\\n        \\\"card-enable-toggles\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Implement Unsaved Changes Warning\\\",\\n      \\\"description\\\": \\\"Add visual indicator when form values are modified but not saved, and implement warning dialog if user attempts to navigate away with unsaved changes. This prevents accidental loss of configuration work.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Track 'dirty' state when any form control value changes from saved state\\\",\\n        \\\"Add visual indicator near 'Save Settings' button (e.g., orange dot or asterisk with 'Unsaved changes' text)\\\",\\n        \\\"Enable 'Save Settings' button only when changes exist (disabled/gray when no changes)\\\",\\n        \\\"Implement browser beforeunload event to warn when navigating away with unsaved changes\\\",\\n        \\\"Show modal dialog: 'You have unsaved changes. Are you sure you want to leave?' with 'Save and Continue' / 'Discard Changes' / 'Cancel' options\\\",\\n        \\\"Consider auto-save with debounce (2-3 seconds after last change) as alternative to manual save\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"settings-form\\\",\\n        \\\"save-button\\\",\\n        \\\"form-controls\\\",\\n        \\\"navigation-links\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Fix Truncated Tab Label on Tablet\\\",\\n      \\\"description\\\": \\\"Resolve responsive design issue causing 'Analysis' tab label to truncate to 'K' on tablet breakpoint. Implement responsive tab navigation that adapts to available horizontal space.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Audit tab navigation CSS at tablet breakpoint (768px-1024px)\\\",\\n        \\\"Reduce tab padding from 24px to 16px on tablet to create more space\\\",\\n        \\\"Use responsive font size (clamp or media query) to reduce tab text from 16px to 14px on tablet if needed\\\",\\n        \\\"Consider abbreviated labels for tablet ('Analysis' → 'Analyze' or use icon + shortened text)\\\",\\n        \\\"Implement horizontal scrolling for tabs if space is insufficient rather than truncating\\\",\\n        \\\"Test all settings tabs (General, Workflow, Crawler, Capture, Analysis, Projects, Knowledge Base) to ensure none truncate\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"settings-tab-navigation\\\",\\n        \\\"analysis-tab\\\",\\n        \\\"tab-labels\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Increase Quality Checker Card Border Contrast\\\",\\n      \\\"description\\\": \\\"Strengthen card borders in Quality Checkers grid from subtle gray to more visible border color, improving visual separation and making interactive regions clearer.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Increase border color lightness from current subtle gray (likely #1E293B) to #334155 or #475569\\\",\\n        \\\"Consider 1.5px border width instead of 1px for better visibility\\\",\\n        \\\"Add subtle box-shadow (0 1px 3px rgba(0,0,0,0.3)) to lift cards from background\\\",\\n        \\\"Implement hover state with purple border (#7C3AED) and slight elevation to indicate interactivity\\\",\\n        \\\"Ensure cards remain accessible with sufficient contrast between background, border, and text\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"quality-checker-cards\\\",\\n        \\\"card-borders\\\",\\n        \\\"grid-layout\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Improve Footer Timestamp Readability\\\",\\n      \\\"description\\\": \\\"Increase font size and contrast of 'Settings last updated' timestamp in footer to meet accessibility standards while maintaining visual hierarchy that indicates secondary importance.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Increase font size from 12px to 14px minimum\\\",\\n        \\\"Update text color from current low-contrast gray to #94A3B8 for better readability\\\",\\n        \\\"Consider using relative time format ('Last updated 2 hours ago') instead of absolute timestamp for better comprehension\\\",\\n        \\\"Align with site-wide date/time formatting standards (use relative time for <7 days, ISO format for older)\\\",\\n        \\\"Position timestamp consistently in footer across all settings pages\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"footer-timestamp\\\",\\n        \\\"footer-content\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Breadcrumb Navigation\\\",\\n      \\\"description\\\": \\\"Implement breadcrumb navigation above the page title showing 'Settings > Analysis' to provide context within the deep information architecture and offer quick navigation back to parent levels.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add breadcrumb component above 'Settings' H1 title\\\",\\n        \\\"Show hierarchy: 'Settings > Review & Analysis' with clickable links\\\",\\n        \\\"Use subtle gray color (#94A3B8) with purple accent on hover (#7C3AED)\\\",\\n        \\\"Add chevron separator (›) between breadcrumb levels\\\",\\n        \\\"Implement consistently across all settings sub-pages\\\",\\n        \\\"On tablet/mobile, consider collapsing breadcrumbs to show only immediate parent level\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"page-header\\\",\\n        \\\"navigation-breadcrumbs\\\",\\n        \\\"settings-navigation\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Enhance Toggle Switch Accessibility\\\",\\n      \\\"description\\\": \\\"Add 'ON'/'OFF' text labels within or adjacent to toggle switches to provide state indication beyond position and color, improving accessibility for users who cannot perceive color differences or visual position clearly.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add small 'ON' text label inside toggle when enabled (purple background)\\\",\\n        \\\"Add small 'OFF' text label inside toggle when disabled (gray background)\\\",\\n        \\\"Use 10px-12px font size for labels to fit within toggle switch\\\",\\n        \\\"Ensure labels have sufficient contrast (white on purple, dark gray on light background)\\\",\\n        \\\"Update toggle component aria-label to announce 'enabled' or 'disabled' state to screen readers\\\",\\n        \\\"Consider showing state text adjacent to toggle ('Multi-Phase AI Review: Enabled') as alternative to inline labels\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"toggle-switches\\\",\\n        \\\"form-controls\\\",\\n        \\\"switch-labels\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Keyboard Shortcuts for Power Users\\\",\\n      \\\"description\\\": \\\"Implement keyboard shortcuts for common actions (Cmd/Ctrl+S to save, Cmd/Ctrl+R to reset) and show hints in tooltips or help modal to improve efficiency for power users.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Implement Cmd/Ctrl+S keyboard shortcut to trigger 'Save Settings' action\\\",\\n        \\\"Add Cmd/Ctrl+R to trigger 'Reset to Defaults' action (with confirmation dialog)\\\",\\n        \\\"Use Cmd/Ctrl+K to open settings search/filter if implemented\\\",\\n        \\\"Show keyboard shortcut hints in button tooltips ('Save Settings (⌘S)')\\\",\\n        \\\"Add keyboard shortcuts help modal accessible via '?' key press\\\",\\n        \\\"Ensure shortcuts don't conflict with browser defaults\\\",\\n        \\\"Announce keyboard shortcuts to screen readers\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"save-button\\\",\\n        \\\"reset-button\\\",\\n        \\\"keyboard-event-handlers\\\",\\n        \\\"tooltips\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Preview/Impact Description for Each Setting\\\",\\n      \\\"description\\\": \\\"Enhance setting descriptions to explain what impact enabling/disabling each option has on the design review output, helping users make informed configuration decisions.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"significant\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Expand each toggle description to include 'What this does' and 'When to enable' guidance\\\",\\n        \\\"Add example output or screenshot showing what each quality checker validates\\\",\\n        \\\"For Multi-Phase AI Review options, explain which agents run and what deliverables are produced\\\",\\n        \\\"Include estimated time/cost impact for enabling resource-intensive analysis options\\\",\\n        \\\"Consider adding 'Recommended' badge to suggested default settings\\\",\\n        \\\"Link to detailed documentation for each setting in expanded info sections\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"toggle-descriptions\\\",\\n        \\\"setting-help-text\\\",\\n        \\\"quality-checker-descriptions\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Implement Settings Search/Filter\\\",\\n      \\\"description\\\": \\\"Add search input at top of settings page to allow users to quickly find specific settings as the configuration options grow, reducing cognitive load from scanning long forms.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"significant\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add search input field below 'Review & Analysis' heading\\\",\\n        \\\"Implement real-time filtering that highlights matching sections and hides non-matching content\\\",\\n        \\\"Search across setting names, descriptions, and section headings\\\",\\n        \\\"Show count of matching results ('3 settings found')\\\",\\n        \\\"Use purple accent color to highlight search matches\\\",\\n        \\\"Add clear/reset button to exit search mode and restore full view\\\",\\n        \\\"Consider keyboard shortcut (Cmd/Ctrl+F or Cmd/Ctrl+K) to focus search input\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"settings-header\\\",\\n        \\\"search-input\\\",\\n        \\\"filterable-sections\\\"\\n      ]\\n    }\\n  ],\\n  \\\"priorityScore\\\": 82,\\n  \\\"quickWins\\\": [\\n    \\\"Increase description text contrast from #64748B to #94A3B8 for WCAG AA compliance\\\",\\n    \\\"Fix truncated 'Analysis' tab label on tablet breakpoint by reducing padding or font size\\\",\\n    \\\"Increase Quality Checker card border contrast from subtle gray to #334155 or #475569\\\",\\n    \\\"Improve footer timestamp readability: increase font size from 12px to 14px and color to #94A3B8\\\",\\n    \\\"Add visual state indicators (purple checkmark or badge) to enabled Quality Checker cards\\\"\\n  ]\\n}\\n```\",\"session_id\":\"fc2a831f-b06f-4122-aa4d-a16ec6b3da96\",\"total_cost_usd\":0.19474815,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":25807,\"cache_read_input_tokens\":17343,\"output_tokens\":6184,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":25807}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":3,\"outputTokens\":6184,\"cacheReadInputTokens\":17343,\"cacheCreationInputTokens\":25807,\"webSearchRequests\":0,\"costUSD\":0.19474815,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"cbc20f4e-f6d6-49f2-ba5f-d68575743572\"}"
+}

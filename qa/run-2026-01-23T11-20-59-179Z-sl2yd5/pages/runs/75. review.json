@@ -1,0 +1,126 @@
+{
+  "pageId": "runs-tablet",
+  "url": "http://localhost:4000/runs",
+  "breakpoint": "tablet",
+  "screenshotPath": "C:/Users/samro/GitHub/designforge/qa/run-2026-01-23T11-20-59-179Z-sl2yd5/evidence/pack-462f0a81/runs-tablet.png",
+  "timestamp": "2026-01-23T11:20:59.179Z",
+  "content": {
+    "headings": [
+      {
+        "level": 1,
+        "text": "Run History"
+      },
+      {
+        "level": 2,
+        "text": "DesignForge"
+      }
+    ],
+    "paragraphCount": 1,
+    "estimatedWordCount": 9,
+    "images": [
+      {
+        "src": "DesignForge logo",
+        "purpose": "logo",
+        "dimensions": {
+          "width": 32,
+          "height": 32
+        },
+        "quality": "high"
+      }
+    ],
+    "links": [
+      {
+        "text": "Dashboard",
+        "href": "/dashboard",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Runs",
+        "href": "/runs",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Settings",
+        "href": "/settings",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Dashboard",
+        "href": "/dashboard",
+        "purpose": "inline"
+      },
+      {
+        "text": "View Details",
+        "href": "/runs/[id]",
+        "purpose": "inline"
+      }
+    ],
+    "forms": [
+      {
+        "purpose": "Search and filter runs",
+        "fieldCount": 3,
+        "fieldTypes": [
+          "search",
+          "select",
+          "select"
+        ],
+        "hasValidation": false,
+        "hasSubmitCta": false
+      }
+    ],
+    "media": []
+  },
+  "ui": {
+    "layoutType": "Dashboard layout with header, breadcrumbs, stats cards, filters, and data table",
+    "visualHierarchy": "Clear hierarchy: navigation bar → breadcrumbs → page title/CTA → stats cards → search/filters → data table",
+    "colorUsage": [
+      "#000000",
+      "#FFFFFF",
+      "#7C3AED",
+      "#10B981",
+      "#F59E0B",
+      "#EF4444",
+      "#1F2937",
+      "#374151"
+    ],
+    "typography": {
+      "headingFont": "Sans-serif, likely Inter or system UI font",
+      "bodyFont": "Sans-serif, matches heading font",
+      "fontSizes": [
+        "32px",
+        "16px",
+        "14px",
+        "12px"
+      ],
+      "readability": "excellent"
+    },
+    "spacing": "Consistent spacing system with generous padding between sections, appears to use 16px/24px increments",
+    "navigationType": "Horizontal header navigation with logo on left, links on right",
+    "footerType": "Minimal footer with single-line attribution text"
+  },
+  "quality": {
+    "strengths": [
+      "Clean, professional dashboard design with excellent use of dark theme",
+      "Clear data visualization with color-coded status indicators (green for success, purple for running)",
+      "Strong visual hierarchy with prominent stats cards showing key metrics (19 total, 18 successful, 22 issues, 7 critical)",
+      "Comprehensive filtering system with search and two dropdown filters",
+      "Excellent use of spacing and alignment throughout the table"
+    ],
+    "concerns": [
+      "Breadcrumb link color could have better contrast against dark background",
+      "Some table column headers may benefit from better visual separation",
+      "Critical issue count (7) and issues badge colors (red/orange) could be more visually distinct",
+      "No visible pagination controls for the data table which appears to have many rows",
+      "Status badges in table could be slightly larger for better scannability"
+    ],
+    "opportunities": [
+      "Add sorting indicators to table headers",
+      "Include pagination or infinite scroll for table navigation",
+      "Add bulk actions for managing multiple runs",
+      "Consider adding a date range filter for the 'Started' column",
+      "Add tooltips or help text explaining what each mode (Review, Audit, Smoke) represents",
+      "Consider adding export functionality for run data"
+    ]
+  },
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":36675,\"duration_api_ms\":28875,\"num_turns\":2,\"result\":\"```json\\n{\\n  \\\"pageId\\\": \\\"runs-tablet\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/runs\\\",\\n  \\\"breakpoint\\\": \\\"tablet\\\",\\n  \\\"screenshotPath\\\": \\\"C:/Users/samro/GitHub/designforge/qa/run-2026-01-23T11-20-59-179Z-sl2yd5/evidence/pack-462f0a81/runs-tablet.png\\\",\\n  \\\"timestamp\\\": \\\"2026-01-23T11:20:59.179Z\\\",\\n  \\\"content\\\": {\\n    \\\"headings\\\": [\\n      { \\\"level\\\": 1, \\\"text\\\": \\\"Run History\\\" },\\n      { \\\"level\\\": 2, \\\"text\\\": \\\"DesignForge\\\" }\\n    ],\\n    \\\"paragraphCount\\\": 1,\\n    \\\"estimatedWordCount\\\": 9,\\n    \\\"images\\\": [\\n      {\\n        \\\"src\\\": \\\"DesignForge logo\\\",\\n        \\\"purpose\\\": \\\"logo\\\",\\n        \\\"quality\\\": \\\"high\\\",\\n        \\\"dimensions\\\": { \\\"width\\\": 32, \\\"height\\\": 32 }\\n      }\\n    ],\\n    \\\"links\\\": [\\n      { \\\"text\\\": \\\"Dashboard\\\", \\\"href\\\": \\\"/dashboard\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Runs\\\", \\\"href\\\": \\\"/runs\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Settings\\\", \\\"href\\\": \\\"/settings\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Dashboard\\\", \\\"href\\\": \\\"/dashboard\\\", \\\"purpose\\\": \\\"inline\\\" },\\n      { \\\"text\\\": \\\"View Details\\\", \\\"href\\\": \\\"/runs/[id]\\\", \\\"purpose\\\": \\\"inline\\\" }\\n    ],\\n    \\\"forms\\\": [\\n      {\\n        \\\"purpose\\\": \\\"Search and filter runs\\\",\\n        \\\"fieldCount\\\": 3,\\n        \\\"fieldTypes\\\": [\\\"search\\\", \\\"select\\\", \\\"select\\\"],\\n        \\\"hasValidation\\\": false,\\n        \\\"hasSubmitCta\\\": false\\n      }\\n    ],\\n    \\\"media\\\": []\\n  },\\n  \\\"ui\\\": {\\n    \\\"layoutType\\\": \\\"Dashboard layout with header, breadcrumbs, stats cards, filters, and data table\\\",\\n    \\\"visualHierarchy\\\": \\\"Clear hierarchy: navigation bar → breadcrumbs → page title/CTA → stats cards → search/filters → data table\\\",\\n    \\\"colorUsage\\\": [\\\"#000000\\\", \\\"#FFFFFF\\\", \\\"#7C3AED\\\", \\\"#10B981\\\", \\\"#F59E0B\\\", \\\"#EF4444\\\", \\\"#1F2937\\\", \\\"#374151\\\"],\\n    \\\"typography\\\": {\\n      \\\"headingFont\\\": \\\"Sans-serif, likely Inter or system UI font\\\",\\n      \\\"bodyFont\\\": \\\"Sans-serif, matches heading font\\\",\\n      \\\"fontSizes\\\": [\\\"32px\\\", \\\"16px\\\", \\\"14px\\\", \\\"12px\\\"],\\n      \\\"readability\\\": \\\"excellent\\\"\\n    },\\n    \\\"spacing\\\": \\\"Consistent spacing system with generous padding between sections, appears to use 16px/24px increments\\\",\\n    \\\"navigationType\\\": \\\"Horizontal header navigation with logo on left, links on right\\\",\\n    \\\"footerType\\\": \\\"Minimal footer with single-line attribution text\\\"\\n  },\\n  \\\"quality\\\": {\\n    \\\"strengths\\\": [\\n      \\\"Clean, professional dashboard design with excellent use of dark theme\\\",\\n      \\\"Clear data visualization with color-coded status indicators (green for success, purple for running)\\\",\\n      \\\"Strong visual hierarchy with prominent stats cards showing key metrics (19 total, 18 successful, 22 issues, 7 critical)\\\",\\n      \\\"Comprehensive filtering system with search and two dropdown filters\\\",\\n      \\\"Excellent use of spacing and alignment throughout the table\\\"\\n    ],\\n    \\\"concerns\\\": [\\n      \\\"Breadcrumb link color could have better contrast against dark background\\\",\\n      \\\"Some table column headers may benefit from better visual separation\\\",\\n      \\\"Critical issue count (7) and issues badge colors (red/orange) could be more visually distinct\\\",\\n      \\\"No visible pagination controls for the data table which appears to have many rows\\\",\\n      \\\"Status badges in table could be slightly larger for better scannability\\\"\\n    ],\\n    \\\"opportunities\\\": [\\n      \\\"Add sorting indicators to table headers\\\",\\n      \\\"Include pagination or infinite scroll for table navigation\\\",\\n      \\\"Add bulk actions for managing multiple runs\\\",\\n      \\\"Consider adding a date range filter for the 'Started' column\\\",\\n      \\\"Add tooltips or help text explaining what each mode (Review, Audit, Smoke) represents\\\",\\n      \\\"Consider adding export functionality for run data\\\"\\n    ]\\n  }\\n}\\n```\",\"session_id\":\"afc41f7c-9caa-41d2-80d7-fb0c940d897c\",\"total_cost_usd\":0.0621627,\"usage\":{\"input_tokens\":10,\"cache_creation_input_tokens\":6612,\"cache_read_input_tokens\":66309,\"output_tokens\":1163,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":6612}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":10,\"outputTokens\":1163,\"cacheReadInputTokens\":66309,\"cacheCreationInputTokens\":6612,\"webSearchRequests\":0,\"costUSD\":0.0621627,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"f5c3bd56-97e3-452b-9ad0-c07b32e1a287\"}"
+}

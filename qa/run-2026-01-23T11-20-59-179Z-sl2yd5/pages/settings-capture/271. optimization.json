@@ -1,0 +1,374 @@
+{
+  "pageId": "settings-capture-desktop",
+  "url": "http://localhost:4000/settings/capture",
+  "breakpoint": "desktop",
+  "timestamp": "2026-01-23T00:00:00.000Z",
+  "purpose": "Configure screenshot capture settings for DesignForge's design review system, allowing users to customize screen sizes, color modes, and wait conditions for accurate page screenshots during analysis runs.",
+  "targetAudience": "Developers and designers who are configuring DesignForge for their design review workflow. Users need technical understanding of screenshot capture parameters (viewport sizes, image/font loading, timing) to ensure accurate visual regression testing and design review outputs.",
+  "conversionGoals": [
+    "Successfully configure screenshot capture settings that match the user's testing requirements",
+    "Save settings and return to running design reviews with confidence in capture accuracy"
+  ],
+  "strengths": [
+    {
+      "title": "Clear Visual Hierarchy with Organized Settings Groups",
+      "description": "The page employs a well-structured layout with a clear H1 page title, H2 section title, and H3 labels for each setting group. Settings are logically organized into related clusters (screen sizes, color modes, wait conditions) with consistent vertical spacing and visual separation.",
+      "evidence": [
+        "Heading hierarchy follows semantic structure: H1 'Settings' > H2 'Screenshot Capture' > H3 for each setting",
+        "Form sections show clear grouping with generous padding (likely 16px/24px grid system)",
+        "Consistent use of toggle switches for boolean options creates visual pattern recognition"
+      ],
+      "businessImpact": "Reduces cognitive load and configuration errors by making settings easy to scan and understand, leading to higher successful configuration completion rates and fewer support requests about capture settings."
+    },
+    {
+      "title": "Descriptive Help Text Improves Setting Comprehension",
+      "description": "Each setting includes helpful descriptive text below the label that explains the purpose and effect of the setting. This contextual help reduces the need for external documentation and helps users make informed configuration choices.",
+      "evidence": [
+        "7 paragraphs of descriptive text (approximately 85 words) providing context for settings",
+        "Help text appears consistently under each setting option"
+      ],
+      "businessImpact": "Improves user confidence in configuration choices, reduces trial-and-error, and decreases support burden by providing inline guidance. Aligns with DesignForge's professional tone targeting technical users who appreciate clear, instructive language."
+    },
+    {
+      "title": "Consistent Toggle Switch UI Pattern",
+      "description": "Boolean settings use a consistent toggle switch component with clear labels and the site's purple accent color (#7C3AED) for active states, creating a predictable interaction pattern that users can quickly learn and apply across multiple settings.",
+      "evidence": [
+        "Multiple toggle switches for Light Mode, Dark Mode, Full Page, Wait for Images, Wait for Fonts",
+        "Purple accent color (#7C3AED) used consistently for active states",
+        "Toggle switches aligned with DesignForge's card-based UI patterns"
+      ],
+      "businessImpact": "Reduces friction in settings configuration by establishing familiar patterns. Users can quickly toggle multiple settings without needing to learn different interaction models for each option."
+    },
+    {
+      "title": "Modern Dark Theme with Appropriate Spacing",
+      "description": "The page maintains DesignForge's professional dark theme aesthetic with clean, minimal design, generous whitespace, and consistent spacing that makes the form comfortable to read and reduces visual fatigue during configuration tasks.",
+      "evidence": [
+        "Dark background colors (#0A0E1A, #1F2937) consistent with site-wide dark theme",
+        "Consistent spacing with 16px/24px grid system",
+        "Clean, modern sans-serif typography (likely Inter)"
+      ],
+      "businessImpact": "Aligns with the 92% brand consistency score across DesignForge, reinforcing professional brand identity. The comfortable dark theme reduces eye strain for developers who may be configuring settings during extended work sessions."
+    },
+    {
+      "title": "Dual Navigation System Provides Context",
+      "description": "The page implements both primary horizontal navigation and secondary settings tab navigation, giving users clear context about their location within the application hierarchy and easy access to other settings sections.",
+      "evidence": [
+        "Top horizontal navigation bar for main sections (Dashboard, Runs, Settings, Projects, Brand Kits)",
+        "Secondary horizontal tab navigation for settings categories (General, Workflow, Crawler, Capture, Analysis, Projects, Knowledge Base)",
+        "10 navigation links total on the page"
+      ],
+      "businessImpact": "Reduces navigation friction by providing quick access to related settings sections without returning to a parent settings page. Supports the 'Configure Settings' user journey identified in site context."
+    }
+  ],
+  "weaknesses": [
+    {
+      "title": "No Visible Validation or Save State Feedback",
+      "description": "The 'Additional Wait (ms)' number input field lacks visible constraints, validation hints, or real-time feedback. Additionally, the 'Save Settings' button provides no visual indication of enabled/disabled state or save success/failure, leaving users uncertain whether their changes are valid or have been persisted.",
+      "evidence": [
+        "Number input for 'Additional Wait' lacks visible min/max constraints or validation hints",
+        "No visible feedback on 'Save Settings' button state (enabled/disabled)",
+        "Page review notes: 'No visible feedback on Save Settings button state'",
+        "Aligns with site-wide issue: 'No visible validation feedback or error states shown for form inputs across the application'"
+      ],
+      "businessImpact": "Increases configuration errors and user anxiety about whether settings have been saved correctly. Users may repeatedly click save or refresh the page to verify changes, reducing confidence in the application. This directly impacts the 'Configure Settings' user journey friction point: 'No visible indication of unsaved changes or auto-save status.'",
+      "siteContextRelevance": "This is a critical site-wide issue affecting all settings pages (/settings/*) with high severity. The site context explicitly identifies 'No visible validation feedback or error states shown for form inputs' as a high-severity cross-page concern requiring 'inline validation with success/error states showing helpful error messages.'"
+    },
+    {
+      "title": "Low Contrast Text Fails Accessibility Standards",
+      "description": "The settings timestamp ('Settings last updated') and likely the descriptive help text use small font sizes (12px) and low-contrast gray colors (#6B7280) on dark backgrounds, which may not meet WCAG AA contrast requirements (4.5:1 for small text) and creates readability challenges.",
+      "evidence": [
+        "Settings last updated timestamp is small and low contrast (page review concern)",
+        "Gray descriptive text using #6B7280 on dark background (#0A0E1A, #1F2937)",
+        "Font sizes include 12px for metadata/helper text",
+        "Site-wide issue affects 'All pages': 'Low contrast text throughout the application - gray descriptive text (#64748B, #6B7280) on dark backgrounds may not meet WCAG AA standards'"
+      ],
+      "businessImpact": "Creates accessibility barriers for users with vision impairments or color blindness. Violates WCAG AA standards, potentially excluding users and creating legal compliance risks. The small, low-contrast help text undermines the strength of having descriptive help text if users cannot comfortably read it.",
+      "siteContextRelevance": "This is a high-severity site-wide accessibility issue affecting all pages. The site context recommends: 'Audit all text color combinations and increase contrast for secondary/helper text to meet WCAG AA minimum (4.5:1 for small text). Consider using #94A3B8 or lighter for better readability.' The small font size (12px) also violates the site-wide recommendation to 'Increase minimum font size to 14px for better readability.'"
+    },
+    {
+      "title": "Missing Breadcrumb Navigation in Deep Hierarchy",
+      "description": "Despite being 3 levels deep in the information architecture (Settings > Capture), the page lacks breadcrumb navigation to show the user's current location within the settings hierarchy. Users must rely solely on the tab navigation to understand context.",
+      "evidence": [
+        "Page review concern: 'No breadcrumb navigation to indicate location within settings hierarchy'",
+        "Settings section has 8 categories with deep nesting (Settings > category)",
+        "Site context shows 'Settings section has deep nested navigation with 8 categories'",
+        "Cross-page issue: 'No breadcrumb navigation despite deep information architecture (3-4 levels deep in some sections)'"
+      ],
+      "businessImpact": "Increases cognitive load for users navigating between settings sections. Users may lose context about where they are in the application, especially when deep-linking to specific settings or navigating via browser back button. This compounds the 'Configure Settings' journey friction point where users found navigation overwhelming.",
+      "siteContextRelevance": "This is a medium-severity site-wide navigation issue affecting all settings pages (/settings/*) and brand kit pages (/brand-kits/*). The site context specifically recommends: 'Implement breadcrumb navigation component showing current location hierarchy (e.g., Settings > Knowledge Base > Brand Toolkit).' This would also help address the high-severity concern about 'Three levels of navigation creating cognitive overload.'"
+    },
+    {
+      "title": "Toggle Switches Lack Clear ON/OFF State Labels",
+      "description": "The toggle switches rely solely on position and color to indicate state, without accompanying ON/OFF text labels. This creates ambiguity for users who may not perceive color differences or are unfamiliar with toggle switch conventions.",
+      "evidence": [
+        "5+ toggle switches present (Light Mode, Dark Mode, Full Page, Wait for Images, Wait for Fonts)",
+        "Site-wide issue: 'Toggle switches lack clear ON/OFF labels or state indicators beyond position and color'",
+        "Affects all settings pages with toggles: /settings/analysis, /settings/capture, /settings/general, /settings/knowledge-base"
+      ],
+      "businessImpact": "Creates confusion about current setting state, especially for users with color blindness or cognitive disabilities. Users may toggle settings multiple times to verify state, increasing configuration errors. This accessibility issue affects compliance and usability for a significant portion of the user base.",
+      "siteContextRelevance": "This is a medium-severity site-wide accessibility issue affecting all settings pages with toggle controls. The recommended fix is: 'Add ON/OFF text labels inside or adjacent to toggle switches for clarity, especially for users who may not perceive color differences.' This aligns with DesignForge's focus on accessibility (WCAG compliance, contrast checking) and would improve consistency across all settings interfaces."
+    },
+    {
+      "title": "Desktop Button Selection State Has Poor Visibility",
+      "description": "The 'Desktop' button in the Screen Sizes section uses a border to indicate selected state, which may not be highly visible in dark mode against the dark background, making it unclear which screen size is currently selected.",
+      "evidence": [
+        "Page review concern: 'The Desktop button selected state uses a border that may not be highly visible in dark mode'",
+        "Dark theme backgrounds (#0A0E1A, #1F2937) reduce border visibility",
+        "Inconsistent with purple accent color (#7C3AED) used for other active states like toggle switches"
+      ],
+      "businessImpact": "Creates confusion about which screen size configuration is currently active, potentially leading users to configure the wrong breakpoint settings. This is especially problematic given DesignForge's multi-breakpoint screenshot system (mobile, tablet, desktop, wide) where incorrect configuration directly impacts review quality.",
+      "siteContextRelevance": "While not explicitly a site-wide issue, this relates to the broader inconsistency in active state indicators. The site context shows 'Tab navigation styling inconsistent - some show active state with underline, others with background color' as a medium-severity issue affecting /settings, /brand-kits/bootstrap, /brand-kits/inspire. Standardizing active states would improve consistency."
+    },
+    {
+      "title": "No Unsaved Changes Warning or Indicator",
+      "description": "The form provides no visual indication when settings have been modified but not saved, and likely no warning when navigating away with unsaved changes. This aligns with the broader site-wide issue of missing dirty state indicators.",
+      "evidence": [
+        "Site-wide issue affecting /settings/*: 'No indication of unsaved changes when form values are modified across settings pages'",
+        "Configure Settings journey friction point: 'No visible indication of unsaved changes or auto-save status'",
+        "Form with 9 fields increases risk of lost work if users navigate away"
+      ],
+      "businessImpact": "Users may lose configuration work by navigating away before saving, leading to frustration and repeated configuration attempts. This directly undermines the user's confidence in the application and creates a poor experience in a critical configuration flow.",
+      "siteContextRelevance": "This is a medium-severity site-wide issue affecting all settings pages. The recommended fix is: 'Add visual indicator for dirty state (modified but not saved) and consider warning dialog when navigating away with unsaved changes.' This is especially important for DesignForge settings where incorrect configuration can lead to failed design review runs."
+    }
+  ],
+  "optimizationOpportunities": [
+    {
+      "title": "Implement Inline Validation with Success/Error States",
+      "description": "Add real-time validation to the 'Additional Wait (ms)' number input showing acceptable range (e.g., 0-10000ms) with inline error messages for invalid values. Add save state feedback showing enabled/disabled state, loading spinner during save, and success/error toast notifications after save attempts.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add min/max attributes to number input with visible range hint (e.g., '0-10000ms')",
+        "Implement real-time validation with red border and error message for out-of-range values",
+        "Add loading spinner to Save Settings button during save operation",
+        "Show success toast notification ('Settings saved successfully') or error toast with specific failure reason",
+        "Disable Save Settings button when no changes have been made (pristine state)",
+        "Add subtle green checkmark or 'Saved' text near timestamp after successful save"
+      ],
+      "relatedElements": [
+        "additional-wait-input",
+        "save-settings-button",
+        "settings-timestamp",
+        "all-toggle-switches",
+        "all-form-inputs"
+      ]
+    },
+    {
+      "title": "Increase Text Contrast and Font Sizes for Accessibility",
+      "description": "Audit and fix all text color combinations to meet WCAG AA standards (4.5:1 for small text). Increase descriptive help text from 12px to 14px and change gray text colors from #6B7280 to #94A3B8 or lighter for better readability on dark backgrounds.",
+      "expectedImpact": "high",
+      "effort": "quick-win",
+      "recommendations": [
+        "Change help text color from #6B7280 to #94A3B8 for 4.5:1+ contrast ratio on dark backgrounds",
+        "Increase help text font size from 12px to 14px",
+        "Increase settings timestamp font size from 12px to 14px and use #94A3B8 color",
+        "Verify all H3 labels (#FFFFFF) maintain 7:1 contrast on backgrounds",
+        "Test contrast ratios using WebAIM or similar tools to verify WCAG AA compliance",
+        "Apply these color changes site-wide using CSS variables for consistency"
+      ],
+      "relatedElements": [
+        "all-help-text-paragraphs",
+        "settings-timestamp",
+        "h3-labels"
+      ]
+    },
+    {
+      "title": "Add Breadcrumb Navigation Component",
+      "description": "Implement breadcrumb navigation showing 'Settings > Screenshot Capture' to provide clear location context within the deep settings hierarchy. This should appear above the H2 section title and use the site's purple accent color for the current page.",
+      "expectedImpact": "medium",
+      "effort": "moderate",
+      "recommendations": [
+        "Add breadcrumb component above H2 'Screenshot Capture' heading",
+        "Structure: 'Settings' (clickable link) > 'Screenshot Capture' (current, not clickable)",
+        "Use subtle gray color (#94A3B8) for separators and parent links, purple (#7C3AED) for current page",
+        "Ensure breadcrumb is responsive and collapses appropriately on mobile",
+        "Implement aria-label='Breadcrumb' for screen reader accessibility",
+        "Apply breadcrumb pattern consistently across all /settings/* and /brand-kits/* pages"
+      ],
+      "relatedElements": [
+        "page-header-section",
+        "h2-screenshot-capture"
+      ]
+    },
+    {
+      "title": "Add ON/OFF Text Labels to Toggle Switches",
+      "description": "Enhance all toggle switches with visible ON/OFF text labels either inside the toggle or adjacent to it. This improves clarity for all users, especially those with color perception differences or unfamiliar with toggle switch conventions.",
+      "expectedImpact": "medium",
+      "effort": "moderate",
+      "recommendations": [
+        "Add 'ON' text inside toggle when active (white text on purple background)",
+        "Add 'OFF' text inside toggle when inactive (gray text on dark background)",
+        "Alternatively, add 'Enabled'/'Disabled' text label adjacent to toggle",
+        "Ensure text labels have sufficient contrast (4.5:1 minimum)",
+        "Test with screen readers to verify labels are announced correctly",
+        "Apply consistently across all toggle switches on /settings/* pages"
+      ],
+      "relatedElements": [
+        "light-mode-toggle",
+        "dark-mode-toggle",
+        "full-page-toggle",
+        "wait-images-toggle",
+        "wait-fonts-toggle"
+      ]
+    },
+    {
+      "title": "Improve Desktop Button Selected State Visibility",
+      "description": "Change the Screen Sizes button group to use the site's purple accent color (#7C3AED) with background fill for selected state instead of border-only, matching the visual pattern of toggle switches and improving visibility in dark mode.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Apply purple background (#7C3AED) to selected 'Desktop' button",
+        "Use white text color (#FFFFFF) for selected button",
+        "Use dark background (#1F2937) with gray text (#94A3B8) for unselected buttons",
+        "Add subtle hover state with lighter purple (#8B5CF6) background",
+        "Ensure 4.5:1 contrast ratio between text and background colors",
+        "Consider adding subtle box-shadow or border to selected button for additional emphasis"
+      ],
+      "relatedElements": [
+        "screen-size-button-group",
+        "desktop-button"
+      ]
+    },
+    {
+      "title": "Add Unsaved Changes Indicator and Warning",
+      "description": "Implement visual feedback when form values are modified but not saved, and warn users when attempting to navigate away with unsaved changes. This prevents accidental loss of configuration work.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add orange dot or asterisk (*) next to 'Save Settings' button when form is dirty (modified but unsaved)",
+        "Display subtle banner message: 'You have unsaved changes' above form when dirty",
+        "Show browser confirmation dialog when navigating away with unsaved changes",
+        "Enable 'Save Settings' button only when form is dirty, disable when pristine",
+        "Add 'Reset' or 'Discard Changes' button to revert to last saved state",
+        "Track dirty state for each field individually to provide granular feedback"
+      ],
+      "relatedElements": [
+        "settings-form",
+        "save-settings-button",
+        "all-form-inputs"
+      ]
+    },
+    {
+      "title": "Add Tooltips for Technical Terms",
+      "description": "Implement tooltip components with info icons next to technical settings like 'Additional Wait (ms)' to provide additional context without cluttering the interface. This aligns with site-wide recommendations for contextual help.",
+      "expectedImpact": "medium",
+      "effort": "moderate",
+      "recommendations": [
+        "Add info icon (ⓘ) next to 'Additional Wait (ms)' label",
+        "Implement tooltip showing: 'Extra time to wait after page load to ensure all dynamic content renders. Useful for sites with lazy-loaded images or animations. Typical range: 0-5000ms.'",
+        "Add tooltip for 'Screen Sizes' explaining: 'Select which viewport widths to capture. Multiple sizes can be selected for comprehensive responsive testing.'",
+        "Use purple accent color (#7C3AED) for info icons to maintain brand consistency",
+        "Ensure tooltips are accessible via keyboard (focus) and screen readers",
+        "Apply tooltip pattern across all /settings/* pages for technical terms"
+      ],
+      "relatedElements": [
+        "additional-wait-label",
+        "screen-sizes-label",
+        "all-h3-labels"
+      ]
+    },
+    {
+      "title": "Add Reset to Defaults Button at Section Level",
+      "description": "Provide a 'Reset to Defaults' button that allows users to quickly restore all screenshot capture settings to recommended default values. This reduces configuration friction and provides a safety net for experimentation.",
+      "expectedImpact": "low",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add 'Reset to Defaults' secondary button next to 'Save Settings' button",
+        "Style as outlined/ghost button with gray text (#94A3B8) to differentiate from primary action",
+        "Show confirmation dialog before resetting: 'Reset all screenshot capture settings to defaults?'",
+        "After reset, show toast notification: 'Settings reset to defaults. Click Save to apply.'",
+        "Mark form as dirty after reset to require explicit save action",
+        "Document default values in tooltip or help text"
+      ],
+      "relatedElements": [
+        "save-settings-button",
+        "settings-form"
+      ]
+    },
+    {
+      "title": "Add Keyboard Shortcuts for Common Actions",
+      "description": "Implement keyboard shortcuts for save (Cmd/Ctrl+S) and reset actions, with visible hints in tooltips. This improves efficiency for power users and aligns with site-wide accessibility recommendations.",
+      "expectedImpact": "low",
+      "effort": "moderate",
+      "recommendations": [
+        "Implement Cmd/Ctrl+S to save settings (prevent browser default)",
+        "Add keyboard shortcut hint in Save Settings button tooltip: 'Save Settings (⌘S / Ctrl+S)'",
+        "Implement Cmd/Ctrl+R to reset form (prevent browser default reload)",
+        "Add keyboard shortcut hint in Reset button tooltip: 'Reset to Defaults (⌘R / Ctrl+R)'",
+        "Show keyboard shortcuts in a help modal or footer link",
+        "Ensure shortcuts don't conflict with browser or OS shortcuts"
+      ],
+      "relatedElements": [
+        "save-settings-button",
+        "reset-button",
+        "entire-page"
+      ]
+    },
+    {
+      "title": "Add Preview/Demo Functionality for Screenshot Settings",
+      "description": "Include a 'Preview Capture' button that demonstrates the effect of current screenshot settings by capturing and displaying a sample screenshot. This helps users validate configuration before running full design reviews.",
+      "expectedImpact": "high",
+      "effort": "significant",
+      "recommendations": [
+        "Add 'Preview Capture' secondary button below settings form",
+        "On click, trigger screenshot capture of a sample page (current page or user-specified URL)",
+        "Display captured screenshot in modal with dimensions, load time, and settings summary",
+        "Show loading state with progress indicator during capture (5-30 seconds)",
+        "Allow users to compare captures with different settings side-by-side",
+        "Cache preview captures to allow quick re-preview without re-capturing"
+      ],
+      "relatedElements": [
+        "settings-form",
+        "entire-page-layout"
+      ]
+    },
+    {
+      "title": "Visually Group Related Settings Sections",
+      "description": "Add visual grouping with subtle background colors or borders to cluster related settings (color modes together, wait settings together). This improves scannability and reinforces semantic relationships.",
+      "expectedImpact": "low",
+      "effort": "quick-win",
+      "recommendations": [
+        "Wrap 'Light Mode Screenshots' and 'Dark Mode Screenshots' in a 'Color Modes' section with subtle border or background (#1F2937)",
+        "Wrap 'Wait for Images', 'Wait for Fonts', and 'Additional Wait' in a 'Loading Wait Conditions' section",
+        "Add subtle section titles (H4 or label) above each group: 'Color Modes' and 'Wait Conditions'",
+        "Use consistent spacing (24px) between section groups",
+        "Maintain current spacing within sections (16px between individual settings)",
+        "Ensure grouped sections maintain 4.5:1 contrast on backgrounds"
+      ],
+      "relatedElements": [
+        "light-mode-section",
+        "dark-mode-section",
+        "wait-images-section",
+        "wait-fonts-section",
+        "additional-wait-section"
+      ]
+    },
+    {
+      "title": "Show Loading/Saved State Feedback After Save",
+      "description": "When settings are saved, display clear visual feedback showing the save operation in progress and completion status. This reduces user anxiety and confirms successful persistence.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add loading spinner icon inside Save Settings button during save operation",
+        "Change button text from 'Save Settings' to 'Saving...' during operation",
+        "Disable button during save to prevent double-submission",
+        "Show success toast notification: 'Screenshot capture settings saved successfully'",
+        "Update 'Settings last updated' timestamp immediately after successful save",
+        "If save fails, show error toast with specific error message and retry option"
+      ],
+      "relatedElements": [
+        "save-settings-button",
+        "settings-timestamp"
+      ]
+    }
+  ],
+  "priorityScore": 78,
+  "quickWins": [
+    "Increase help text color from #6B7280 to #94A3B8 for better contrast (WCAG AA compliance)",
+    "Increase help text and timestamp font size from 12px to 14px for readability",
+    "Change Desktop button selected state to use purple background (#7C3AED) instead of border",
+    "Add 'Reset to Defaults' button next to Save Settings for quick configuration reset",
+    "Add loading spinner and 'Saving...' text to Save Settings button during save operation"
+  ],
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":135408,\"duration_api_ms\":134477,\"num_turns\":1,\"result\":\"```json\\n{\\n  \\\"pageId\\\": \\\"settings-capture-desktop\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/settings/capture\\\",\\n  \\\"breakpoint\\\": \\\"desktop\\\",\\n  \\\"timestamp\\\": \\\"2026-01-23T00:00:00.000Z\\\",\\n  \\\"purpose\\\": \\\"Configure screenshot capture settings for DesignForge's design review system, allowing users to customize screen sizes, color modes, and wait conditions for accurate page screenshots during analysis runs.\\\",\\n  \\\"targetAudience\\\": \\\"Developers and designers who are configuring DesignForge for their design review workflow. Users need technical understanding of screenshot capture parameters (viewport sizes, image/font loading, timing) to ensure accurate visual regression testing and design review outputs.\\\",\\n  \\\"conversionGoals\\\": [\\n    \\\"Successfully configure screenshot capture settings that match the user's testing requirements\\\",\\n    \\\"Save settings and return to running design reviews with confidence in capture accuracy\\\"\\n  ],\\n  \\\"strengths\\\": [\\n    {\\n      \\\"title\\\": \\\"Clear Visual Hierarchy with Organized Settings Groups\\\",\\n      \\\"description\\\": \\\"The page employs a well-structured layout with a clear H1 page title, H2 section title, and H3 labels for each setting group. Settings are logically organized into related clusters (screen sizes, color modes, wait conditions) with consistent vertical spacing and visual separation.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Heading hierarchy follows semantic structure: H1 'Settings' > H2 'Screenshot Capture' > H3 for each setting\\\",\\n        \\\"Form sections show clear grouping with generous padding (likely 16px/24px grid system)\\\",\\n        \\\"Consistent use of toggle switches for boolean options creates visual pattern recognition\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces cognitive load and configuration errors by making settings easy to scan and understand, leading to higher successful configuration completion rates and fewer support requests about capture settings.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Descriptive Help Text Improves Setting Comprehension\\\",\\n      \\\"description\\\": \\\"Each setting includes helpful descriptive text below the label that explains the purpose and effect of the setting. This contextual help reduces the need for external documentation and helps users make informed configuration choices.\\\",\\n      \\\"evidence\\\": [\\n        \\\"7 paragraphs of descriptive text (approximately 85 words) providing context for settings\\\",\\n        \\\"Help text appears consistently under each setting option\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Improves user confidence in configuration choices, reduces trial-and-error, and decreases support burden by providing inline guidance. Aligns with DesignForge's professional tone targeting technical users who appreciate clear, instructive language.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Consistent Toggle Switch UI Pattern\\\",\\n      \\\"description\\\": \\\"Boolean settings use a consistent toggle switch component with clear labels and the site's purple accent color (#7C3AED) for active states, creating a predictable interaction pattern that users can quickly learn and apply across multiple settings.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Multiple toggle switches for Light Mode, Dark Mode, Full Page, Wait for Images, Wait for Fonts\\\",\\n        \\\"Purple accent color (#7C3AED) used consistently for active states\\\",\\n        \\\"Toggle switches aligned with DesignForge's card-based UI patterns\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces friction in settings configuration by establishing familiar patterns. Users can quickly toggle multiple settings without needing to learn different interaction models for each option.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Modern Dark Theme with Appropriate Spacing\\\",\\n      \\\"description\\\": \\\"The page maintains DesignForge's professional dark theme aesthetic with clean, minimal design, generous whitespace, and consistent spacing that makes the form comfortable to read and reduces visual fatigue during configuration tasks.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Dark background colors (#0A0E1A, #1F2937) consistent with site-wide dark theme\\\",\\n        \\\"Consistent spacing with 16px/24px grid system\\\",\\n        \\\"Clean, modern sans-serif typography (likely Inter)\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Aligns with the 92% brand consistency score across DesignForge, reinforcing professional brand identity. The comfortable dark theme reduces eye strain for developers who may be configuring settings during extended work sessions.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Dual Navigation System Provides Context\\\",\\n      \\\"description\\\": \\\"The page implements both primary horizontal navigation and secondary settings tab navigation, giving users clear context about their location within the application hierarchy and easy access to other settings sections.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Top horizontal navigation bar for main sections (Dashboard, Runs, Settings, Projects, Brand Kits)\\\",\\n        \\\"Secondary horizontal tab navigation for settings categories (General, Workflow, Crawler, Capture, Analysis, Projects, Knowledge Base)\\\",\\n        \\\"10 navigation links total on the page\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces navigation friction by providing quick access to related settings sections without returning to a parent settings page. Supports the 'Configure Settings' user journey identified in site context.\\\"\\n    }\\n  ],\\n  \\\"weaknesses\\\": [\\n    {\\n      \\\"title\\\": \\\"No Visible Validation or Save State Feedback\\\",\\n      \\\"description\\\": \\\"The 'Additional Wait (ms)' number input field lacks visible constraints, validation hints, or real-time feedback. Additionally, the 'Save Settings' button provides no visual indication of enabled/disabled state or save success/failure, leaving users uncertain whether their changes are valid or have been persisted.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Number input for 'Additional Wait' lacks visible min/max constraints or validation hints\\\",\\n        \\\"No visible feedback on 'Save Settings' button state (enabled/disabled)\\\",\\n        \\\"Page review notes: 'No visible feedback on Save Settings button state'\\\",\\n        \\\"Aligns with site-wide issue: 'No visible validation feedback or error states shown for form inputs across the application'\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Increases configuration errors and user anxiety about whether settings have been saved correctly. Users may repeatedly click save or refresh the page to verify changes, reducing confidence in the application. This directly impacts the 'Configure Settings' user journey friction point: 'No visible indication of unsaved changes or auto-save status.'\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is a critical site-wide issue affecting all settings pages (/settings/*) with high severity. The site context explicitly identifies 'No visible validation feedback or error states shown for form inputs' as a high-severity cross-page concern requiring 'inline validation with success/error states showing helpful error messages.'\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Low Contrast Text Fails Accessibility Standards\\\",\\n      \\\"description\\\": \\\"The settings timestamp ('Settings last updated') and likely the descriptive help text use small font sizes (12px) and low-contrast gray colors (#6B7280) on dark backgrounds, which may not meet WCAG AA contrast requirements (4.5:1 for small text) and creates readability challenges.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Settings last updated timestamp is small and low contrast (page review concern)\\\",\\n        \\\"Gray descriptive text using #6B7280 on dark background (#0A0E1A, #1F2937)\\\",\\n        \\\"Font sizes include 12px for metadata/helper text\\\",\\n        \\\"Site-wide issue affects 'All pages': 'Low contrast text throughout the application - gray descriptive text (#64748B, #6B7280) on dark backgrounds may not meet WCAG AA standards'\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Creates accessibility barriers for users with vision impairments or color blindness. Violates WCAG AA standards, potentially excluding users and creating legal compliance risks. The small, low-contrast help text undermines the strength of having descriptive help text if users cannot comfortably read it.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is a high-severity site-wide accessibility issue affecting all pages. The site context recommends: 'Audit all text color combinations and increase contrast for secondary/helper text to meet WCAG AA minimum (4.5:1 for small text). Consider using #94A3B8 or lighter for better readability.' The small font size (12px) also violates the site-wide recommendation to 'Increase minimum font size to 14px for better readability.'\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Missing Breadcrumb Navigation in Deep Hierarchy\\\",\\n      \\\"description\\\": \\\"Despite being 3 levels deep in the information architecture (Settings > Capture), the page lacks breadcrumb navigation to show the user's current location within the settings hierarchy. Users must rely solely on the tab navigation to understand context.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review concern: 'No breadcrumb navigation to indicate location within settings hierarchy'\\\",\\n        \\\"Settings section has 8 categories with deep nesting (Settings > category)\\\",\\n        \\\"Site context shows 'Settings section has deep nested navigation with 8 categories'\\\",\\n        \\\"Cross-page issue: 'No breadcrumb navigation despite deep information architecture (3-4 levels deep in some sections)'\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Increases cognitive load for users navigating between settings sections. Users may lose context about where they are in the application, especially when deep-linking to specific settings or navigating via browser back button. This compounds the 'Configure Settings' journey friction point where users found navigation overwhelming.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is a medium-severity site-wide navigation issue affecting all settings pages (/settings/*) and brand kit pages (/brand-kits/*). The site context specifically recommends: 'Implement breadcrumb navigation component showing current location hierarchy (e.g., Settings > Knowledge Base > Brand Toolkit).' This would also help address the high-severity concern about 'Three levels of navigation creating cognitive overload.'\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Toggle Switches Lack Clear ON/OFF State Labels\\\",\\n      \\\"description\\\": \\\"The toggle switches rely solely on position and color to indicate state, without accompanying ON/OFF text labels. This creates ambiguity for users who may not perceive color differences or are unfamiliar with toggle switch conventions.\\\",\\n      \\\"evidence\\\": [\\n        \\\"5+ toggle switches present (Light Mode, Dark Mode, Full Page, Wait for Images, Wait for Fonts)\\\",\\n        \\\"Site-wide issue: 'Toggle switches lack clear ON/OFF labels or state indicators beyond position and color'\\\",\\n        \\\"Affects all settings pages with toggles: /settings/analysis, /settings/capture, /settings/general, /settings/knowledge-base\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Creates confusion about current setting state, especially for users with color blindness or cognitive disabilities. Users may toggle settings multiple times to verify state, increasing configuration errors. This accessibility issue affects compliance and usability for a significant portion of the user base.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is a medium-severity site-wide accessibility issue affecting all settings pages with toggle controls. The recommended fix is: 'Add ON/OFF text labels inside or adjacent to toggle switches for clarity, especially for users who may not perceive color differences.' This aligns with DesignForge's focus on accessibility (WCAG compliance, contrast checking) and would improve consistency across all settings interfaces.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Desktop Button Selection State Has Poor Visibility\\\",\\n      \\\"description\\\": \\\"The 'Desktop' button in the Screen Sizes section uses a border to indicate selected state, which may not be highly visible in dark mode against the dark background, making it unclear which screen size is currently selected.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review concern: 'The Desktop button selected state uses a border that may not be highly visible in dark mode'\\\",\\n        \\\"Dark theme backgrounds (#0A0E1A, #1F2937) reduce border visibility\\\",\\n        \\\"Inconsistent with purple accent color (#7C3AED) used for other active states like toggle switches\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Creates confusion about which screen size configuration is currently active, potentially leading users to configure the wrong breakpoint settings. This is especially problematic given DesignForge's multi-breakpoint screenshot system (mobile, tablet, desktop, wide) where incorrect configuration directly impacts review quality.\\\",\\n      \\\"siteContextRelevance\\\": \\\"While not explicitly a site-wide issue, this relates to the broader inconsistency in active state indicators. The site context shows 'Tab navigation styling inconsistent - some show active state with underline, others with background color' as a medium-severity issue affecting /settings, /brand-kits/bootstrap, /brand-kits/inspire. Standardizing active states would improve consistency.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"No Unsaved Changes Warning or Indicator\\\",\\n      \\\"description\\\": \\\"The form provides no visual indication when settings have been modified but not saved, and likely no warning when navigating away with unsaved changes. This aligns with the broader site-wide issue of missing dirty state indicators.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Site-wide issue affecting /settings/*: 'No indication of unsaved changes when form values are modified across settings pages'\\\",\\n        \\\"Configure Settings journey friction point: 'No visible indication of unsaved changes or auto-save status'\\\",\\n        \\\"Form with 9 fields increases risk of lost work if users navigate away\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Users may lose configuration work by navigating away before saving, leading to frustration and repeated configuration attempts. This directly undermines the user's confidence in the application and creates a poor experience in a critical configuration flow.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is a medium-severity site-wide issue affecting all settings pages. The recommended fix is: 'Add visual indicator for dirty state (modified but not saved) and consider warning dialog when navigating away with unsaved changes.' This is especially important for DesignForge settings where incorrect configuration can lead to failed design review runs.\\\"\\n    }\\n  ],\\n  \\\"optimizationOpportunities\\\": [\\n    {\\n      \\\"title\\\": \\\"Implement Inline Validation with Success/Error States\\\",\\n      \\\"description\\\": \\\"Add real-time validation to the 'Additional Wait (ms)' number input showing acceptable range (e.g., 0-10000ms) with inline error messages for invalid values. Add save state feedback showing enabled/disabled state, loading spinner during save, and success/error toast notifications after save attempts.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add min/max attributes to number input with visible range hint (e.g., '0-10000ms')\\\",\\n        \\\"Implement real-time validation with red border and error message for out-of-range values\\\",\\n        \\\"Add loading spinner to Save Settings button during save operation\\\",\\n        \\\"Show success toast notification ('Settings saved successfully') or error toast with specific failure reason\\\",\\n        \\\"Disable Save Settings button when no changes have been made (pristine state)\\\",\\n        \\\"Add subtle green checkmark or 'Saved' text near timestamp after successful save\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"additional-wait-input\\\",\\n        \\\"save-settings-button\\\",\\n        \\\"settings-timestamp\\\",\\n        \\\"all-toggle-switches\\\",\\n        \\\"all-form-inputs\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Increase Text Contrast and Font Sizes for Accessibility\\\",\\n      \\\"description\\\": \\\"Audit and fix all text color combinations to meet WCAG AA standards (4.5:1 for small text). Increase descriptive help text from 12px to 14px and change gray text colors from #6B7280 to #94A3B8 or lighter for better readability on dark backgrounds.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Change help text color from #6B7280 to #94A3B8 for 4.5:1+ contrast ratio on dark backgrounds\\\",\\n        \\\"Increase help text font size from 12px to 14px\\\",\\n        \\\"Increase settings timestamp font size from 12px to 14px and use #94A3B8 color\\\",\\n        \\\"Verify all H3 labels (#FFFFFF) maintain 7:1 contrast on backgrounds\\\",\\n        \\\"Test contrast ratios using WebAIM or similar tools to verify WCAG AA compliance\\\",\\n        \\\"Apply these color changes site-wide using CSS variables for consistency\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"all-help-text-paragraphs\\\",\\n        \\\"settings-timestamp\\\",\\n        \\\"h3-labels\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Breadcrumb Navigation Component\\\",\\n      \\\"description\\\": \\\"Implement breadcrumb navigation showing 'Settings > Screenshot Capture' to provide clear location context within the deep settings hierarchy. This should appear above the H2 section title and use the site's purple accent color for the current page.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add breadcrumb component above H2 'Screenshot Capture' heading\\\",\\n        \\\"Structure: 'Settings' (clickable link) > 'Screenshot Capture' (current, not clickable)\\\",\\n        \\\"Use subtle gray color (#94A3B8) for separators and parent links, purple (#7C3AED) for current page\\\",\\n        \\\"Ensure breadcrumb is responsive and collapses appropriately on mobile\\\",\\n        \\\"Implement aria-label='Breadcrumb' for screen reader accessibility\\\",\\n        \\\"Apply breadcrumb pattern consistently across all /settings/* and /brand-kits/* pages\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"page-header-section\\\",\\n        \\\"h2-screenshot-capture\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add ON/OFF Text Labels to Toggle Switches\\\",\\n      \\\"description\\\": \\\"Enhance all toggle switches with visible ON/OFF text labels either inside the toggle or adjacent to it. This improves clarity for all users, especially those with color perception differences or unfamiliar with toggle switch conventions.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add 'ON' text inside toggle when active (white text on purple background)\\\",\\n        \\\"Add 'OFF' text inside toggle when inactive (gray text on dark background)\\\",\\n        \\\"Alternatively, add 'Enabled'/'Disabled' text label adjacent to toggle\\\",\\n        \\\"Ensure text labels have sufficient contrast (4.5:1 minimum)\\\",\\n        \\\"Test with screen readers to verify labels are announced correctly\\\",\\n        \\\"Apply consistently across all toggle switches on /settings/* pages\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"light-mode-toggle\\\",\\n        \\\"dark-mode-toggle\\\",\\n        \\\"full-page-toggle\\\",\\n        \\\"wait-images-toggle\\\",\\n        \\\"wait-fonts-toggle\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Improve Desktop Button Selected State Visibility\\\",\\n      \\\"description\\\": \\\"Change the Screen Sizes button group to use the site's purple accent color (#7C3AED) with background fill for selected state instead of border-only, matching the visual pattern of toggle switches and improving visibility in dark mode.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Apply purple background (#7C3AED) to selected 'Desktop' button\\\",\\n        \\\"Use white text color (#FFFFFF) for selected button\\\",\\n        \\\"Use dark background (#1F2937) with gray text (#94A3B8) for unselected buttons\\\",\\n        \\\"Add subtle hover state with lighter purple (#8B5CF6) background\\\",\\n        \\\"Ensure 4.5:1 contrast ratio between text and background colors\\\",\\n        \\\"Consider adding subtle box-shadow or border to selected button for additional emphasis\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"screen-size-button-group\\\",\\n        \\\"desktop-button\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Unsaved Changes Indicator and Warning\\\",\\n      \\\"description\\\": \\\"Implement visual feedback when form values are modified but not saved, and warn users when attempting to navigate away with unsaved changes. This prevents accidental loss of configuration work.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add orange dot or asterisk (*) next to 'Save Settings' button when form is dirty (modified but unsaved)\\\",\\n        \\\"Display subtle banner message: 'You have unsaved changes' above form when dirty\\\",\\n        \\\"Show browser confirmation dialog when navigating away with unsaved changes\\\",\\n        \\\"Enable 'Save Settings' button only when form is dirty, disable when pristine\\\",\\n        \\\"Add 'Reset' or 'Discard Changes' button to revert to last saved state\\\",\\n        \\\"Track dirty state for each field individually to provide granular feedback\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"settings-form\\\",\\n        \\\"save-settings-button\\\",\\n        \\\"all-form-inputs\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Tooltips for Technical Terms\\\",\\n      \\\"description\\\": \\\"Implement tooltip components with info icons next to technical settings like 'Additional Wait (ms)' to provide additional context without cluttering the interface. This aligns with site-wide recommendations for contextual help.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add info icon (ⓘ) next to 'Additional Wait (ms)' label\\\",\\n        \\\"Implement tooltip showing: 'Extra time to wait after page load to ensure all dynamic content renders. Useful for sites with lazy-loaded images or animations. Typical range: 0-5000ms.'\\\",\\n        \\\"Add tooltip for 'Screen Sizes' explaining: 'Select which viewport widths to capture. Multiple sizes can be selected for comprehensive responsive testing.'\\\",\\n        \\\"Use purple accent color (#7C3AED) for info icons to maintain brand consistency\\\",\\n        \\\"Ensure tooltips are accessible via keyboard (focus) and screen readers\\\",\\n        \\\"Apply tooltip pattern across all /settings/* pages for technical terms\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"additional-wait-label\\\",\\n        \\\"screen-sizes-label\\\",\\n        \\\"all-h3-labels\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Reset to Defaults Button at Section Level\\\",\\n      \\\"description\\\": \\\"Provide a 'Reset to Defaults' button that allows users to quickly restore all screenshot capture settings to recommended default values. This reduces configuration friction and provides a safety net for experimentation.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add 'Reset to Defaults' secondary button next to 'Save Settings' button\\\",\\n        \\\"Style as outlined/ghost button with gray text (#94A3B8) to differentiate from primary action\\\",\\n        \\\"Show confirmation dialog before resetting: 'Reset all screenshot capture settings to defaults?'\\\",\\n        \\\"After reset, show toast notification: 'Settings reset to defaults. Click Save to apply.'\\\",\\n        \\\"Mark form as dirty after reset to require explicit save action\\\",\\n        \\\"Document default values in tooltip or help text\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"save-settings-button\\\",\\n        \\\"settings-form\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Keyboard Shortcuts for Common Actions\\\",\\n      \\\"description\\\": \\\"Implement keyboard shortcuts for save (Cmd/Ctrl+S) and reset actions, with visible hints in tooltips. This improves efficiency for power users and aligns with site-wide accessibility recommendations.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Implement Cmd/Ctrl+S to save settings (prevent browser default)\\\",\\n        \\\"Add keyboard shortcut hint in Save Settings button tooltip: 'Save Settings (⌘S / Ctrl+S)'\\\",\\n        \\\"Implement Cmd/Ctrl+R to reset form (prevent browser default reload)\\\",\\n        \\\"Add keyboard shortcut hint in Reset button tooltip: 'Reset to Defaults (⌘R / Ctrl+R)'\\\",\\n        \\\"Show keyboard shortcuts in a help modal or footer link\\\",\\n        \\\"Ensure shortcuts don't conflict with browser or OS shortcuts\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"save-settings-button\\\",\\n        \\\"reset-button\\\",\\n        \\\"entire-page\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Preview/Demo Functionality for Screenshot Settings\\\",\\n      \\\"description\\\": \\\"Include a 'Preview Capture' button that demonstrates the effect of current screenshot settings by capturing and displaying a sample screenshot. This helps users validate configuration before running full design reviews.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"significant\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add 'Preview Capture' secondary button below settings form\\\",\\n        \\\"On click, trigger screenshot capture of a sample page (current page or user-specified URL)\\\",\\n        \\\"Display captured screenshot in modal with dimensions, load time, and settings summary\\\",\\n        \\\"Show loading state with progress indicator during capture (5-30 seconds)\\\",\\n        \\\"Allow users to compare captures with different settings side-by-side\\\",\\n        \\\"Cache preview captures to allow quick re-preview without re-capturing\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"settings-form\\\",\\n        \\\"entire-page-layout\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Visually Group Related Settings Sections\\\",\\n      \\\"description\\\": \\\"Add visual grouping with subtle background colors or borders to cluster related settings (color modes together, wait settings together). This improves scannability and reinforces semantic relationships.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Wrap 'Light Mode Screenshots' and 'Dark Mode Screenshots' in a 'Color Modes' section with subtle border or background (#1F2937)\\\",\\n        \\\"Wrap 'Wait for Images', 'Wait for Fonts', and 'Additional Wait' in a 'Loading Wait Conditions' section\\\",\\n        \\\"Add subtle section titles (H4 or label) above each group: 'Color Modes' and 'Wait Conditions'\\\",\\n        \\\"Use consistent spacing (24px) between section groups\\\",\\n        \\\"Maintain current spacing within sections (16px between individual settings)\\\",\\n        \\\"Ensure grouped sections maintain 4.5:1 contrast on backgrounds\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"light-mode-section\\\",\\n        \\\"dark-mode-section\\\",\\n        \\\"wait-images-section\\\",\\n        \\\"wait-fonts-section\\\",\\n        \\\"additional-wait-section\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Show Loading/Saved State Feedback After Save\\\",\\n      \\\"description\\\": \\\"When settings are saved, display clear visual feedback showing the save operation in progress and completion status. This reduces user anxiety and confirms successful persistence.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add loading spinner icon inside Save Settings button during save operation\\\",\\n        \\\"Change button text from 'Save Settings' to 'Saving...' during operation\\\",\\n        \\\"Disable button during save to prevent double-submission\\\",\\n        \\\"Show success toast notification: 'Screenshot capture settings saved successfully'\\\",\\n        \\\"Update 'Settings last updated' timestamp immediately after successful save\\\",\\n        \\\"If save fails, show error toast with specific error message and retry option\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"save-settings-button\\\",\\n        \\\"settings-timestamp\\\"\\n      ]\\n    }\\n  ],\\n  \\\"priorityScore\\\": 78,\\n  \\\"quickWins\\\": [\\n    \\\"Increase help text color from #6B7280 to #94A3B8 for better contrast (WCAG AA compliance)\\\",\\n    \\\"Increase help text and timestamp font size from 12px to 14px for readability\\\",\\n    \\\"Change Desktop button selected state to use purple background (#7C3AED) instead of border\\\",\\n    \\\"Add 'Reset to Defaults' button next to Save Settings for quick configuration reset\\\",\\n    \\\"Add loading spinner and 'Saving...' text to Save Settings button during save operation\\\"\\n  ]\\n}\\n```\",\"session_id\":\"488b9ba2-0165-487b-a248-82709a580ffd\",\"total_cost_usd\":0.21571439999999997,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":29918,\"cache_read_input_tokens\":17343,\"output_tokens\":6554,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":29918}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":3,\"outputTokens\":6554,\"cacheReadInputTokens\":17343,\"cacheCreationInputTokens\":29918,\"webSearchRequests\":0,\"costUSD\":0.21571439999999997,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"ccbc728d-86a6-48ce-b563-6940a04cc212\"}"
+}

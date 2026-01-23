@@ -1,0 +1,140 @@
+{
+  "pageId": "home-desktop",
+  "url": "http://localhost:4000/",
+  "breakpoint": "desktop",
+  "screenshotPath": "C:/Users/samro/GitHub/designforge/qa/run-2026-01-20T14-51-45-141Z-a6m74i/evidence/pack-ef332722/home-desktop.png",
+  "timestamp": "2026-01-20T14:51:45.141Z",
+  "content": {
+    "headings": [
+      {
+        "level": 1,
+        "text": "Design Review Dashboard"
+      },
+      {
+        "level": 2,
+        "text": "Start New Review"
+      },
+      {
+        "level": 2,
+        "text": "Active Review"
+      },
+      {
+        "level": 2,
+        "text": "Recent Runs"
+      }
+    ],
+    "paragraphCount": 5,
+    "estimatedWordCount": 85,
+    "images": [
+      {
+        "src": "DesignForge logo",
+        "purpose": "logo",
+        "dimensions": {
+          "width": 32,
+          "height": 32
+        },
+        "quality": "high"
+      }
+    ],
+    "links": [
+      {
+        "text": "Dashboard",
+        "href": "/dashboard",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Runs",
+        "href": "/runs",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Settings",
+        "href": "/settings",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Hide Codebase Options",
+        "href": "#",
+        "purpose": "inline"
+      },
+      {
+        "text": "View Details →",
+        "href": "#",
+        "purpose": "cta"
+      },
+      {
+        "text": "View All →",
+        "href": "#",
+        "purpose": "cta"
+      }
+    ],
+    "forms": [
+      {
+        "purpose": "Start a new design review",
+        "fieldCount": 5,
+        "fieldTypes": [
+          "text",
+          "select",
+          "select",
+          "text",
+          "text",
+          "toggle"
+        ],
+        "hasValidation": false,
+        "hasSubmitCta": true
+      }
+    ],
+    "media": []
+  },
+  "ui": {
+    "layoutType": "Dashboard layout with full-width sections, card-based components",
+    "visualHierarchy": "Clear hierarchy: header navigation → page title with subtitle → primary action form → active review status → metrics cards → recent runs list",
+    "colorUsage": [
+      "#1A1D29",
+      "#FFFFFF",
+      "#8B5CF6",
+      "#10B981",
+      "#EF4444",
+      "#3B82F6"
+    ],
+    "typography": {
+      "headingFont": "Sans-serif, likely Inter or similar modern UI font",
+      "bodyFont": "Sans-serif system font",
+      "fontSizes": [
+        "32px",
+        "20px",
+        "16px",
+        "14px",
+        "12px"
+      ],
+      "readability": "good"
+    },
+    "spacing": "Consistent spacing system with generous padding in cards (24-32px), 16-24px between sections, 8-12px for smaller gaps",
+    "navigationType": "Horizontal header navigation with logo and text links",
+    "footerType": "Minimal footer with version information centered at bottom"
+  },
+  "quality": {
+    "strengths": [
+      "Clear visual hierarchy with distinct sections and card-based layouts",
+      "Consistent dark theme with good use of accent colors (purple, green, red) for status and CTAs",
+      "Well-organized dashboard layout with logical flow from action to status to history",
+      "Good use of spacing and whitespace preventing visual clutter",
+      "Effective use of progress indicators and status badges (Complete, Review, Code-aware)"
+    ],
+    "concerns": [
+      "Dark background with dark input fields may have insufficient contrast for some users",
+      "Toggle switch for 'Code-Aware Analysis' could benefit from clearer labeling or tooltip",
+      "Active review progress bar lacks percentage indicator or estimated time",
+      "Form validation feedback is not visible - unclear if fields have validation",
+      "Small text in recent runs section (metadata like '8s', '2s') may be hard to read"
+    ],
+    "opportunities": [
+      "Add tooltips or help text for technical terms like 'Code-Aware Analysis' and 'Review Mode'",
+      "Consider adding empty state messaging for when there are no active reviews",
+      "Enhance the metrics cards with trend indicators or historical comparison",
+      "Add filtering or sorting options to the Recent Runs section",
+      "Consider adding keyboard shortcuts for power users (e.g., quick review start)"
+    ]
+  },
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":20178,\"duration_api_ms\":19606,\"num_turns\":1,\"result\":\"```json\\n{\\n  \\\"pageId\\\": \\\"home-desktop\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/\\\",\\n  \\\"breakpoint\\\": \\\"desktop\\\",\\n  \\\"screenshotPath\\\": \\\"C:/Users/samro/GitHub/designforge/qa/run-2026-01-20T14-51-45-141Z-a6m74i/evidence/pack-ef332722/home-desktop.png\\\",\\n  \\\"timestamp\\\": \\\"2026-01-20T14:51:45.141Z\\\",\\n  \\\"content\\\": {\\n    \\\"headings\\\": [\\n      { \\\"level\\\": 1, \\\"text\\\": \\\"Design Review Dashboard\\\" },\\n      { \\\"level\\\": 2, \\\"text\\\": \\\"Start New Review\\\" },\\n      { \\\"level\\\": 2, \\\"text\\\": \\\"Active Review\\\" },\\n      { \\\"level\\\": 2, \\\"text\\\": \\\"Recent Runs\\\" }\\n    ],\\n    \\\"paragraphCount\\\": 5,\\n    \\\"estimatedWordCount\\\": 85,\\n    \\\"images\\\": [\\n      {\\n        \\\"src\\\": \\\"DesignForge logo\\\",\\n        \\\"purpose\\\": \\\"logo\\\",\\n        \\\"quality\\\": \\\"high\\\",\\n        \\\"dimensions\\\": { \\\"width\\\": 32, \\\"height\\\": 32 }\\n      }\\n    ],\\n    \\\"links\\\": [\\n      { \\\"text\\\": \\\"Dashboard\\\", \\\"href\\\": \\\"/dashboard\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Runs\\\", \\\"href\\\": \\\"/runs\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Settings\\\", \\\"href\\\": \\\"/settings\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Hide Codebase Options\\\", \\\"href\\\": \\\"#\\\", \\\"purpose\\\": \\\"inline\\\" },\\n      { \\\"text\\\": \\\"View Details →\\\", \\\"href\\\": \\\"#\\\", \\\"purpose\\\": \\\"cta\\\" },\\n      { \\\"text\\\": \\\"View All →\\\", \\\"href\\\": \\\"#\\\", \\\"purpose\\\": \\\"cta\\\" }\\n    ],\\n    \\\"forms\\\": [\\n      {\\n        \\\"purpose\\\": \\\"Start a new design review\\\",\\n        \\\"fieldCount\\\": 5,\\n        \\\"fieldTypes\\\": [\\\"text\\\", \\\"select\\\", \\\"select\\\", \\\"text\\\", \\\"text\\\", \\\"toggle\\\"],\\n        \\\"hasValidation\\\": false,\\n        \\\"hasSubmitCta\\\": true\\n      }\\n    ],\\n    \\\"media\\\": []\\n  },\\n  \\\"ui\\\": {\\n    \\\"layoutType\\\": \\\"Dashboard layout with full-width sections, card-based components\\\",\\n    \\\"visualHierarchy\\\": \\\"Clear hierarchy: header navigation → page title with subtitle → primary action form → active review status → metrics cards → recent runs list\\\",\\n    \\\"colorUsage\\\": [\\\"#1A1D29\\\", \\\"#FFFFFF\\\", \\\"#8B5CF6\\\", \\\"#10B981\\\", \\\"#EF4444\\\", \\\"#3B82F6\\\"],\\n    \\\"typography\\\": {\\n      \\\"headingFont\\\": \\\"Sans-serif, likely Inter or similar modern UI font\\\",\\n      \\\"bodyFont\\\": \\\"Sans-serif system font\\\",\\n      \\\"fontSizes\\\": [\\\"32px\\\", \\\"20px\\\", \\\"16px\\\", \\\"14px\\\", \\\"12px\\\"],\\n      \\\"readability\\\": \\\"good\\\"\\n    },\\n    \\\"spacing\\\": \\\"Consistent spacing system with generous padding in cards (24-32px), 16-24px between sections, 8-12px for smaller gaps\\\",\\n    \\\"navigationType\\\": \\\"Horizontal header navigation with logo and text links\\\",\\n    \\\"footerType\\\": \\\"Minimal footer with version information centered at bottom\\\"\\n  },\\n  \\\"quality\\\": {\\n    \\\"strengths\\\": [\\n      \\\"Clear visual hierarchy with distinct sections and card-based layouts\\\",\\n      \\\"Consistent dark theme with good use of accent colors (purple, green, red) for status and CTAs\\\",\\n      \\\"Well-organized dashboard layout with logical flow from action to status to history\\\",\\n      \\\"Good use of spacing and whitespace preventing visual clutter\\\",\\n      \\\"Effective use of progress indicators and status badges (Complete, Review, Code-aware)\\\"\\n    ],\\n    \\\"concerns\\\": [\\n      \\\"Dark background with dark input fields may have insufficient contrast for some users\\\",\\n      \\\"Toggle switch for 'Code-Aware Analysis' could benefit from clearer labeling or tooltip\\\",\\n      \\\"Active review progress bar lacks percentage indicator or estimated time\\\",\\n      \\\"Form validation feedback is not visible - unclear if fields have validation\\\",\\n      \\\"Small text in recent runs section (metadata like '8s', '2s') may be hard to read\\\"\\n    ],\\n    \\\"opportunities\\\": [\\n      \\\"Add tooltips or help text for technical terms like 'Code-Aware Analysis' and 'Review Mode'\\\",\\n      \\\"Consider adding empty state messaging for when there are no active reviews\\\",\\n      \\\"Enhance the metrics cards with trend indicators or historical comparison\\\",\\n      \\\"Add filtering or sorting options to the Recent Runs section\\\",\\n      \\\"Consider adding keyboard shortcuts for power users (e.g., quick review start)\\\"\\n    ]\\n  }\\n}\\n```\",\"session_id\":\"09b1b496-ffd8-4e95-8f61-31a5f9dbc7f1\",\"total_cost_usd\":0.08356035,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":16597,\"cache_read_input_tokens\":15152,\"output_tokens\":1118,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":16597}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":2,\"outputTokens\":1118,\"cacheReadInputTokens\":15152,\"cacheCreationInputTokens\":16597,\"webSearchRequests\":0,\"costUSD\":0.08356035,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"45ce6cda-b646-49c2-919c-9ce7f04fa794\"}"
+}

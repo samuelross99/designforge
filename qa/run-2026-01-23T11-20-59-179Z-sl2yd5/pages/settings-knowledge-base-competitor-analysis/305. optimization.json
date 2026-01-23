@@ -1,0 +1,329 @@
+{
+  "pageId": "settings-knowledge-base-competitor-analysis-mobile",
+  "url": "http://localhost:4000/settings/knowledge-base/competitor-analysis",
+  "breakpoint": "mobile",
+  "timestamp": "2026-01-23T00:00:00Z",
+  "purpose": "This page allows users to configure competitor analysis settings for their DesignForge projects, including controlling how many competitors are automatically discovered and toggling discovery mode on or off. It serves as a configuration hub within the Knowledge Base settings section.",
+  "targetAudience": "Developers and designers using DesignForge who want to customize how the AI-powered competitor analysis feature operates, particularly those who need fine-grained control over automated discovery and analysis scope.",
+  "conversionGoals": [
+    "Configure competitor analysis settings (Max Auto Competitors and Discovery Mode)",
+    "Save configuration changes successfully",
+    "Navigate to other Knowledge Base sections or initiate a competitor analysis run"
+  ],
+  "strengths": [
+    {
+      "title": "Excellent Empty State Design with Clear Guidance",
+      "description": "The empty state provides clear, helpful instructional text and iconography that explains what competitor analysis does and guides users on next steps. This reduces confusion and abandonment when users first encounter this feature.",
+      "evidence": [
+        "Centered empty state with clear iconography",
+        "Helpful instructional text explaining the feature purpose",
+        "Clean visual presentation that doesn't overwhelm users"
+      ],
+      "businessImpact": "Reduces user confusion and support requests by providing contextual onboarding. Improves feature adoption by clearly communicating value and next steps."
+    },
+    {
+      "title": "Mobile-Optimized Touch Targets and Spacing",
+      "description": "The page demonstrates strong mobile optimization with comfortable tap targets (16-24px padding) and appropriate spacing (12-16px gaps) that prevents accidental interactions and improves usability on smaller screens.",
+      "evidence": [
+        "Consistent 16-24px padding on interactive sections",
+        "12-16px gaps between elements providing visual breathing room",
+        "Touch-friendly form controls with adequate spacing"
+      ],
+      "businessImpact": "Reduces user frustration and interaction errors on mobile devices, leading to higher task completion rates and better overall user experience for mobile users."
+    },
+    {
+      "title": "Consistent Brand Identity with Purple Accent System",
+      "description": "The page maintains strong brand consistency using the purple accent color (#8B5CF6) for active states and primary actions, creating visual continuity with the broader DesignForge application.",
+      "evidence": [
+        "Purple (#8B5CF6) used consistently for active states",
+        "Primary actions highlighted with brand color",
+        "Matches site-wide color usage patterns"
+      ],
+      "businessImpact": "Strengthens brand recognition and creates a cohesive user experience that builds trust and professional credibility across the application."
+    },
+    {
+      "title": "Clear Three-Level Navigation Hierarchy",
+      "description": "The navigation maintains clear context across three levels (main nav, settings tabs, knowledge base tabs), allowing users to understand where they are in the application structure and easily navigate between sections.",
+      "evidence": [
+        "Sticky top header with primary navigation links",
+        "Secondary tabbed navigation for settings sections",
+        "Tertiary horizontal tabs for knowledge base categories"
+      ],
+      "businessImpact": "Improves user orientation and reduces navigation confusion, leading to more efficient task completion and reduced time-to-value for settings configuration."
+    }
+  ],
+  "weaknesses": [
+    {
+      "title": "Navigation Cognitive Overload on Mobile",
+      "description": "Three levels of stacked navigation (primary header, settings tabs, knowledge base tabs) creates significant cognitive load on mobile screens, consuming valuable vertical space and potentially overwhelming users with navigation chrome before they reach actual content.",
+      "evidence": [
+        "Sticky top header with horizontal links",
+        "Secondary tabbed navigation below header",
+        "Tertiary horizontal tabs for knowledge base categories",
+        "Limited screen real estate on mobile (320-428px width)"
+      ],
+      "businessImpact": "May increase bounce rates and task abandonment as users struggle to process navigation hierarchy. Pushes primary content below the fold, reducing immediate value perception.",
+      "siteContextRelevance": "Site-wide HIGH severity issue affecting all /settings/knowledge-base/* pages. The site context identifies this as a critical navigation complexity problem across mobile and tablet breakpoints."
+    },
+    {
+      "title": "Missing Form Labels and Insufficient Visual Hierarchy",
+      "description": "Form inputs lack prominently displayed labels for 'Max Auto Competitors' and 'Discovery Mode', relying on subtle text that may be missed by users scanning the page. This creates accessibility concerns and usability friction.",
+      "evidence": [
+        "Form labels not visually prominent or clearly associated with inputs",
+        "No clear label-to-input visual relationship",
+        "Insufficient contrast or size differentiation for label text"
+      ],
+      "businessImpact": "Reduces form completion rates and increases user errors. May cause users to misconfigure settings or abandon the form entirely due to confusion about what fields control.",
+      "siteContextRelevance": "Part of site-wide HIGH severity issue with form validation and labeling across /settings/* pages. Multiple user journeys show friction related to unclear form fields."
+    },
+    {
+      "title": "No Save Confirmation or Unsaved Changes Indicator",
+      "description": "The configuration form provides no visible feedback when settings are modified, no indication of unsaved changes, and no confirmation when changes are successfully saved. Users are left uncertain about the state of their modifications.",
+      "evidence": [
+        "No visual 'dirty state' indicator when form values change",
+        "No save confirmation toast or message",
+        "No unsaved changes warning when navigating away"
+      ],
+      "businessImpact": "Undermines user confidence in the system and may lead to data loss if users navigate away assuming changes were auto-saved. Increases support requests about whether settings were saved.",
+      "siteContextRelevance": "Site-wide MEDIUM severity issue affecting all /settings/* pages. The Configure Settings user journey explicitly calls out 'No visible indication of unsaved changes or auto-save status' as a friction point."
+    },
+    {
+      "title": "Missing Contextual Help for Technical Terms",
+      "description": "Technical terms like 'Discovery Mode' and 'Max Auto Competitors' lack inline help tooltips or info icons that would explain their purpose and impact, leaving users to guess at their meaning and consequences.",
+      "evidence": [
+        "No info icons or tooltips next to 'Max Auto Competitors' field",
+        "No contextual help for 'Discovery Mode' toggle",
+        "No examples or guidance about recommended values"
+      ],
+      "businessImpact": "Increases user uncertainty and configuration errors. Users may select inappropriate values or avoid using features entirely due to lack of understanding, reducing feature adoption and effectiveness.",
+      "siteContextRelevance": "Site-wide HIGH severity content issue. The site context identifies missing tooltips for technical terms across /settings/general, /settings/knowledge-base/competitor-analysis, and other settings pages."
+    },
+    {
+      "title": "Orphaned 'N' Avatar Element with Unknown Purpose",
+      "description": "A mysterious 'N' avatar indicator appears in the bottom left corner without any context, label, or apparent interaction affordance. Its purpose is completely unclear to users.",
+      "evidence": [
+        "Unexplained 'N' avatar/button in bottom left",
+        "No tooltip or label on hover",
+        "No clear visual connection to any feature or functionality"
+      ],
+      "businessImpact": "Creates user confusion and may be perceived as a bug or incomplete feature. Wastes valuable screen real estate on mobile with a non-functional or unexplained element.",
+      "siteContextRelevance": "Site-wide LOW severity issue appearing on /, /projects, /settings, and /brand-kits pages. Consistently flagged as mysterious and unclear across multiple pages."
+    },
+    {
+      "title": "Small Footer Text with Poor Readability",
+      "description": "The timestamp footer text is quite small (likely 12px) and may be difficult to read on smaller mobile devices, particularly for users with visual impairments or on devices in bright sunlight.",
+      "evidence": [
+        "Footer text appears at 12px or smaller",
+        "Minimal contrast against dark background",
+        "Located at bottom of page where mobile screens have reduced visibility"
+      ],
+      "businessImpact": "Minor impact on usability, but contributes to overall perception of polish and accessibility. May frustrate users trying to understand when settings were last modified.",
+      "siteContextRelevance": "Part of site-wide MEDIUM severity accessibility issue with small font sizes (12px or smaller) used extensively across all pages for metadata and helper text."
+    },
+    {
+      "title": "Empty State Lacks Actionable CTA Button",
+      "description": "The empty state shows instructional text and iconography but doesn't include a prominent call-to-action button to guide users toward their next action (e.g., 'Run Competitor Analysis' or 'Configure Settings').",
+      "evidence": [
+        "Empty state contains only icon and descriptive text",
+        "No prominent button for primary action",
+        "CTA embedded in text rather than as distinct interactive element"
+      ],
+      "businessImpact": "Reduces conversion rates for initiating competitor analysis. Users must navigate away to project menus to take action, increasing friction and abandonment.",
+      "siteContextRelevance": "Site-wide MEDIUM severity content issue. Site context identifies that empty states across /settings/knowledge-base/design-inspiration, /settings/knowledge-base/competitor-analysis, and /brand-kits/inspire lack actionable CTAs."
+    }
+  ],
+  "optimizationOpportunities": [
+    {
+      "title": "Add Breadcrumb Navigation to Reduce Tab Complexity",
+      "description": "Implement breadcrumb navigation (e.g., 'Settings > Knowledge Base > Competitor Analysis') as a lightweight alternative to the three-level tab system on mobile. Consider collapsing the secondary and tertiary tab navigation into a dropdown or hamburger menu on mobile breakpoints.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add breadcrumb component below primary header showing 'Settings > Knowledge Base > Competitor Analysis'",
+        "On mobile only, replace the stacked tab navigation with a dropdown menu or hamburger icon for Settings sections",
+        "Keep Knowledge Base category tabs visible as horizontal scrollable tabs for discoverability",
+        "Ensure breadcrumbs use proper semantic markup (<nav>, <ol>, <li>) for accessibility",
+        "Style breadcrumbs with subtle separators (chevrons) and appropriate text size (14px minimum)"
+      ],
+      "relatedElements": [
+        "primary-header-navigation",
+        "settings-tabs-navigation",
+        "knowledge-base-tabs-navigation",
+        "main-content-area"
+      ]
+    },
+    {
+      "title": "Add Inline Help Tooltips for Form Fields",
+      "description": "Implement info icon tooltips next to 'Max Auto Competitors' and 'Discovery Mode' fields to provide contextual help without cluttering the interface. Include examples and recommendations for optimal configuration.",
+      "expectedImpact": "high",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add info icon (ⓘ) next to 'Max Auto Competitors' label with tooltip: 'Set the maximum number of competitors DesignForge will automatically discover during analysis. Recommended: 3-5 for focused insights, 10+ for comprehensive market research.'",
+        "Add info icon next to 'Discovery Mode' toggle with tooltip: 'When enabled, DesignForge will automatically search for and analyze competitors based on your project's domain and industry. Disable to manually select competitors only.'",
+        "Use tooltip component that appears on hover (desktop) and tap (mobile) with readable contrast (white text on dark background or vice versa)",
+        "Position tooltips to avoid covering form inputs or important content",
+        "Ensure tooltips are keyboard-accessible and screen-reader friendly"
+      ],
+      "relatedElements": [
+        "max-auto-competitors-input",
+        "discovery-mode-toggle",
+        "competitor-analysis-form"
+      ]
+    },
+    {
+      "title": "Implement Unsaved Changes Indicator and Save Confirmation",
+      "description": "Add visual feedback showing when form values have been modified but not saved, and provide clear confirmation when changes are successfully saved. Include a warning dialog if users attempt to navigate away with unsaved changes.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add 'unsaved changes' indicator near form (e.g., yellow dot or text stating 'Unsaved changes' when values are modified)",
+        "Show success toast notification with message 'Competitor analysis settings saved successfully' after save operation completes",
+        "Implement navigation guard that shows warning modal if user navigates away with unsaved changes: 'You have unsaved changes. Are you sure you want to leave?'",
+        "Consider auto-save with debounce (500ms delay) as an alternative, with subtle feedback showing 'Saving...' then 'Saved' states",
+        "Use semantic colors: yellow/orange for unsaved state, green checkmark for saved confirmation"
+      ],
+      "relatedElements": [
+        "competitor-analysis-form",
+        "form-submit-button",
+        "navigation-links",
+        "settings-tabs"
+      ]
+    },
+    {
+      "title": "Enhance Form Labels with Better Visual Hierarchy",
+      "description": "Make form field labels more prominent by increasing font weight, size, or contrast to clearly associate them with their corresponding inputs and improve scannability.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Increase label font size from current size to 14px minimum for better readability on mobile",
+        "Apply font-weight: 600 (semibold) to labels to differentiate from helper text",
+        "Ensure label color meets WCAG AA contrast ratio (4.5:1) - consider using #E2E8F0 or #F1F5F9 on dark background",
+        "Position labels directly above inputs with 8px spacing for clear association",
+        "Add subtle visual connection between label and input (consider light border or background grouping)"
+      ],
+      "relatedElements": [
+        "max-auto-competitors-label",
+        "discovery-mode-label",
+        "form-input-fields"
+      ]
+    },
+    {
+      "title": "Add Prominent CTA Button to Empty State",
+      "description": "Include a clear, actionable button in the empty state that guides users to their next action, either running a competitor analysis or navigating to project selection to configure competitors.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add primary CTA button below empty state text: 'Run Competitor Analysis' or 'Select Project to Analyze'",
+        "Style button with brand purple (#8B5CF6) background, white text, appropriate padding (12px vertical, 24px horizontal)",
+        "Ensure button has minimum touch target of 44x44px for mobile accessibility",
+        "Position button centrally below empty state icon and text with 24px spacing",
+        "On click, either navigate to project selection or initiate competitor analysis flow if project context exists"
+      ],
+      "relatedElements": [
+        "empty-state-container",
+        "empty-state-icon",
+        "empty-state-text"
+      ]
+    },
+    {
+      "title": "Remove or Explain Orphaned 'N' Avatar Element",
+      "description": "Either remove the mysterious 'N' avatar element if it serves no purpose, or add a tooltip/label explaining its function (e.g., user profile, notification center, etc.).",
+      "expectedImpact": "low",
+      "effort": "quick-win",
+      "recommendations": [
+        "If element is non-functional or placeholder: Remove entirely to reduce clutter and confusion",
+        "If element serves a purpose: Add tooltip on hover/tap explaining function (e.g., 'User Profile', 'Notifications', 'Help')",
+        "If it's a user avatar: Consider moving to top-right header navigation where users expect profile elements",
+        "Ensure any tooltip has sufficient contrast and readable text size (14px minimum)",
+        "Add appropriate ARIA labels for screen reader accessibility"
+      ],
+      "relatedElements": [
+        "n-avatar-element",
+        "bottom-left-ui-area"
+      ]
+    },
+    {
+      "title": "Increase Footer Text Size for Better Readability",
+      "description": "Increase footer timestamp text from 12px to 14px minimum to improve readability on mobile devices, particularly for users with visual impairments or in bright lighting conditions.",
+      "expectedImpact": "low",
+      "effort": "quick-win",
+      "recommendations": [
+        "Increase footer text font size from 12px to 14px",
+        "Improve text contrast by using lighter gray color (#94A3B8 or #CBD5E1) instead of #64748B",
+        "Ensure footer maintains consistent styling across all settings pages",
+        "Consider using relative time format ('Updated 2 hours ago') instead of absolute timestamps for better user context",
+        "Apply WCAG AA contrast standards (4.5:1 minimum) for all footer text"
+      ],
+      "relatedElements": [
+        "page-footer",
+        "footer-timestamp-text",
+        "footer-version-info"
+      ]
+    },
+    {
+      "title": "Add Skeleton Loading State for Competitor Data",
+      "description": "Implement skeleton loading UI pattern to show expected content structure when competitor analysis data is being loaded, improving perceived performance and reducing user uncertainty.",
+      "expectedImpact": "medium",
+      "effort": "moderate",
+      "recommendations": [
+        "Create skeleton screen matching the expected layout of competitor cards/list items",
+        "Use animated gradient shimmer effect to indicate loading state",
+        "Show 3-5 skeleton placeholder items to set expectations for content volume",
+        "Replace empty state with skeleton loading when initial data fetch is in progress",
+        "Transition smoothly from skeleton to actual content when data loads (fade-in animation, 200ms duration)"
+      ],
+      "relatedElements": [
+        "competitor-list-container",
+        "empty-state-container",
+        "main-content-area"
+      ]
+    },
+    {
+      "title": "Standardize Purple Accent Color Across Page Elements",
+      "description": "Ensure consistent use of single primary purple accent color (#8B5CF6) across all interactive elements on this page, aligning with site-wide design system standardization efforts.",
+      "expectedImpact": "low",
+      "effort": "quick-win",
+      "recommendations": [
+        "Audit all purple color usage on page and replace with single CSS variable --color-primary: #8B5CF6",
+        "Apply to active tab states, primary buttons, focus rings, and interactive element hover states",
+        "Create hover state variation using same hue with 10% darker value (#7C3AED) for consistency",
+        "Document color usage in design system guidelines for future development",
+        "Ensure color meets WCAG AA contrast requirements when used on dark backgrounds"
+      ],
+      "relatedElements": [
+        "active-tab-indicators",
+        "primary-cta-buttons",
+        "form-focus-states",
+        "interactive-links"
+      ]
+    },
+    {
+      "title": "Implement Keyboard Shortcuts for Save Action",
+      "description": "Add keyboard shortcut (Cmd/Ctrl+S) for saving configuration changes, improving efficiency for power users and aligning with common application patterns.",
+      "expectedImpact": "low",
+      "effort": "quick-win",
+      "recommendations": [
+        "Implement keyboard event listener for Cmd/Ctrl+S that triggers form save action",
+        "Prevent default browser save dialog behavior when shortcut is used",
+        "Show subtle hint in footer or near save button indicating 'Cmd+S to save' on desktop",
+        "Ensure keyboard shortcut works when focus is anywhere on the page",
+        "Provide visual feedback (button flash or toast) when keyboard shortcut is used",
+        "Consider adding keyboard shortcut modal/help overlay accessible via '?' key"
+      ],
+      "relatedElements": [
+        "competitor-analysis-form",
+        "form-submit-button",
+        "page-wrapper"
+      ]
+    }
+  ],
+  "priorityScore": 78,
+  "quickWins": [
+    "Add info icon tooltips next to 'Max Auto Competitors' and 'Discovery Mode' with contextual help text explaining their purpose and recommended values",
+    "Increase form label font weight to 600 (semibold) and ensure minimum 14px size for better scannability and mobile readability",
+    "Add prominent 'Run Competitor Analysis' CTA button in the empty state to guide users toward next action",
+    "Remove or add explanatory tooltip to the orphaned 'N' avatar element in bottom left corner",
+    "Increase footer timestamp text size from 12px to 14px and improve contrast to #94A3B8 for better readability"
+  ],
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":108150,\"duration_api_ms\":106982,\"num_turns\":1,\"result\":\"```json\\n{\\n  \\\"pageId\\\": \\\"settings-knowledge-base-competitor-analysis-mobile\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/settings/knowledge-base/competitor-analysis\\\",\\n  \\\"breakpoint\\\": \\\"mobile\\\",\\n  \\\"timestamp\\\": \\\"2026-01-23T00:00:00Z\\\",\\n  \\\"purpose\\\": \\\"This page allows users to configure competitor analysis settings for their DesignForge projects, including controlling how many competitors are automatically discovered and toggling discovery mode on or off. It serves as a configuration hub within the Knowledge Base settings section.\\\",\\n  \\\"targetAudience\\\": \\\"Developers and designers using DesignForge who want to customize how the AI-powered competitor analysis feature operates, particularly those who need fine-grained control over automated discovery and analysis scope.\\\",\\n  \\\"conversionGoals\\\": [\\n    \\\"Configure competitor analysis settings (Max Auto Competitors and Discovery Mode)\\\",\\n    \\\"Save configuration changes successfully\\\",\\n    \\\"Navigate to other Knowledge Base sections or initiate a competitor analysis run\\\"\\n  ],\\n  \\\"strengths\\\": [\\n    {\\n      \\\"title\\\": \\\"Excellent Empty State Design with Clear Guidance\\\",\\n      \\\"description\\\": \\\"The empty state provides clear, helpful instructional text and iconography that explains what competitor analysis does and guides users on next steps. This reduces confusion and abandonment when users first encounter this feature.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Centered empty state with clear iconography\\\",\\n        \\\"Helpful instructional text explaining the feature purpose\\\",\\n        \\\"Clean visual presentation that doesn't overwhelm users\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces user confusion and support requests by providing contextual onboarding. Improves feature adoption by clearly communicating value and next steps.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Mobile-Optimized Touch Targets and Spacing\\\",\\n      \\\"description\\\": \\\"The page demonstrates strong mobile optimization with comfortable tap targets (16-24px padding) and appropriate spacing (12-16px gaps) that prevents accidental interactions and improves usability on smaller screens.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Consistent 16-24px padding on interactive sections\\\",\\n        \\\"12-16px gaps between elements providing visual breathing room\\\",\\n        \\\"Touch-friendly form controls with adequate spacing\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces user frustration and interaction errors on mobile devices, leading to higher task completion rates and better overall user experience for mobile users.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Consistent Brand Identity with Purple Accent System\\\",\\n      \\\"description\\\": \\\"The page maintains strong brand consistency using the purple accent color (#8B5CF6) for active states and primary actions, creating visual continuity with the broader DesignForge application.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Purple (#8B5CF6) used consistently for active states\\\",\\n        \\\"Primary actions highlighted with brand color\\\",\\n        \\\"Matches site-wide color usage patterns\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Strengthens brand recognition and creates a cohesive user experience that builds trust and professional credibility across the application.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Clear Three-Level Navigation Hierarchy\\\",\\n      \\\"description\\\": \\\"The navigation maintains clear context across three levels (main nav, settings tabs, knowledge base tabs), allowing users to understand where they are in the application structure and easily navigate between sections.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Sticky top header with primary navigation links\\\",\\n        \\\"Secondary tabbed navigation for settings sections\\\",\\n        \\\"Tertiary horizontal tabs for knowledge base categories\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Improves user orientation and reduces navigation confusion, leading to more efficient task completion and reduced time-to-value for settings configuration.\\\"\\n    }\\n  ],\\n  \\\"weaknesses\\\": [\\n    {\\n      \\\"title\\\": \\\"Navigation Cognitive Overload on Mobile\\\",\\n      \\\"description\\\": \\\"Three levels of stacked navigation (primary header, settings tabs, knowledge base tabs) creates significant cognitive load on mobile screens, consuming valuable vertical space and potentially overwhelming users with navigation chrome before they reach actual content.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Sticky top header with horizontal links\\\",\\n        \\\"Secondary tabbed navigation below header\\\",\\n        \\\"Tertiary horizontal tabs for knowledge base categories\\\",\\n        \\\"Limited screen real estate on mobile (320-428px width)\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"May increase bounce rates and task abandonment as users struggle to process navigation hierarchy. Pushes primary content below the fold, reducing immediate value perception.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Site-wide HIGH severity issue affecting all /settings/knowledge-base/* pages. The site context identifies this as a critical navigation complexity problem across mobile and tablet breakpoints.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Missing Form Labels and Insufficient Visual Hierarchy\\\",\\n      \\\"description\\\": \\\"Form inputs lack prominently displayed labels for 'Max Auto Competitors' and 'Discovery Mode', relying on subtle text that may be missed by users scanning the page. This creates accessibility concerns and usability friction.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Form labels not visually prominent or clearly associated with inputs\\\",\\n        \\\"No clear label-to-input visual relationship\\\",\\n        \\\"Insufficient contrast or size differentiation for label text\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces form completion rates and increases user errors. May cause users to misconfigure settings or abandon the form entirely due to confusion about what fields control.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Part of site-wide HIGH severity issue with form validation and labeling across /settings/* pages. Multiple user journeys show friction related to unclear form fields.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"No Save Confirmation or Unsaved Changes Indicator\\\",\\n      \\\"description\\\": \\\"The configuration form provides no visible feedback when settings are modified, no indication of unsaved changes, and no confirmation when changes are successfully saved. Users are left uncertain about the state of their modifications.\\\",\\n      \\\"evidence\\\": [\\n        \\\"No visual 'dirty state' indicator when form values change\\\",\\n        \\\"No save confirmation toast or message\\\",\\n        \\\"No unsaved changes warning when navigating away\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Undermines user confidence in the system and may lead to data loss if users navigate away assuming changes were auto-saved. Increases support requests about whether settings were saved.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Site-wide MEDIUM severity issue affecting all /settings/* pages. The Configure Settings user journey explicitly calls out 'No visible indication of unsaved changes or auto-save status' as a friction point.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Missing Contextual Help for Technical Terms\\\",\\n      \\\"description\\\": \\\"Technical terms like 'Discovery Mode' and 'Max Auto Competitors' lack inline help tooltips or info icons that would explain their purpose and impact, leaving users to guess at their meaning and consequences.\\\",\\n      \\\"evidence\\\": [\\n        \\\"No info icons or tooltips next to 'Max Auto Competitors' field\\\",\\n        \\\"No contextual help for 'Discovery Mode' toggle\\\",\\n        \\\"No examples or guidance about recommended values\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Increases user uncertainty and configuration errors. Users may select inappropriate values or avoid using features entirely due to lack of understanding, reducing feature adoption and effectiveness.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Site-wide HIGH severity content issue. The site context identifies missing tooltips for technical terms across /settings/general, /settings/knowledge-base/competitor-analysis, and other settings pages.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Orphaned 'N' Avatar Element with Unknown Purpose\\\",\\n      \\\"description\\\": \\\"A mysterious 'N' avatar indicator appears in the bottom left corner without any context, label, or apparent interaction affordance. Its purpose is completely unclear to users.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Unexplained 'N' avatar/button in bottom left\\\",\\n        \\\"No tooltip or label on hover\\\",\\n        \\\"No clear visual connection to any feature or functionality\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Creates user confusion and may be perceived as a bug or incomplete feature. Wastes valuable screen real estate on mobile with a non-functional or unexplained element.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Site-wide LOW severity issue appearing on /, /projects, /settings, and /brand-kits pages. Consistently flagged as mysterious and unclear across multiple pages.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Small Footer Text with Poor Readability\\\",\\n      \\\"description\\\": \\\"The timestamp footer text is quite small (likely 12px) and may be difficult to read on smaller mobile devices, particularly for users with visual impairments or on devices in bright sunlight.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Footer text appears at 12px or smaller\\\",\\n        \\\"Minimal contrast against dark background\\\",\\n        \\\"Located at bottom of page where mobile screens have reduced visibility\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Minor impact on usability, but contributes to overall perception of polish and accessibility. May frustrate users trying to understand when settings were last modified.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Part of site-wide MEDIUM severity accessibility issue with small font sizes (12px or smaller) used extensively across all pages for metadata and helper text.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Empty State Lacks Actionable CTA Button\\\",\\n      \\\"description\\\": \\\"The empty state shows instructional text and iconography but doesn't include a prominent call-to-action button to guide users toward their next action (e.g., 'Run Competitor Analysis' or 'Configure Settings').\\\",\\n      \\\"evidence\\\": [\\n        \\\"Empty state contains only icon and descriptive text\\\",\\n        \\\"No prominent button for primary action\\\",\\n        \\\"CTA embedded in text rather than as distinct interactive element\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces conversion rates for initiating competitor analysis. Users must navigate away to project menus to take action, increasing friction and abandonment.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Site-wide MEDIUM severity content issue. Site context identifies that empty states across /settings/knowledge-base/design-inspiration, /settings/knowledge-base/competitor-analysis, and /brand-kits/inspire lack actionable CTAs.\\\"\\n    }\\n  ],\\n  \\\"optimizationOpportunities\\\": [\\n    {\\n      \\\"title\\\": \\\"Add Breadcrumb Navigation to Reduce Tab Complexity\\\",\\n      \\\"description\\\": \\\"Implement breadcrumb navigation (e.g., 'Settings > Knowledge Base > Competitor Analysis') as a lightweight alternative to the three-level tab system on mobile. Consider collapsing the secondary and tertiary tab navigation into a dropdown or hamburger menu on mobile breakpoints.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add breadcrumb component below primary header showing 'Settings > Knowledge Base > Competitor Analysis'\\\",\\n        \\\"On mobile only, replace the stacked tab navigation with a dropdown menu or hamburger icon for Settings sections\\\",\\n        \\\"Keep Knowledge Base category tabs visible as horizontal scrollable tabs for discoverability\\\",\\n        \\\"Ensure breadcrumbs use proper semantic markup (<nav>, <ol>, <li>) for accessibility\\\",\\n        \\\"Style breadcrumbs with subtle separators (chevrons) and appropriate text size (14px minimum)\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"primary-header-navigation\\\",\\n        \\\"settings-tabs-navigation\\\",\\n        \\\"knowledge-base-tabs-navigation\\\",\\n        \\\"main-content-area\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Inline Help Tooltips for Form Fields\\\",\\n      \\\"description\\\": \\\"Implement info icon tooltips next to 'Max Auto Competitors' and 'Discovery Mode' fields to provide contextual help without cluttering the interface. Include examples and recommendations for optimal configuration.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add info icon (ⓘ) next to 'Max Auto Competitors' label with tooltip: 'Set the maximum number of competitors DesignForge will automatically discover during analysis. Recommended: 3-5 for focused insights, 10+ for comprehensive market research.'\\\",\\n        \\\"Add info icon next to 'Discovery Mode' toggle with tooltip: 'When enabled, DesignForge will automatically search for and analyze competitors based on your project's domain and industry. Disable to manually select competitors only.'\\\",\\n        \\\"Use tooltip component that appears on hover (desktop) and tap (mobile) with readable contrast (white text on dark background or vice versa)\\\",\\n        \\\"Position tooltips to avoid covering form inputs or important content\\\",\\n        \\\"Ensure tooltips are keyboard-accessible and screen-reader friendly\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"max-auto-competitors-input\\\",\\n        \\\"discovery-mode-toggle\\\",\\n        \\\"competitor-analysis-form\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Implement Unsaved Changes Indicator and Save Confirmation\\\",\\n      \\\"description\\\": \\\"Add visual feedback showing when form values have been modified but not saved, and provide clear confirmation when changes are successfully saved. Include a warning dialog if users attempt to navigate away with unsaved changes.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add 'unsaved changes' indicator near form (e.g., yellow dot or text stating 'Unsaved changes' when values are modified)\\\",\\n        \\\"Show success toast notification with message 'Competitor analysis settings saved successfully' after save operation completes\\\",\\n        \\\"Implement navigation guard that shows warning modal if user navigates away with unsaved changes: 'You have unsaved changes. Are you sure you want to leave?'\\\",\\n        \\\"Consider auto-save with debounce (500ms delay) as an alternative, with subtle feedback showing 'Saving...' then 'Saved' states\\\",\\n        \\\"Use semantic colors: yellow/orange for unsaved state, green checkmark for saved confirmation\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"competitor-analysis-form\\\",\\n        \\\"form-submit-button\\\",\\n        \\\"navigation-links\\\",\\n        \\\"settings-tabs\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Enhance Form Labels with Better Visual Hierarchy\\\",\\n      \\\"description\\\": \\\"Make form field labels more prominent by increasing font weight, size, or contrast to clearly associate them with their corresponding inputs and improve scannability.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Increase label font size from current size to 14px minimum for better readability on mobile\\\",\\n        \\\"Apply font-weight: 600 (semibold) to labels to differentiate from helper text\\\",\\n        \\\"Ensure label color meets WCAG AA contrast ratio (4.5:1) - consider using #E2E8F0 or #F1F5F9 on dark background\\\",\\n        \\\"Position labels directly above inputs with 8px spacing for clear association\\\",\\n        \\\"Add subtle visual connection between label and input (consider light border or background grouping)\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"max-auto-competitors-label\\\",\\n        \\\"discovery-mode-label\\\",\\n        \\\"form-input-fields\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Prominent CTA Button to Empty State\\\",\\n      \\\"description\\\": \\\"Include a clear, actionable button in the empty state that guides users to their next action, either running a competitor analysis or navigating to project selection to configure competitors.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add primary CTA button below empty state text: 'Run Competitor Analysis' or 'Select Project to Analyze'\\\",\\n        \\\"Style button with brand purple (#8B5CF6) background, white text, appropriate padding (12px vertical, 24px horizontal)\\\",\\n        \\\"Ensure button has minimum touch target of 44x44px for mobile accessibility\\\",\\n        \\\"Position button centrally below empty state icon and text with 24px spacing\\\",\\n        \\\"On click, either navigate to project selection or initiate competitor analysis flow if project context exists\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"empty-state-container\\\",\\n        \\\"empty-state-icon\\\",\\n        \\\"empty-state-text\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Remove or Explain Orphaned 'N' Avatar Element\\\",\\n      \\\"description\\\": \\\"Either remove the mysterious 'N' avatar element if it serves no purpose, or add a tooltip/label explaining its function (e.g., user profile, notification center, etc.).\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"If element is non-functional or placeholder: Remove entirely to reduce clutter and confusion\\\",\\n        \\\"If element serves a purpose: Add tooltip on hover/tap explaining function (e.g., 'User Profile', 'Notifications', 'Help')\\\",\\n        \\\"If it's a user avatar: Consider moving to top-right header navigation where users expect profile elements\\\",\\n        \\\"Ensure any tooltip has sufficient contrast and readable text size (14px minimum)\\\",\\n        \\\"Add appropriate ARIA labels for screen reader accessibility\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"n-avatar-element\\\",\\n        \\\"bottom-left-ui-area\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Increase Footer Text Size for Better Readability\\\",\\n      \\\"description\\\": \\\"Increase footer timestamp text from 12px to 14px minimum to improve readability on mobile devices, particularly for users with visual impairments or in bright lighting conditions.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Increase footer text font size from 12px to 14px\\\",\\n        \\\"Improve text contrast by using lighter gray color (#94A3B8 or #CBD5E1) instead of #64748B\\\",\\n        \\\"Ensure footer maintains consistent styling across all settings pages\\\",\\n        \\\"Consider using relative time format ('Updated 2 hours ago') instead of absolute timestamps for better user context\\\",\\n        \\\"Apply WCAG AA contrast standards (4.5:1 minimum) for all footer text\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"page-footer\\\",\\n        \\\"footer-timestamp-text\\\",\\n        \\\"footer-version-info\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Skeleton Loading State for Competitor Data\\\",\\n      \\\"description\\\": \\\"Implement skeleton loading UI pattern to show expected content structure when competitor analysis data is being loaded, improving perceived performance and reducing user uncertainty.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Create skeleton screen matching the expected layout of competitor cards/list items\\\",\\n        \\\"Use animated gradient shimmer effect to indicate loading state\\\",\\n        \\\"Show 3-5 skeleton placeholder items to set expectations for content volume\\\",\\n        \\\"Replace empty state with skeleton loading when initial data fetch is in progress\\\",\\n        \\\"Transition smoothly from skeleton to actual content when data loads (fade-in animation, 200ms duration)\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"competitor-list-container\\\",\\n        \\\"empty-state-container\\\",\\n        \\\"main-content-area\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Standardize Purple Accent Color Across Page Elements\\\",\\n      \\\"description\\\": \\\"Ensure consistent use of single primary purple accent color (#8B5CF6) across all interactive elements on this page, aligning with site-wide design system standardization efforts.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Audit all purple color usage on page and replace with single CSS variable --color-primary: #8B5CF6\\\",\\n        \\\"Apply to active tab states, primary buttons, focus rings, and interactive element hover states\\\",\\n        \\\"Create hover state variation using same hue with 10% darker value (#7C3AED) for consistency\\\",\\n        \\\"Document color usage in design system guidelines for future development\\\",\\n        \\\"Ensure color meets WCAG AA contrast requirements when used on dark backgrounds\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"active-tab-indicators\\\",\\n        \\\"primary-cta-buttons\\\",\\n        \\\"form-focus-states\\\",\\n        \\\"interactive-links\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Implement Keyboard Shortcuts for Save Action\\\",\\n      \\\"description\\\": \\\"Add keyboard shortcut (Cmd/Ctrl+S) for saving configuration changes, improving efficiency for power users and aligning with common application patterns.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Implement keyboard event listener for Cmd/Ctrl+S that triggers form save action\\\",\\n        \\\"Prevent default browser save dialog behavior when shortcut is used\\\",\\n        \\\"Show subtle hint in footer or near save button indicating 'Cmd+S to save' on desktop\\\",\\n        \\\"Ensure keyboard shortcut works when focus is anywhere on the page\\\",\\n        \\\"Provide visual feedback (button flash or toast) when keyboard shortcut is used\\\",\\n        \\\"Consider adding keyboard shortcut modal/help overlay accessible via '?' key\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"competitor-analysis-form\\\",\\n        \\\"form-submit-button\\\",\\n        \\\"page-wrapper\\\"\\n      ]\\n    }\\n  ],\\n  \\\"priorityScore\\\": 78,\\n  \\\"quickWins\\\": [\\n    \\\"Add info icon tooltips next to 'Max Auto Competitors' and 'Discovery Mode' with contextual help text explaining their purpose and recommended values\\\",\\n    \\\"Increase form label font weight to 600 (semibold) and ensure minimum 14px size for better scannability and mobile readability\\\",\\n    \\\"Add prominent 'Run Competitor Analysis' CTA button in the empty state to guide users toward next action\\\",\\n    \\\"Remove or add explanatory tooltip to the orphaned 'N' avatar element in bottom left corner\\\",\\n    \\\"Increase footer timestamp text size from 12px to 14px and improve contrast to #94A3B8 for better readability\\\"\\n  ]\\n}\\n```\",\"session_id\":\"4d5a5ca8-ba8e-4f76-b52a-619d2cd17f14\",\"total_cost_usd\":0.1479666,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":16450,\"cache_read_input_tokens\":30817,\"output_tokens\":5135,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":16450}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":3,\"outputTokens\":5135,\"cacheReadInputTokens\":30817,\"cacheCreationInputTokens\":16450,\"webSearchRequests\":0,\"costUSD\":0.1479666,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"98844145-724c-4f55-86c2-18812e7273e8\"}"
+}

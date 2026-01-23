@@ -1,0 +1,370 @@
+{
+  "pageId": "settings-analysis-desktop",
+  "url": "http://localhost:4000/settings/analysis",
+  "breakpoint": "desktop",
+  "timestamp": "2026-01-23T00:00:00Z",
+  "purpose": "This page serves as the configuration hub for DesignForge's AI-powered review and analysis features. It enables users to customize which analysis phases and quality checkers run during design reviews, allowing them to tailor the depth and scope of automated feedback to their specific needs.",
+  "targetAudience": "Power users, team administrators, and individual designers who want to customize their design review workflow. These users understand technical concepts like accessibility auditing, code-aware analysis, and quality checking, and need granular control over which automated reviews run on their projects.",
+  "conversionGoals": [
+    "Primary: Enable users to configure their review settings successfully, saving customized preferences that will be applied to future design reviews",
+    "Secondary: Educate users about available analysis features through clear labeling and descriptions, increasing adoption of advanced review capabilities",
+    "Tertiary: Reduce support requests by providing clear, self-service configuration options with sufficient context"
+  ],
+  "strengths": [
+    {
+      "title": "Excellent Dark Theme Implementation",
+      "description": "The page features a cohesive dark theme (#0A0E1A background) with high-contrast white text and vibrant purple accent colors (#8B5CF6, #6366F1) that create visual interest while maintaining professional aesthetics. The color palette is consistent with DesignForge's brand identity.",
+      "evidence": [
+        "Dark background (#0A0E1A) provides excellent backdrop for content cards",
+        "Purple accent color (#8B5CF6) used consistently for active states and interactive elements",
+        "White headings with sufficient contrast against dark backgrounds",
+        "Card-based UI with subtle borders (#262B3D) creates clear content boundaries"
+      ],
+      "businessImpact": "Creates a modern, professional brand perception that appeals to the target audience of designers and developers. Reduces eye strain for users who spend extended time configuring settings, potentially increasing task completion rates."
+    },
+    {
+      "title": "Clear Information Hierarchy",
+      "description": "The page employs a well-structured hierarchy with H1 (Settings) -> H2 (Review & Analysis) -> H3 sections (Multi-Phase AI Review, Copy Analysis, etc.) that guides users through logical groupings of related settings. Toggle switches are consistently positioned for easy scanning.",
+      "evidence": [
+        "Clear heading structure from Settings -> Review & Analysis -> subsections",
+        "Consistent card-based layout groups related toggles and checkboxes",
+        "Visual separation between Multi-Phase AI Review, Copy Analysis, Inspiration Comparison, and Quality Checkers sections",
+        "Toggle switches aligned to the right for consistent interaction patterns"
+      ],
+      "businessImpact": "Reduces cognitive load and improves task completion rates by making it easy for users to quickly locate and modify specific settings. Clear grouping reduces configuration errors and support requests."
+    },
+    {
+      "title": "Intuitive Tab-Based Settings Navigation",
+      "description": "The page implements icon-based tab navigation across settings categories (General, Workflow, Crawler, Capture, Analysis, Projects, Knowledge Base) with clear visual indicators for the active state. This allows users to quickly switch between settings categories without losing context.",
+      "evidence": [
+        "Horizontal tab bar with clear icons and labels for each settings section",
+        "Analysis tab clearly highlighted as active state",
+        "Consistent spacing and sizing across all tab items",
+        "Icons provide visual reinforcement of each category's purpose"
+      ],
+      "businessImpact": "Improves navigation efficiency and reduces time-to-task for users who need to configure multiple settings categories. Aligns with site-wide tab navigation patterns, contributing to the 92% brand consistency score."
+    },
+    {
+      "title": "Comprehensive Quality Checker Options",
+      "description": "The page offers granular control over six distinct quality checkers (Accessibility axe, WCAG Contrast, Touch Targets, Heading Structure, SEO, Console Errors), giving users the ability to enable only the validations most relevant to their workflow. This flexibility supports different team priorities and project requirements.",
+      "evidence": [
+        "Six distinct quality checker cards with independent toggle controls",
+        "Each checker has a descriptive label indicating its purpose",
+        "Consistent card layout creates visual rhythm and scannability",
+        "Logical grouping of all quality checkers in a dedicated section"
+      ],
+      "businessImpact": "Increases user satisfaction by providing customization flexibility that adapts to diverse team needs. Reduces analysis time for users who only need specific quality checks, improving perceived product performance."
+    },
+    {
+      "title": "Logical Grouping of Analysis Features",
+      "description": "The page organizes analysis settings into three clear categories: Multi-Phase AI Review (5 toggles for major analysis phases), Copy Analysis (single toggle), and Inspiration Comparison (single toggle). This grouping reflects the natural workflow of design reviews and helps users understand the scope of each feature category.",
+      "evidence": [
+        "Multi-Phase AI Review section groups all major AI-powered analysis phases together",
+        "Copy Analysis and Inspiration Comparison separated as distinct capabilities",
+        "Quality Checkers grouped together as automated validation tools",
+        "Section headings (H3) clearly delineate each functional area"
+      ],
+      "businessImpact": "Improves feature discoverability and helps users understand the full breadth of analysis capabilities available. Logical grouping increases the likelihood that users will explore and enable features they might otherwise overlook."
+    }
+  ],
+  "weaknesses": [
+    {
+      "title": "Missing Contextual Help for Technical Terms",
+      "description": "The page uses technical terminology like 'Code-Aware Analysis', 'Transformer AI', and 'WCAG Accessible Contrast' without providing tooltips or info icons to explain what these features do or why users might enable them. This creates a barrier for less experienced users and may lead to suboptimal configuration choices.",
+      "evidence": [
+        "No visible tooltips or info icons next to technical toggle labels",
+        "Terms like 'Accessibility axe' assume user familiarity with the axe-core library",
+        "No description text under each toggle explaining what happens when enabled",
+        "Missing examples or previews of what each analysis phase produces"
+      ],
+      "businessImpact": "Creates friction in the configuration process, potentially leading to user frustration and increased support requests. Users may not enable valuable features simply because they don't understand what they do, reducing product value realization and satisfaction.",
+      "siteContextRelevance": "This is a site-wide issue affecting multiple pages. The site context identifies 'Missing tooltips and help text for technical terms' as a HIGH severity cross-page issue affecting /, /settings/general, /settings/knowledge-base/competitor-analysis, and /brand-kits/inspire."
+    },
+    {
+      "title": "No Visual Feedback for Settings Save State",
+      "description": "The page lacks any visible indication of whether settings have been saved, are currently being saved, or failed to save. There's no visual feedback when users toggle switches, no 'unsaved changes' indicator, and no confirmation toast after saving. This creates uncertainty about whether configuration changes have been persisted.",
+      "evidence": [
+        "No loading spinner or progress indicator when Save Settings is clicked",
+        "No visual indicator (asterisk, colored badge) showing unsaved changes",
+        "No success/error toast notification after save operation",
+        "No disabled state or loading state on toggle switches during save"
+      ],
+      "businessImpact": "Creates user anxiety and uncertainty, potentially leading to duplicate save attempts or users leaving the page before changes are persisted. Lack of error feedback means users may not know when configuration fails, leading to unexpected behavior in subsequent design reviews.",
+      "siteContextRelevance": "This is a critical site-wide issue. The site context identifies 'No visible validation feedback or error states for form inputs' as a HIGH severity cross-page issue affecting /, /brand-kits/create, and /settings/*. The Configure Settings user journey specifically notes 'No visible indication of unsaved changes or auto-save status' as a friction point."
+    },
+    {
+      "title": "Insufficient Visual Hierarchy in Quality Checkers Section",
+      "description": "All six quality checker cards appear with equal visual weight despite potential differences in importance. There's no way to distinguish which checkers are most critical for quality assurance versus nice-to-have validations. This makes it difficult for new users to prioritize which checkers to enable first.",
+      "evidence": [
+        "All quality checker cards use identical styling and sizing",
+        "No visual indicators of checker importance or recommended defaults",
+        "No grouping or categorization (e.g., accessibility vs. performance vs. SEO)",
+        "No 'recommended' or 'essential' badges to guide configuration choices"
+      ],
+      "businessImpact": "Reduces onboarding efficiency as new users must research or guess which quality checkers are most valuable for their use case. May lead to suboptimal configurations where users enable all checkers (slowing analysis) or too few checkers (missing important issues).",
+      "siteContextRelevance": "This weakness is specific to this page but relates to the site-wide pattern of insufficient user guidance noted in the 'Configure Settings' user journey friction points."
+    },
+    {
+      "title": "Toggle Switches Lack Clear State Labeling",
+      "description": "Toggle switches use only position and color (purple for enabled, gray for disabled) to indicate state, without explicit ON/OFF text labels. For users with color blindness or those unfamiliar with toggle conventions, it may be unclear which state represents enabled versus disabled.",
+      "evidence": [
+        "No ON/OFF text labels visible within or adjacent to toggle switches",
+        "State indicated only through position (left/right) and color (gray/purple)",
+        "No aria-label or visible text confirming current state",
+        "Disabled state uses subtle gray that may not be immediately recognizable"
+      ],
+      "businessImpact": "Creates accessibility barriers for users with color vision deficiencies and may cause configuration errors where users misinterpret the current state. Reduces confidence in configuration changes, potentially increasing support requests.",
+      "siteContextRelevance": "This is a MEDIUM severity site-wide accessibility issue affecting /settings/analysis, /settings/capture, /settings/general, and /settings/knowledge-base. The cross-page issues note: 'Toggle switches lack clear ON/OFF labels or state indicators beyond position and color.'"
+    },
+    {
+      "title": "Minimal Descriptive Text for Each Setting",
+      "description": "Most toggles and checkboxes have only a label (e.g., 'Accessibility axe', 'Touch Targets') without any description text explaining what the feature does, what it checks for, or when users should enable it. This forces users to rely on prior knowledge or external research to make informed configuration decisions.",
+      "evidence": [
+        "Multi-Phase AI Review toggles (Design Inspiration, Competitor Analysis, etc.) have labels only",
+        "Quality checker cards lack description text explaining validation scope",
+        "No indication of performance impact (e.g., 'adds 30 seconds to analysis time')",
+        "No use case guidance (e.g., 'Enable for client-facing projects')"
+      ],
+      "businessImpact": "Increases cognitive burden and time-to-configure for users who must research each feature. May lead to users leaving settings at defaults rather than customizing to their actual needs, reducing product value and differentiation.",
+      "siteContextRelevance": "This weakness relates to the site-wide content strategy issue of insufficient contextual help and the 'Configure Settings' user journey friction point about uncertainty regarding available settings."
+    },
+    {
+      "title": "No Indication of Default or Recommended Settings",
+      "description": "The page provides no visual indication of which settings are enabled by default, which are recommended for most users, or which settings have been customized from defaults. This makes it difficult for users to understand whether their current configuration is standard or has been modified.",
+      "evidence": [
+        "No 'default' or 'recommended' badges next to any settings",
+        "No visual distinction between factory defaults and user customizations",
+        "No 'Reset to Defaults' option at the section level (only page level)",
+        "No counter showing 'X settings customized from defaults'"
+      ],
+      "businessImpact": "Creates uncertainty about optimal configuration and may lead to users inadvertently disabling important features. Makes it difficult for teams to standardize settings across members or for users to recover from configuration mistakes.",
+      "siteContextRelevance": "This weakness connects to the page review's identified opportunity: 'Add badge or counter showing how many settings have been customized from defaults.'"
+    }
+  ],
+  "optimizationOpportunities": [
+    {
+      "title": "Add Tooltips with Info Icons for All Technical Terms",
+      "description": "Implement tooltip components with small info icons (ⓘ) next to each toggle label, especially for technical terms like 'Code-Aware Analysis', 'Accessibility axe', 'WCAG Accessible Contrast', etc. Tooltips should explain what the feature does, what it checks for, and why users might enable it.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add info icon component next to each toggle label in Multi-Phase AI Review section",
+        "Implement tooltip content for all 6 quality checker cards explaining validation scope",
+        "Include examples in tooltips (e.g., 'Checks for contrast ratios below 4.5:1 for normal text')",
+        "Add use case guidance (e.g., 'Recommended for public-facing websites')",
+        "Consider adding 'Learn More' links in tooltips to detailed documentation",
+        "Use consistent tooltip styling across all settings pages to address site-wide issue"
+      ],
+      "relatedElements": [
+        "multi-phase-review-toggles",
+        "copy-analysis-toggle",
+        "inspiration-comparison-toggle",
+        "quality-checker-cards",
+        "all-toggle-labels"
+      ]
+    },
+    {
+      "title": "Implement Real-Time Save State Feedback",
+      "description": "Add visual feedback throughout the save workflow: show unsaved changes indicator when settings are modified, display loading state during save operation, and show success/error toast notifications after save completes. This addresses the critical site-wide issue of missing form validation feedback.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add orange/yellow badge or asterisk next to 'Save Settings' button when changes are unsaved",
+        "Show loading spinner on 'Save Settings' button during save operation",
+        "Implement toast notification system showing 'Settings saved successfully' with green checkmark",
+        "Add error toast with specific error message if save fails (e.g., 'Failed to save. Please try again.')",
+        "Consider debounced auto-save with subtle indicator (e.g., 'Saving...' then 'All changes saved')",
+        "Disable toggles and show loading state during save to prevent conflicting changes",
+        "Add timestamp showing 'Last saved at [time]' below settings sections"
+      ],
+      "relatedElements": [
+        "save-settings-button",
+        "reset-to-defaults-button",
+        "all-toggle-switches",
+        "all-checkbox-inputs",
+        "page-footer"
+      ]
+    },
+    {
+      "title": "Add Visual Hierarchy and Grouping to Quality Checkers",
+      "description": "Organize quality checkers into categories (Accessibility, Performance, SEO) with visual grouping, add 'Recommended' or 'Essential' badges to critical checkers, and consider progressive disclosure for advanced options. This helps users prioritize configuration and improves onboarding.",
+      "expectedImpact": "medium",
+      "effort": "moderate",
+      "recommendations": [
+        "Group quality checkers under H4 subheadings: 'Accessibility' (axe, Contrast, Touch Targets), 'Content Quality' (Heading Structure, SEO), 'Technical' (Console Errors)",
+        "Add green 'Recommended' badge to essential checkers like Accessibility axe and WCAG Contrast",
+        "Add blue 'Essential' badge or star icon to checkers that should always be enabled",
+        "Include short (1-2 sentence) description text under each checker card explaining what it validates",
+        "Consider showing performance impact (e.g., '+5 sec' badge) for computationally expensive checkers",
+        "Add 'Enable All Recommended' quick action button for new users"
+      ],
+      "relatedElements": [
+        "quality-checkers-section",
+        "accessibility-axe-card",
+        "wcag-contrast-card",
+        "touch-targets-card",
+        "heading-structure-card",
+        "seo-card",
+        "console-errors-card"
+      ]
+    },
+    {
+      "title": "Enhance Toggle Switches with ON/OFF Labels",
+      "description": "Add explicit ON/OFF text labels to toggle switches to improve accessibility and reduce ambiguity about current state. This addresses the site-wide accessibility issue affecting multiple settings pages.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add small 'ON' or 'OFF' text label inside toggle switch UI element",
+        "Consider showing green checkmark icon for enabled state, gray circle for disabled",
+        "Add aria-labels to all toggle switches indicating current state",
+        "Ensure color contrast meets WCAG AA standards for toggle labels (4.5:1 minimum)",
+        "Test toggle switches with screen readers to verify state announcements",
+        "Apply consistent toggle styling across all settings pages (General, Workflow, Capture, etc.)"
+      ],
+      "relatedElements": [
+        "all-toggle-switches",
+        "multi-phase-review-toggles",
+        "copy-analysis-toggle",
+        "inspiration-comparison-toggle",
+        "quality-checker-toggles"
+      ]
+    },
+    {
+      "title": "Add Description Text Under Each Setting",
+      "description": "Include concise (1-2 sentence) description text under each toggle label explaining what the feature does, what it analyzes, and when users should enable it. This reduces reliance on prior knowledge and improves configuration confidence.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add description text under 'Design Inspiration' explaining it compares against saved inspiration pages",
+        "Add description under 'Competitor Analysis' explaining it benchmarks against competitor sites",
+        "Include sample output or example for each analysis phase (e.g., 'Generates color palette analysis and typography comparison')",
+        "Add description under 'Code-Aware Analysis' explaining it uses codebase context for enhanced feedback",
+        "For quality checkers, explain validation scope (e.g., 'Runs axe-core accessibility audit checking for 90+ WCAG violations')",
+        "Keep descriptions concise but informative, using 14px font size (not 12px) for better readability"
+      ],
+      "relatedElements": [
+        "design-inspiration-toggle",
+        "competitor-analysis-toggle",
+        "copy-analysis-toggle",
+        "page-design-toggle",
+        "developer-handoff-toggle",
+        "all-quality-checker-cards"
+      ]
+    },
+    {
+      "title": "Add 'Recommended' Badges and Default Indicators",
+      "description": "Implement visual indicators showing which settings are recommended for most users, which are enabled by default, and how many settings have been customized. This provides configuration guidance and helps users understand optimal setup.",
+      "expectedImpact": "medium",
+      "effort": "moderate",
+      "recommendations": [
+        "Add green 'Recommended' badge next to settings that should be enabled for most projects",
+        "Add 'Default' chip or text label showing factory default state for each setting",
+        "Implement counter badge at top of page showing 'X settings customized from defaults'",
+        "Add subtle background color or left border to settings that differ from defaults",
+        "Include 'Recommended Configuration' preset button that enables all recommended settings",
+        "Add 'Reset Section to Defaults' button at each section level (Multi-Phase, Quality Checkers) in addition to page-level reset"
+      ],
+      "relatedElements": [
+        "page-header",
+        "save-settings-button",
+        "reset-to-defaults-button",
+        "all-toggle-switches",
+        "quality-checker-cards",
+        "section-headings"
+      ]
+    },
+    {
+      "title": "Implement Keyboard Shortcuts for Common Actions",
+      "description": "Add keyboard shortcuts for frequent actions like Save Settings (Ctrl/Cmd+S) and display shortcut hints in the UI. This improves power user efficiency and addresses the site-wide accessibility recommendation for keyboard shortcuts.",
+      "expectedImpact": "low",
+      "effort": "quick-win",
+      "recommendations": [
+        "Implement Ctrl/Cmd+S shortcut to trigger Save Settings button",
+        "Add Escape key to close any open tooltips or modals",
+        "Show keyboard shortcut hint next to Save Settings button (e.g., 'Ctrl+S')",
+        "Add keyboard shortcut reference to footer or settings page (e.g., '? for keyboard shortcuts')",
+        "Ensure tab navigation works correctly through all toggles and buttons",
+        "Test keyboard navigation flow to verify logical tab order"
+      ],
+      "relatedElements": [
+        "save-settings-button",
+        "reset-to-defaults-button",
+        "all-interactive-elements",
+        "page-footer"
+      ]
+    },
+    {
+      "title": "Add Visual Previews or Examples for Analysis Features",
+      "description": "Include small preview images, example outputs, or before/after comparisons showing what each analysis feature produces. This helps users understand the value of each feature and increases feature adoption.",
+      "expectedImpact": "medium",
+      "effort": "significant",
+      "recommendations": [
+        "Add expandable 'View Example' link next to each Multi-Phase AI Review toggle",
+        "Show small thumbnail or screenshot preview of example analysis output",
+        "Include before/after comparison for quality checkers (e.g., page with/without accessibility issues highlighted)",
+        "Consider modal or inline expansion showing detailed example when user clicks 'View Example'",
+        "Add video tutorials or animated GIFs demonstrating each analysis phase in action",
+        "Link to documentation with full example reports for each feature"
+      ],
+      "relatedElements": [
+        "design-inspiration-toggle",
+        "competitor-analysis-toggle",
+        "copy-analysis-toggle",
+        "page-design-toggle",
+        "developer-handoff-toggle",
+        "quality-checker-cards"
+      ]
+    },
+    {
+      "title": "Improve Text Contrast for Better Readability",
+      "description": "Increase text contrast for secondary descriptive text, helper text, and labels to meet WCAG AA standards (4.5:1 minimum). This addresses the HIGH severity site-wide accessibility issue affecting all pages.",
+      "expectedImpact": "high",
+      "effort": "quick-win",
+      "recommendations": [
+        "Audit all text color combinations on this page using contrast checker tool",
+        "Change secondary/helper text color from #64748B or #6B7280 to #94A3B8 or lighter",
+        "Ensure all toggle labels and card titles meet 4.5:1 contrast ratio minimum",
+        "Increase footer text contrast (version info, timestamp) from 12px gray to 14px with higher contrast",
+        "Test with color blindness simulation tools to verify readability",
+        "Apply consistent text contrast improvements across all settings pages"
+      ],
+      "relatedElements": [
+        "all-descriptive-text",
+        "toggle-labels",
+        "card-titles",
+        "section-headings",
+        "footer-text",
+        "helper-text"
+      ]
+    },
+    {
+      "title": "Standardize Footer with Consistent Timestamp Format",
+      "description": "Improve footer consistency by standardizing version info, timestamp format, and layout across all pages. This addresses the LOW severity cross-page inconsistency issue.",
+      "expectedImpact": "low",
+      "effort": "quick-win",
+      "recommendations": [
+        "Standardize timestamp format to relative time for recent updates (<7 days ago) like '2 hours ago', '3 days ago'",
+        "Use ISO format or localized format for older timestamps (e.g., 'Jan 20, 2026 at 3:45 PM')",
+        "Add timezone indicator if using 24-hour format (e.g., '15:45 UTC')",
+        "Include consistent version number format across all pages (e.g., 'v1.0.0')",
+        "Add subtle separator between version info and timestamp",
+        "Apply consistent footer styling across all settings pages"
+      ],
+      "relatedElements": [
+        "page-footer",
+        "version-info",
+        "timestamp-display"
+      ]
+    }
+  ],
+  "priorityScore": 78,
+  "quickWins": [
+    "Add ON/OFF text labels to all toggle switches for improved accessibility and clarity",
+    "Implement Ctrl/Cmd+S keyboard shortcut for Save Settings with visible hint in UI",
+    "Increase text contrast for secondary text from #64748B to #94A3B8 to meet WCAG AA standards",
+    "Add info icon (ⓘ) placeholders next to technical terms like 'Code-Aware Analysis' and 'Accessibility axe'",
+    "Add 'Settings customized: 0' counter badge at top of page to show modification status",
+    "Standardize footer timestamp to relative format (e.g., '2 hours ago') with timezone indicator"
+  ],
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":123577,\"duration_api_ms\":122379,\"num_turns\":1,\"result\":\"I'll analyze the Settings > Review & Analysis page and generate comprehensive optimization recommendations based on the page review and site context.\\n\\n```json\\n{\\n  \\\"pageId\\\": \\\"settings-analysis-desktop\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/settings/analysis\\\",\\n  \\\"breakpoint\\\": \\\"desktop\\\",\\n  \\\"timestamp\\\": \\\"2026-01-23T00:00:00Z\\\",\\n  \\\"purpose\\\": \\\"This page serves as the configuration hub for DesignForge's AI-powered review and analysis features. It enables users to customize which analysis phases and quality checkers run during design reviews, allowing them to tailor the depth and scope of automated feedback to their specific needs.\\\",\\n  \\\"targetAudience\\\": \\\"Power users, team administrators, and individual designers who want to customize their design review workflow. These users understand technical concepts like accessibility auditing, code-aware analysis, and quality checking, and need granular control over which automated reviews run on their projects.\\\",\\n  \\\"conversionGoals\\\": [\\n    \\\"Primary: Enable users to configure their review settings successfully, saving customized preferences that will be applied to future design reviews\\\",\\n    \\\"Secondary: Educate users about available analysis features through clear labeling and descriptions, increasing adoption of advanced review capabilities\\\",\\n    \\\"Tertiary: Reduce support requests by providing clear, self-service configuration options with sufficient context\\\"\\n  ],\\n  \\\"strengths\\\": [\\n    {\\n      \\\"title\\\": \\\"Excellent Dark Theme Implementation\\\",\\n      \\\"description\\\": \\\"The page features a cohesive dark theme (#0A0E1A background) with high-contrast white text and vibrant purple accent colors (#8B5CF6, #6366F1) that create visual interest while maintaining professional aesthetics. The color palette is consistent with DesignForge's brand identity.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Dark background (#0A0E1A) provides excellent backdrop for content cards\\\",\\n        \\\"Purple accent color (#8B5CF6) used consistently for active states and interactive elements\\\",\\n        \\\"White headings with sufficient contrast against dark backgrounds\\\",\\n        \\\"Card-based UI with subtle borders (#262B3D) creates clear content boundaries\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Creates a modern, professional brand perception that appeals to the target audience of designers and developers. Reduces eye strain for users who spend extended time configuring settings, potentially increasing task completion rates.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Clear Information Hierarchy\\\",\\n      \\\"description\\\": \\\"The page employs a well-structured hierarchy with H1 (Settings) -> H2 (Review & Analysis) -> H3 sections (Multi-Phase AI Review, Copy Analysis, etc.) that guides users through logical groupings of related settings. Toggle switches are consistently positioned for easy scanning.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Clear heading structure from Settings -> Review & Analysis -> subsections\\\",\\n        \\\"Consistent card-based layout groups related toggles and checkboxes\\\",\\n        \\\"Visual separation between Multi-Phase AI Review, Copy Analysis, Inspiration Comparison, and Quality Checkers sections\\\",\\n        \\\"Toggle switches aligned to the right for consistent interaction patterns\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces cognitive load and improves task completion rates by making it easy for users to quickly locate and modify specific settings. Clear grouping reduces configuration errors and support requests.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Intuitive Tab-Based Settings Navigation\\\",\\n      \\\"description\\\": \\\"The page implements icon-based tab navigation across settings categories (General, Workflow, Crawler, Capture, Analysis, Projects, Knowledge Base) with clear visual indicators for the active state. This allows users to quickly switch between settings categories without losing context.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Horizontal tab bar with clear icons and labels for each settings section\\\",\\n        \\\"Analysis tab clearly highlighted as active state\\\",\\n        \\\"Consistent spacing and sizing across all tab items\\\",\\n        \\\"Icons provide visual reinforcement of each category's purpose\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Improves navigation efficiency and reduces time-to-task for users who need to configure multiple settings categories. Aligns with site-wide tab navigation patterns, contributing to the 92% brand consistency score.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Comprehensive Quality Checker Options\\\",\\n      \\\"description\\\": \\\"The page offers granular control over six distinct quality checkers (Accessibility axe, WCAG Contrast, Touch Targets, Heading Structure, SEO, Console Errors), giving users the ability to enable only the validations most relevant to their workflow. This flexibility supports different team priorities and project requirements.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Six distinct quality checker cards with independent toggle controls\\\",\\n        \\\"Each checker has a descriptive label indicating its purpose\\\",\\n        \\\"Consistent card layout creates visual rhythm and scannability\\\",\\n        \\\"Logical grouping of all quality checkers in a dedicated section\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Increases user satisfaction by providing customization flexibility that adapts to diverse team needs. Reduces analysis time for users who only need specific quality checks, improving perceived product performance.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Logical Grouping of Analysis Features\\\",\\n      \\\"description\\\": \\\"The page organizes analysis settings into three clear categories: Multi-Phase AI Review (5 toggles for major analysis phases), Copy Analysis (single toggle), and Inspiration Comparison (single toggle). This grouping reflects the natural workflow of design reviews and helps users understand the scope of each feature category.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Multi-Phase AI Review section groups all major AI-powered analysis phases together\\\",\\n        \\\"Copy Analysis and Inspiration Comparison separated as distinct capabilities\\\",\\n        \\\"Quality Checkers grouped together as automated validation tools\\\",\\n        \\\"Section headings (H3) clearly delineate each functional area\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Improves feature discoverability and helps users understand the full breadth of analysis capabilities available. Logical grouping increases the likelihood that users will explore and enable features they might otherwise overlook.\\\"\\n    }\\n  ],\\n  \\\"weaknesses\\\": [\\n    {\\n      \\\"title\\\": \\\"Missing Contextual Help for Technical Terms\\\",\\n      \\\"description\\\": \\\"The page uses technical terminology like 'Code-Aware Analysis', 'Transformer AI', and 'WCAG Accessible Contrast' without providing tooltips or info icons to explain what these features do or why users might enable them. This creates a barrier for less experienced users and may lead to suboptimal configuration choices.\\\",\\n      \\\"evidence\\\": [\\n        \\\"No visible tooltips or info icons next to technical toggle labels\\\",\\n        \\\"Terms like 'Accessibility axe' assume user familiarity with the axe-core library\\\",\\n        \\\"No description text under each toggle explaining what happens when enabled\\\",\\n        \\\"Missing examples or previews of what each analysis phase produces\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Creates friction in the configuration process, potentially leading to user frustration and increased support requests. Users may not enable valuable features simply because they don't understand what they do, reducing product value realization and satisfaction.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is a site-wide issue affecting multiple pages. The site context identifies 'Missing tooltips and help text for technical terms' as a HIGH severity cross-page issue affecting /, /settings/general, /settings/knowledge-base/competitor-analysis, and /brand-kits/inspire.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"No Visual Feedback for Settings Save State\\\",\\n      \\\"description\\\": \\\"The page lacks any visible indication of whether settings have been saved, are currently being saved, or failed to save. There's no visual feedback when users toggle switches, no 'unsaved changes' indicator, and no confirmation toast after saving. This creates uncertainty about whether configuration changes have been persisted.\\\",\\n      \\\"evidence\\\": [\\n        \\\"No loading spinner or progress indicator when Save Settings is clicked\\\",\\n        \\\"No visual indicator (asterisk, colored badge) showing unsaved changes\\\",\\n        \\\"No success/error toast notification after save operation\\\",\\n        \\\"No disabled state or loading state on toggle switches during save\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Creates user anxiety and uncertainty, potentially leading to duplicate save attempts or users leaving the page before changes are persisted. Lack of error feedback means users may not know when configuration fails, leading to unexpected behavior in subsequent design reviews.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is a critical site-wide issue. The site context identifies 'No visible validation feedback or error states for form inputs' as a HIGH severity cross-page issue affecting /, /brand-kits/create, and /settings/*. The Configure Settings user journey specifically notes 'No visible indication of unsaved changes or auto-save status' as a friction point.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Insufficient Visual Hierarchy in Quality Checkers Section\\\",\\n      \\\"description\\\": \\\"All six quality checker cards appear with equal visual weight despite potential differences in importance. There's no way to distinguish which checkers are most critical for quality assurance versus nice-to-have validations. This makes it difficult for new users to prioritize which checkers to enable first.\\\",\\n      \\\"evidence\\\": [\\n        \\\"All quality checker cards use identical styling and sizing\\\",\\n        \\\"No visual indicators of checker importance or recommended defaults\\\",\\n        \\\"No grouping or categorization (e.g., accessibility vs. performance vs. SEO)\\\",\\n        \\\"No 'recommended' or 'essential' badges to guide configuration choices\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces onboarding efficiency as new users must research or guess which quality checkers are most valuable for their use case. May lead to suboptimal configurations where users enable all checkers (slowing analysis) or too few checkers (missing important issues).\\\",\\n      \\\"siteContextRelevance\\\": \\\"This weakness is specific to this page but relates to the site-wide pattern of insufficient user guidance noted in the 'Configure Settings' user journey friction points.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Toggle Switches Lack Clear State Labeling\\\",\\n      \\\"description\\\": \\\"Toggle switches use only position and color (purple for enabled, gray for disabled) to indicate state, without explicit ON/OFF text labels. For users with color blindness or those unfamiliar with toggle conventions, it may be unclear which state represents enabled versus disabled.\\\",\\n      \\\"evidence\\\": [\\n        \\\"No ON/OFF text labels visible within or adjacent to toggle switches\\\",\\n        \\\"State indicated only through position (left/right) and color (gray/purple)\\\",\\n        \\\"No aria-label or visible text confirming current state\\\",\\n        \\\"Disabled state uses subtle gray that may not be immediately recognizable\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Creates accessibility barriers for users with color vision deficiencies and may cause configuration errors where users misinterpret the current state. Reduces confidence in configuration changes, potentially increasing support requests.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is a MEDIUM severity site-wide accessibility issue affecting /settings/analysis, /settings/capture, /settings/general, and /settings/knowledge-base. The cross-page issues note: 'Toggle switches lack clear ON/OFF labels or state indicators beyond position and color.'\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Minimal Descriptive Text for Each Setting\\\",\\n      \\\"description\\\": \\\"Most toggles and checkboxes have only a label (e.g., 'Accessibility axe', 'Touch Targets') without any description text explaining what the feature does, what it checks for, or when users should enable it. This forces users to rely on prior knowledge or external research to make informed configuration decisions.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Multi-Phase AI Review toggles (Design Inspiration, Competitor Analysis, etc.) have labels only\\\",\\n        \\\"Quality checker cards lack description text explaining validation scope\\\",\\n        \\\"No indication of performance impact (e.g., 'adds 30 seconds to analysis time')\\\",\\n        \\\"No use case guidance (e.g., 'Enable for client-facing projects')\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Increases cognitive burden and time-to-configure for users who must research each feature. May lead to users leaving settings at defaults rather than customizing to their actual needs, reducing product value and differentiation.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This weakness relates to the site-wide content strategy issue of insufficient contextual help and the 'Configure Settings' user journey friction point about uncertainty regarding available settings.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"No Indication of Default or Recommended Settings\\\",\\n      \\\"description\\\": \\\"The page provides no visual indication of which settings are enabled by default, which are recommended for most users, or which settings have been customized from defaults. This makes it difficult for users to understand whether their current configuration is standard or has been modified.\\\",\\n      \\\"evidence\\\": [\\n        \\\"No 'default' or 'recommended' badges next to any settings\\\",\\n        \\\"No visual distinction between factory defaults and user customizations\\\",\\n        \\\"No 'Reset to Defaults' option at the section level (only page level)\\\",\\n        \\\"No counter showing 'X settings customized from defaults'\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Creates uncertainty about optimal configuration and may lead to users inadvertently disabling important features. Makes it difficult for teams to standardize settings across members or for users to recover from configuration mistakes.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This weakness connects to the page review's identified opportunity: 'Add badge or counter showing how many settings have been customized from defaults.'\\\"\\n    }\\n  ],\\n  \\\"optimizationOpportunities\\\": [\\n    {\\n      \\\"title\\\": \\\"Add Tooltips with Info Icons for All Technical Terms\\\",\\n      \\\"description\\\": \\\"Implement tooltip components with small info icons (ⓘ) next to each toggle label, especially for technical terms like 'Code-Aware Analysis', 'Accessibility axe', 'WCAG Accessible Contrast', etc. Tooltips should explain what the feature does, what it checks for, and why users might enable it.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add info icon component next to each toggle label in Multi-Phase AI Review section\\\",\\n        \\\"Implement tooltip content for all 6 quality checker cards explaining validation scope\\\",\\n        \\\"Include examples in tooltips (e.g., 'Checks for contrast ratios below 4.5:1 for normal text')\\\",\\n        \\\"Add use case guidance (e.g., 'Recommended for public-facing websites')\\\",\\n        \\\"Consider adding 'Learn More' links in tooltips to detailed documentation\\\",\\n        \\\"Use consistent tooltip styling across all settings pages to address site-wide issue\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"multi-phase-review-toggles\\\",\\n        \\\"copy-analysis-toggle\\\",\\n        \\\"inspiration-comparison-toggle\\\",\\n        \\\"quality-checker-cards\\\",\\n        \\\"all-toggle-labels\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Implement Real-Time Save State Feedback\\\",\\n      \\\"description\\\": \\\"Add visual feedback throughout the save workflow: show unsaved changes indicator when settings are modified, display loading state during save operation, and show success/error toast notifications after save completes. This addresses the critical site-wide issue of missing form validation feedback.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add orange/yellow badge or asterisk next to 'Save Settings' button when changes are unsaved\\\",\\n        \\\"Show loading spinner on 'Save Settings' button during save operation\\\",\\n        \\\"Implement toast notification system showing 'Settings saved successfully' with green checkmark\\\",\\n        \\\"Add error toast with specific error message if save fails (e.g., 'Failed to save. Please try again.')\\\",\\n        \\\"Consider debounced auto-save with subtle indicator (e.g., 'Saving...' then 'All changes saved')\\\",\\n        \\\"Disable toggles and show loading state during save to prevent conflicting changes\\\",\\n        \\\"Add timestamp showing 'Last saved at [time]' below settings sections\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"save-settings-button\\\",\\n        \\\"reset-to-defaults-button\\\",\\n        \\\"all-toggle-switches\\\",\\n        \\\"all-checkbox-inputs\\\",\\n        \\\"page-footer\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Visual Hierarchy and Grouping to Quality Checkers\\\",\\n      \\\"description\\\": \\\"Organize quality checkers into categories (Accessibility, Performance, SEO) with visual grouping, add 'Recommended' or 'Essential' badges to critical checkers, and consider progressive disclosure for advanced options. This helps users prioritize configuration and improves onboarding.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Group quality checkers under H4 subheadings: 'Accessibility' (axe, Contrast, Touch Targets), 'Content Quality' (Heading Structure, SEO), 'Technical' (Console Errors)\\\",\\n        \\\"Add green 'Recommended' badge to essential checkers like Accessibility axe and WCAG Contrast\\\",\\n        \\\"Add blue 'Essential' badge or star icon to checkers that should always be enabled\\\",\\n        \\\"Include short (1-2 sentence) description text under each checker card explaining what it validates\\\",\\n        \\\"Consider showing performance impact (e.g., '+5 sec' badge) for computationally expensive checkers\\\",\\n        \\\"Add 'Enable All Recommended' quick action button for new users\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"quality-checkers-section\\\",\\n        \\\"accessibility-axe-card\\\",\\n        \\\"wcag-contrast-card\\\",\\n        \\\"touch-targets-card\\\",\\n        \\\"heading-structure-card\\\",\\n        \\\"seo-card\\\",\\n        \\\"console-errors-card\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Enhance Toggle Switches with ON/OFF Labels\\\",\\n      \\\"description\\\": \\\"Add explicit ON/OFF text labels to toggle switches to improve accessibility and reduce ambiguity about current state. This addresses the site-wide accessibility issue affecting multiple settings pages.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add small 'ON' or 'OFF' text label inside toggle switch UI element\\\",\\n        \\\"Consider showing green checkmark icon for enabled state, gray circle for disabled\\\",\\n        \\\"Add aria-labels to all toggle switches indicating current state\\\",\\n        \\\"Ensure color contrast meets WCAG AA standards for toggle labels (4.5:1 minimum)\\\",\\n        \\\"Test toggle switches with screen readers to verify state announcements\\\",\\n        \\\"Apply consistent toggle styling across all settings pages (General, Workflow, Capture, etc.)\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"all-toggle-switches\\\",\\n        \\\"multi-phase-review-toggles\\\",\\n        \\\"copy-analysis-toggle\\\",\\n        \\\"inspiration-comparison-toggle\\\",\\n        \\\"quality-checker-toggles\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Description Text Under Each Setting\\\",\\n      \\\"description\\\": \\\"Include concise (1-2 sentence) description text under each toggle label explaining what the feature does, what it analyzes, and when users should enable it. This reduces reliance on prior knowledge and improves configuration confidence.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add description text under 'Design Inspiration' explaining it compares against saved inspiration pages\\\",\\n        \\\"Add description under 'Competitor Analysis' explaining it benchmarks against competitor sites\\\",\\n        \\\"Include sample output or example for each analysis phase (e.g., 'Generates color palette analysis and typography comparison')\\\",\\n        \\\"Add description under 'Code-Aware Analysis' explaining it uses codebase context for enhanced feedback\\\",\\n        \\\"For quality checkers, explain validation scope (e.g., 'Runs axe-core accessibility audit checking for 90+ WCAG violations')\\\",\\n        \\\"Keep descriptions concise but informative, using 14px font size (not 12px) for better readability\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"design-inspiration-toggle\\\",\\n        \\\"competitor-analysis-toggle\\\",\\n        \\\"copy-analysis-toggle\\\",\\n        \\\"page-design-toggle\\\",\\n        \\\"developer-handoff-toggle\\\",\\n        \\\"all-quality-checker-cards\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add 'Recommended' Badges and Default Indicators\\\",\\n      \\\"description\\\": \\\"Implement visual indicators showing which settings are recommended for most users, which are enabled by default, and how many settings have been customized. This provides configuration guidance and helps users understand optimal setup.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add green 'Recommended' badge next to settings that should be enabled for most projects\\\",\\n        \\\"Add 'Default' chip or text label showing factory default state for each setting\\\",\\n        \\\"Implement counter badge at top of page showing 'X settings customized from defaults'\\\",\\n        \\\"Add subtle background color or left border to settings that differ from defaults\\\",\\n        \\\"Include 'Recommended Configuration' preset button that enables all recommended settings\\\",\\n        \\\"Add 'Reset Section to Defaults' button at each section level (Multi-Phase, Quality Checkers) in addition to page-level reset\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"page-header\\\",\\n        \\\"save-settings-button\\\",\\n        \\\"reset-to-defaults-button\\\",\\n        \\\"all-toggle-switches\\\",\\n        \\\"quality-checker-cards\\\",\\n        \\\"section-headings\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Implement Keyboard Shortcuts for Common Actions\\\",\\n      \\\"description\\\": \\\"Add keyboard shortcuts for frequent actions like Save Settings (Ctrl/Cmd+S) and display shortcut hints in the UI. This improves power user efficiency and addresses the site-wide accessibility recommendation for keyboard shortcuts.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Implement Ctrl/Cmd+S shortcut to trigger Save Settings button\\\",\\n        \\\"Add Escape key to close any open tooltips or modals\\\",\\n        \\\"Show keyboard shortcut hint next to Save Settings button (e.g., 'Ctrl+S')\\\",\\n        \\\"Add keyboard shortcut reference to footer or settings page (e.g., '? for keyboard shortcuts')\\\",\\n        \\\"Ensure tab navigation works correctly through all toggles and buttons\\\",\\n        \\\"Test keyboard navigation flow to verify logical tab order\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"save-settings-button\\\",\\n        \\\"reset-to-defaults-button\\\",\\n        \\\"all-interactive-elements\\\",\\n        \\\"page-footer\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Visual Previews or Examples for Analysis Features\\\",\\n      \\\"description\\\": \\\"Include small preview images, example outputs, or before/after comparisons showing what each analysis feature produces. This helps users understand the value of each feature and increases feature adoption.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"significant\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add expandable 'View Example' link next to each Multi-Phase AI Review toggle\\\",\\n        \\\"Show small thumbnail or screenshot preview of example analysis output\\\",\\n        \\\"Include before/after comparison for quality checkers (e.g., page with/without accessibility issues highlighted)\\\",\\n        \\\"Consider modal or inline expansion showing detailed example when user clicks 'View Example'\\\",\\n        \\\"Add video tutorials or animated GIFs demonstrating each analysis phase in action\\\",\\n        \\\"Link to documentation with full example reports for each feature\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"design-inspiration-toggle\\\",\\n        \\\"competitor-analysis-toggle\\\",\\n        \\\"copy-analysis-toggle\\\",\\n        \\\"page-design-toggle\\\",\\n        \\\"developer-handoff-toggle\\\",\\n        \\\"quality-checker-cards\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Improve Text Contrast for Better Readability\\\",\\n      \\\"description\\\": \\\"Increase text contrast for secondary descriptive text, helper text, and labels to meet WCAG AA standards (4.5:1 minimum). This addresses the HIGH severity site-wide accessibility issue affecting all pages.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Audit all text color combinations on this page using contrast checker tool\\\",\\n        \\\"Change secondary/helper text color from #64748B or #6B7280 to #94A3B8 or lighter\\\",\\n        \\\"Ensure all toggle labels and card titles meet 4.5:1 contrast ratio minimum\\\",\\n        \\\"Increase footer text contrast (version info, timestamp) from 12px gray to 14px with higher contrast\\\",\\n        \\\"Test with color blindness simulation tools to verify readability\\\",\\n        \\\"Apply consistent text contrast improvements across all settings pages\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"all-descriptive-text\\\",\\n        \\\"toggle-labels\\\",\\n        \\\"card-titles\\\",\\n        \\\"section-headings\\\",\\n        \\\"footer-text\\\",\\n        \\\"helper-text\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Standardize Footer with Consistent Timestamp Format\\\",\\n      \\\"description\\\": \\\"Improve footer consistency by standardizing version info, timestamp format, and layout across all pages. This addresses the LOW severity cross-page inconsistency issue.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Standardize timestamp format to relative time for recent updates (<7 days ago) like '2 hours ago', '3 days ago'\\\",\\n        \\\"Use ISO format or localized format for older timestamps (e.g., 'Jan 20, 2026 at 3:45 PM')\\\",\\n        \\\"Add timezone indicator if using 24-hour format (e.g., '15:45 UTC')\\\",\\n        \\\"Include consistent version number format across all pages (e.g., 'v1.0.0')\\\",\\n        \\\"Add subtle separator between version info and timestamp\\\",\\n        \\\"Apply consistent footer styling across all settings pages\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"page-footer\\\",\\n        \\\"version-info\\\",\\n        \\\"timestamp-display\\\"\\n      ]\\n    }\\n  ],\\n  \\\"priorityScore\\\": 78,\\n  \\\"quickWins\\\": [\\n    \\\"Add ON/OFF text labels to all toggle switches for improved accessibility and clarity\\\",\\n    \\\"Implement Ctrl/Cmd+S keyboard shortcut for Save Settings with visible hint in UI\\\",\\n    \\\"Increase text contrast for secondary text from #64748B to #94A3B8 to meet WCAG AA standards\\\",\\n    \\\"Add info icon (ⓘ) placeholders next to technical terms like 'Code-Aware Analysis' and 'Accessibility axe'\\\",\\n    \\\"Add 'Settings customized: 0' counter badge at top of page to show modification status\\\",\\n    \\\"Standardize footer timestamp to relative format (e.g., '2 hours ago') with timezone indicator\\\"\\n  ]\\n}\\n```\",\"session_id\":\"24e33faf-ce4c-40f2-a4b0-05d2454a1309\",\"total_cost_usd\":0.19462815,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":25479,\"cache_read_input_tokens\":17343,\"output_tokens\":6258,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":25479}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":3,\"outputTokens\":6258,\"cacheReadInputTokens\":17343,\"cacheCreationInputTokens\":25479,\"webSearchRequests\":0,\"costUSD\":0.19462815,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"a51143ff-0e9b-45f0-9226-a281cfa95a4d\"}"
+}

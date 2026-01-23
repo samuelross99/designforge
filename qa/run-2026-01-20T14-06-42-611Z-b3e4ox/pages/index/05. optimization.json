@@ -1,0 +1,370 @@
+{
+  "pageId": "home-desktop",
+  "url": "http://localhost:4000/",
+  "breakpoint": "desktop",
+  "timestamp": "2026-01-20T00:00:00Z",
+  "purpose": "This is the primary dashboard interface for DesignForge, a design review automation tool. The page serves as the central hub for initiating new design reviews, monitoring active review progress, viewing performance metrics, and accessing historical review data. It functions as both the entry point for new users and the operational workspace for returning users managing ongoing design quality assurance workflows.",
+  "targetAudience": "Web designers, developers, and product teams who need to perform systematic design reviews of their websites or applications. Users are expected to have technical familiarity (references to 'dev server' indicate developer-centric audience) and be focused on quality assurance and design consistency validation. Primary users likely include frontend developers, UX designers, and QA engineers working in iterative development environments.",
+  "conversionGoals": [
+    "Primary: Initiate a new design review by completing the form with site URL and review mode selection, then clicking 'Start Review'",
+    "Secondary: Access and view detailed reports from previously completed reviews via the 'Recent Runs' section",
+    "Tertiary: Monitor ongoing review progress and understand review status through the active review card"
+  ],
+  "strengths": [
+    {
+      "title": "Excellent Color-Coded Status Communication System",
+      "description": "The interface employs a sophisticated and consistent color coding system that provides immediate visual feedback about review states and outcomes. Purple (#7c3aed) signals active/in-progress states, green (#10b981) indicates completion and success, red (#ef4444) communicates errors or issues, and blue (#3b82f6) represents informational elements. This systematic approach reduces cognitive load and enables users to scan and understand status at a glance without reading detailed text.",
+      "evidence": [
+        "Purple 'Review In Progress' button and progress bar clearly indicate active state",
+        "Green checkmarks and success indicators in metrics cards show completed status",
+        "Consistent color application across progress indicators, buttons, and status badges",
+        "Color palette (#7c3aed, #10b981, #ef4444, #3b82f6) applied systematically throughout the interface"
+      ],
+      "businessImpact": "Accelerates user comprehension and decision-making by providing instant visual status cues. Reduces time-to-understanding for dashboard state, which increases user efficiency and satisfaction. For a tool focused on workflow automation, this clarity directly supports the core value proposition of streamlining design review processes."
+    },
+    {
+      "title": "Well-Structured Information Architecture with Clear Task Segmentation",
+      "description": "The dashboard organizes information into distinct, purpose-specific cards arranged in a logical vertical flow that mirrors the user's mental model: initiate review → monitor progress → view metrics → access history. Each section is clearly labeled with H2 headings ('Start New Review', 'Active Review', 'Recent Runs') and visually separated with card containers, making the interface immediately scannable and reducing decision paralysis.",
+      "evidence": [
+        "Visual hierarchy: Top navigation → Main heading → New review form → Active review → Metrics grid → Recent runs list",
+        "Card-based layout with 24-32px padding provides clear visual boundaries between functional areas",
+        "Single-column stacking pattern prevents horizontal scanning and maintains focus",
+        "Consistent 16px gaps between sections create rhythm and separation"
+      ],
+      "businessImpact": "Reduces user onboarding time and learning curve by presenting a self-explanatory interface structure. New users can quickly identify where to start a review without training or documentation. This lowers friction for trial users and reduces support burden, directly supporting user acquisition and retention goals."
+    },
+    {
+      "title": "Comprehensive Dark Theme Implementation with Professional Aesthetic",
+      "description": "The dashboard features a fully realized dark theme using a sophisticated color palette (#1a1d29 background, #2a2f3f for cards) that creates a modern, professional appearance while reducing eye strain during extended use. The dark theme is not just a color inversion but a thoughtfully designed system that maintains readability and visual hierarchy through careful contrast management and accent color selection.",
+      "evidence": [
+        "Consistent dark backgrounds (#1a1d29, #2a2f3f) throughout the interface",
+        "Thoughtful accent color choices that maintain visibility against dark backgrounds",
+        "Clean, modern aesthetic that aligns with developer tool conventions",
+        "Generous padding (24-32px in cards) prevents claustrophobic feeling common in dark themes"
+      ],
+      "businessImpact": "Positions the product as a modern, professional developer tool that respects user preferences and industry standards. Dark themes are strongly preferred by the technical audience (developers, designers) and signal product sophistication. This enhances brand perception and aligns with user expectations for contemporary development tools."
+    },
+    {
+      "title": "Effective Information Density Management",
+      "description": "The dashboard strikes an optimal balance between information richness and visual breathing room. It presents substantial data (form inputs, active review status, metrics cards, historical list) without overwhelming the user. The 8px base unit grid system and consistent spacing create a rhythm that guides the eye naturally through the interface while preventing cognitive overload.",
+      "evidence": [
+        "Multiple functional sections (form, progress, metrics, history) coexist without clutter",
+        "Consistent spacing with 24-32px card padding and 16px section gaps",
+        "8px base unit grid system creates visual rhythm",
+        "Good information density noted in quality assessment",
+        "Minimal word count (45 words) keeps text concise and scannable"
+      ],
+      "businessImpact": "Maximizes dashboard utility by presenting all critical information on a single view while maintaining usability. Users can complete their primary task (starting a review), monitor progress, and access history without navigation or scrolling, which increases task completion rates and reduces time-to-value for the product."
+    },
+    {
+      "title": "Clear Typographic Hierarchy with Modern Font System",
+      "description": "The interface employs a well-scaled typographic system using a modern geometric sans-serif (Inter or similar) with five distinct sizes (32px, 18px, 16px, 14px, 12px) that creates clear differentiation between heading levels and body content. The single font family approach maintains visual cohesion while the size scale provides sufficient contrast for hierarchy.",
+      "evidence": [
+        "Font scale: 32px (H1), 18px (H2), 16px, 14px, 12px",
+        "Consistent sans-serif family (Inter or similar) for both headings and body",
+        "Clear heading structure: H1 'Design Review Dashboard', H2 section labels",
+        "Typography readability rated as 'good' in quality assessment"
+      ],
+      "businessImpact": "Enhances content scanability and comprehension, allowing users to quickly locate relevant information and understand content hierarchy. Good typography reduces reading friction and cognitive load, supporting efficient task completion and positive user experience perception."
+    }
+  ],
+  "weaknesses": [
+    {
+      "title": "Critical WCAG Contrast Failures in Form Helper Text and Secondary Labels",
+      "description": "Multiple text elements fail to meet WCAG AA contrast ratio requirements (4.5:1 for normal text, 3:1 for large text) on dark backgrounds. The form helper text 'The running site to review (your dev server)' exhibits particularly severe low contrast, making it difficult or impossible to read for users with visual impairments or in suboptimal viewing conditions. This affects core functionality as the helper text provides essential context for the URL input field.",
+      "evidence": [
+        "Form helper text 'The running site to review (your dev server)' has very low contrast (noted in concerns)",
+        "Secondary text on dark backgrounds has borderline contrast (WCAG compliance uncertain)",
+        "Timestamp labels in Recent Runs section are very small with potentially insufficient contrast",
+        "Overall accessibility concern noted regarding text contrast on dark backgrounds"
+      ],
+      "businessImpact": "Creates accessibility barriers that exclude users with visual impairments and potentially violates ADA/Section 508 compliance requirements. For a professional developer tool, accessibility failures damage brand credibility and may prevent adoption by enterprise customers with accessibility mandates. Functionally, low-contrast helper text may cause user errors in form completion, reducing successful review initiations.",
+      "siteContextRelevance": "This is identified as a CRITICAL priority in the site-wide assessment (recommendation #1), indicating it affects the core user experience and should be addressed immediately to meet accessibility standards."
+    },
+    {
+      "title": "Ambiguous Interactive State of 'Review In Progress' Button",
+      "description": "The 'Review In Progress' button in the Active Review card appears visually disabled with low contrast, creating uncertainty about whether it's clickable or merely a status indicator. This ambiguity violates standard UI conventions where disabled-appearing elements are non-interactive, and may cause users to miss potentially important functionality or waste time attempting to interact with a non-clickable element.",
+      "evidence": [
+        "'Review In Progress' button appears disabled/low contrast (noted in concerns)",
+        "Unclear if button is clickable (noted in quality assessment)",
+        "Friction point identified: 'unclear if it's interactive' in Monitor Active Review journey",
+        "No clear visual feedback about button functionality"
+      ],
+      "businessImpact": "Creates user confusion and friction during the critical 'Monitor Active Review' journey. If the button is meant to be interactive (e.g., to view progress details or cancel), users may miss this functionality. If it's meant to be a status indicator, the button styling creates false affordance. Either way, this ambiguity increases cognitive load and may reduce user confidence in the interface.",
+      "siteContextRelevance": "Identified as a HIGH priority issue (recommendation #3) in the site-wide assessment. This affects the primary active review monitoring journey, which is a core use case for the dashboard application."
+    },
+    {
+      "title": "Missing Progress Completion Indicators in Active Review Section",
+      "description": "The progress bar in the Active Review card lacks percentage labels, completion estimates, or textual indicators of how far along the review process has progressed. Users can see that a review is in progress but cannot determine if it's 20% complete or 95% complete, creating uncertainty and potentially causing premature abandonment or unnecessary status checking.",
+      "evidence": [
+        "Progress bar lacks percentage label or text indicator (noted in concerns)",
+        "No estimated time remaining or status updates visible (friction point in Monitor Active Review journey)",
+        "Progress bar lacks completion data (friction point identified)"
+      ],
+      "businessImpact": "Increases user anxiety and uncertainty during the review process, potentially leading to premature task abandonment or excessive status checking. For reviews that may take several minutes, the lack of completion feedback creates a poor user experience and may reduce perceived tool reliability. This directly impacts user satisfaction during a critical workflow moment.",
+      "siteContextRelevance": "Identified as a HIGH priority issue (recommendation #2) in the site-wide assessment, affecting the core 'Monitor Active Review' user journey."
+    },
+    {
+      "title": "Inadequate Contextual Help for Review Mode Selection",
+      "description": "The 'Review Mode' dropdown in the Start New Review form lacks explanatory tooltips, help icons, or inline descriptions that clarify what different review modes do and how they differ. Users must make a selection without understanding the implications, potentially leading to incorrect mode selection and suboptimal review results. This is particularly problematic for first-time users who have no mental model of the available options.",
+      "evidence": [
+        "Review mode dropdown options lack explanatory tooltips or help text (friction point in Initiate Design Review journey)",
+        "No contextual help provided for dropdown options (noted in opportunities)",
+        "Friction point identified in primary user journey (4-step Initiate Design Review process)"
+      ],
+      "businessImpact": "Increases friction in the primary conversion goal (initiating a review) and may lead to user errors or suboptimal tool usage. First-time users may hesitate or select the wrong mode, reducing successful review completion rates. This creates unnecessary support burden and may cause users to perceive the tool as complex or difficult to use, harming adoption and retention.",
+      "siteContextRelevance": "Identified as a MEDIUM priority issue (recommendation #4) in the site-wide assessment, directly affecting the primary 'Initiate Design Review' user journey."
+    },
+    {
+      "title": "Lack of Post-Submission Feedback and Next-Step Guidance",
+      "description": "After starting a review via the form, there is no clear indication of what happens next or confirmation that the submission was successful. Users are left wondering whether the review started, where to monitor progress, or how long to expect the process to take. This lack of feedback creates uncertainty at a critical conversion moment.",
+      "evidence": [
+        "No clear indication of what happens after starting a review (friction point in Initiate Design Review journey)",
+        "Form completion journey lacks post-submission guidance",
+        "Missing loading state animations or skeleton screens (noted in opportunities)"
+      ],
+      "businessImpact": "Creates uncertainty and potential user drop-off immediately after the primary conversion action (starting a review). Users may question whether their action was successful or wait uncertain about next steps, reducing confidence in the tool. This friction at a critical moment may cause users to abandon the workflow or require support intervention.",
+      "siteContextRelevance": "Related to site-wide user journey optimization and directly impacts the primary 'Initiate Design Review' journey completion."
+    },
+    {
+      "title": "Small, Low-Readability Timestamp Labels in Recent Runs",
+      "description": "Timestamp labels in the Recent Runs section use very small font sizes (likely 12px based on the typography scale) which may affect readability, particularly for users with visual impairments or those viewing on certain displays. Combined with potential contrast issues on dark backgrounds, these labels may be difficult to parse quickly.",
+      "evidence": [
+        "Timestamp labels are very small (noted in concerns and friction points)",
+        "Smallest font size in scale is 12px",
+        "Readability concern noted specifically for timestamps",
+        "Friction point in 'Access Historical Reviews' journey"
+      ],
+      "businessImpact": "Reduces scanability of the Recent Runs list, making it harder for users to quickly identify recent reviews by date. This increases time required to locate specific historical reviews and may cause user frustration, particularly for power users who frequently reference past reviews.",
+      "siteContextRelevance": "Part of broader text contrast and readability concerns identified as CRITICAL priority in site-wide assessment."
+    },
+    {
+      "title": "No Search, Filter, or Sort Functionality in Recent Runs Section",
+      "description": "The Recent Runs list lacks any search, filter, or sorting capabilities, forcing users to manually scan through entries to find specific past reviews. As the list grows over time, this becomes increasingly problematic and may require scrolling through dozens or hundreds of entries to locate a particular review by URL, date, or status.",
+      "evidence": [
+        "No search or filter functionality for finding specific past reviews (friction point)",
+        "No sorting options by date, URL, status, etc. (friction point)",
+        "Scalability concern noted as list grows",
+        "Identified as opportunity for improvement"
+      ],
+      "businessImpact": "Creates increasing friction as users accumulate review history, making the tool less useful over time rather than more valuable. Power users who conduct frequent reviews will experience degraded usability, potentially leading to workarounds (external tracking) or abandonment. This scalability limitation undermines long-term product value and user retention.",
+      "siteContextRelevance": "Identified as a MEDIUM priority issue (recommendation #5) in site-wide assessment, affecting the 'Access Historical Reviews' user journey."
+    },
+    {
+      "title": "Missing Keyboard Navigation Indicators and Focus States",
+      "description": "The interface lacks visible keyboard navigation indicators and focus states, making it difficult or impossible for keyboard-only users to navigate efficiently and understand which element currently has focus. This creates accessibility barriers and violates WCAG 2.1 success criterion 2.4.7 (Focus Visible).",
+      "evidence": [
+        "Need to add keyboard navigation indicators and focus states (noted in opportunities)",
+        "Accessibility concern noted in site-wide assessment (recommendation #6)",
+        "No mention of visible focus states in UI description"
+      ],
+      "businessImpact": "Excludes keyboard-only users (including many users with mobility impairments) from efficiently using the dashboard. Creates accessibility compliance issues and may prevent enterprise adoption where Section 508 compliance is required. Damages brand perception as an inclusive, professional tool.",
+      "siteContextRelevance": "Part of broader accessibility concerns identified in site-wide assessment as a LOW priority enhancement (recommendation #6), though this undersells the accessibility compliance risk."
+    }
+  ],
+  "optimizationOpportunities": [
+    {
+      "title": "Implement WCAG AA Compliant Contrast Ratios for All Text Elements",
+      "description": "Conduct a comprehensive contrast audit and adjust all text colors to meet WCAG AA standards (4.5:1 for normal text, 3:1 for large text). Prioritize form helper text, secondary labels, and timestamp text which currently have insufficient contrast on dark backgrounds. Consider using a lighter gray shade for secondary text (e.g., #9ca3af or #d1d5db) while maintaining the dark theme aesthetic.",
+      "expectedImpact": "high",
+      "effort": "quick-win",
+      "recommendations": [
+        "Increase form helper text color from current value to #9ca3af or lighter to achieve 4.5:1 contrast ratio against #2a2f3f background",
+        "Adjust timestamp label color in Recent Runs to #d1d5db or increase font size to 14px to improve readability",
+        "Audit all secondary text elements and adjust to meet 4.5:1 minimum contrast ratio",
+        "Use contrast checking tools (WebAIM Contrast Checker, browser DevTools) to validate all changes",
+        "Document approved text color values for future consistency"
+      ],
+      "relatedElements": [
+        "form-helper-text-url-input",
+        "recent-runs-timestamp-labels",
+        "all-secondary-text-elements",
+        "card-descriptive-text"
+      ]
+    },
+    {
+      "title": "Add Progress Percentage and Time Estimate to Active Review Section",
+      "description": "Enhance the progress bar in the Active Review card with a prominent percentage label (e.g., '67%') and an estimated time remaining indicator (e.g., 'About 2 minutes remaining'). Position the percentage above or to the right of the progress bar and the time estimate below. Update these values dynamically as the review progresses.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add percentage text label above progress bar showing completion (e.g., '67% Complete')",
+        "Implement time estimation logic based on pages analyzed and average processing time",
+        "Display estimated time remaining below progress bar (e.g., 'About 2 minutes remaining')",
+        "Update both indicators in real-time as review progresses",
+        "Consider adding current step indicator (e.g., 'Analyzing page 3 of 5')",
+        "Use 16px font size for percentage, 14px for time estimate to maintain hierarchy"
+      ],
+      "relatedElements": [
+        "active-review-progress-bar",
+        "active-review-card-content",
+        "review-status-indicators"
+      ]
+    },
+    {
+      "title": "Clarify Interactive State of 'Review In Progress' Button",
+      "description": "Either remove the button appearance if it's a non-interactive status indicator, or clearly indicate interactivity if it provides functionality (e.g., viewing detailed progress, pausing, or canceling). If interactive, increase contrast and add hover/focus states. If non-interactive, replace with a status badge or label that doesn't suggest clickability.",
+      "expectedImpact": "high",
+      "effort": "quick-win",
+      "recommendations": [
+        "If button should be interactive: Increase background color contrast to match primary button styling (#7c3aed), add hover state (e.g., #6d28d9), and add cursor pointer",
+        "If button should be non-interactive: Replace with status badge using purple background and white text without button styling (no border radius, no padding mimicking button)",
+        "Add icon to clarify purpose: spinner icon for non-interactive status, or eye icon for 'View Progress' interactive button",
+        "Consider renaming to clarify action: 'View Progress' if interactive, or 'Status: In Progress' if informational",
+        "Ensure final design has clear affordance matching user expectations"
+      ],
+      "relatedElements": [
+        "review-in-progress-button",
+        "active-review-card"
+      ]
+    },
+    {
+      "title": "Add Contextual Help System for Review Mode Dropdown",
+      "description": "Implement tooltip help icons next to the Review Mode dropdown label and/or inline help text for each dropdown option explaining what each mode does, when to use it, and how it differs from other modes. Use a small info icon (ⓘ) that reveals a tooltip on hover/click.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add info icon (ⓘ) next to 'Review Mode' label that triggers tooltip on hover",
+        "Tooltip should explain: 'Choose how comprehensive the review should be. More thorough modes take longer but catch more issues.'",
+        "Add secondary descriptive text under each dropdown option (e.g., 'Quick - Analyzes layout and major issues (2-3 min)', 'Thorough - Full analysis including accessibility and performance (5-7 min)')",
+        "Use 14px gray text (#9ca3af) for inline descriptions to maintain hierarchy",
+        "Consider adding a 'Learn More' link to documentation for detailed explanation"
+      ],
+      "relatedElements": [
+        "review-mode-dropdown",
+        "review-mode-label",
+        "dropdown-options"
+      ]
+    },
+    {
+      "title": "Implement Post-Submission Feedback and Loading State",
+      "description": "Add immediate visual feedback when the 'Start Review' button is clicked, including a loading state on the button, a success message confirming submission, and automatic scroll/focus to the Active Review section. Consider adding skeleton screens or animated placeholders to show the review is initializing.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "On button click, change 'Start Review' button to loading state with spinner icon and 'Starting...' text, disable button",
+        "Show success toast notification: 'Review started successfully! Analyzing your site...'",
+        "Automatically scroll/animate focus to Active Review section after form submission",
+        "Add skeleton screen or pulsing placeholder in Active Review card during initial load",
+        "Consider adding confetti or subtle success animation to reinforce positive action",
+        "Populate Active Review section immediately with initial data (URL, mode, 0% progress)"
+      ],
+      "relatedElements": [
+        "start-review-button",
+        "review-form",
+        "active-review-card",
+        "page-container"
+      ]
+    },
+    {
+      "title": "Add Search and Filter Functionality to Recent Runs Section",
+      "description": "Implement a search input above the Recent Runs list allowing users to filter by URL, date range, or status. Add sorting controls (dropdown or column headers) to sort by date, URL, or status. Consider adding status filter chips (e.g., 'Completed', 'Failed') for quick filtering.",
+      "expectedImpact": "medium",
+      "effort": "significant",
+      "recommendations": [
+        "Add search input field above Recent Runs list with placeholder 'Search by URL or date...'",
+        "Implement client-side filtering that searches URL and formatted date strings",
+        "Add sort dropdown with options: 'Most Recent', 'Oldest First', 'URL (A-Z)', 'Status'",
+        "Include status filter chips below search: 'All', 'Completed', 'In Progress', 'Failed' with count badges",
+        "Highlight matching search terms in results",
+        "Show 'No results found' empty state when filters return no matches",
+        "Consider adding date range picker for advanced filtering",
+        "Persist search/filter state in URL params for shareability"
+      ],
+      "relatedElements": [
+        "recent-runs-section",
+        "recent-runs-list",
+        "recent-runs-header"
+      ]
+    },
+    {
+      "title": "Increase Timestamp Font Size and Improve Contrast",
+      "description": "Increase timestamp font size from 12px to 14px in the Recent Runs list and ensure sufficient contrast ratio (4.5:1) to improve readability. Consider using relative time format ('2 hours ago', 'Yesterday') for recent items to improve scanability.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Increase timestamp font size from 12px to 14px for better readability",
+        "Adjust timestamp color to #d1d5db or lighter to achieve 4.5:1 contrast ratio",
+        "Implement relative time formatting for recent items: '2 hours ago', 'Yesterday', '3 days ago'",
+        "Show absolute date on hover tooltip: 'January 15, 2026 at 2:34 PM'",
+        "Consider using datetime formatting library (e.g., date-fns, dayjs) for consistency",
+        "Add seconds-ago updates for very recent items ('Just now', '30 seconds ago')"
+      ],
+      "relatedElements": [
+        "recent-runs-timestamp-labels",
+        "recent-runs-list-items"
+      ]
+    },
+    {
+      "title": "Implement Visible Focus States and Keyboard Navigation Indicators",
+      "description": "Add prominent focus ring styles to all interactive elements (buttons, inputs, links, dropdowns) that meet WCAG 2.4.7 Focus Visible requirements. Use high-contrast focus indicators (e.g., 2px solid outline in accent color) that are visible against both dark backgrounds and colored elements.",
+      "expectedImpact": "medium",
+      "effort": "moderate",
+      "recommendations": [
+        "Add focus ring style to all interactive elements: 2px solid #7c3aed outline with 2px offset",
+        "Ensure focus rings are visible against all background colors (test against #1a1d29, #2a2f3f, and button backgrounds)",
+        "Implement focus-visible polyfill to show focus only on keyboard navigation, not mouse clicks",
+        "Add skip-to-content link at top of page for keyboard users",
+        "Ensure logical tab order matches visual layout (form → active review → metrics → recent runs)",
+        "Test keyboard navigation with screen reader to verify logical flow",
+        "Add focus trapping in modal dialogs if applicable",
+        "Document keyboard shortcuts if any (e.g., '/' to focus search)"
+      ],
+      "relatedElements": [
+        "all-interactive-elements",
+        "buttons",
+        "form-inputs",
+        "links",
+        "dropdowns"
+      ]
+    },
+    {
+      "title": "Add Data Visualization to Metrics Cards",
+      "description": "Enhance the metrics cards with small trend visualizations (sparklines, mini bar charts) showing how metrics have changed over recent reviews. This provides historical context and helps users understand whether their site quality is improving or degrading over time.",
+      "expectedImpact": "low",
+      "effort": "significant",
+      "recommendations": [
+        "Add sparkline charts to each metric card showing trend over last 10 reviews",
+        "Use subtle gray line (#6b7280) for trend visualization to avoid overwhelming primary metric number",
+        "Include up/down trend indicator with percentage change (e.g., '↑ 12% vs. last review')",
+        "Use green for positive trends, red for negative trends based on metric type",
+        "Add tooltip on hover showing historical data points",
+        "Consider using lightweight charting library (e.g., Chart.js, Recharts) for implementation",
+        "Ensure visualizations are accessible with alt text or data table alternative"
+      ],
+      "relatedElements": [
+        "metrics-cards",
+        "pages-analyzed-card",
+        "reviews-completed-card"
+      ]
+    },
+    {
+      "title": "Add Cancel/Pause Controls to Active Review Section",
+      "description": "Provide users with the ability to cancel or pause an in-progress review if needed. Add a secondary 'Cancel Review' button or icon in the Active Review card that allows users to abort long-running reviews, with appropriate confirmation dialog to prevent accidental cancellation.",
+      "expectedImpact": "low",
+      "effort": "moderate",
+      "recommendations": [
+        "Add 'Cancel Review' text button or icon (X) in top-right corner of Active Review card",
+        "Use low-emphasis styling (text-only button, #9ca3af color) to avoid competing with primary actions",
+        "Implement confirmation dialog: 'Are you sure you want to cancel this review? Progress will be lost.'",
+        "Add 'Pause Review' option if technically feasible, allowing users to resume later",
+        "Show canceled reviews in Recent Runs with 'Canceled' status badge",
+        "Clear Active Review section immediately upon cancellation",
+        "Consider adding reason tracking for analytics (e.g., 'Taking too long', 'Wrong URL', 'Other')"
+      ],
+      "relatedElements": [
+        "active-review-card",
+        "active-review-controls"
+      ]
+    }
+  ],
+  "priorityScore": 82,
+  "quickWins": [
+    "Increase form helper text contrast to #9ca3af to meet WCAG AA standards (4.5:1 ratio)",
+    "Add percentage label above progress bar in Active Review (e.g., '67% Complete')",
+    "Increase timestamp font size from 12px to 14px in Recent Runs and adjust color to #d1d5db",
+    "Add info icon (ⓘ) with tooltip next to Review Mode dropdown explaining mode options",
+    "Clarify 'Review In Progress' button state - either increase contrast for interactivity or replace with non-button status badge"
+  ],
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":157955,\"duration_api_ms\":157704,\"num_turns\":1,\"result\":\"```json\\n{\\n  \\\"pageId\\\": \\\"home-desktop\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/\\\",\\n  \\\"breakpoint\\\": \\\"desktop\\\",\\n  \\\"timestamp\\\": \\\"2026-01-20T00:00:00Z\\\",\\n  \\\"purpose\\\": \\\"This is the primary dashboard interface for DesignForge, a design review automation tool. The page serves as the central hub for initiating new design reviews, monitoring active review progress, viewing performance metrics, and accessing historical review data. It functions as both the entry point for new users and the operational workspace for returning users managing ongoing design quality assurance workflows.\\\",\\n  \\\"targetAudience\\\": \\\"Web designers, developers, and product teams who need to perform systematic design reviews of their websites or applications. Users are expected to have technical familiarity (references to 'dev server' indicate developer-centric audience) and be focused on quality assurance and design consistency validation. Primary users likely include frontend developers, UX designers, and QA engineers working in iterative development environments.\\\",\\n  \\\"conversionGoals\\\": [\\n    \\\"Primary: Initiate a new design review by completing the form with site URL and review mode selection, then clicking 'Start Review'\\\",\\n    \\\"Secondary: Access and view detailed reports from previously completed reviews via the 'Recent Runs' section\\\",\\n    \\\"Tertiary: Monitor ongoing review progress and understand review status through the active review card\\\"\\n  ],\\n  \\\"strengths\\\": [\\n    {\\n      \\\"title\\\": \\\"Excellent Color-Coded Status Communication System\\\",\\n      \\\"description\\\": \\\"The interface employs a sophisticated and consistent color coding system that provides immediate visual feedback about review states and outcomes. Purple (#7c3aed) signals active/in-progress states, green (#10b981) indicates completion and success, red (#ef4444) communicates errors or issues, and blue (#3b82f6) represents informational elements. This systematic approach reduces cognitive load and enables users to scan and understand status at a glance without reading detailed text.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Purple 'Review In Progress' button and progress bar clearly indicate active state\\\",\\n        \\\"Green checkmarks and success indicators in metrics cards show completed status\\\",\\n        \\\"Consistent color application across progress indicators, buttons, and status badges\\\",\\n        \\\"Color palette (#7c3aed, #10b981, #ef4444, #3b82f6) applied systematically throughout the interface\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Accelerates user comprehension and decision-making by providing instant visual status cues. Reduces time-to-understanding for dashboard state, which increases user efficiency and satisfaction. For a tool focused on workflow automation, this clarity directly supports the core value proposition of streamlining design review processes.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Well-Structured Information Architecture with Clear Task Segmentation\\\",\\n      \\\"description\\\": \\\"The dashboard organizes information into distinct, purpose-specific cards arranged in a logical vertical flow that mirrors the user's mental model: initiate review → monitor progress → view metrics → access history. Each section is clearly labeled with H2 headings ('Start New Review', 'Active Review', 'Recent Runs') and visually separated with card containers, making the interface immediately scannable and reducing decision paralysis.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Visual hierarchy: Top navigation → Main heading → New review form → Active review → Metrics grid → Recent runs list\\\",\\n        \\\"Card-based layout with 24-32px padding provides clear visual boundaries between functional areas\\\",\\n        \\\"Single-column stacking pattern prevents horizontal scanning and maintains focus\\\",\\n        \\\"Consistent 16px gaps between sections create rhythm and separation\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces user onboarding time and learning curve by presenting a self-explanatory interface structure. New users can quickly identify where to start a review without training or documentation. This lowers friction for trial users and reduces support burden, directly supporting user acquisition and retention goals.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Comprehensive Dark Theme Implementation with Professional Aesthetic\\\",\\n      \\\"description\\\": \\\"The dashboard features a fully realized dark theme using a sophisticated color palette (#1a1d29 background, #2a2f3f for cards) that creates a modern, professional appearance while reducing eye strain during extended use. The dark theme is not just a color inversion but a thoughtfully designed system that maintains readability and visual hierarchy through careful contrast management and accent color selection.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Consistent dark backgrounds (#1a1d29, #2a2f3f) throughout the interface\\\",\\n        \\\"Thoughtful accent color choices that maintain visibility against dark backgrounds\\\",\\n        \\\"Clean, modern aesthetic that aligns with developer tool conventions\\\",\\n        \\\"Generous padding (24-32px in cards) prevents claustrophobic feeling common in dark themes\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Positions the product as a modern, professional developer tool that respects user preferences and industry standards. Dark themes are strongly preferred by the technical audience (developers, designers) and signal product sophistication. This enhances brand perception and aligns with user expectations for contemporary development tools.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Effective Information Density Management\\\",\\n      \\\"description\\\": \\\"The dashboard strikes an optimal balance between information richness and visual breathing room. It presents substantial data (form inputs, active review status, metrics cards, historical list) without overwhelming the user. The 8px base unit grid system and consistent spacing create a rhythm that guides the eye naturally through the interface while preventing cognitive overload.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Multiple functional sections (form, progress, metrics, history) coexist without clutter\\\",\\n        \\\"Consistent spacing with 24-32px card padding and 16px section gaps\\\",\\n        \\\"8px base unit grid system creates visual rhythm\\\",\\n        \\\"Good information density noted in quality assessment\\\",\\n        \\\"Minimal word count (45 words) keeps text concise and scannable\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Maximizes dashboard utility by presenting all critical information on a single view while maintaining usability. Users can complete their primary task (starting a review), monitor progress, and access history without navigation or scrolling, which increases task completion rates and reduces time-to-value for the product.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Clear Typographic Hierarchy with Modern Font System\\\",\\n      \\\"description\\\": \\\"The interface employs a well-scaled typographic system using a modern geometric sans-serif (Inter or similar) with five distinct sizes (32px, 18px, 16px, 14px, 12px) that creates clear differentiation between heading levels and body content. The single font family approach maintains visual cohesion while the size scale provides sufficient contrast for hierarchy.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Font scale: 32px (H1), 18px (H2), 16px, 14px, 12px\\\",\\n        \\\"Consistent sans-serif family (Inter or similar) for both headings and body\\\",\\n        \\\"Clear heading structure: H1 'Design Review Dashboard', H2 section labels\\\",\\n        \\\"Typography readability rated as 'good' in quality assessment\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Enhances content scanability and comprehension, allowing users to quickly locate relevant information and understand content hierarchy. Good typography reduces reading friction and cognitive load, supporting efficient task completion and positive user experience perception.\\\"\\n    }\\n  ],\\n  \\\"weaknesses\\\": [\\n    {\\n      \\\"title\\\": \\\"Critical WCAG Contrast Failures in Form Helper Text and Secondary Labels\\\",\\n      \\\"description\\\": \\\"Multiple text elements fail to meet WCAG AA contrast ratio requirements (4.5:1 for normal text, 3:1 for large text) on dark backgrounds. The form helper text 'The running site to review (your dev server)' exhibits particularly severe low contrast, making it difficult or impossible to read for users with visual impairments or in suboptimal viewing conditions. This affects core functionality as the helper text provides essential context for the URL input field.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Form helper text 'The running site to review (your dev server)' has very low contrast (noted in concerns)\\\",\\n        \\\"Secondary text on dark backgrounds has borderline contrast (WCAG compliance uncertain)\\\",\\n        \\\"Timestamp labels in Recent Runs section are very small with potentially insufficient contrast\\\",\\n        \\\"Overall accessibility concern noted regarding text contrast on dark backgrounds\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Creates accessibility barriers that exclude users with visual impairments and potentially violates ADA/Section 508 compliance requirements. For a professional developer tool, accessibility failures damage brand credibility and may prevent adoption by enterprise customers with accessibility mandates. Functionally, low-contrast helper text may cause user errors in form completion, reducing successful review initiations.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is identified as a CRITICAL priority in the site-wide assessment (recommendation #1), indicating it affects the core user experience and should be addressed immediately to meet accessibility standards.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Ambiguous Interactive State of 'Review In Progress' Button\\\",\\n      \\\"description\\\": \\\"The 'Review In Progress' button in the Active Review card appears visually disabled with low contrast, creating uncertainty about whether it's clickable or merely a status indicator. This ambiguity violates standard UI conventions where disabled-appearing elements are non-interactive, and may cause users to miss potentially important functionality or waste time attempting to interact with a non-clickable element.\\\",\\n      \\\"evidence\\\": [\\n        \\\"'Review In Progress' button appears disabled/low contrast (noted in concerns)\\\",\\n        \\\"Unclear if button is clickable (noted in quality assessment)\\\",\\n        \\\"Friction point identified: 'unclear if it's interactive' in Monitor Active Review journey\\\",\\n        \\\"No clear visual feedback about button functionality\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Creates user confusion and friction during the critical 'Monitor Active Review' journey. If the button is meant to be interactive (e.g., to view progress details or cancel), users may miss this functionality. If it's meant to be a status indicator, the button styling creates false affordance. Either way, this ambiguity increases cognitive load and may reduce user confidence in the interface.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Identified as a HIGH priority issue (recommendation #3) in the site-wide assessment. This affects the primary active review monitoring journey, which is a core use case for the dashboard application.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Missing Progress Completion Indicators in Active Review Section\\\",\\n      \\\"description\\\": \\\"The progress bar in the Active Review card lacks percentage labels, completion estimates, or textual indicators of how far along the review process has progressed. Users can see that a review is in progress but cannot determine if it's 20% complete or 95% complete, creating uncertainty and potentially causing premature abandonment or unnecessary status checking.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Progress bar lacks percentage label or text indicator (noted in concerns)\\\",\\n        \\\"No estimated time remaining or status updates visible (friction point in Monitor Active Review journey)\\\",\\n        \\\"Progress bar lacks completion data (friction point identified)\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Increases user anxiety and uncertainty during the review process, potentially leading to premature task abandonment or excessive status checking. For reviews that may take several minutes, the lack of completion feedback creates a poor user experience and may reduce perceived tool reliability. This directly impacts user satisfaction during a critical workflow moment.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Identified as a HIGH priority issue (recommendation #2) in the site-wide assessment, affecting the core 'Monitor Active Review' user journey.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Inadequate Contextual Help for Review Mode Selection\\\",\\n      \\\"description\\\": \\\"The 'Review Mode' dropdown in the Start New Review form lacks explanatory tooltips, help icons, or inline descriptions that clarify what different review modes do and how they differ. Users must make a selection without understanding the implications, potentially leading to incorrect mode selection and suboptimal review results. This is particularly problematic for first-time users who have no mental model of the available options.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Review mode dropdown options lack explanatory tooltips or help text (friction point in Initiate Design Review journey)\\\",\\n        \\\"No contextual help provided for dropdown options (noted in opportunities)\\\",\\n        \\\"Friction point identified in primary user journey (4-step Initiate Design Review process)\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Increases friction in the primary conversion goal (initiating a review) and may lead to user errors or suboptimal tool usage. First-time users may hesitate or select the wrong mode, reducing successful review completion rates. This creates unnecessary support burden and may cause users to perceive the tool as complex or difficult to use, harming adoption and retention.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Identified as a MEDIUM priority issue (recommendation #4) in the site-wide assessment, directly affecting the primary 'Initiate Design Review' user journey.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Lack of Post-Submission Feedback and Next-Step Guidance\\\",\\n      \\\"description\\\": \\\"After starting a review via the form, there is no clear indication of what happens next or confirmation that the submission was successful. Users are left wondering whether the review started, where to monitor progress, or how long to expect the process to take. This lack of feedback creates uncertainty at a critical conversion moment.\\\",\\n      \\\"evidence\\\": [\\n        \\\"No clear indication of what happens after starting a review (friction point in Initiate Design Review journey)\\\",\\n        \\\"Form completion journey lacks post-submission guidance\\\",\\n        \\\"Missing loading state animations or skeleton screens (noted in opportunities)\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Creates uncertainty and potential user drop-off immediately after the primary conversion action (starting a review). Users may question whether their action was successful or wait uncertain about next steps, reducing confidence in the tool. This friction at a critical moment may cause users to abandon the workflow or require support intervention.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Related to site-wide user journey optimization and directly impacts the primary 'Initiate Design Review' journey completion.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Small, Low-Readability Timestamp Labels in Recent Runs\\\",\\n      \\\"description\\\": \\\"Timestamp labels in the Recent Runs section use very small font sizes (likely 12px based on the typography scale) which may affect readability, particularly for users with visual impairments or those viewing on certain displays. Combined with potential contrast issues on dark backgrounds, these labels may be difficult to parse quickly.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Timestamp labels are very small (noted in concerns and friction points)\\\",\\n        \\\"Smallest font size in scale is 12px\\\",\\n        \\\"Readability concern noted specifically for timestamps\\\",\\n        \\\"Friction point in 'Access Historical Reviews' journey\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces scanability of the Recent Runs list, making it harder for users to quickly identify recent reviews by date. This increases time required to locate specific historical reviews and may cause user frustration, particularly for power users who frequently reference past reviews.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Part of broader text contrast and readability concerns identified as CRITICAL priority in site-wide assessment.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"No Search, Filter, or Sort Functionality in Recent Runs Section\\\",\\n      \\\"description\\\": \\\"The Recent Runs list lacks any search, filter, or sorting capabilities, forcing users to manually scan through entries to find specific past reviews. As the list grows over time, this becomes increasingly problematic and may require scrolling through dozens or hundreds of entries to locate a particular review by URL, date, or status.\\\",\\n      \\\"evidence\\\": [\\n        \\\"No search or filter functionality for finding specific past reviews (friction point)\\\",\\n        \\\"No sorting options by date, URL, status, etc. (friction point)\\\",\\n        \\\"Scalability concern noted as list grows\\\",\\n        \\\"Identified as opportunity for improvement\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Creates increasing friction as users accumulate review history, making the tool less useful over time rather than more valuable. Power users who conduct frequent reviews will experience degraded usability, potentially leading to workarounds (external tracking) or abandonment. This scalability limitation undermines long-term product value and user retention.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Identified as a MEDIUM priority issue (recommendation #5) in site-wide assessment, affecting the 'Access Historical Reviews' user journey.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Missing Keyboard Navigation Indicators and Focus States\\\",\\n      \\\"description\\\": \\\"The interface lacks visible keyboard navigation indicators and focus states, making it difficult or impossible for keyboard-only users to navigate efficiently and understand which element currently has focus. This creates accessibility barriers and violates WCAG 2.1 success criterion 2.4.7 (Focus Visible).\\\",\\n      \\\"evidence\\\": [\\n        \\\"Need to add keyboard navigation indicators and focus states (noted in opportunities)\\\",\\n        \\\"Accessibility concern noted in site-wide assessment (recommendation #6)\\\",\\n        \\\"No mention of visible focus states in UI description\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Excludes keyboard-only users (including many users with mobility impairments) from efficiently using the dashboard. Creates accessibility compliance issues and may prevent enterprise adoption where Section 508 compliance is required. Damages brand perception as an inclusive, professional tool.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Part of broader accessibility concerns identified in site-wide assessment as a LOW priority enhancement (recommendation #6), though this undersells the accessibility compliance risk.\\\"\\n    }\\n  ],\\n  \\\"optimizationOpportunities\\\": [\\n    {\\n      \\\"title\\\": \\\"Implement WCAG AA Compliant Contrast Ratios for All Text Elements\\\",\\n      \\\"description\\\": \\\"Conduct a comprehensive contrast audit and adjust all text colors to meet WCAG AA standards (4.5:1 for normal text, 3:1 for large text). Prioritize form helper text, secondary labels, and timestamp text which currently have insufficient contrast on dark backgrounds. Consider using a lighter gray shade for secondary text (e.g., #9ca3af or #d1d5db) while maintaining the dark theme aesthetic.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Increase form helper text color from current value to #9ca3af or lighter to achieve 4.5:1 contrast ratio against #2a2f3f background\\\",\\n        \\\"Adjust timestamp label color in Recent Runs to #d1d5db or increase font size to 14px to improve readability\\\",\\n        \\\"Audit all secondary text elements and adjust to meet 4.5:1 minimum contrast ratio\\\",\\n        \\\"Use contrast checking tools (WebAIM Contrast Checker, browser DevTools) to validate all changes\\\",\\n        \\\"Document approved text color values for future consistency\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"form-helper-text-url-input\\\",\\n        \\\"recent-runs-timestamp-labels\\\",\\n        \\\"all-secondary-text-elements\\\",\\n        \\\"card-descriptive-text\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Progress Percentage and Time Estimate to Active Review Section\\\",\\n      \\\"description\\\": \\\"Enhance the progress bar in the Active Review card with a prominent percentage label (e.g., '67%') and an estimated time remaining indicator (e.g., 'About 2 minutes remaining'). Position the percentage above or to the right of the progress bar and the time estimate below. Update these values dynamically as the review progresses.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add percentage text label above progress bar showing completion (e.g., '67% Complete')\\\",\\n        \\\"Implement time estimation logic based on pages analyzed and average processing time\\\",\\n        \\\"Display estimated time remaining below progress bar (e.g., 'About 2 minutes remaining')\\\",\\n        \\\"Update both indicators in real-time as review progresses\\\",\\n        \\\"Consider adding current step indicator (e.g., 'Analyzing page 3 of 5')\\\",\\n        \\\"Use 16px font size for percentage, 14px for time estimate to maintain hierarchy\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"active-review-progress-bar\\\",\\n        \\\"active-review-card-content\\\",\\n        \\\"review-status-indicators\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Clarify Interactive State of 'Review In Progress' Button\\\",\\n      \\\"description\\\": \\\"Either remove the button appearance if it's a non-interactive status indicator, or clearly indicate interactivity if it provides functionality (e.g., viewing detailed progress, pausing, or canceling). If interactive, increase contrast and add hover/focus states. If non-interactive, replace with a status badge or label that doesn't suggest clickability.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"If button should be interactive: Increase background color contrast to match primary button styling (#7c3aed), add hover state (e.g., #6d28d9), and add cursor pointer\\\",\\n        \\\"If button should be non-interactive: Replace with status badge using purple background and white text without button styling (no border radius, no padding mimicking button)\\\",\\n        \\\"Add icon to clarify purpose: spinner icon for non-interactive status, or eye icon for 'View Progress' interactive button\\\",\\n        \\\"Consider renaming to clarify action: 'View Progress' if interactive, or 'Status: In Progress' if informational\\\",\\n        \\\"Ensure final design has clear affordance matching user expectations\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"review-in-progress-button\\\",\\n        \\\"active-review-card\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Contextual Help System for Review Mode Dropdown\\\",\\n      \\\"description\\\": \\\"Implement tooltip help icons next to the Review Mode dropdown label and/or inline help text for each dropdown option explaining what each mode does, when to use it, and how it differs from other modes. Use a small info icon (ⓘ) that reveals a tooltip on hover/click.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add info icon (ⓘ) next to 'Review Mode' label that triggers tooltip on hover\\\",\\n        \\\"Tooltip should explain: 'Choose how comprehensive the review should be. More thorough modes take longer but catch more issues.'\\\",\\n        \\\"Add secondary descriptive text under each dropdown option (e.g., 'Quick - Analyzes layout and major issues (2-3 min)', 'Thorough - Full analysis including accessibility and performance (5-7 min)')\\\",\\n        \\\"Use 14px gray text (#9ca3af) for inline descriptions to maintain hierarchy\\\",\\n        \\\"Consider adding a 'Learn More' link to documentation for detailed explanation\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"review-mode-dropdown\\\",\\n        \\\"review-mode-label\\\",\\n        \\\"dropdown-options\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Implement Post-Submission Feedback and Loading State\\\",\\n      \\\"description\\\": \\\"Add immediate visual feedback when the 'Start Review' button is clicked, including a loading state on the button, a success message confirming submission, and automatic scroll/focus to the Active Review section. Consider adding skeleton screens or animated placeholders to show the review is initializing.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"On button click, change 'Start Review' button to loading state with spinner icon and 'Starting...' text, disable button\\\",\\n        \\\"Show success toast notification: 'Review started successfully! Analyzing your site...'\\\",\\n        \\\"Automatically scroll/animate focus to Active Review section after form submission\\\",\\n        \\\"Add skeleton screen or pulsing placeholder in Active Review card during initial load\\\",\\n        \\\"Consider adding confetti or subtle success animation to reinforce positive action\\\",\\n        \\\"Populate Active Review section immediately with initial data (URL, mode, 0% progress)\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"start-review-button\\\",\\n        \\\"review-form\\\",\\n        \\\"active-review-card\\\",\\n        \\\"page-container\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Search and Filter Functionality to Recent Runs Section\\\",\\n      \\\"description\\\": \\\"Implement a search input above the Recent Runs list allowing users to filter by URL, date range, or status. Add sorting controls (dropdown or column headers) to sort by date, URL, or status. Consider adding status filter chips (e.g., 'Completed', 'Failed') for quick filtering.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"significant\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add search input field above Recent Runs list with placeholder 'Search by URL or date...'\\\",\\n        \\\"Implement client-side filtering that searches URL and formatted date strings\\\",\\n        \\\"Add sort dropdown with options: 'Most Recent', 'Oldest First', 'URL (A-Z)', 'Status'\\\",\\n        \\\"Include status filter chips below search: 'All', 'Completed', 'In Progress', 'Failed' with count badges\\\",\\n        \\\"Highlight matching search terms in results\\\",\\n        \\\"Show 'No results found' empty state when filters return no matches\\\",\\n        \\\"Consider adding date range picker for advanced filtering\\\",\\n        \\\"Persist search/filter state in URL params for shareability\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"recent-runs-section\\\",\\n        \\\"recent-runs-list\\\",\\n        \\\"recent-runs-header\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Increase Timestamp Font Size and Improve Contrast\\\",\\n      \\\"description\\\": \\\"Increase timestamp font size from 12px to 14px in the Recent Runs list and ensure sufficient contrast ratio (4.5:1) to improve readability. Consider using relative time format ('2 hours ago', 'Yesterday') for recent items to improve scanability.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Increase timestamp font size from 12px to 14px for better readability\\\",\\n        \\\"Adjust timestamp color to #d1d5db or lighter to achieve 4.5:1 contrast ratio\\\",\\n        \\\"Implement relative time formatting for recent items: '2 hours ago', 'Yesterday', '3 days ago'\\\",\\n        \\\"Show absolute date on hover tooltip: 'January 15, 2026 at 2:34 PM'\\\",\\n        \\\"Consider using datetime formatting library (e.g., date-fns, dayjs) for consistency\\\",\\n        \\\"Add seconds-ago updates for very recent items ('Just now', '30 seconds ago')\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"recent-runs-timestamp-labels\\\",\\n        \\\"recent-runs-list-items\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Implement Visible Focus States and Keyboard Navigation Indicators\\\",\\n      \\\"description\\\": \\\"Add prominent focus ring styles to all interactive elements (buttons, inputs, links, dropdowns) that meet WCAG 2.4.7 Focus Visible requirements. Use high-contrast focus indicators (e.g., 2px solid outline in accent color) that are visible against both dark backgrounds and colored elements.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add focus ring style to all interactive elements: 2px solid #7c3aed outline with 2px offset\\\",\\n        \\\"Ensure focus rings are visible against all background colors (test against #1a1d29, #2a2f3f, and button backgrounds)\\\",\\n        \\\"Implement focus-visible polyfill to show focus only on keyboard navigation, not mouse clicks\\\",\\n        \\\"Add skip-to-content link at top of page for keyboard users\\\",\\n        \\\"Ensure logical tab order matches visual layout (form → active review → metrics → recent runs)\\\",\\n        \\\"Test keyboard navigation with screen reader to verify logical flow\\\",\\n        \\\"Add focus trapping in modal dialogs if applicable\\\",\\n        \\\"Document keyboard shortcuts if any (e.g., '/' to focus search)\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"all-interactive-elements\\\",\\n        \\\"buttons\\\",\\n        \\\"form-inputs\\\",\\n        \\\"links\\\",\\n        \\\"dropdowns\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Data Visualization to Metrics Cards\\\",\\n      \\\"description\\\": \\\"Enhance the metrics cards with small trend visualizations (sparklines, mini bar charts) showing how metrics have changed over recent reviews. This provides historical context and helps users understand whether their site quality is improving or degrading over time.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"significant\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add sparkline charts to each metric card showing trend over last 10 reviews\\\",\\n        \\\"Use subtle gray line (#6b7280) for trend visualization to avoid overwhelming primary metric number\\\",\\n        \\\"Include up/down trend indicator with percentage change (e.g., '↑ 12% vs. last review')\\\",\\n        \\\"Use green for positive trends, red for negative trends based on metric type\\\",\\n        \\\"Add tooltip on hover showing historical data points\\\",\\n        \\\"Consider using lightweight charting library (e.g., Chart.js, Recharts) for implementation\\\",\\n        \\\"Ensure visualizations are accessible with alt text or data table alternative\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"metrics-cards\\\",\\n        \\\"pages-analyzed-card\\\",\\n        \\\"reviews-completed-card\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Cancel/Pause Controls to Active Review Section\\\",\\n      \\\"description\\\": \\\"Provide users with the ability to cancel or pause an in-progress review if needed. Add a secondary 'Cancel Review' button or icon in the Active Review card that allows users to abort long-running reviews, with appropriate confirmation dialog to prevent accidental cancellation.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add 'Cancel Review' text button or icon (X) in top-right corner of Active Review card\\\",\\n        \\\"Use low-emphasis styling (text-only button, #9ca3af color) to avoid competing with primary actions\\\",\\n        \\\"Implement confirmation dialog: 'Are you sure you want to cancel this review? Progress will be lost.'\\\",\\n        \\\"Add 'Pause Review' option if technically feasible, allowing users to resume later\\\",\\n        \\\"Show canceled reviews in Recent Runs with 'Canceled' status badge\\\",\\n        \\\"Clear Active Review section immediately upon cancellation\\\",\\n        \\\"Consider adding reason tracking for analytics (e.g., 'Taking too long', 'Wrong URL', 'Other')\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"active-review-card\\\",\\n        \\\"active-review-controls\\\"\\n      ]\\n    }\\n  ],\\n  \\\"priorityScore\\\": 82,\\n  \\\"quickWins\\\": [\\n    \\\"Increase form helper text contrast to #9ca3af to meet WCAG AA standards (4.5:1 ratio)\\\",\\n    \\\"Add percentage label above progress bar in Active Review (e.g., '67% Complete')\\\",\\n    \\\"Increase timestamp font size from 12px to 14px in Recent Runs and adjust color to #d1d5db\\\",\\n    \\\"Add info icon (ⓘ) with tooltip next to Review Mode dropdown explaining mode options\\\",\\n    \\\"Clarify 'Review In Progress' button state - either increase contrast for interactivity or replace with non-button status badge\\\"\\n  ]\\n}\\n```\",\"session_id\":\"9b61d57d-c2aa-4eb9-a748-ced99cb5390f\",\"total_cost_usd\":0.1849791,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":19018,\"cache_read_input_tokens\":15152,\"output_tokens\":7274,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":19018}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":2,\"outputTokens\":7274,\"cacheReadInputTokens\":15152,\"cacheCreationInputTokens\":19018,\"webSearchRequests\":0,\"costUSD\":0.1849791,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"f5b11352-8361-4511-ae4d-fc0cf1c1db3f\"}"
+}

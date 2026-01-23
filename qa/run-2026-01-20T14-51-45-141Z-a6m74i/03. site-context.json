@@ -1,0 +1,186 @@
+{
+  "timestamp": "2026-01-20T00:00:00.000Z",
+  "pagesAnalyzed": 1,
+  "baseUrl": "http://localhost:4000",
+  "siteStructure": {
+    "navigation": {
+      "primaryNav": [
+        {
+          "label": "Home",
+          "url": "/"
+        }
+      ],
+      "footerNav": [],
+      "utilityNav": []
+    },
+    "informationArchitecture": "Single-page dashboard application with a focus on design review functionality. The architecture is organized into three distinct functional areas: action initiation (Start New Review), active process monitoring (Active Review), and historical data (Recent Runs). The layout follows a vertical flow pattern common in admin dashboards, with the most important action (starting a new review) positioned prominently at the top.",
+    "userJourneys": [
+      {
+        "name": "Design Review Initiation",
+        "description": "User configures and starts a new design review",
+        "steps": [
+          {
+            "page": "/",
+            "action": "Enter target URL in input field",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Toggle Code-Aware Analysis option if needed",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Click 'Start Review' button",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Monitor progress in Active Review section"
+          }
+        ],
+        "frictionPoints": [
+          "No visible form validation feedback - users may submit invalid URLs without knowing",
+          "Code-Aware Analysis toggle lacks explanation - users may not understand what it does",
+          "No indication of expected review duration before starting"
+        ]
+      },
+      {
+        "name": "Review Monitoring",
+        "description": "User tracks the progress of an active review",
+        "steps": [
+          {
+            "page": "/",
+            "action": "View progress bar in Active Review section"
+          },
+          {
+            "page": "/",
+            "action": "Read current status message ('Analyzing page structure...')"
+          }
+        ],
+        "frictionPoints": [
+          "Progress bar lacks percentage indicator - users cannot estimate time remaining",
+          "No option to cancel an in-progress review",
+          "No notification system for review completion"
+        ]
+      },
+      {
+        "name": "Historical Review Analysis",
+        "description": "User browses past reviews to compare or revisit findings",
+        "steps": [
+          {
+            "page": "/",
+            "action": "Scroll to Recent Runs section"
+          },
+          {
+            "page": "/",
+            "action": "Click on a previous review entry to view details"
+          }
+        ],
+        "frictionPoints": [
+          "No filtering or sorting options for recent runs",
+          "Small metadata text may be difficult to read",
+          "No search functionality for finding specific past reviews",
+          "Unclear what 'Complete', 'Review', and 'Code-aware' badges mean without context"
+        ]
+      }
+    ]
+  },
+  "brandConsistency": {
+    "colorPalette": [
+      "#1A1D29",
+      "#FFFFFF",
+      "#8B5CF6",
+      "#10B981",
+      "#EF4444",
+      "#3B82F6"
+    ],
+    "typographySystem": "Modern sans-serif system (likely Inter or similar) used consistently for both headings and body text. Font scale follows a clear hierarchy with H1 at 32px, H2 at 20px, and body text ranging from 16px to 12px. The type system supports good readability despite the dark theme.",
+    "visualLanguage": "Contemporary dark-mode dashboard aesthetic with card-based component architecture. Utilizes rounded corners, subtle shadows, and ample whitespace. Status indicators use semantic colors (green for success, red for error, blue for information, purple for primary actions). Progress visualization employs linear progress bars. Overall style is clean, minimal, and function-first.",
+    "tone": "Professional and technical, targeting developers and design teams. The interface uses precise terminology ('Code-Aware Analysis', 'Review Mode') without excessive explanation, suggesting an audience familiar with design review concepts. The dashboard format implies efficiency and data-driven workflows.",
+    "consistencyScore": 95
+  },
+  "contentStrategy": {
+    "messagingThemes": [
+      "Automated design review and analysis",
+      "Code-aware intelligent analysis capabilities",
+      "Efficiency and speed in design QA processes",
+      "Data-driven insights with metrics tracking"
+    ],
+    "ctaPatterns": [
+      "Primary CTA: 'Start Review' - purple (#8B5CF6) button, prominent placement in hero area",
+      "Interactive elements: Toggle switches for feature flags",
+      "Clickable list items: Recent runs appear to be clickable for detail viewing"
+    ],
+    "proofPoints": [
+      {
+        "type": "statistic",
+        "description": "Processing speed metrics shown in recent runs (8s, 2s completion times)",
+        "page": "/"
+      },
+      {
+        "type": "feature badge",
+        "description": "Status badges indicating review completeness and code-aware capability",
+        "page": "/"
+      }
+    ]
+  },
+  "crossPageIssues": [
+    {
+      "type": "accessibility",
+      "description": "Dark background (#1A1D29) with dark input fields may have insufficient color contrast for WCAG AA compliance, particularly affecting users with visual impairments",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "high",
+      "suggestedFix": "Increase contrast between input field backgrounds and the page background. Consider using a lighter shade for input fields or adding visible borders. Test against WCAG 2.1 Level AA contrast requirements (4.5:1 for normal text)."
+    },
+    {
+      "type": "accessibility",
+      "description": "Small text in metadata sections (12px for timing information '8s', '2s') may not meet minimum readable font size standards",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "medium",
+      "suggestedFix": "Increase metadata font size to at least 14px, or provide zoom-friendly responsive scaling."
+    },
+    {
+      "type": "content",
+      "description": "Technical terminology ('Code-Aware Analysis', 'Review Mode') lacks explanatory tooltips or help text, potentially confusing new users",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "medium",
+      "suggestedFix": "Add tooltip components or info icons next to technical terms with brief explanations. Consider a first-time user tutorial or help overlay."
+    },
+    {
+      "type": "content",
+      "description": "No empty state messaging for scenarios without active reviews or recent runs",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "low",
+      "suggestedFix": "Design and implement empty state UI with helpful messaging and suggested actions when sections have no data to display."
+    },
+    {
+      "type": "inconsistency",
+      "description": "Form validation feedback is not visible in the current implementation, creating uncertainty about input requirements",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "high",
+      "suggestedFix": "Implement real-time form validation with clear error messages for invalid URLs. Show validation state with color coding (red border for errors) and descriptive text below the input field."
+    },
+    {
+      "type": "performance",
+      "description": "Progress indicators lack percentage or time remaining information, reducing transparency of review process",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "medium",
+      "suggestedFix": "Add percentage completion indicator to progress bar and estimated time remaining based on historical data. Include current step information (e.g., 'Step 2 of 5: Analyzing page structure')."
+    }
+  ],
+  "overallAssessment": "DesignForge presents a polished, modern dashboard application with strong visual design and clear information hierarchy. The dark theme with vibrant accent colors creates a contemporary, professional aesthetic appropriate for a developer tool. The single-page structure effectively consolidates all core functionality - review initiation, monitoring, and history - into an intuitive workflow.\n\nKey Strengths:\n- Exceptionally consistent visual design with a well-defined color system and typography hierarchy\n- Logical information architecture with clear sectioning (action, status, history)\n- Effective use of status indicators and progress visualization\n- Clean, minimal interface that avoids clutter despite displaying multiple data types\n- Fast performance as evidenced by sub-10-second review completion times\n\nCritical Concerns:\n- Accessibility issues with color contrast may exclude users with visual impairments and potentially violate WCAG standards\n- Lack of form validation feedback creates uncertainty and may lead to user errors\n- Progress tracking lacks quantitative information (percentages, time estimates) that users expect\n- Technical terminology without explanatory help may create barriers for new users\n\nStrategic Recommendations (Prioritized):\n1. Address accessibility issues immediately - improve color contrast and ensure WCAG 2.1 Level AA compliance to broaden user base and meet legal requirements\n2. Implement comprehensive form validation with clear visual and textual feedback to reduce user errors and support success\n3. Enhance progress indicators with percentage complete and estimated time remaining to improve transparency and set user expectations\n4. Add contextual help system (tooltips, info icons) for technical terms to reduce learning curve for new users\n5. Develop empty state designs for sections without data to improve first-run experience and guide user actions\n6. Consider adding filtering, sorting, and search to Recent Runs as the list grows over time\n7. Implement notification system for review completion, especially for longer-running analyses\n8. Add trend indicators to metrics to show performance over time and demonstrate value\n\nOverall Quality: 82/100 - A strong foundation with excellent design consistency and user experience, held back primarily by accessibility concerns and missing feedback mechanisms that would improve usability and inclusivity.",
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":52611,\"duration_api_ms\":52307,\"num_turns\":1,\"result\":\"```json\\n{\\n  \\\"timestamp\\\": \\\"2026-01-20T00:00:00.000Z\\\",\\n  \\\"pagesAnalyzed\\\": 1,\\n  \\\"baseUrl\\\": \\\"http://localhost:4000\\\",\\n  \\\"siteStructure\\\": {\\n    \\\"navigation\\\": {\\n      \\\"primaryNav\\\": [\\n        {\\n          \\\"label\\\": \\\"Home\\\",\\n          \\\"url\\\": \\\"/\\\"\\n        }\\n      ],\\n      \\\"footerNav\\\": [],\\n      \\\"utilityNav\\\": []\\n    },\\n    \\\"informationArchitecture\\\": \\\"Single-page dashboard application with a focus on design review functionality. The architecture is organized into three distinct functional areas: action initiation (Start New Review), active process monitoring (Active Review), and historical data (Recent Runs). The layout follows a vertical flow pattern common in admin dashboards, with the most important action (starting a new review) positioned prominently at the top.\\\",\\n    \\\"userJourneys\\\": [\\n      {\\n        \\\"name\\\": \\\"Design Review Initiation\\\",\\n        \\\"description\\\": \\\"User configures and starts a new design review\\\",\\n        \\\"steps\\\": [\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Enter target URL in input field\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Toggle Code-Aware Analysis option if needed\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Click 'Start Review' button\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Monitor progress in Active Review section\\\"\\n          }\\n        ],\\n        \\\"frictionPoints\\\": [\\n          \\\"No visible form validation feedback - users may submit invalid URLs without knowing\\\",\\n          \\\"Code-Aware Analysis toggle lacks explanation - users may not understand what it does\\\",\\n          \\\"No indication of expected review duration before starting\\\"\\n        ]\\n      },\\n      {\\n        \\\"name\\\": \\\"Review Monitoring\\\",\\n        \\\"description\\\": \\\"User tracks the progress of an active review\\\",\\n        \\\"steps\\\": [\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"View progress bar in Active Review section\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Read current status message ('Analyzing page structure...')\\\"\\n          }\\n        ],\\n        \\\"frictionPoints\\\": [\\n          \\\"Progress bar lacks percentage indicator - users cannot estimate time remaining\\\",\\n          \\\"No option to cancel an in-progress review\\\",\\n          \\\"No notification system for review completion\\\"\\n        ]\\n      },\\n      {\\n        \\\"name\\\": \\\"Historical Review Analysis\\\",\\n        \\\"description\\\": \\\"User browses past reviews to compare or revisit findings\\\",\\n        \\\"steps\\\": [\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Scroll to Recent Runs section\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Click on a previous review entry to view details\\\"\\n          }\\n        ],\\n        \\\"frictionPoints\\\": [\\n          \\\"No filtering or sorting options for recent runs\\\",\\n          \\\"Small metadata text may be difficult to read\\\",\\n          \\\"No search functionality for finding specific past reviews\\\",\\n          \\\"Unclear what 'Complete', 'Review', and 'Code-aware' badges mean without context\\\"\\n        ]\\n      }\\n    ]\\n  },\\n  \\\"brandConsistency\\\": {\\n    \\\"colorPalette\\\": [\\n      \\\"#1A1D29\\\",\\n      \\\"#FFFFFF\\\",\\n      \\\"#8B5CF6\\\",\\n      \\\"#10B981\\\",\\n      \\\"#EF4444\\\",\\n      \\\"#3B82F6\\\"\\n    ],\\n    \\\"typographySystem\\\": \\\"Modern sans-serif system (likely Inter or similar) used consistently for both headings and body text. Font scale follows a clear hierarchy with H1 at 32px, H2 at 20px, and body text ranging from 16px to 12px. The type system supports good readability despite the dark theme.\\\",\\n    \\\"visualLanguage\\\": \\\"Contemporary dark-mode dashboard aesthetic with card-based component architecture. Utilizes rounded corners, subtle shadows, and ample whitespace. Status indicators use semantic colors (green for success, red for error, blue for information, purple for primary actions). Progress visualization employs linear progress bars. Overall style is clean, minimal, and function-first.\\\",\\n    \\\"tone\\\": \\\"Professional and technical, targeting developers and design teams. The interface uses precise terminology ('Code-Aware Analysis', 'Review Mode') without excessive explanation, suggesting an audience familiar with design review concepts. The dashboard format implies efficiency and data-driven workflows.\\\",\\n    \\\"consistencyScore\\\": 95\\n  },\\n  \\\"contentStrategy\\\": {\\n    \\\"messagingThemes\\\": [\\n      \\\"Automated design review and analysis\\\",\\n      \\\"Code-aware intelligent analysis capabilities\\\",\\n      \\\"Efficiency and speed in design QA processes\\\",\\n      \\\"Data-driven insights with metrics tracking\\\"\\n    ],\\n    \\\"ctaPatterns\\\": [\\n      \\\"Primary CTA: 'Start Review' - purple (#8B5CF6) button, prominent placement in hero area\\\",\\n      \\\"Interactive elements: Toggle switches for feature flags\\\",\\n      \\\"Clickable list items: Recent runs appear to be clickable for detail viewing\\\"\\n    ],\\n    \\\"proofPoints\\\": [\\n      {\\n        \\\"type\\\": \\\"statistic\\\",\\n        \\\"description\\\": \\\"Processing speed metrics shown in recent runs (8s, 2s completion times)\\\",\\n        \\\"page\\\": \\\"/\\\"\\n      },\\n      {\\n        \\\"type\\\": \\\"feature badge\\\",\\n        \\\"description\\\": \\\"Status badges indicating review completeness and code-aware capability\\\",\\n        \\\"page\\\": \\\"/\\\"\\n      }\\n    ]\\n  },\\n  \\\"crossPageIssues\\\": [\\n    {\\n      \\\"type\\\": \\\"accessibility\\\",\\n      \\\"description\\\": \\\"Dark background (#1A1D29) with dark input fields may have insufficient color contrast for WCAG AA compliance, particularly affecting users with visual impairments\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"high\\\",\\n      \\\"suggestedFix\\\": \\\"Increase contrast between input field backgrounds and the page background. Consider using a lighter shade for input fields or adding visible borders. Test against WCAG 2.1 Level AA contrast requirements (4.5:1 for normal text).\\\"\\n    },\\n    {\\n      \\\"type\\\": \\\"accessibility\\\",\\n      \\\"description\\\": \\\"Small text in metadata sections (12px for timing information '8s', '2s') may not meet minimum readable font size standards\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"medium\\\",\\n      \\\"suggestedFix\\\": \\\"Increase metadata font size to at least 14px, or provide zoom-friendly responsive scaling.\\\"\\n    },\\n    {\\n      \\\"type\\\": \\\"content\\\",\\n      \\\"description\\\": \\\"Technical terminology ('Code-Aware Analysis', 'Review Mode') lacks explanatory tooltips or help text, potentially confusing new users\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"medium\\\",\\n      \\\"suggestedFix\\\": \\\"Add tooltip components or info icons next to technical terms with brief explanations. Consider a first-time user tutorial or help overlay.\\\"\\n    },\\n    {\\n      \\\"type\\\": \\\"content\\\",\\n      \\\"description\\\": \\\"No empty state messaging for scenarios without active reviews or recent runs\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"low\\\",\\n      \\\"suggestedFix\\\": \\\"Design and implement empty state UI with helpful messaging and suggested actions when sections have no data to display.\\\"\\n    },\\n    {\\n      \\\"type\\\": \\\"inconsistency\\\",\\n      \\\"description\\\": \\\"Form validation feedback is not visible in the current implementation, creating uncertainty about input requirements\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"high\\\",\\n      \\\"suggestedFix\\\": \\\"Implement real-time form validation with clear error messages for invalid URLs. Show validation state with color coding (red border for errors) and descriptive text below the input field.\\\"\\n    },\\n    {\\n      \\\"type\\\": \\\"performance\\\",\\n      \\\"description\\\": \\\"Progress indicators lack percentage or time remaining information, reducing transparency of review process\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"medium\\\",\\n      \\\"suggestedFix\\\": \\\"Add percentage completion indicator to progress bar and estimated time remaining based on historical data. Include current step information (e.g., 'Step 2 of 5: Analyzing page structure').\\\"\\n    }\\n  ],\\n  \\\"overallAssessment\\\": \\\"DesignForge presents a polished, modern dashboard application with strong visual design and clear information hierarchy. The dark theme with vibrant accent colors creates a contemporary, professional aesthetic appropriate for a developer tool. The single-page structure effectively consolidates all core functionality - review initiation, monitoring, and history - into an intuitive workflow.\\\\n\\\\nKey Strengths:\\\\n- Exceptionally consistent visual design with a well-defined color system and typography hierarchy\\\\n- Logical information architecture with clear sectioning (action, status, history)\\\\n- Effective use of status indicators and progress visualization\\\\n- Clean, minimal interface that avoids clutter despite displaying multiple data types\\\\n- Fast performance as evidenced by sub-10-second review completion times\\\\n\\\\nCritical Concerns:\\\\n- Accessibility issues with color contrast may exclude users with visual impairments and potentially violate WCAG standards\\\\n- Lack of form validation feedback creates uncertainty and may lead to user errors\\\\n- Progress tracking lacks quantitative information (percentages, time estimates) that users expect\\\\n- Technical terminology without explanatory help may create barriers for new users\\\\n\\\\nStrategic Recommendations (Prioritized):\\\\n1. Address accessibility issues immediately - improve color contrast and ensure WCAG 2.1 Level AA compliance to broaden user base and meet legal requirements\\\\n2. Implement comprehensive form validation with clear visual and textual feedback to reduce user errors and support success\\\\n3. Enhance progress indicators with percentage complete and estimated time remaining to improve transparency and set user expectations\\\\n4. Add contextual help system (tooltips, info icons) for technical terms to reduce learning curve for new users\\\\n5. Develop empty state designs for sections without data to improve first-run experience and guide user actions\\\\n6. Consider adding filtering, sorting, and search to Recent Runs as the list grows over time\\\\n7. Implement notification system for review completion, especially for longer-running analyses\\\\n8. Add trend indicators to metrics to show performance over time and demonstrate value\\\\n\\\\nOverall Quality: 82/100 - A strong foundation with excellent design consistency and user experience, held back primarily by accessibility concerns and missing feedback mechanisms that would improve usability and inclusivity.\\\"\\n}\\n```\",\"session_id\":\"c9fc0cca-9d39-45c7-bf55-8476bdd88760\",\"total_cost_usd\":0.10204035,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":16121,\"cache_read_input_tokens\":15152,\"output_tokens\":2469,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":16121}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":2,\"outputTokens\":2469,\"cacheReadInputTokens\":15152,\"cacheCreationInputTokens\":16121,\"webSearchRequests\":0,\"costUSD\":0.10204035,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"5948246f-0367-43c0-8d3b-7c1006b924e7\"}"
+}

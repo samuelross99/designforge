@@ -1,0 +1,129 @@
+{
+  "pageId": "settings-crawler-mobile",
+  "url": "http://localhost:4000/settings/crawler",
+  "breakpoint": "mobile",
+  "screenshotPath": "C:/Users/samro/GitHub/designforge/qa/run-2026-01-23T11-20-59-179Z-sl2yd5/evidence/pack-462f0a81/settings-crawler-mobile.png",
+  "timestamp": "2026-01-23T11:21:00.000Z",
+  "content": {
+    "headings": [
+      {
+        "level": 1,
+        "text": "Settings"
+      },
+      {
+        "level": 2,
+        "text": "Crawler Settings"
+      }
+    ],
+    "paragraphCount": 6,
+    "estimatedWordCount": 85,
+    "images": [
+      {
+        "src": "DesignForge logo",
+        "purpose": "logo",
+        "dimensions": {
+          "width": 52,
+          "height": 52
+        },
+        "quality": "high"
+      }
+    ],
+    "links": [
+      {
+        "text": "Dashboard",
+        "href": "/",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Runs",
+        "href": "/runs",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Settings",
+        "href": "/settings",
+        "purpose": "navigation"
+      },
+      {
+        "text": "General",
+        "href": "/settings/general",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Projects",
+        "href": "/settings/projects",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Workflow",
+        "href": "/settings/workflow",
+        "purpose": "navigation"
+      }
+    ],
+    "forms": [
+      {
+        "purpose": "Crawler configuration settings",
+        "fieldCount": 4,
+        "fieldTypes": [
+          "number",
+          "number",
+          "number",
+          "number"
+        ],
+        "hasValidation": true,
+        "hasSubmitCta": true
+      }
+    ],
+    "media": []
+  },
+  "ui": {
+    "layoutType": "Single column layout with header navigation and tabbed settings interface",
+    "visualHierarchy": "Header with logo and main nav at top, page title and description below, horizontal tab navigation, followed by form content card",
+    "colorUsage": [
+      "#000000",
+      "#FFFFFF",
+      "#8B5CF6",
+      "#1F2937",
+      "#374151",
+      "#6B7280"
+    ],
+    "typography": {
+      "headingFont": "Sans-serif, appears to be system font stack",
+      "bodyFont": "Sans-serif, system font",
+      "fontSizes": [
+        "48px",
+        "20px",
+        "16px",
+        "14px"
+      ],
+      "readability": "excellent"
+    },
+    "spacing": "Consistent spacing with generous padding around sections, comfortable field spacing in form",
+    "navigationType": "Horizontal header navigation with logo and main sections, secondary horizontal tab navigation for settings subsections",
+    "footerType": "Minimal footer with version info and tagline"
+  },
+  "quality": {
+    "strengths": [
+      "Clear visual hierarchy with prominent page title and well-organized form sections",
+      "Excellent use of whitespace and consistent spacing throughout",
+      "Good color contrast between text and backgrounds for readability",
+      "Well-labeled form fields with helper text explaining constraints",
+      "Professional dark theme with purple accent color for CTAs"
+    ],
+    "concerns": [
+      "Input fields have very subtle borders that may be hard to distinguish on some displays",
+      "No visual indication of which tab is currently active in the settings navigation",
+      "The 'N' button in the bottom left appears unexplained and could confuse users",
+      "Reset to Defaults button has lower visual weight than Save Settings despite being a destructive action",
+      "Timestamp at bottom uses a technical format that may not be user-friendly"
+    ],
+    "opportunities": [
+      "Add visual active state to the current tab to improve navigation clarity",
+      "Consider adding field validation feedback beyond the helper text constraints",
+      "Add tooltips or info icons for complex settings to provide additional context",
+      "Include a confirmation dialog for Reset to Defaults to prevent accidental data loss",
+      "Format the timestamp in a more human-readable way or add a label explaining what it represents"
+    ]
+  },
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":20229,\"duration_api_ms\":19000,\"num_turns\":1,\"result\":\"```json\\n{\\n  \\\"pageId\\\": \\\"settings-crawler-mobile\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/settings/crawler\\\",\\n  \\\"breakpoint\\\": \\\"mobile\\\",\\n  \\\"screenshotPath\\\": \\\"C:/Users/samro/GitHub/designforge/qa/run-2026-01-23T11-20-59-179Z-sl2yd5/evidence/pack-462f0a81/settings-crawler-mobile.png\\\",\\n  \\\"timestamp\\\": \\\"2026-01-23T11:21:00.000Z\\\",\\n  \\\"content\\\": {\\n    \\\"headings\\\": [\\n      { \\\"level\\\": 1, \\\"text\\\": \\\"Settings\\\" },\\n      { \\\"level\\\": 2, \\\"text\\\": \\\"Crawler Settings\\\" }\\n    ],\\n    \\\"paragraphCount\\\": 6,\\n    \\\"estimatedWordCount\\\": 85,\\n    \\\"images\\\": [\\n      {\\n        \\\"src\\\": \\\"DesignForge logo\\\",\\n        \\\"purpose\\\": \\\"logo\\\",\\n        \\\"quality\\\": \\\"high\\\",\\n        \\\"dimensions\\\": { \\\"width\\\": 52, \\\"height\\\": 52 }\\n      }\\n    ],\\n    \\\"links\\\": [\\n      { \\\"text\\\": \\\"Dashboard\\\", \\\"href\\\": \\\"/\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Runs\\\", \\\"href\\\": \\\"/runs\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Settings\\\", \\\"href\\\": \\\"/settings\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"General\\\", \\\"href\\\": \\\"/settings/general\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Projects\\\", \\\"href\\\": \\\"/settings/projects\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Workflow\\\", \\\"href\\\": \\\"/settings/workflow\\\", \\\"purpose\\\": \\\"navigation\\\" }\\n    ],\\n    \\\"forms\\\": [\\n      {\\n        \\\"purpose\\\": \\\"Crawler configuration settings\\\",\\n        \\\"fieldCount\\\": 4,\\n        \\\"fieldTypes\\\": [\\\"number\\\", \\\"number\\\", \\\"number\\\", \\\"number\\\"],\\n        \\\"hasValidation\\\": true,\\n        \\\"hasSubmitCta\\\": true\\n      }\\n    ],\\n    \\\"media\\\": []\\n  },\\n  \\\"ui\\\": {\\n    \\\"layoutType\\\": \\\"Single column layout with header navigation and tabbed settings interface\\\",\\n    \\\"visualHierarchy\\\": \\\"Header with logo and main nav at top, page title and description below, horizontal tab navigation, followed by form content card\\\",\\n    \\\"colorUsage\\\": [\\\"#000000\\\", \\\"#FFFFFF\\\", \\\"#8B5CF6\\\", \\\"#1F2937\\\", \\\"#374151\\\", \\\"#6B7280\\\"],\\n    \\\"typography\\\": {\\n      \\\"headingFont\\\": \\\"Sans-serif, appears to be system font stack\\\",\\n      \\\"bodyFont\\\": \\\"Sans-serif, system font\\\",\\n      \\\"fontSizes\\\": [\\\"48px\\\", \\\"20px\\\", \\\"16px\\\", \\\"14px\\\"],\\n      \\\"readability\\\": \\\"excellent\\\"\\n    },\\n    \\\"spacing\\\": \\\"Consistent spacing with generous padding around sections, comfortable field spacing in form\\\",\\n    \\\"navigationType\\\": \\\"Horizontal header navigation with logo and main sections, secondary horizontal tab navigation for settings subsections\\\",\\n    \\\"footerType\\\": \\\"Minimal footer with version info and tagline\\\"\\n  },\\n  \\\"quality\\\": {\\n    \\\"strengths\\\": [\\n      \\\"Clear visual hierarchy with prominent page title and well-organized form sections\\\",\\n      \\\"Excellent use of whitespace and consistent spacing throughout\\\",\\n      \\\"Good color contrast between text and backgrounds for readability\\\",\\n      \\\"Well-labeled form fields with helper text explaining constraints\\\",\\n      \\\"Professional dark theme with purple accent color for CTAs\\\"\\n    ],\\n    \\\"concerns\\\": [\\n      \\\"Input fields have very subtle borders that may be hard to distinguish on some displays\\\",\\n      \\\"No visual indication of which tab is currently active in the settings navigation\\\",\\n      \\\"The 'N' button in the bottom left appears unexplained and could confuse users\\\",\\n      \\\"Reset to Defaults button has lower visual weight than Save Settings despite being a destructive action\\\",\\n      \\\"Timestamp at bottom uses a technical format that may not be user-friendly\\\"\\n    ],\\n    \\\"opportunities\\\": [\\n      \\\"Add visual active state to the current tab to improve navigation clarity\\\",\\n      \\\"Consider adding field validation feedback beyond the helper text constraints\\\",\\n      \\\"Add tooltips or info icons for complex settings to provide additional context\\\",\\n      \\\"Include a confirmation dialog for Reset to Defaults to prevent accidental data loss\\\",\\n      \\\"Format the timestamp in a more human-readable way or add a label explaining what it represents\\\"\\n    ]\\n  }\\n}\\n```\",\"session_id\":\"09ec5a48-fa9a-4916-94f1-b8eced7bd711\",\"total_cost_usd\":0.06220830000000001,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":10290,\"cache_read_input_tokens\":26806,\"output_tokens\":1038,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":10290}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":3,\"outputTokens\":1038,\"cacheReadInputTokens\":26806,\"cacheCreationInputTokens\":10290,\"webSearchRequests\":0,\"costUSD\":0.06220830000000001,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"0501d31f-a0db-4645-b486-dc232cff1210\"}"
+}

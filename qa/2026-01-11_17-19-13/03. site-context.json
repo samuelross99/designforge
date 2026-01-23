@@ -1,0 +1,282 @@
+{
+  "timestamp": "2026-01-11T00:00:00.000Z",
+  "pagesAnalyzed": 1,
+  "baseUrl": "http://localhost:3000",
+  "siteStructure": {
+    "navigation": {
+      "primaryNav": [
+        {
+          "label": "Logo/Home",
+          "url": "/"
+        }
+      ],
+      "footerNav": [
+        {
+          "label": "Company",
+          "url": "#"
+        },
+        {
+          "label": "Services",
+          "url": "#"
+        },
+        {
+          "label": "Resources",
+          "url": "#"
+        },
+        {
+          "label": "Content",
+          "url": "#"
+        }
+      ],
+      "utilityNav": [
+        {
+          "label": "CTA Button",
+          "url": "#",
+          "purpose": "Primary conversion action"
+        },
+        {
+          "label": "Newsletter Signup",
+          "url": "#",
+          "purpose": "Lead capture"
+        }
+      ]
+    },
+    "informationArchitecture": "The site follows a single-page long-scroll architecture with clear sectional divisions. Content flows logically from value proposition (hero) → credibility markers (why us, trusted by) → service offerings (three capabilities, signature capabilities) → social proof (select work, client feedback) → thought leadership (latest thinking) → conversion (contact CTA). Footer provides traditional multi-column sitemap navigation suggesting additional pages exist beyond homepage.",
+    "userJourneys": [
+      {
+        "name": "Visitor → Lead Conversion",
+        "description": "First-time visitor learns about services and submits contact inquiry",
+        "steps": [
+          {
+            "page": "/",
+            "action": "Read hero value proposition and understand core offering",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Scroll through 'Why Us' and 'Trusted By' sections to build trust",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Explore 'Signature Capabilities' to understand specific services",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Review 'Select Work' and 'Client Feedback' for social proof",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Click 'Have a project in mind?' CTA and submit contact form"
+          }
+        ],
+        "frictionPoints": [
+          "Long scroll distance from hero to final conversion CTA may cause drop-off",
+          "Multiple CTAs throughout page but primary conversion point only at bottom",
+          "Form fields and requirements unknown from page reviews - could be friction point",
+          "No visible 'back to top' navigation mentioned makes return scrolling difficult"
+        ]
+      },
+      {
+        "name": "Service Discovery Path",
+        "description": "Visitor seeks specific service information and learns about offerings",
+        "steps": [
+          {
+            "page": "/",
+            "action": "Arrive from search/referral looking for mining consulting services",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Navigate to 'Three integrated capabilities' or 'Signature capabilities' sections",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Read service descriptions and identify relevant offering",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Click through to detailed service page (if links exist)"
+          }
+        ],
+        "frictionPoints": [
+          "Unclear if capability cards are clickable or just informational",
+          "Dense card descriptions may overwhelm visitors seeking quick answers",
+          "No breadcrumb or section navigation to help locate specific services quickly"
+        ]
+      },
+      {
+        "name": "Credibility Assessment Path",
+        "description": "Skeptical visitor evaluates company legitimacy before engagement",
+        "steps": [
+          {
+            "page": "/",
+            "action": "Scan hero and identify company positioning",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Review '16+ Years', 'G-Suite Rules', 'Global Reach' credibility markers",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Examine 'Trusted by' section and client types",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Read 'Client Feedback' testimonials",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Review 'Featured project' case study for proof of capability",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Decide to proceed with contact or exit"
+          }
+        ],
+        "frictionPoints": [
+          "Testimonials lack quantifiable metrics or specific results",
+          "Featured project section could benefit from before/after comparisons or measurable outcomes",
+          "No obvious link to full portfolio or additional case studies"
+        ]
+      }
+    ]
+  },
+  "brandConsistency": {
+    "colorPalette": [
+      "#0F0F0F",
+      "#1A1A1A",
+      "#D4AF37",
+      "#FFFFFF",
+      "#666666"
+    ],
+    "typographySystem": "Serif headings (Playfair Display or Freight Display style) paired with sans-serif body text (system font stack or Inter). Font scale ranges from 64px (hero) down to 12px with clear hierarchy: 64px/48px/32px for display, 24px/18px for subheadings, 16px/14px/12px for body/small text.",
+    "visualLanguage": "Sophisticated dark theme aesthetic with premium gold (#D4AF37) accents. Card-based component system with consistent visual treatment across sections. Strong emphasis on whitespace and breathing room. Professional, corporate design language appropriate for B2B mining/finance sector. Minimal use of imagery (10 images total) suggests focus on content over decoration.",
+    "tone": "Professional, authoritative, and expertise-driven. Positioning emphasizes experience ('16+ Years'), scale ('Global Reach'), and specialized knowledge in mining sector. Value proposition is direct and benefit-focused ('Better decisions. Stronger contracts. Clearer stories.'). Service descriptions appear technical and comprehensive rather than simplified marketing copy.",
+    "consistencyScore": 95
+  },
+  "contentStrategy": {
+    "messagingThemes": [
+      "Industry expertise and specialized knowledge in mining sector",
+      "Integrated capabilities spanning strategy, digital, and technical consulting",
+      "Long-term experience and global reach as trust markers",
+      "Serving diverse stakeholder types (mining companies, investors, governments)",
+      "Technical sophistication combined with strategic advisory"
+    ],
+    "ctaPatterns": [
+      "Primary CTA: 'Have a project in mind?' with contact form (bottom of page)",
+      "Header CTA button (purpose/text unclear from review)",
+      "Newsletter signup in footer",
+      "29 total links suggest multiple secondary CTAs or navigation links throughout page",
+      "Likely 'Learn More' or service-specific CTAs within capability cards"
+    ],
+    "proofPoints": [
+      {
+        "type": "statistic",
+        "description": "16+ Years of experience",
+        "page": "/"
+      },
+      {
+        "type": "statistic",
+        "description": "G-Suite Rules (unclear metric, possibly client count or governance standard)",
+        "page": "/"
+      },
+      {
+        "type": "statistic",
+        "description": "Global Reach",
+        "page": "/"
+      },
+      {
+        "type": "logo",
+        "description": "Client types showcased: Mining Companies, Investors, Technical Providers, Government Entities",
+        "page": "/"
+      },
+      {
+        "type": "testimonial",
+        "description": "Client Feedback section with testimonials (specific quotes unknown)",
+        "page": "/"
+      },
+      {
+        "type": "award",
+        "description": "Featured project: Underground Expansion for a West African Gold Producer",
+        "page": "/"
+      }
+    ]
+  },
+  "crossPageIssues": [
+    {
+      "type": "accessibility",
+      "description": "Body text on dark background may not meet WCAG AA contrast ratio requirements (appears to be gray #666666 on black #0F0F0F)",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "high",
+      "suggestedFix": "Increase body text contrast to at least 4.5:1 ratio. Consider using #999999 or lighter gray, or increase base background to #1A1A1A with lighter text."
+    },
+    {
+      "type": "accessibility",
+      "description": "Gold CTA buttons (#D4AF37) may have insufficient contrast against dark backgrounds in various lighting conditions",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "medium",
+      "suggestedFix": "Test gold button contrast ratios and consider adding subtle border or increasing button luminance. Alternative: use white text on gold background with darker gold shade."
+    },
+    {
+      "type": "content",
+      "description": "Multiple H2 headings throughout page suggests improper heading hierarchy - should have single H1 with proper H2/H3/H4 cascade",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "medium",
+      "suggestedFix": "Restructure heading hierarchy: Keep H1 for hero ('Better decisions...'), demote section headers to H2, and capability/feature titles to H3. Maintain visual styling while fixing semantic HTML."
+    },
+    {
+      "type": "navigation",
+      "description": "Long-scroll page lacks navigation aids like 'back to top' button or section indicators for user orientation",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "medium",
+      "suggestedFix": "Add floating 'back to top' button that appears after scrolling past hero. Consider adding progress indicator or sticky section navigation for long-form content."
+    },
+    {
+      "type": "inconsistency",
+      "description": "Cards and sections have similar visual treatment making it difficult to distinguish content hierarchy and types at a glance",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "low",
+      "suggestedFix": "Introduce subtle visual variations: use different card styles for capabilities vs. testimonials vs. case studies. Consider adding color-coded accents or varying card elevation/borders."
+    },
+    {
+      "type": "content",
+      "description": "Capability card descriptions appear dense with similar length creating visual monotony",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "low",
+      "suggestedFix": "Vary card content density - some cards with brief taglines, others with detailed descriptions. Add iconography or visual breaks to improve scannability."
+    },
+    {
+      "type": "performance",
+      "description": "No loading states or skeleton screens mentioned for dynamic content",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "info",
+      "suggestedFix": "Implement skeleton screens for testimonials, featured projects, or any dynamically loaded content sections to improve perceived performance."
+    }
+  ],
+  "overallAssessment": "The site demonstrates strong brand consistency and sophisticated visual design appropriate for its B2B mining/finance audience. The dark theme with gold accents creates a premium, authoritative feel that differentiates it from generic corporate websites. \n\n**Strengths:**\n- Excellent visual hierarchy and use of whitespace creates professional, high-end appearance\n- Distinctive typography pairing (serif headlines + sans-serif body) provides visual interest\n- Clear content structure with logical flow from value proposition through services to social proof\n- Cohesive color palette and design language throughout (95% consistency score)\n- Strong positioning targeting specific audiences (mining companies, investors, government)\n\n**Key Concerns:**\n1. **Accessibility**: Contrast ratio issues with gray text on dark backgrounds may fail WCAG AA standards\n2. **Semantic HTML**: Multiple H2 headings suggest improper heading hierarchy affecting SEO and screen readers\n3. **User Journey Friction**: Long-scroll design without navigation aids; primary conversion CTA only at bottom\n4. **Social Proof Weakness**: Testimonials and featured project lack quantifiable metrics/results\n\n**Strategic Recommendations (Prioritized):**\n1. **Critical - Fix Accessibility**: Address contrast ratios immediately for WCAG compliance. This affects usability for all users and has legal implications.\n2. **High Priority - Semantic HTML**: Correct heading hierarchy for SEO and accessibility without changing visual design.\n3. **Medium Priority - Navigation Enhancements**: Add 'back to top' button, section indicators, and potentially sticky navigation for improved UX on long page.\n4. **Medium Priority - Strengthen Social Proof**: Add quantifiable results to testimonials and featured project (\"increased revenue by X%\", \"reduced costs by Y\").\n5. **Low Priority - Visual Variety**: Introduce subtle variations in card styles and content density to improve scannability and reduce monotony.\n6. **Enhancement - Micro-interactions**: Add hover states, scroll-triggered animations, and loading states to enhance engagement and perceived performance.\n\nThe foundation is solid - focus initial efforts on accessibility and semantic HTML fixes, then enhance user journey and social proof elements.",
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":71289,\"duration_api_ms\":91924,\"num_turns\":1,\"result\":\"```json\\n{\\n  \\\"timestamp\\\": \\\"2026-01-11T00:00:00.000Z\\\",\\n  \\\"pagesAnalyzed\\\": 1,\\n  \\\"baseUrl\\\": \\\"http://localhost:3000\\\",\\n  \\\"siteStructure\\\": {\\n    \\\"navigation\\\": {\\n      \\\"primaryNav\\\": [\\n        {\\n          \\\"label\\\": \\\"Logo/Home\\\",\\n          \\\"url\\\": \\\"/\\\"\\n        }\\n      ],\\n      \\\"footerNav\\\": [\\n        {\\n          \\\"label\\\": \\\"Company\\\",\\n          \\\"url\\\": \\\"#\\\"\\n        },\\n        {\\n          \\\"label\\\": \\\"Services\\\",\\n          \\\"url\\\": \\\"#\\\"\\n        },\\n        {\\n          \\\"label\\\": \\\"Resources\\\",\\n          \\\"url\\\": \\\"#\\\"\\n        },\\n        {\\n          \\\"label\\\": \\\"Content\\\",\\n          \\\"url\\\": \\\"#\\\"\\n        }\\n      ],\\n      \\\"utilityNav\\\": [\\n        {\\n          \\\"label\\\": \\\"CTA Button\\\",\\n          \\\"url\\\": \\\"#\\\",\\n          \\\"purpose\\\": \\\"Primary conversion action\\\"\\n        },\\n        {\\n          \\\"label\\\": \\\"Newsletter Signup\\\",\\n          \\\"url\\\": \\\"#\\\",\\n          \\\"purpose\\\": \\\"Lead capture\\\"\\n        }\\n      ]\\n    },\\n    \\\"informationArchitecture\\\": \\\"The site follows a single-page long-scroll architecture with clear sectional divisions. Content flows logically from value proposition (hero) → credibility markers (why us, trusted by) → service offerings (three capabilities, signature capabilities) → social proof (select work, client feedback) → thought leadership (latest thinking) → conversion (contact CTA). Footer provides traditional multi-column sitemap navigation suggesting additional pages exist beyond homepage.\\\",\\n    \\\"userJourneys\\\": [\\n      {\\n        \\\"name\\\": \\\"Visitor → Lead Conversion\\\",\\n        \\\"description\\\": \\\"First-time visitor learns about services and submits contact inquiry\\\",\\n        \\\"steps\\\": [\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Read hero value proposition and understand core offering\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Scroll through 'Why Us' and 'Trusted By' sections to build trust\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Explore 'Signature Capabilities' to understand specific services\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Review 'Select Work' and 'Client Feedback' for social proof\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Click 'Have a project in mind?' CTA and submit contact form\\\"\\n          }\\n        ],\\n        \\\"frictionPoints\\\": [\\n          \\\"Long scroll distance from hero to final conversion CTA may cause drop-off\\\",\\n          \\\"Multiple CTAs throughout page but primary conversion point only at bottom\\\",\\n          \\\"Form fields and requirements unknown from page reviews - could be friction point\\\",\\n          \\\"No visible 'back to top' navigation mentioned makes return scrolling difficult\\\"\\n        ]\\n      },\\n      {\\n        \\\"name\\\": \\\"Service Discovery Path\\\",\\n        \\\"description\\\": \\\"Visitor seeks specific service information and learns about offerings\\\",\\n        \\\"steps\\\": [\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Arrive from search/referral looking for mining consulting services\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Navigate to 'Three integrated capabilities' or 'Signature capabilities' sections\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Read service descriptions and identify relevant offering\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Click through to detailed service page (if links exist)\\\"\\n          }\\n        ],\\n        \\\"frictionPoints\\\": [\\n          \\\"Unclear if capability cards are clickable or just informational\\\",\\n          \\\"Dense card descriptions may overwhelm visitors seeking quick answers\\\",\\n          \\\"No breadcrumb or section navigation to help locate specific services quickly\\\"\\n        ]\\n      },\\n      {\\n        \\\"name\\\": \\\"Credibility Assessment Path\\\",\\n        \\\"description\\\": \\\"Skeptical visitor evaluates company legitimacy before engagement\\\",\\n        \\\"steps\\\": [\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Scan hero and identify company positioning\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Review '16+ Years', 'G-Suite Rules', 'Global Reach' credibility markers\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Examine 'Trusted by' section and client types\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Read 'Client Feedback' testimonials\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Review 'Featured project' case study for proof of capability\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Decide to proceed with contact or exit\\\"\\n          }\\n        ],\\n        \\\"frictionPoints\\\": [\\n          \\\"Testimonials lack quantifiable metrics or specific results\\\",\\n          \\\"Featured project section could benefit from before/after comparisons or measurable outcomes\\\",\\n          \\\"No obvious link to full portfolio or additional case studies\\\"\\n        ]\\n      }\\n    ]\\n  },\\n  \\\"brandConsistency\\\": {\\n    \\\"colorPalette\\\": [\\n      \\\"#0F0F0F\\\",\\n      \\\"#1A1A1A\\\",\\n      \\\"#D4AF37\\\",\\n      \\\"#FFFFFF\\\",\\n      \\\"#666666\\\"\\n    ],\\n    \\\"typographySystem\\\": \\\"Serif headings (Playfair Display or Freight Display style) paired with sans-serif body text (system font stack or Inter). Font scale ranges from 64px (hero) down to 12px with clear hierarchy: 64px/48px/32px for display, 24px/18px for subheadings, 16px/14px/12px for body/small text.\\\",\\n    \\\"visualLanguage\\\": \\\"Sophisticated dark theme aesthetic with premium gold (#D4AF37) accents. Card-based component system with consistent visual treatment across sections. Strong emphasis on whitespace and breathing room. Professional, corporate design language appropriate for B2B mining/finance sector. Minimal use of imagery (10 images total) suggests focus on content over decoration.\\\",\\n    \\\"tone\\\": \\\"Professional, authoritative, and expertise-driven. Positioning emphasizes experience ('16+ Years'), scale ('Global Reach'), and specialized knowledge in mining sector. Value proposition is direct and benefit-focused ('Better decisions. Stronger contracts. Clearer stories.'). Service descriptions appear technical and comprehensive rather than simplified marketing copy.\\\",\\n    \\\"consistencyScore\\\": 95\\n  },\\n  \\\"contentStrategy\\\": {\\n    \\\"messagingThemes\\\": [\\n      \\\"Industry expertise and specialized knowledge in mining sector\\\",\\n      \\\"Integrated capabilities spanning strategy, digital, and technical consulting\\\",\\n      \\\"Long-term experience and global reach as trust markers\\\",\\n      \\\"Serving diverse stakeholder types (mining companies, investors, governments)\\\",\\n      \\\"Technical sophistication combined with strategic advisory\\\"\\n    ],\\n    \\\"ctaPatterns\\\": [\\n      \\\"Primary CTA: 'Have a project in mind?' with contact form (bottom of page)\\\",\\n      \\\"Header CTA button (purpose/text unclear from review)\\\",\\n      \\\"Newsletter signup in footer\\\",\\n      \\\"29 total links suggest multiple secondary CTAs or navigation links throughout page\\\",\\n      \\\"Likely 'Learn More' or service-specific CTAs within capability cards\\\"\\n    ],\\n    \\\"proofPoints\\\": [\\n      {\\n        \\\"type\\\": \\\"statistic\\\",\\n        \\\"description\\\": \\\"16+ Years of experience\\\",\\n        \\\"page\\\": \\\"/\\\"\\n      },\\n      {\\n        \\\"type\\\": \\\"statistic\\\",\\n        \\\"description\\\": \\\"G-Suite Rules (unclear metric, possibly client count or governance standard)\\\",\\n        \\\"page\\\": \\\"/\\\"\\n      },\\n      {\\n        \\\"type\\\": \\\"statistic\\\",\\n        \\\"description\\\": \\\"Global Reach\\\",\\n        \\\"page\\\": \\\"/\\\"\\n      },\\n      {\\n        \\\"type\\\": \\\"logo\\\",\\n        \\\"description\\\": \\\"Client types showcased: Mining Companies, Investors, Technical Providers, Government Entities\\\",\\n        \\\"page\\\": \\\"/\\\"\\n      },\\n      {\\n        \\\"type\\\": \\\"testimonial\\\",\\n        \\\"description\\\": \\\"Client Feedback section with testimonials (specific quotes unknown)\\\",\\n        \\\"page\\\": \\\"/\\\"\\n      },\\n      {\\n        \\\"type\\\": \\\"award\\\",\\n        \\\"description\\\": \\\"Featured project: Underground Expansion for a West African Gold Producer\\\",\\n        \\\"page\\\": \\\"/\\\"\\n      }\\n    ]\\n  },\\n  \\\"crossPageIssues\\\": [\\n    {\\n      \\\"type\\\": \\\"accessibility\\\",\\n      \\\"description\\\": \\\"Body text on dark background may not meet WCAG AA contrast ratio requirements (appears to be gray #666666 on black #0F0F0F)\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"high\\\",\\n      \\\"suggestedFix\\\": \\\"Increase body text contrast to at least 4.5:1 ratio. Consider using #999999 or lighter gray, or increase base background to #1A1A1A with lighter text.\\\"\\n    },\\n    {\\n      \\\"type\\\": \\\"accessibility\\\",\\n      \\\"description\\\": \\\"Gold CTA buttons (#D4AF37) may have insufficient contrast against dark backgrounds in various lighting conditions\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"medium\\\",\\n      \\\"suggestedFix\\\": \\\"Test gold button contrast ratios and consider adding subtle border or increasing button luminance. Alternative: use white text on gold background with darker gold shade.\\\"\\n    },\\n    {\\n      \\\"type\\\": \\\"content\\\",\\n      \\\"description\\\": \\\"Multiple H2 headings throughout page suggests improper heading hierarchy - should have single H1 with proper H2/H3/H4 cascade\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"medium\\\",\\n      \\\"suggestedFix\\\": \\\"Restructure heading hierarchy: Keep H1 for hero ('Better decisions...'), demote section headers to H2, and capability/feature titles to H3. Maintain visual styling while fixing semantic HTML.\\\"\\n    },\\n    {\\n      \\\"type\\\": \\\"navigation\\\",\\n      \\\"description\\\": \\\"Long-scroll page lacks navigation aids like 'back to top' button or section indicators for user orientation\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"medium\\\",\\n      \\\"suggestedFix\\\": \\\"Add floating 'back to top' button that appears after scrolling past hero. Consider adding progress indicator or sticky section navigation for long-form content.\\\"\\n    },\\n    {\\n      \\\"type\\\": \\\"inconsistency\\\",\\n      \\\"description\\\": \\\"Cards and sections have similar visual treatment making it difficult to distinguish content hierarchy and types at a glance\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"low\\\",\\n      \\\"suggestedFix\\\": \\\"Introduce subtle visual variations: use different card styles for capabilities vs. testimonials vs. case studies. Consider adding color-coded accents or varying card elevation/borders.\\\"\\n    },\\n    {\\n      \\\"type\\\": \\\"content\\\",\\n      \\\"description\\\": \\\"Capability card descriptions appear dense with similar length creating visual monotony\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"low\\\",\\n      \\\"suggestedFix\\\": \\\"Vary card content density - some cards with brief taglines, others with detailed descriptions. Add iconography or visual breaks to improve scannability.\\\"\\n    },\\n    {\\n      \\\"type\\\": \\\"performance\\\",\\n      \\\"description\\\": \\\"No loading states or skeleton screens mentioned for dynamic content\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"info\\\",\\n      \\\"suggestedFix\\\": \\\"Implement skeleton screens for testimonials, featured projects, or any dynamically loaded content sections to improve perceived performance.\\\"\\n    }\\n  ],\\n  \\\"overallAssessment\\\": \\\"The site demonstrates strong brand consistency and sophisticated visual design appropriate for its B2B mining/finance audience. The dark theme with gold accents creates a premium, authoritative feel that differentiates it from generic corporate websites. \\\\n\\\\n**Strengths:**\\\\n- Excellent visual hierarchy and use of whitespace creates professional, high-end appearance\\\\n- Distinctive typography pairing (serif headlines + sans-serif body) provides visual interest\\\\n- Clear content structure with logical flow from value proposition through services to social proof\\\\n- Cohesive color palette and design language throughout (95% consistency score)\\\\n- Strong positioning targeting specific audiences (mining companies, investors, government)\\\\n\\\\n**Key Concerns:**\\\\n1. **Accessibility**: Contrast ratio issues with gray text on dark backgrounds may fail WCAG AA standards\\\\n2. **Semantic HTML**: Multiple H2 headings suggest improper heading hierarchy affecting SEO and screen readers\\\\n3. **User Journey Friction**: Long-scroll design without navigation aids; primary conversion CTA only at bottom\\\\n4. **Social Proof Weakness**: Testimonials and featured project lack quantifiable metrics/results\\\\n\\\\n**Strategic Recommendations (Prioritized):**\\\\n1. **Critical - Fix Accessibility**: Address contrast ratios immediately for WCAG compliance. This affects usability for all users and has legal implications.\\\\n2. **High Priority - Semantic HTML**: Correct heading hierarchy for SEO and accessibility without changing visual design.\\\\n3. **Medium Priority - Navigation Enhancements**: Add 'back to top' button, section indicators, and potentially sticky navigation for improved UX on long page.\\\\n4. **Medium Priority - Strengthen Social Proof**: Add quantifiable results to testimonials and featured project (\\\\\\\"increased revenue by X%\\\\\\\", \\\\\\\"reduced costs by Y\\\\\\\").\\\\n5. **Low Priority - Visual Variety**: Introduce subtle variations in card styles and content density to improve scannability and reduce monotony.\\\\n6. **Enhancement - Micro-interactions**: Add hover states, scroll-triggered animations, and loading states to enhance engagement and perceived performance.\\\\n\\\\nThe foundation is solid - focus initial efforts on accessibility and semantic HTML fixes, then enhance user journey and social proof elements.\\\"\\n}\\n```\",\"session_id\":\"3cd2eb71-d28a-49b4-9bb3-dd690acece58\",\"total_cost_usd\":0.29593820000000004,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":30875,\"cache_read_input_tokens\":14505,\"output_tokens\":3340,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":30875}},\"modelUsage\":{\"claude-haiku-4-5-20251001\":{\"inputTokens\":3,\"outputTokens\":175,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":22590,\"webSearchRequests\":0,\"costUSD\":0.0291155,\"contextWindow\":200000,\"maxOutputTokens\":64000},\"claude-sonnet-4-5-20250929\":{\"inputTokens\":9,\"outputTokens\":3853,\"cacheReadInputTokens\":26869,\"cacheCreationInputTokens\":53584,\"webSearchRequests\":0,\"costUSD\":0.2668227,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"36804988-f65d-41c1-8215-68410757e3a3\"}"
+}

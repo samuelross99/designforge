@@ -1,0 +1,144 @@
+{
+  "timestamp": "2026-01-20T00:00:00.000Z",
+  "pagesAnalyzed": 1,
+  "baseUrl": "http://localhost:4000",
+  "siteStructure": {
+    "navigation": {
+      "primaryNav": [
+        {
+          "label": "Home",
+          "url": "/"
+        }
+      ],
+      "footerNav": [],
+      "utilityNav": []
+    },
+    "informationArchitecture": "The site appears to be a single-page dashboard application for design review workflows. The primary structure is vertically stacked sections within a card-based layout: a form-based review initiation interface, an active review status display, and a historical review list. The architecture suggests a tool-focused application rather than a multi-page informational site.",
+    "userJourneys": [
+      {
+        "name": "Initiate Design Review",
+        "description": "User starts a new design review by entering a site URL and configuring review parameters",
+        "steps": [
+          {
+            "page": "/",
+            "action": "Navigate to 'Start New Review' section",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Enter site URL in form field",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Select review mode from dropdown",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Click 'Start Review' button to initiate analysis"
+          }
+        ],
+        "frictionPoints": [
+          "Review mode dropdown options lack explanatory tooltips or help text",
+          "Form helper text has very low contrast making it difficult to read",
+          "No clear indication of what happens after starting a review"
+        ]
+      },
+      {
+        "name": "Monitor Active Review",
+        "description": "User checks the progress of a currently running design review",
+        "steps": [
+          {
+            "page": "/",
+            "action": "View 'Active Review' section to see current progress",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Monitor progress bar for completion status",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Click 'Review In Progress' button (if enabled) to view details"
+          }
+        ],
+        "frictionPoints": [
+          "Progress bar lacks percentage or text label indicating exact completion status",
+          "'Review In Progress' button appears disabled with low contrast, unclear if it's interactive",
+          "No estimated time remaining or status updates visible",
+          "No cancel or pause functionality apparent"
+        ]
+      },
+      {
+        "name": "Access Historical Reviews",
+        "description": "User browses past review results to compare or reference previous analyses",
+        "steps": [
+          {
+            "page": "/",
+            "action": "Scroll to 'Recent Runs' section",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Browse list of completed reviews with timestamps and URLs",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Click 'View Report' button on desired review entry"
+          }
+        ],
+        "frictionPoints": [
+          "No search or filter functionality for finding specific past reviews",
+          "Timestamp labels are very small, potentially affecting readability",
+          "No sorting options (by date, URL, status, etc.)",
+          "No bulk actions or comparison features between reviews"
+        ]
+      }
+    ]
+  },
+  "brandConsistency": {
+    "colorPalette": [
+      "#1a1d29",
+      "#2a2f3f",
+      "#7c3aed",
+      "#10b981",
+      "#ef4444",
+      "#3b82f6"
+    ],
+    "typographySystem": "Consistent sans-serif font family (Inter or similar modern geometric sans) used throughout for both headings and body text. Font scale includes 32px (H1), 18px (H2), 16px, 14px, and 12px sizes creating a clear hierarchy.",
+    "visualLanguage": "Modern, professional dark-themed dashboard interface utilizing card-based layouts with rounded corners. Strong emphasis on status color coding (purple for active states, green for success, red for errors, blue for information). Clean spacing and alignment with a minimalist aesthetic. Single-column vertical stacking pattern for main content sections.",
+    "tone": "Professional and utilitarian, focused on functionality and clarity. The interface prioritizes task completion over personality, with straightforward labeling and direct calls-to-action. Technical terminology is used without excessive jargon.",
+    "consistencyScore": 100
+  },
+  "contentStrategy": {
+    "messagingThemes": [
+      "Design quality assurance and review automation",
+      "Site analysis and evaluation tooling",
+      "Development workflow integration (references to dev servers)",
+      "Historical tracking and progress monitoring"
+    ],
+    "ctaPatterns": [
+      "Primary: 'Start Review' (purple button for initiating main action)",
+      "Secondary: 'View Report' (appears in recent runs list)",
+      "Disabled/In-Progress: 'Review In Progress' (low contrast button indicating active state)"
+    ],
+    "proofPoints": [
+      {
+        "type": "statistic",
+        "description": "Metrics display showing '5 Pages Analyzed' indicating review scope/capability",
+        "page": "/"
+      },
+      {
+        "type": "statistic",
+        "description": "Reviews completed count showing tool usage/reliability",
+        "page": "/"
+      }
+    ]
+  },
+  "crossPageIssues": [],
+  "overallAssessment": "With only a single page analyzed, this appears to be a well-designed dashboard application with strong visual consistency and a clear dark theme implementation. The interface excels in visual hierarchy, color-coded status indicators, and organized card-based layouts. \n\nKey strengths include: excellent color system implementation for status communication (purple/green/red/blue), consistent typography scaling, clean spacing and alignment, and effective information density management.\n\nPrimary concerns center on accessibility and user guidance: text contrast issues on dark backgrounds (particularly for helper text and secondary information), lack of progress indicators with specific completion data, small timestamp text that may affect readability, and missing contextual help for dropdown options.\n\nStrategic recommendations (prioritized):\n1. CRITICAL: Audit and improve text contrast ratios to meet WCAG AA standards, especially for form helper text and secondary labels\n2. HIGH: Add percentage labels and completion estimates to the progress bar in active review section\n3. HIGH: Clarify the interactive state of the 'Review In Progress' button or provide clear visual feedback about its functionality\n4. MEDIUM: Implement tooltips or inline help for review mode options to reduce user uncertainty\n5. MEDIUM: Add search/filter functionality to Recent Runs section for scalability as the list grows\n6. LOW: Consider keyboard navigation enhancements and focus state indicators for accessibility\n7. LOW: Explore data visualization opportunities for metrics cards to enhance data comprehension\n\nAs this is a single-page dashboard application, cross-page consistency cannot be evaluated. Future analysis should include any additional views (report detail pages, settings, etc.) to assess consistency across the full application experience.",
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":37396,\"duration_api_ms\":37174,\"num_turns\":1,\"result\":\"```json\\n{\\n  \\\"timestamp\\\": \\\"2026-01-20T00:00:00.000Z\\\",\\n  \\\"pagesAnalyzed\\\": 1,\\n  \\\"baseUrl\\\": \\\"http://localhost:4000\\\",\\n  \\\"siteStructure\\\": {\\n    \\\"navigation\\\": {\\n      \\\"primaryNav\\\": [\\n        {\\n          \\\"label\\\": \\\"Home\\\",\\n          \\\"url\\\": \\\"/\\\"\\n        }\\n      ],\\n      \\\"footerNav\\\": [],\\n      \\\"utilityNav\\\": []\\n    },\\n    \\\"informationArchitecture\\\": \\\"The site appears to be a single-page dashboard application for design review workflows. The primary structure is vertically stacked sections within a card-based layout: a form-based review initiation interface, an active review status display, and a historical review list. The architecture suggests a tool-focused application rather than a multi-page informational site.\\\",\\n    \\\"userJourneys\\\": [\\n      {\\n        \\\"name\\\": \\\"Initiate Design Review\\\",\\n        \\\"description\\\": \\\"User starts a new design review by entering a site URL and configuring review parameters\\\",\\n        \\\"steps\\\": [\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Navigate to 'Start New Review' section\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Enter site URL in form field\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Select review mode from dropdown\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Click 'Start Review' button to initiate analysis\\\"\\n          }\\n        ],\\n        \\\"frictionPoints\\\": [\\n          \\\"Review mode dropdown options lack explanatory tooltips or help text\\\",\\n          \\\"Form helper text has very low contrast making it difficult to read\\\",\\n          \\\"No clear indication of what happens after starting a review\\\"\\n        ]\\n      },\\n      {\\n        \\\"name\\\": \\\"Monitor Active Review\\\",\\n        \\\"description\\\": \\\"User checks the progress of a currently running design review\\\",\\n        \\\"steps\\\": [\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"View 'Active Review' section to see current progress\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Monitor progress bar for completion status\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Click 'Review In Progress' button (if enabled) to view details\\\"\\n          }\\n        ],\\n        \\\"frictionPoints\\\": [\\n          \\\"Progress bar lacks percentage or text label indicating exact completion status\\\",\\n          \\\"'Review In Progress' button appears disabled with low contrast, unclear if it's interactive\\\",\\n          \\\"No estimated time remaining or status updates visible\\\",\\n          \\\"No cancel or pause functionality apparent\\\"\\n        ]\\n      },\\n      {\\n        \\\"name\\\": \\\"Access Historical Reviews\\\",\\n        \\\"description\\\": \\\"User browses past review results to compare or reference previous analyses\\\",\\n        \\\"steps\\\": [\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Scroll to 'Recent Runs' section\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Browse list of completed reviews with timestamps and URLs\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Click 'View Report' button on desired review entry\\\"\\n          }\\n        ],\\n        \\\"frictionPoints\\\": [\\n          \\\"No search or filter functionality for finding specific past reviews\\\",\\n          \\\"Timestamp labels are very small, potentially affecting readability\\\",\\n          \\\"No sorting options (by date, URL, status, etc.)\\\",\\n          \\\"No bulk actions or comparison features between reviews\\\"\\n        ]\\n      }\\n    ]\\n  },\\n  \\\"brandConsistency\\\": {\\n    \\\"colorPalette\\\": [\\n      \\\"#1a1d29\\\",\\n      \\\"#2a2f3f\\\",\\n      \\\"#7c3aed\\\",\\n      \\\"#10b981\\\",\\n      \\\"#ef4444\\\",\\n      \\\"#3b82f6\\\"\\n    ],\\n    \\\"typographySystem\\\": \\\"Consistent sans-serif font family (Inter or similar modern geometric sans) used throughout for both headings and body text. Font scale includes 32px (H1), 18px (H2), 16px, 14px, and 12px sizes creating a clear hierarchy.\\\",\\n    \\\"visualLanguage\\\": \\\"Modern, professional dark-themed dashboard interface utilizing card-based layouts with rounded corners. Strong emphasis on status color coding (purple for active states, green for success, red for errors, blue for information). Clean spacing and alignment with a minimalist aesthetic. Single-column vertical stacking pattern for main content sections.\\\",\\n    \\\"tone\\\": \\\"Professional and utilitarian, focused on functionality and clarity. The interface prioritizes task completion over personality, with straightforward labeling and direct calls-to-action. Technical terminology is used without excessive jargon.\\\",\\n    \\\"consistencyScore\\\": 100\\n  },\\n  \\\"contentStrategy\\\": {\\n    \\\"messagingThemes\\\": [\\n      \\\"Design quality assurance and review automation\\\",\\n      \\\"Site analysis and evaluation tooling\\\",\\n      \\\"Development workflow integration (references to dev servers)\\\",\\n      \\\"Historical tracking and progress monitoring\\\"\\n    ],\\n    \\\"ctaPatterns\\\": [\\n      \\\"Primary: 'Start Review' (purple button for initiating main action)\\\",\\n      \\\"Secondary: 'View Report' (appears in recent runs list)\\\",\\n      \\\"Disabled/In-Progress: 'Review In Progress' (low contrast button indicating active state)\\\"\\n    ],\\n    \\\"proofPoints\\\": [\\n      {\\n        \\\"type\\\": \\\"statistic\\\",\\n        \\\"description\\\": \\\"Metrics display showing '5 Pages Analyzed' indicating review scope/capability\\\",\\n        \\\"page\\\": \\\"/\\\"\\n      },\\n      {\\n        \\\"type\\\": \\\"statistic\\\",\\n        \\\"description\\\": \\\"Reviews completed count showing tool usage/reliability\\\",\\n        \\\"page\\\": \\\"/\\\"\\n      }\\n    ]\\n  },\\n  \\\"crossPageIssues\\\": [],\\n  \\\"overallAssessment\\\": \\\"With only a single page analyzed, this appears to be a well-designed dashboard application with strong visual consistency and a clear dark theme implementation. The interface excels in visual hierarchy, color-coded status indicators, and organized card-based layouts. \\\\n\\\\nKey strengths include: excellent color system implementation for status communication (purple/green/red/blue), consistent typography scaling, clean spacing and alignment, and effective information density management.\\\\n\\\\nPrimary concerns center on accessibility and user guidance: text contrast issues on dark backgrounds (particularly for helper text and secondary information), lack of progress indicators with specific completion data, small timestamp text that may affect readability, and missing contextual help for dropdown options.\\\\n\\\\nStrategic recommendations (prioritized):\\\\n1. CRITICAL: Audit and improve text contrast ratios to meet WCAG AA standards, especially for form helper text and secondary labels\\\\n2. HIGH: Add percentage labels and completion estimates to the progress bar in active review section\\\\n3. HIGH: Clarify the interactive state of the 'Review In Progress' button or provide clear visual feedback about its functionality\\\\n4. MEDIUM: Implement tooltips or inline help for review mode options to reduce user uncertainty\\\\n5. MEDIUM: Add search/filter functionality to Recent Runs section for scalability as the list grows\\\\n6. LOW: Consider keyboard navigation enhancements and focus state indicators for accessibility\\\\n7. LOW: Explore data visualization opportunities for metrics cards to enhance data comprehension\\\\n\\\\nAs this is a single-page dashboard application, cross-page consistency cannot be evaluated. Future analysis should include any additional views (report detail pages, settings, etc.) to assess consistency across the full application experience.\\\"\\n}\\n```\",\"session_id\":\"68584894-dfdf-4914-b578-c94e30b34388\",\"total_cost_usd\":0.048217949999999996,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":3485,\"cache_read_input_tokens\":27794,\"output_tokens\":1787,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":3485}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":2,\"outputTokens\":1787,\"cacheReadInputTokens\":27794,\"cacheCreationInputTokens\":3485,\"webSearchRequests\":0,\"costUSD\":0.048217949999999996,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"10924e38-03aa-4e9d-ac7d-d1db7843859f\"}"
+}

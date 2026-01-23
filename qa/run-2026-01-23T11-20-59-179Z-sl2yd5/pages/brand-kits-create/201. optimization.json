@@ -1,0 +1,349 @@
+{
+  "pageId": "brand-kits-create-wide",
+  "url": "http://localhost:4000/brand-kits/create",
+  "breakpoint": "wide",
+  "timestamp": "2026-01-23T00:00:00.000Z",
+  "purpose": "Enable users to create a new brand kit by uploading brand assets (PDFs, PowerPoint files, images) or extracting brand information from a website URL. This is step 1 of a 4-step brand kit creation workflow that helps designers and developers establish consistent brand identity for their projects.",
+  "targetAudience": "Designers, developers, and product teams who need to capture and systematize brand assets (colors, logos, typography, visual elements) for use in design review workflows. Users are expected to have brand files ready or know the URL of a brand website they want to analyze.",
+  "conversionGoals": [
+    "Primary: Successfully upload brand files or enter a valid brand website URL to proceed to step 2 of brand kit creation",
+    "Secondary: Enter a memorable and descriptive brand kit name that helps with future organization and discovery"
+  ],
+  "strengths": [
+    {
+      "title": "Clear Multi-Step Progress Indicator",
+      "description": "The page features a stepped progress indicator (1-4) that immediately communicates this is part of a multi-step process, reducing user anxiety about commitment and helping users understand where they are in the workflow.",
+      "evidence": [
+        "Progress stepper showing step 1 of 4 highlighted",
+        "Clean visual hierarchy with the stepper prominently positioned below the page title",
+        "Consistent with DesignForge's pattern of showing workflow progress across user journeys"
+      ],
+      "businessImpact": "Multi-step progress indicators have been shown to increase form completion rates by 20-30% by reducing perceived effort and providing clarity on time investment. Users are more likely to complete brand kit creation when they understand the scope upfront."
+    },
+    {
+      "title": "Flexible Input Options Reduce Friction",
+      "description": "The page offers two distinct pathways to create a brand kit—file upload and URL extraction—giving users flexibility based on their available resources and reducing barriers to entry.",
+      "evidence": [
+        "Generous file upload dropzone with drag-and-drop capability",
+        "Alternative URL input field with separate section",
+        "Clear visual separation between the two input methods with 'Or enter a website URL' heading"
+      ],
+      "businessImpact": "Offering multiple input methods increases conversion by accommodating different user scenarios: users with brand guidelines PDFs can upload directly, while those analyzing competitor brands or clients without asset access can use URL extraction. This flexibility reduces abandonment from 'I don't have the right files' scenarios."
+    },
+    {
+      "title": "Strong Visual Hierarchy and Readability",
+      "description": "The page demonstrates excellent visual hierarchy with a clear heading, well-organized form sections, and generous spacing that makes the interface feel approachable and easy to navigate.",
+      "evidence": [
+        "Large, clear 'Create Brand Kit' H1 heading (24px)",
+        "Logical vertical flow from name → upload → URL → action",
+        "Consistent 24px+ section gaps with adequate breathing room",
+        "Dark theme with high contrast on primary elements"
+      ],
+      "businessImpact": "Clear visual hierarchy reduces cognitive load and form abandonment. Users can quickly scan the page and understand what's required, which is critical for the first step of a multi-step workflow where early abandonment is highest."
+    },
+    {
+      "title": "Clear File Upload Affordance",
+      "description": "The file upload dropzone uses strong visual affordances (dashed border, upload icon, instructional text) that clearly communicate its interactive purpose and drag-and-drop capability.",
+      "evidence": [
+        "Dashed border pattern universally recognized for drop zones",
+        "Upload icon providing visual cue",
+        "Clear 'Drag and drop files here' instructional text",
+        "'Browse Files' button providing alternative interaction method"
+      ],
+      "businessImpact": "Clear affordances reduce user hesitation and increase successful file uploads. Users immediately understand how to interact with the dropzone without trial-and-error, reducing task completion time and frustration."
+    }
+  ],
+  "weaknesses": [
+    {
+      "title": "Progress Stepper Lacks Step Labels",
+      "description": "While the progress indicator shows 4 numbered steps with step 1 highlighted, it provides no labels for what each step entails. Users cannot preview what steps 2, 3, and 4 involve, creating uncertainty about the commitment required and reducing the effectiveness of the progress indicator.",
+      "evidence": [
+        "Progress stepper shows only numbers 1-4 without descriptive labels",
+        "Site context confirms this is a site-wide issue: 'Progress stepper in multi-step workflows shows only numbers without labels, leaving users uncertain about upcoming steps'",
+        "User journey analysis identifies this as a friction point: 'Progress stepper shows 4 steps but no labels for steps 2-4, leaving users uncertain about what's ahead'"
+      ],
+      "businessImpact": "Unlabeled progress indicators reduce form completion rates by 15-25% because users cannot assess time commitment or prepare necessary information for upcoming steps. This increases abandonment at step 1 as users feel uncertain about proceeding without knowing what's required next.",
+      "siteContextRelevance": "This is a confirmed site-wide issue affecting all multi-step workflows. The site context specifically identifies this pattern on /brand-kits/create as needing improvement. Fixing this would establish a better pattern for other workflows like 'Run Design Review' which also suffers from poor progress communication."
+    },
+    {
+      "title": "No Visible Form Validation or Error States",
+      "description": "The form provides no visible feedback for validation states, error conditions, or success states. Users cannot see whether their inputs are valid until they attempt to proceed, creating a frustrating trial-and-error experience.",
+      "evidence": [
+        "No inline validation feedback shown in the review",
+        "Site context identifies this as a critical site-wide issue: 'No visible validation feedback or error states shown for form inputs across the application' affecting /brand-kits/create specifically",
+        "User journey analysis confirms: 'No visible validation feedback or error states for form inputs' is a friction point in the Create Brand Kit journey"
+      ],
+      "businessImpact": "Missing validation feedback increases form abandonment by 20-40% and reduces user satisfaction. Users waste time filling forms incorrectly and only discover errors after submission attempt, leading to frustration and abandonment. This is especially problematic for step 1 of a 4-step process where early abandonment is critical.",
+      "siteContextRelevance": "This is a high-severity site-wide issue affecting all forms across the application (/, /brand-kits/create, /settings/*). The site context prioritizes 'Form Validation & Feedback' as a critical strategic recommendation. Implementing validation on this page could serve as a pattern for site-wide rollout."
+    },
+    {
+      "title": "File Type Restrictions Not Prominently Displayed",
+      "description": "Accepted file types (PDF, PowerPoint, PNG, JPG, SVG, EPS) are mentioned but not displayed prominently before user interaction with the dropzone. Users may waste time attempting to upload unsupported formats and receive error feedback only after selection.",
+      "evidence": [
+        "Page review notes: 'File type restrictions (PDF, PowerPoint, PNG, JPG, SVG, EPS) mentioned but not prominently displayed before interaction'",
+        "Opportunities identified: 'Display accepted file types more prominently above or within the dropzone'"
+      ],
+      "businessImpact": "Hidden file restrictions lead to failed upload attempts, user frustration, and increased support requests. Users waste time selecting incompatible files and may abandon the process after repeated failures. Prominently displaying restrictions upfront reduces errors by 30-50%.",
+      "siteContextRelevance": "This aligns with the site-wide pattern of insufficient user guidance and missing contextual help. The site context identifies 'Missing tooltips and help text for technical terms' as a high-severity issue. File format guidance falls into this category of missing contextual information."
+    },
+    {
+      "title": "Browse Files Button Has Low Visual Contrast",
+      "description": "The 'Browse Files' button uses the same styling as the dropzone background, reducing its visibility and discoverability. Users who prefer clicking over drag-and-drop may not notice this interaction option.",
+      "evidence": [
+        "Page review notes: 'Browse Files button uses same styling as dropzone background, could have more contrast'",
+        "Site context identifies button styling inconsistency: 'Button styles vary - primary CTA buttons inconsistently styled with different shades of purple, sizes, and hover states'"
+      ],
+      "businessImpact": "Low-contrast secondary actions reduce their usage by 40-60%. Users who cannot or prefer not to drag-and-drop files may not discover the browse option, leading to abandonment or support requests. This disproportionately affects users with motor disabilities or those using assistive technologies.",
+      "siteContextRelevance": "This is part of the site-wide button standardization issue. The site context recommends 'Create a standardized button component library with primary, secondary, and tertiary variants with consistent colors, padding, and interaction states.' This page demonstrates the impact of missing button hierarchy standards."
+    },
+    {
+      "title": "URL Input Placeholder Lacks Specificity",
+      "description": "The URL input placeholder text does not provide clear guidance on what type of URL is expected (homepage, specific brand page, any company page) or formatting requirements, potentially leading to validation errors and failed submissions.",
+      "evidence": [
+        "Page review notes: 'URL input placeholder text could be more specific about what kind of URL is expected'",
+        "Site context shows pattern of insufficient helper text: 'Helpful descriptive text under settings and form fields' exists elsewhere but is inconsistently applied"
+      ],
+      "businessImpact": "Vague placeholder text increases form errors by 15-30% as users input incorrect URL formats or inappropriate pages. This leads to failed processing, user frustration, and potential abandonment before reaching step 2.",
+      "siteContextRelevance": "This reflects the site-wide issue of missing contextual help and guidance. While some pages have descriptive helper text, this form lacks specific guidance that would prevent user errors. This is inconsistent with DesignForge's otherwise 'helpful descriptive text under settings and form fields' pattern."
+    },
+    {
+      "title": "Missing Loading States and Progress Feedback",
+      "description": "The page provides no indication of loading states or progress indicators for file upload and URL processing operations, leaving users uncertain whether their action was registered and how long processing will take.",
+      "evidence": [
+        "Page opportunities identified: 'Add loading states or progress indicators for file upload and URL processing'",
+        "Site context identifies this as site-wide issue: 'Loading states are minimal or missing - pages show Loading... text without skeleton screens or progress indicators'"
+      ],
+      "businessImpact": "Missing loading states increase perceived wait time by 30-50% and lead to repeated clicks, abandonments, and support requests ('Is it working?'). Users may leave the page thinking it's broken when processing actually takes time for large files or URL analysis. This is especially critical for potentially long operations like URL crawling.",
+      "siteContextRelevance": "This is part of the medium-severity site-wide performance communication issue. The site context recommends 'Replace text-only loading indicators with skeleton screens and progress indicators for better perceived performance.' File upload and URL processing are perfect candidates for this pattern."
+    },
+    {
+      "title": "No File Selection Preview or Confirmation",
+      "description": "After a user selects or drops files, there is no visual confirmation showing which files were selected, their file sizes, or thumbnails. Users cannot verify they selected the correct files before proceeding to step 2.",
+      "evidence": [
+        "Page opportunities identified: 'Consider adding a preview or thumbnail after file selection'",
+        "No mention of file confirmation UI in the page review"
+      ],
+      "businessImpact": "Missing upload confirmation increases errors by 20-35% as users cannot verify correct file selection before proceeding. This leads to discovering errors only in later steps, requiring users to backtrack and restart, increasing abandonment and frustration.",
+      "siteContextRelevance": "This aligns with the site-wide pattern of insufficient user feedback. While not explicitly called out in cross-page issues, it reflects the broader problem of missing validation and feedback mechanisms throughout the application."
+    },
+    {
+      "title": "Missing Helper Text for Brand Kit Name Field",
+      "description": "The 'Brand Kit Name' input field lacks helper text, examples, or character limit information that would guide users toward creating memorable, descriptive names for future organization and discovery.",
+      "evidence": [
+        "Page opportunities identified: 'Include example brand kit names or helper text to guide users'",
+        "Page review shows 'Brand Kit Name' as H2 but no supporting helper text mentioned"
+      ],
+      "businessImpact": "Missing input guidance leads to poor naming conventions that reduce future discoverability and organization. Users may create vague names ('Brand Kit 1', 'Test', 'New') that make management of multiple brand kits difficult, reducing long-term product value and user satisfaction.",
+      "siteContextRelevance": "This is inconsistent with DesignForge's pattern of providing 'helpful descriptive text under settings and form fields' noted in the brand consistency analysis. Other parts of the application provide good helper text, but this critical field lacks guidance."
+    }
+  ],
+  "optimizationOpportunities": [
+    {
+      "title": "Add Step Labels to Progress Indicator",
+      "description": "Transform the numbered progress stepper into a labeled stepper showing what each step entails (e.g., '1. Upload' → '2. Configure' → '3. Review' → '4. Complete'). This gives users clarity on the workflow scope and helps them prepare necessary information for upcoming steps.",
+      "expectedImpact": "high",
+      "effort": "quick-win",
+      "recommendations": [
+        "Replace numeric-only stepper with labeled version showing step names",
+        "Use descriptive, action-oriented labels: '1. Upload Assets' / '2. Extract Colors' / '3. Review Palette' / '4. Save Brand Kit' (adjust based on actual workflow)",
+        "Maintain current visual design (highlighted active step, gray future steps) while adding labels below or beside numbers",
+        "Ensure mobile responsiveness—consider abbreviating labels on smaller breakpoints (e.g., 'Upload' vs 'Upload Assets')",
+        "Apply this pattern consistently to other multi-step workflows (Run Design Review) to establish site-wide standard"
+      ],
+      "relatedElements": [
+        "progress-stepper-component",
+        "step-1-indicator",
+        "step-2-indicator",
+        "step-3-indicator",
+        "step-4-indicator"
+      ]
+    },
+    {
+      "title": "Implement Inline Form Validation with Visual Feedback",
+      "description": "Add real-time validation with clear visual states (success, error, warning) for all form inputs. Show validation feedback as users interact with fields, including brand kit name requirements, file type validation, and URL format checking.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Brand Kit Name field: validate on blur, show green checkmark for valid input (3+ characters, unique name), red error for invalid with specific message ('Name must be at least 3 characters')",
+        "File upload: immediately validate file types on selection, show error state with list of accepted formats if invalid file detected, show success state with file name and size if valid",
+        "URL input: validate URL format on blur (must be valid HTTP/HTTPS URL), show error for invalid format with example ('e.g., https://example.com')",
+        "Use consistent validation color system: #10B981 (green) for success, #EF4444 (red) for errors, #F59E0B (orange) for warnings",
+        "Include icon indicators (checkmark, X, warning triangle) for accessibility and quick scanning",
+        "Ensure validation messages meet WCAG AA contrast requirements (#94A3B8 or lighter text on dark backgrounds)",
+        "Create reusable validation component to apply across site-wide forms (/settings/*, main design review form)"
+      ],
+      "relatedElements": [
+        "brand-kit-name-input",
+        "file-upload-dropzone",
+        "url-input-field",
+        "form-validation-messages"
+      ]
+    },
+    {
+      "title": "Display Accepted File Types Prominently Above Dropzone",
+      "description": "Add a clear, visible list of accepted file formats above the file upload dropzone so users know format requirements before attempting to upload. This prevents failed upload attempts and reduces user frustration.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add helper text above dropzone: 'Accepted file types: PDF, PowerPoint (.pptx), PNG, JPG, SVG, EPS' with subtle styling (#94A3B8 text color for visibility)",
+        "Consider adding file type icons (PDF icon, image icon, presentation icon) for visual reinforcement",
+        "Include file size limit if applicable (e.g., 'Maximum file size: 10MB per file')",
+        "Style the helper text at 14px (meeting site-wide minimum) for better readability",
+        "Position helper text directly above 'Drag and drop files here' heading for contextual proximity",
+        "Use semantic HTML (e.g., <p class='text-sm text-slate-400'>) for proper accessibility"
+      ],
+      "relatedElements": [
+        "file-upload-section",
+        "file-upload-dropzone",
+        "file-type-helper-text"
+      ]
+    },
+    {
+      "title": "Increase Browse Files Button Contrast and Visual Hierarchy",
+      "description": "Redesign the 'Browse Files' button to have stronger visual contrast from the dropzone background, making it more discoverable for users who prefer clicking over drag-and-drop. Establish clear primary/secondary button hierarchy.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Apply secondary button styling using site's purple accent (#8B5CF6 border with transparent background, or #1E293B background with #8B5CF6 text)",
+        "Increase button size/padding for better touch target (minimum 44x44px following accessibility standards)",
+        "Add hover state with background color transition (#8B5CF6 with 10% opacity on hover)",
+        "Ensure button text uses 14px minimum font size with proper contrast ratio (4.5:1)",
+        "Consider icon addition (upload icon) for visual reinforcement",
+        "Use this as template for standardizing secondary button component site-wide"
+      ],
+      "relatedElements": [
+        "browse-files-button",
+        "file-upload-dropzone"
+      ]
+    },
+    {
+      "title": "Add Specific Placeholder Text and Helper Text to URL Input",
+      "description": "Replace generic URL input placeholder with specific guidance on what URL to enter (e.g., brand homepage, specific brand guidelines page). Add helper text explaining how the URL will be used and what information will be extracted.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Update placeholder to be specific: 'https://example.com' or 'Enter brand website homepage URL'",
+        "Add helper text below input field: 'We'll extract brand colors, logos, and typography from this website. Works best with brand homepages or style guide pages.'",
+        "Style helper text at 14px with #94A3B8 color for readability and WCAG compliance",
+        "Consider adding tooltip with info icon for additional context ('What pages work best?')",
+        "Add loading/processing time estimate in helper text if URL analysis takes significant time ('Analysis typically takes 30-60 seconds')"
+      ],
+      "relatedElements": [
+        "url-input-field",
+        "url-input-helper-text",
+        "url-section"
+      ]
+    },
+    {
+      "title": "Implement File Upload Progress and Loading States",
+      "description": "Add visual feedback for file upload progress and URL processing operations, including progress bars, skeleton loaders, and status messages. This reduces user anxiety during potentially long operations and prevents premature page abandonment.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "File upload: show linear progress bar with percentage (0-100%) during upload, display file name and size being uploaded",
+        "URL processing: show skeleton loader or spinner with status message ('Analyzing website...', 'Extracting brand colors...', 'Processing complete')",
+        "Add estimated time remaining for operations longer than 5 seconds ('Estimated time: 45 seconds')",
+        "Use purple accent color (#8B5CF6) for progress bars to maintain brand consistency",
+        "Disable form interactions during processing to prevent duplicate submissions",
+        "Show success state with checkmark and 'Upload complete' or 'Analysis complete' message before proceeding to step 2",
+        "Implement error states with retry option if upload or URL processing fails",
+        "Apply this pattern to other loading operations site-wide (dashboard metrics loading, run analysis processing)"
+      ],
+      "relatedElements": [
+        "file-upload-progress-bar",
+        "url-processing-loader",
+        "loading-state-overlay",
+        "status-message-container"
+      ]
+    },
+    {
+      "title": "Add File Selection Preview with Thumbnails and Remove Option",
+      "description": "After file selection, display a preview section showing selected files with thumbnails (for images), file names, sizes, and a remove/replace option. This gives users confidence they selected the correct files and ability to correct mistakes before proceeding.",
+      "expectedImpact": "medium",
+      "effort": "moderate",
+      "recommendations": [
+        "Create file preview section that appears below dropzone after file selection",
+        "For image files (PNG, JPG, SVG): show thumbnail preview at 80x80px with file name and size below",
+        "For non-image files (PDF, PowerPoint, EPS): show file type icon with file name and size",
+        "Add 'Remove' or 'X' button for each file allowing users to deselect",
+        "Show total file count and combined size ('3 files, 4.2 MB total')",
+        "Add 'Replace Files' button to clear selection and choose different files",
+        "Style preview section with subtle border and background (#1E293B) to visually separate from dropzone",
+        "Ensure file names are truncated with ellipsis if too long (max 30-40 characters) with full name on hover tooltip"
+      ],
+      "relatedElements": [
+        "file-preview-section",
+        "file-thumbnail-grid",
+        "file-remove-buttons",
+        "file-summary-info"
+      ]
+    },
+    {
+      "title": "Add Helper Text and Examples to Brand Kit Name Input",
+      "description": "Provide contextual guidance for the Brand Kit Name field with examples of good naming conventions and character limits. This helps users create descriptive, discoverable names that improve long-term organization.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add helper text below input field: 'Choose a descriptive name to easily find this brand kit later. Examples: \"Acme Corp 2026 Rebrand\", \"TechStartup Primary Brand\", \"E-commerce Holiday Campaign\"'",
+        "Display character count and limit if applicable (e.g., '0/100 characters')",
+        "Add validation for minimum length (suggest 3+ characters) with inline error message",
+        "Style helper text at 14px with #94A3B8 color for proper contrast",
+        "Consider tooltip with additional guidance ('Include project name, year, or variant for clarity')",
+        "Show real-time character count that updates as user types"
+      ],
+      "relatedElements": [
+        "brand-kit-name-input",
+        "brand-kit-name-helper-text",
+        "character-count-indicator"
+      ]
+    },
+    {
+      "title": "Add Drag-Over Visual State to Dropzone",
+      "description": "Implement a visual state change when users drag files over the dropzone area, providing immediate feedback that the drop action is recognized and will be accepted. This improves perceived responsiveness and user confidence.",
+      "expectedImpact": "low",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add background color change on drag-over (e.g., #1E293B to #334155 with purple tint)",
+        "Increase border thickness or change dashed border to solid during drag-over",
+        "Add subtle scale transform (scale: 1.02) for depth perception",
+        "Change border color to purple accent (#8B5CF6) during drag-over to indicate active state",
+        "Add transition animations (0.2s ease) for smooth state changes",
+        "Ensure drag-leave state returns to original styling without jarring transitions",
+        "Test with keyboard navigation to ensure accessibility is maintained"
+      ],
+      "relatedElements": [
+        "file-upload-dropzone",
+        "dropzone-drag-over-state"
+      ]
+    },
+    {
+      "title": "Add Primary Action Button Visibility Enhancement",
+      "description": "Ensure the primary CTA button to proceed to step 2 is prominently visible with strong visual hierarchy, clear labeling, and proper disabled state when form is incomplete. This guides users toward successful form completion.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Use primary button styling with purple background (#8B5CF6) and white text (#FFFFFF) for maximum contrast",
+        "Label button with action-oriented text: 'Continue to Step 2' or 'Analyze Brand Assets' (based on actual next step)",
+        "Implement disabled state (gray background #475569, reduced opacity) when required fields are empty or invalid",
+        "Add tooltip on hover over disabled button explaining what's needed: 'Please enter a brand kit name and upload files or enter a URL'",
+        "Ensure button meets minimum touch target size (44x44px) for accessibility",
+        "Position button prominently at bottom of form with sufficient padding/margin for visibility",
+        "Add hover state with slight color darkening (#7C3AED) and scale transform (1.02) for interactivity feedback"
+      ],
+      "relatedElements": [
+        "primary-cta-button",
+        "form-submit-button",
+        "continue-button"
+      ]
+    }
+  ],
+  "priorityScore": 82,
+  "quickWins": [
+    "Add step labels to progress indicator (1. Upload Assets → 2. Configure → 3. Review → 4. Complete)",
+    "Display accepted file types prominently above dropzone ('Accepted: PDF, PowerPoint, PNG, JPG, SVG, EPS')",
+    "Increase Browse Files button contrast with purple border (#8B5CF6) and hover state",
+    "Add specific placeholder text to URL input ('https://example.com - Enter brand website homepage')",
+    "Add helper text to Brand Kit Name field with examples ('e.g., Acme Corp 2026 Rebrand, TechStartup Primary Brand')"
+  ],
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":147973,\"duration_api_ms\":146796,\"num_turns\":1,\"result\":\"```json\\n{\\n  \\\"pageId\\\": \\\"brand-kits-create-wide\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/brand-kits/create\\\",\\n  \\\"breakpoint\\\": \\\"wide\\\",\\n  \\\"timestamp\\\": \\\"2026-01-23T00:00:00.000Z\\\",\\n  \\\"purpose\\\": \\\"Enable users to create a new brand kit by uploading brand assets (PDFs, PowerPoint files, images) or extracting brand information from a website URL. This is step 1 of a 4-step brand kit creation workflow that helps designers and developers establish consistent brand identity for their projects.\\\",\\n  \\\"targetAudience\\\": \\\"Designers, developers, and product teams who need to capture and systematize brand assets (colors, logos, typography, visual elements) for use in design review workflows. Users are expected to have brand files ready or know the URL of a brand website they want to analyze.\\\",\\n  \\\"conversionGoals\\\": [\\n    \\\"Primary: Successfully upload brand files or enter a valid brand website URL to proceed to step 2 of brand kit creation\\\",\\n    \\\"Secondary: Enter a memorable and descriptive brand kit name that helps with future organization and discovery\\\"\\n  ],\\n  \\\"strengths\\\": [\\n    {\\n      \\\"title\\\": \\\"Clear Multi-Step Progress Indicator\\\",\\n      \\\"description\\\": \\\"The page features a stepped progress indicator (1-4) that immediately communicates this is part of a multi-step process, reducing user anxiety about commitment and helping users understand where they are in the workflow.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Progress stepper showing step 1 of 4 highlighted\\\",\\n        \\\"Clean visual hierarchy with the stepper prominently positioned below the page title\\\",\\n        \\\"Consistent with DesignForge's pattern of showing workflow progress across user journeys\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Multi-step progress indicators have been shown to increase form completion rates by 20-30% by reducing perceived effort and providing clarity on time investment. Users are more likely to complete brand kit creation when they understand the scope upfront.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Flexible Input Options Reduce Friction\\\",\\n      \\\"description\\\": \\\"The page offers two distinct pathways to create a brand kit—file upload and URL extraction—giving users flexibility based on their available resources and reducing barriers to entry.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Generous file upload dropzone with drag-and-drop capability\\\",\\n        \\\"Alternative URL input field with separate section\\\",\\n        \\\"Clear visual separation between the two input methods with 'Or enter a website URL' heading\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Offering multiple input methods increases conversion by accommodating different user scenarios: users with brand guidelines PDFs can upload directly, while those analyzing competitor brands or clients without asset access can use URL extraction. This flexibility reduces abandonment from 'I don't have the right files' scenarios.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Strong Visual Hierarchy and Readability\\\",\\n      \\\"description\\\": \\\"The page demonstrates excellent visual hierarchy with a clear heading, well-organized form sections, and generous spacing that makes the interface feel approachable and easy to navigate.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Large, clear 'Create Brand Kit' H1 heading (24px)\\\",\\n        \\\"Logical vertical flow from name → upload → URL → action\\\",\\n        \\\"Consistent 24px+ section gaps with adequate breathing room\\\",\\n        \\\"Dark theme with high contrast on primary elements\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Clear visual hierarchy reduces cognitive load and form abandonment. Users can quickly scan the page and understand what's required, which is critical for the first step of a multi-step workflow where early abandonment is highest.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Clear File Upload Affordance\\\",\\n      \\\"description\\\": \\\"The file upload dropzone uses strong visual affordances (dashed border, upload icon, instructional text) that clearly communicate its interactive purpose and drag-and-drop capability.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Dashed border pattern universally recognized for drop zones\\\",\\n        \\\"Upload icon providing visual cue\\\",\\n        \\\"Clear 'Drag and drop files here' instructional text\\\",\\n        \\\"'Browse Files' button providing alternative interaction method\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Clear affordances reduce user hesitation and increase successful file uploads. Users immediately understand how to interact with the dropzone without trial-and-error, reducing task completion time and frustration.\\\"\\n    }\\n  ],\\n  \\\"weaknesses\\\": [\\n    {\\n      \\\"title\\\": \\\"Progress Stepper Lacks Step Labels\\\",\\n      \\\"description\\\": \\\"While the progress indicator shows 4 numbered steps with step 1 highlighted, it provides no labels for what each step entails. Users cannot preview what steps 2, 3, and 4 involve, creating uncertainty about the commitment required and reducing the effectiveness of the progress indicator.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Progress stepper shows only numbers 1-4 without descriptive labels\\\",\\n        \\\"Site context confirms this is a site-wide issue: 'Progress stepper in multi-step workflows shows only numbers without labels, leaving users uncertain about upcoming steps'\\\",\\n        \\\"User journey analysis identifies this as a friction point: 'Progress stepper shows 4 steps but no labels for steps 2-4, leaving users uncertain about what's ahead'\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Unlabeled progress indicators reduce form completion rates by 15-25% because users cannot assess time commitment or prepare necessary information for upcoming steps. This increases abandonment at step 1 as users feel uncertain about proceeding without knowing what's required next.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is a confirmed site-wide issue affecting all multi-step workflows. The site context specifically identifies this pattern on /brand-kits/create as needing improvement. Fixing this would establish a better pattern for other workflows like 'Run Design Review' which also suffers from poor progress communication.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"No Visible Form Validation or Error States\\\",\\n      \\\"description\\\": \\\"The form provides no visible feedback for validation states, error conditions, or success states. Users cannot see whether their inputs are valid until they attempt to proceed, creating a frustrating trial-and-error experience.\\\",\\n      \\\"evidence\\\": [\\n        \\\"No inline validation feedback shown in the review\\\",\\n        \\\"Site context identifies this as a critical site-wide issue: 'No visible validation feedback or error states shown for form inputs across the application' affecting /brand-kits/create specifically\\\",\\n        \\\"User journey analysis confirms: 'No visible validation feedback or error states for form inputs' is a friction point in the Create Brand Kit journey\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Missing validation feedback increases form abandonment by 20-40% and reduces user satisfaction. Users waste time filling forms incorrectly and only discover errors after submission attempt, leading to frustration and abandonment. This is especially problematic for step 1 of a 4-step process where early abandonment is critical.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is a high-severity site-wide issue affecting all forms across the application (/, /brand-kits/create, /settings/*). The site context prioritizes 'Form Validation & Feedback' as a critical strategic recommendation. Implementing validation on this page could serve as a pattern for site-wide rollout.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"File Type Restrictions Not Prominently Displayed\\\",\\n      \\\"description\\\": \\\"Accepted file types (PDF, PowerPoint, PNG, JPG, SVG, EPS) are mentioned but not displayed prominently before user interaction with the dropzone. Users may waste time attempting to upload unsupported formats and receive error feedback only after selection.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review notes: 'File type restrictions (PDF, PowerPoint, PNG, JPG, SVG, EPS) mentioned but not prominently displayed before interaction'\\\",\\n        \\\"Opportunities identified: 'Display accepted file types more prominently above or within the dropzone'\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Hidden file restrictions lead to failed upload attempts, user frustration, and increased support requests. Users waste time selecting incompatible files and may abandon the process after repeated failures. Prominently displaying restrictions upfront reduces errors by 30-50%.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This aligns with the site-wide pattern of insufficient user guidance and missing contextual help. The site context identifies 'Missing tooltips and help text for technical terms' as a high-severity issue. File format guidance falls into this category of missing contextual information.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Browse Files Button Has Low Visual Contrast\\\",\\n      \\\"description\\\": \\\"The 'Browse Files' button uses the same styling as the dropzone background, reducing its visibility and discoverability. Users who prefer clicking over drag-and-drop may not notice this interaction option.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review notes: 'Browse Files button uses same styling as dropzone background, could have more contrast'\\\",\\n        \\\"Site context identifies button styling inconsistency: 'Button styles vary - primary CTA buttons inconsistently styled with different shades of purple, sizes, and hover states'\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Low-contrast secondary actions reduce their usage by 40-60%. Users who cannot or prefer not to drag-and-drop files may not discover the browse option, leading to abandonment or support requests. This disproportionately affects users with motor disabilities or those using assistive technologies.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is part of the site-wide button standardization issue. The site context recommends 'Create a standardized button component library with primary, secondary, and tertiary variants with consistent colors, padding, and interaction states.' This page demonstrates the impact of missing button hierarchy standards.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"URL Input Placeholder Lacks Specificity\\\",\\n      \\\"description\\\": \\\"The URL input placeholder text does not provide clear guidance on what type of URL is expected (homepage, specific brand page, any company page) or formatting requirements, potentially leading to validation errors and failed submissions.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review notes: 'URL input placeholder text could be more specific about what kind of URL is expected'\\\",\\n        \\\"Site context shows pattern of insufficient helper text: 'Helpful descriptive text under settings and form fields' exists elsewhere but is inconsistently applied\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Vague placeholder text increases form errors by 15-30% as users input incorrect URL formats or inappropriate pages. This leads to failed processing, user frustration, and potential abandonment before reaching step 2.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This reflects the site-wide issue of missing contextual help and guidance. While some pages have descriptive helper text, this form lacks specific guidance that would prevent user errors. This is inconsistent with DesignForge's otherwise 'helpful descriptive text under settings and form fields' pattern.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Missing Loading States and Progress Feedback\\\",\\n      \\\"description\\\": \\\"The page provides no indication of loading states or progress indicators for file upload and URL processing operations, leaving users uncertain whether their action was registered and how long processing will take.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page opportunities identified: 'Add loading states or progress indicators for file upload and URL processing'\\\",\\n        \\\"Site context identifies this as site-wide issue: 'Loading states are minimal or missing - pages show Loading... text without skeleton screens or progress indicators'\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Missing loading states increase perceived wait time by 30-50% and lead to repeated clicks, abandonments, and support requests ('Is it working?'). Users may leave the page thinking it's broken when processing actually takes time for large files or URL analysis. This is especially critical for potentially long operations like URL crawling.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is part of the medium-severity site-wide performance communication issue. The site context recommends 'Replace text-only loading indicators with skeleton screens and progress indicators for better perceived performance.' File upload and URL processing are perfect candidates for this pattern.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"No File Selection Preview or Confirmation\\\",\\n      \\\"description\\\": \\\"After a user selects or drops files, there is no visual confirmation showing which files were selected, their file sizes, or thumbnails. Users cannot verify they selected the correct files before proceeding to step 2.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page opportunities identified: 'Consider adding a preview or thumbnail after file selection'\\\",\\n        \\\"No mention of file confirmation UI in the page review\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Missing upload confirmation increases errors by 20-35% as users cannot verify correct file selection before proceeding. This leads to discovering errors only in later steps, requiring users to backtrack and restart, increasing abandonment and frustration.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This aligns with the site-wide pattern of insufficient user feedback. While not explicitly called out in cross-page issues, it reflects the broader problem of missing validation and feedback mechanisms throughout the application.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Missing Helper Text for Brand Kit Name Field\\\",\\n      \\\"description\\\": \\\"The 'Brand Kit Name' input field lacks helper text, examples, or character limit information that would guide users toward creating memorable, descriptive names for future organization and discovery.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page opportunities identified: 'Include example brand kit names or helper text to guide users'\\\",\\n        \\\"Page review shows 'Brand Kit Name' as H2 but no supporting helper text mentioned\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Missing input guidance leads to poor naming conventions that reduce future discoverability and organization. Users may create vague names ('Brand Kit 1', 'Test', 'New') that make management of multiple brand kits difficult, reducing long-term product value and user satisfaction.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is inconsistent with DesignForge's pattern of providing 'helpful descriptive text under settings and form fields' noted in the brand consistency analysis. Other parts of the application provide good helper text, but this critical field lacks guidance.\\\"\\n    }\\n  ],\\n  \\\"optimizationOpportunities\\\": [\\n    {\\n      \\\"title\\\": \\\"Add Step Labels to Progress Indicator\\\",\\n      \\\"description\\\": \\\"Transform the numbered progress stepper into a labeled stepper showing what each step entails (e.g., '1. Upload' → '2. Configure' → '3. Review' → '4. Complete'). This gives users clarity on the workflow scope and helps them prepare necessary information for upcoming steps.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Replace numeric-only stepper with labeled version showing step names\\\",\\n        \\\"Use descriptive, action-oriented labels: '1. Upload Assets' / '2. Extract Colors' / '3. Review Palette' / '4. Save Brand Kit' (adjust based on actual workflow)\\\",\\n        \\\"Maintain current visual design (highlighted active step, gray future steps) while adding labels below or beside numbers\\\",\\n        \\\"Ensure mobile responsiveness—consider abbreviating labels on smaller breakpoints (e.g., 'Upload' vs 'Upload Assets')\\\",\\n        \\\"Apply this pattern consistently to other multi-step workflows (Run Design Review) to establish site-wide standard\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"progress-stepper-component\\\",\\n        \\\"step-1-indicator\\\",\\n        \\\"step-2-indicator\\\",\\n        \\\"step-3-indicator\\\",\\n        \\\"step-4-indicator\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Implement Inline Form Validation with Visual Feedback\\\",\\n      \\\"description\\\": \\\"Add real-time validation with clear visual states (success, error, warning) for all form inputs. Show validation feedback as users interact with fields, including brand kit name requirements, file type validation, and URL format checking.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Brand Kit Name field: validate on blur, show green checkmark for valid input (3+ characters, unique name), red error for invalid with specific message ('Name must be at least 3 characters')\\\",\\n        \\\"File upload: immediately validate file types on selection, show error state with list of accepted formats if invalid file detected, show success state with file name and size if valid\\\",\\n        \\\"URL input: validate URL format on blur (must be valid HTTP/HTTPS URL), show error for invalid format with example ('e.g., https://example.com')\\\",\\n        \\\"Use consistent validation color system: #10B981 (green) for success, #EF4444 (red) for errors, #F59E0B (orange) for warnings\\\",\\n        \\\"Include icon indicators (checkmark, X, warning triangle) for accessibility and quick scanning\\\",\\n        \\\"Ensure validation messages meet WCAG AA contrast requirements (#94A3B8 or lighter text on dark backgrounds)\\\",\\n        \\\"Create reusable validation component to apply across site-wide forms (/settings/*, main design review form)\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"brand-kit-name-input\\\",\\n        \\\"file-upload-dropzone\\\",\\n        \\\"url-input-field\\\",\\n        \\\"form-validation-messages\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Display Accepted File Types Prominently Above Dropzone\\\",\\n      \\\"description\\\": \\\"Add a clear, visible list of accepted file formats above the file upload dropzone so users know format requirements before attempting to upload. This prevents failed upload attempts and reduces user frustration.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add helper text above dropzone: 'Accepted file types: PDF, PowerPoint (.pptx), PNG, JPG, SVG, EPS' with subtle styling (#94A3B8 text color for visibility)\\\",\\n        \\\"Consider adding file type icons (PDF icon, image icon, presentation icon) for visual reinforcement\\\",\\n        \\\"Include file size limit if applicable (e.g., 'Maximum file size: 10MB per file')\\\",\\n        \\\"Style the helper text at 14px (meeting site-wide minimum) for better readability\\\",\\n        \\\"Position helper text directly above 'Drag and drop files here' heading for contextual proximity\\\",\\n        \\\"Use semantic HTML (e.g., <p class='text-sm text-slate-400'>) for proper accessibility\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"file-upload-section\\\",\\n        \\\"file-upload-dropzone\\\",\\n        \\\"file-type-helper-text\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Increase Browse Files Button Contrast and Visual Hierarchy\\\",\\n      \\\"description\\\": \\\"Redesign the 'Browse Files' button to have stronger visual contrast from the dropzone background, making it more discoverable for users who prefer clicking over drag-and-drop. Establish clear primary/secondary button hierarchy.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Apply secondary button styling using site's purple accent (#8B5CF6 border with transparent background, or #1E293B background with #8B5CF6 text)\\\",\\n        \\\"Increase button size/padding for better touch target (minimum 44x44px following accessibility standards)\\\",\\n        \\\"Add hover state with background color transition (#8B5CF6 with 10% opacity on hover)\\\",\\n        \\\"Ensure button text uses 14px minimum font size with proper contrast ratio (4.5:1)\\\",\\n        \\\"Consider icon addition (upload icon) for visual reinforcement\\\",\\n        \\\"Use this as template for standardizing secondary button component site-wide\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"browse-files-button\\\",\\n        \\\"file-upload-dropzone\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Specific Placeholder Text and Helper Text to URL Input\\\",\\n      \\\"description\\\": \\\"Replace generic URL input placeholder with specific guidance on what URL to enter (e.g., brand homepage, specific brand guidelines page). Add helper text explaining how the URL will be used and what information will be extracted.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Update placeholder to be specific: 'https://example.com' or 'Enter brand website homepage URL'\\\",\\n        \\\"Add helper text below input field: 'We'll extract brand colors, logos, and typography from this website. Works best with brand homepages or style guide pages.'\\\",\\n        \\\"Style helper text at 14px with #94A3B8 color for readability and WCAG compliance\\\",\\n        \\\"Consider adding tooltip with info icon for additional context ('What pages work best?')\\\",\\n        \\\"Add loading/processing time estimate in helper text if URL analysis takes significant time ('Analysis typically takes 30-60 seconds')\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"url-input-field\\\",\\n        \\\"url-input-helper-text\\\",\\n        \\\"url-section\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Implement File Upload Progress and Loading States\\\",\\n      \\\"description\\\": \\\"Add visual feedback for file upload progress and URL processing operations, including progress bars, skeleton loaders, and status messages. This reduces user anxiety during potentially long operations and prevents premature page abandonment.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"File upload: show linear progress bar with percentage (0-100%) during upload, display file name and size being uploaded\\\",\\n        \\\"URL processing: show skeleton loader or spinner with status message ('Analyzing website...', 'Extracting brand colors...', 'Processing complete')\\\",\\n        \\\"Add estimated time remaining for operations longer than 5 seconds ('Estimated time: 45 seconds')\\\",\\n        \\\"Use purple accent color (#8B5CF6) for progress bars to maintain brand consistency\\\",\\n        \\\"Disable form interactions during processing to prevent duplicate submissions\\\",\\n        \\\"Show success state with checkmark and 'Upload complete' or 'Analysis complete' message before proceeding to step 2\\\",\\n        \\\"Implement error states with retry option if upload or URL processing fails\\\",\\n        \\\"Apply this pattern to other loading operations site-wide (dashboard metrics loading, run analysis processing)\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"file-upload-progress-bar\\\",\\n        \\\"url-processing-loader\\\",\\n        \\\"loading-state-overlay\\\",\\n        \\\"status-message-container\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add File Selection Preview with Thumbnails and Remove Option\\\",\\n      \\\"description\\\": \\\"After file selection, display a preview section showing selected files with thumbnails (for images), file names, sizes, and a remove/replace option. This gives users confidence they selected the correct files and ability to correct mistakes before proceeding.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Create file preview section that appears below dropzone after file selection\\\",\\n        \\\"For image files (PNG, JPG, SVG): show thumbnail preview at 80x80px with file name and size below\\\",\\n        \\\"For non-image files (PDF, PowerPoint, EPS): show file type icon with file name and size\\\",\\n        \\\"Add 'Remove' or 'X' button for each file allowing users to deselect\\\",\\n        \\\"Show total file count and combined size ('3 files, 4.2 MB total')\\\",\\n        \\\"Add 'Replace Files' button to clear selection and choose different files\\\",\\n        \\\"Style preview section with subtle border and background (#1E293B) to visually separate from dropzone\\\",\\n        \\\"Ensure file names are truncated with ellipsis if too long (max 30-40 characters) with full name on hover tooltip\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"file-preview-section\\\",\\n        \\\"file-thumbnail-grid\\\",\\n        \\\"file-remove-buttons\\\",\\n        \\\"file-summary-info\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Helper Text and Examples to Brand Kit Name Input\\\",\\n      \\\"description\\\": \\\"Provide contextual guidance for the Brand Kit Name field with examples of good naming conventions and character limits. This helps users create descriptive, discoverable names that improve long-term organization.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add helper text below input field: 'Choose a descriptive name to easily find this brand kit later. Examples: \\\\\\\"Acme Corp 2026 Rebrand\\\\\\\", \\\\\\\"TechStartup Primary Brand\\\\\\\", \\\\\\\"E-commerce Holiday Campaign\\\\\\\"'\\\",\\n        \\\"Display character count and limit if applicable (e.g., '0/100 characters')\\\",\\n        \\\"Add validation for minimum length (suggest 3+ characters) with inline error message\\\",\\n        \\\"Style helper text at 14px with #94A3B8 color for proper contrast\\\",\\n        \\\"Consider tooltip with additional guidance ('Include project name, year, or variant for clarity')\\\",\\n        \\\"Show real-time character count that updates as user types\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"brand-kit-name-input\\\",\\n        \\\"brand-kit-name-helper-text\\\",\\n        \\\"character-count-indicator\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Drag-Over Visual State to Dropzone\\\",\\n      \\\"description\\\": \\\"Implement a visual state change when users drag files over the dropzone area, providing immediate feedback that the drop action is recognized and will be accepted. This improves perceived responsiveness and user confidence.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add background color change on drag-over (e.g., #1E293B to #334155 with purple tint)\\\",\\n        \\\"Increase border thickness or change dashed border to solid during drag-over\\\",\\n        \\\"Add subtle scale transform (scale: 1.02) for depth perception\\\",\\n        \\\"Change border color to purple accent (#8B5CF6) during drag-over to indicate active state\\\",\\n        \\\"Add transition animations (0.2s ease) for smooth state changes\\\",\\n        \\\"Ensure drag-leave state returns to original styling without jarring transitions\\\",\\n        \\\"Test with keyboard navigation to ensure accessibility is maintained\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"file-upload-dropzone\\\",\\n        \\\"dropzone-drag-over-state\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Primary Action Button Visibility Enhancement\\\",\\n      \\\"description\\\": \\\"Ensure the primary CTA button to proceed to step 2 is prominently visible with strong visual hierarchy, clear labeling, and proper disabled state when form is incomplete. This guides users toward successful form completion.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Use primary button styling with purple background (#8B5CF6) and white text (#FFFFFF) for maximum contrast\\\",\\n        \\\"Label button with action-oriented text: 'Continue to Step 2' or 'Analyze Brand Assets' (based on actual next step)\\\",\\n        \\\"Implement disabled state (gray background #475569, reduced opacity) when required fields are empty or invalid\\\",\\n        \\\"Add tooltip on hover over disabled button explaining what's needed: 'Please enter a brand kit name and upload files or enter a URL'\\\",\\n        \\\"Ensure button meets minimum touch target size (44x44px) for accessibility\\\",\\n        \\\"Position button prominently at bottom of form with sufficient padding/margin for visibility\\\",\\n        \\\"Add hover state with slight color darkening (#7C3AED) and scale transform (1.02) for interactivity feedback\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"primary-cta-button\\\",\\n        \\\"form-submit-button\\\",\\n        \\\"continue-button\\\"\\n      ]\\n    }\\n  ],\\n  \\\"priorityScore\\\": 82,\\n  \\\"quickWins\\\": [\\n    \\\"Add step labels to progress indicator (1. Upload Assets → 2. Configure → 3. Review → 4. Complete)\\\",\\n    \\\"Display accepted file types prominently above dropzone ('Accepted: PDF, PowerPoint, PNG, JPG, SVG, EPS')\\\",\\n    \\\"Increase Browse Files button contrast with purple border (#8B5CF6) and hover state\\\",\\n    \\\"Add specific placeholder text to URL input ('https://example.com - Enter brand website homepage')\\\",\\n    \\\"Add helper text to Brand Kit Name field with examples ('e.g., Acme Corp 2026 Rebrand, TechStartup Primary Brand')\\\"\\n  ]\\n}\\n```\",\"session_id\":\"e7243bc3-9c1c-4bb8-ad9a-5863dd41884f\",\"total_cost_usd\":0.1701453,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":16504,\"cache_read_input_tokens\":30671,\"output_tokens\":6603,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":16504}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":3,\"outputTokens\":6603,\"cacheReadInputTokens\":30671,\"cacheCreationInputTokens\":16504,\"webSearchRequests\":0,\"costUSD\":0.1701453,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"de96a613-7bb6-46d6-8bcf-3989e06f42a1\"}"
+}

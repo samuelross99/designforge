@@ -1,0 +1,445 @@
+{
+  "pageId": "settings-capture-wide",
+  "url": "http://localhost:4000/settings/capture",
+  "breakpoint": "wide",
+  "timestamp": "2026-01-23T00:00:00.000Z",
+  "purpose": "This is a configuration page within the Settings section of DesignForge that allows users to customize screenshot capture settings for design review analysis. The page enables users to define which screen sizes to capture, color scheme preferences (light/dark mode), full-page capture options, and timing parameters to ensure screenshots capture fully-loaded pages. This is a critical utility page that directly impacts the quality and comprehensiveness of automated design reviews.",
+  "targetAudience": "The target audience is DesignForge users (developers and designers) who are configuring their screenshot capture settings to ensure comprehensive design reviews. These users need technical control over capture parameters to optimize for their specific testing scenarios, whether they're reviewing responsive designs across multiple breakpoints, testing dark mode implementations, or ensuring dynamic content is fully loaded before capture. They expect clear labels, helpful guidance, and the ability to fine-tune technical parameters without excessive complexity.",
+  "conversionGoals": [
+    "Primary: Successfully save screenshot capture configuration that will enable comprehensive, accurate design reviews across all desired breakpoints and color schemes",
+    "Secondary: Understand the purpose and impact of each setting through clear labels and contextual help, enabling users to make informed configuration choices",
+    "Tertiary: Quickly access and modify settings as review needs evolve, with clear feedback on current configuration state and changes made"
+  ],
+  "strengths": [
+    {
+      "title": "Excellent Visual Hierarchy and Content Organization",
+      "description": "The page demonstrates strong information architecture with clear heading hierarchy (H1 'Settings', H2 'Screenshot Capture', multiple H3s for setting groups) and logical grouping of related controls. Form controls are organized into coherent sections (Screen Sizes, color scheme toggles, timing parameters) with consistent spacing (16-24px between sections, 12-16px between controls). This structure makes it easy for users to scan and locate specific settings.",
+      "evidence": [
+        "Clear H1 > H2 > H3 heading hierarchy with descriptive labels",
+        "Related controls grouped under semantic headings (Screen Sizes, Light/Dark Mode, Wait parameters)",
+        "Consistent 16-24px spacing between major sections creates visual separation",
+        "Settings title with action buttons (Save/Reset) positioned prominently"
+      ],
+      "businessImpact": "Clear organization reduces cognitive load and time-to-task completion, enabling users to configure settings efficiently and confidently. This increases successful configuration rates and reduces support requests about where to find specific settings."
+    },
+    {
+      "title": "Strong Contrast Ratio and Typography Readability",
+      "description": "The page achieves excellent readability through strong contrast between primary text and dark backgrounds, with consistent use of a professional sans-serif font (likely Inter). The typography system uses appropriate font sizes (32px for H1, 18px for H2, 14px for body) with clear hierarchy. The purple accent color (#8B5CF6) provides strong visual feedback for active states and primary actions.",
+      "evidence": [
+        "Page review confirms 'Strong contrast ratio between text and background for readability'",
+        "Typography uses professional sans-serif with clear size hierarchy (32px, 18px, 14px, 12px)",
+        "Purple accent color (#8B5CF6) consistently applied to active states",
+        "Page review notes 'excellent' readability assessment"
+      ],
+      "businessImpact": "High readability reduces eye strain and errors during configuration, particularly important for technical settings that require precision. Strong contrast supports accessibility and ensures users of varying visual abilities can successfully configure settings."
+    },
+    {
+      "title": "Comprehensive Configuration Options with Helpful Labels",
+      "description": "The page provides thorough control over screenshot capture parameters with descriptive labels and helper text. The 8-field form covers all critical aspects: screen sizes (responsive testing), color schemes (light/dark mode testing), full-page capture, and loading wait times. Each control has clear labeling that explains what it does without excessive technical jargon.",
+      "evidence": [
+        "8 distinct configuration fields covering screen sizes, color schemes, capture depth, and timing",
+        "Page review confirms 'Well-organized form controls with descriptive labels and helper text'",
+        "Screen Sizes section provides granular breakpoint selection",
+        "Separate toggles for Light Mode, Dark Mode, Full Page, Wait for Images, Wait for Fonts",
+        "Numeric input for Additional Wait (ms) allows precise timing control"
+      ],
+      "businessImpact": "Comprehensive options enable users to tailor screenshot capture to their specific testing needs, increasing the value and accuracy of design reviews. Clear labeling reduces configuration errors and increases user confidence in their settings choices."
+    },
+    {
+      "title": "Consistent Brand Alignment with Site-Wide Design System",
+      "description": "This page aligns well with DesignForge's site-wide visual language: dark theme with purple accents, card-based UI, consistent spacing, and professional typography. The page uses the established color palette (#0F172A, #1E293B, #334155, #64748B, #8B5CF6, #FFFFFF) and matches the sidebar navigation + centered content panel layout used across Settings pages.",
+      "evidence": [
+        "Color usage matches site palette: backgrounds (#0F172A, #1E293B), text (#64748B, #FFFFFF), accent (#8B5CF6)",
+        "Layout type 'Sidebar navigation with centered content panel' consistent with Settings pattern",
+        "Horizontal tab navigation matches site-wide navigation pattern",
+        "Card-based UI with rounded corners aligns with site's 92% brand consistency score",
+        "Toggle switches use same design pattern as other Settings pages (/settings/analysis, /settings/general)"
+      ],
+      "businessImpact": "Visual consistency creates familiarity and reduces learning curve as users navigate between different Settings pages. Adherence to the design system ensures maintainability and reinforces DesignForge's professional brand identity."
+    },
+    {
+      "title": "Clear Visual Distinction for Toggle States",
+      "description": "The page uses clear visual indicators for enabled/disabled toggle states through color and position changes. When enabled, toggles use the purple accent color (#8B5CF6) and move to the 'on' position; when disabled, they remain in neutral gray tones. This provides immediate visual feedback about current configuration state.",
+      "evidence": [
+        "Page review confirms 'Clear visual distinction between enabled/disabled toggles using color and position'",
+        "Purple accent color (#8B5CF6) indicates active/enabled state",
+        "Consistent toggle design across 5+ boolean settings (Light Mode, Dark Mode, Full Page, Wait for Images, Wait for Fonts)"
+      ],
+      "businessImpact": "Clear state indication reduces configuration errors and helps users quickly verify their current settings at a glance. This is particularly important for boolean settings where the difference between enabled/disabled has significant impact on screenshot output."
+    }
+  ],
+  "weaknesses": [
+    {
+      "title": "Screen Size Selection Lacks Clear Visual Indication",
+      "description": "The Screen Sizes section presents multiple button options for different breakpoints (mobile, tablet, desktop, wide) but lacks clear visual feedback showing which sizes are currently selected. The page review notes 'Screen size buttons lack visual indication of which are currently selected beyond the border treatment,' making it difficult for users to understand their current configuration at a glance. This is a critical usability issue for a multi-select interface.",
+      "evidence": [
+        "Page review specifically identifies: 'Screen size buttons lack visual indication of which are currently selected beyond the border treatment'",
+        "Screen Sizes section is listed as an H3 heading suggesting prominent placement but insufficient state feedback",
+        "Multi-select pattern without checkboxes or clear selected state indicators"
+      ],
+      "businessImpact": "Ambiguous selection state leads to configuration errors where users may not realize which screen sizes they've selected, resulting in incomplete design reviews that miss critical breakpoints. This directly undermines the value of the screenshot capture feature and may cause users to re-run reviews after discovering missing breakpoints.",
+      "siteContextRelevance": "This is part of a site-wide issue with insufficient visual feedback for interactive elements. The site context identifies 'No visible validation feedback or error states shown for form inputs across the application' as a high-severity cross-page issue affecting all Settings pages and form-heavy interfaces throughout DesignForge."
+    },
+    {
+      "title": "Missing Tooltips and Contextual Help for Technical Settings",
+      "description": "The page lacks tooltips or info icons to explain technical settings and their implications. Terms like 'prefers-color-scheme: dark' (CSS media query), 'Full Page Screenshots' (viewport vs. full document), and 'Additional Wait (ms)' (millisecond timing) may be unclear to less technical users. The page review explicitly recommends adding 'tooltips or info icons to explain technical settings like prefers-color-scheme: dark.'",
+      "evidence": [
+        "Page review opportunity: 'Add tooltips or info icons to explain technical settings like prefers-color-scheme: dark'",
+        "9 paragraph elements with only 85 estimated words suggests minimal explanatory text",
+        "Technical terms like 'prefers-color-scheme', milliseconds, and full-page capture without definitions"
+      ],
+      "businessImpact": "Lack of contextual help creates friction for users who are uncertain about setting implications, leading to suboptimal configurations or abandonment. Users may configure settings incorrectly (e.g., not waiting long enough for fonts to load) resulting in poor-quality screenshots and misleading design reviews.",
+      "siteContextRelevance": "This aligns with a high-severity site-wide issue identified in cross-page analysis: 'Missing tooltips and help text for technical terms like Code-Aware Analysis, Review Mode, Discovery Mode, Transformer AI' affecting /, /settings/general, /settings/knowledge-base/competitor-analysis, and /brand-kits/inspire. The suggested fix is to 'Add tooltip components with info icons next to technical terms to provide contextual help without cluttering the interface.'"
+    },
+    {
+      "title": "No Visible Error States or Input Validation Feedback",
+      "description": "The 'Additional Wait (ms)' numeric input field has minimal visual treatment and lacks visible validation feedback for invalid values (negative numbers, non-numeric input, excessively large values). The page review identifies 'No visible error states or validation feedback for the number input' as a concern. Users have no way to know if their input is valid until attempting to save.",
+      "evidence": [
+        "Page review concern: 'No visible error states or validation feedback for the number input'",
+        "Additional Wait (ms) input field described as having 'minimal visual treatment'",
+        "Only 1 form element identified with 8 fields, suggesting no dedicated validation UI"
+      ],
+      "businessImpact": "Lack of inline validation leads to delayed error discovery, frustrating users who fill out the form only to encounter save failures. Invalid timing values can cause screenshot capture to fail silently or produce incomplete captures, undermining review quality without clear feedback about the root cause.",
+      "siteContextRelevance": "This is part of a critical site-wide issue affecting all Settings pages and forms. The cross-page analysis identifies 'No visible validation feedback or error states shown for form inputs across the application' as a high-severity issue on /, /brand-kits/create, /settings/*, with the recommended fix: 'Implement inline validation with success/error states showing helpful error messages as users interact with form fields.'"
+    },
+    {
+      "title": "Missing Unsaved Changes Indicator",
+      "description": "The page provides no visual feedback when form values have been modified but not yet saved. Users cannot tell at a glance whether their current configuration differs from the saved state or whether they need to click 'Save Settings' before navigating away. This is particularly problematic given the Settings section's deep navigation structure with 8+ tabs.",
+      "evidence": [
+        "Site context user journey friction point for 'Configure Settings': 'No visible indication of unsaved changes or auto-save status'",
+        "Cross-page issue affecting /settings/*: 'No indication of unsaved changes when form values are modified across settings pages'",
+        "Save Settings button present but no 'dirty state' indicator showing when it's necessary"
+      ],
+      "businessImpact": "Users may lose configuration changes by navigating away before saving, leading to frustration and wasted time. This is especially problematic for settings that require careful consideration (like timing parameters), where users may navigate away to test values elsewhere and forget to return to save. Lost work reduces user satisfaction and increases support burden.",
+      "siteContextRelevance": "This is a medium-severity site-wide issue identified in cross-page analysis: 'No indication of unsaved changes when form values are modified across settings pages' affecting all /settings/* pages. The suggested fix is to 'Add visual indicator for dirty state (modified but not saved) and consider warning dialog when navigating away with unsaved changes.'"
+    },
+    {
+      "title": "Footer Timestamp with Low Contrast and Small Size",
+      "description": "The footer contains a timestamp that is both small (likely 12px or smaller based on the typography system) and low contrast (#64748B on dark background), making it difficult to read. The page review notes 'Footer timestamp is small and low contrast, potentially difficult to read.' While this is tertiary information, it contributes to accessibility concerns.",
+      "evidence": [
+        "Page review concern: 'Footer timestamp is small and low contrast, potentially difficult to read'",
+        "Typography system shows 12px as smallest font size, likely used for footer content",
+        "Color usage includes #64748B (gray) which has lower contrast against dark backgrounds",
+        "Footer type described as 'Minimal footer with version information and branding tagline'"
+      ],
+      "businessImpact": "Low-contrast, small footer text creates accessibility barriers for users with visual impairments and may fail WCAG AA contrast requirements (4.5:1 for small text). While the timestamp is non-critical, it may provide useful context for troubleshooting or understanding when settings were last modified.",
+      "siteContextRelevance": "This relates to multiple site-wide accessibility issues: (1) 'Low contrast text throughout the application - gray descriptive text (#64748B, #6B7280) on dark backgrounds may not meet WCAG AA standards' (high severity), and (2) 'Small font sizes (12px or smaller) used extensively for metadata, timestamps, helper text, and footer content may be difficult to read' (medium severity). Both affect all pages and require contrast/size audits."
+    },
+    {
+      "title": "Toggle Switches Lack Explicit ON/OFF Labels",
+      "description": "While the toggles have clear color and position indicators, they rely solely on visual cues (purple color + right position = on, gray + left position = off) without explicit textual 'ON' or 'OFF' labels. The page review suggests 'Toggle switches may benefit from additional visual feedback (icons or labels) for on/off states.' This creates accessibility challenges for users who cannot perceive color differences.",
+      "evidence": [
+        "Page review concern: 'Toggle switches may benefit from additional visual feedback (icons or labels) for on/off states'",
+        "5+ toggle switches (Light Mode, Dark Mode, Full Page, Wait for Images, Wait for Fonts) without text labels",
+        "Cross-page issue: 'Toggle switches lack clear ON/OFF labels or state indicators beyond position and color' affecting /settings/analysis, /settings/capture, /settings/general, /settings/knowledge-base"
+      ],
+      "businessImpact": "Color-only state indicators create accessibility barriers for colorblind users and reduce clarity for all users, particularly when quickly scanning settings. Users may need to click toggles to verify their state, increasing interaction cost and potential for errors.",
+      "siteContextRelevance": "This is a medium-severity site-wide accessibility issue identified in cross-page analysis affecting /settings/analysis, /settings/capture, /settings/general, /settings/knowledge-base. The suggested fix is to 'Add ON/OFF text labels inside or adjacent to toggle switches for clarity, especially for users who may not perceive color differences.'"
+    },
+    {
+      "title": "No Visual Previews or Examples of Screen Size Impacts",
+      "description": "The Screen Sizes section offers breakpoint selection (mobile, tablet, desktop, wide) but provides no visual indication of what dimensions these represent or how the captured screenshots will differ. The page review identifies this as an opportunity: 'Consider adding visual previews or examples of what each screen size captures.' Users must rely on prior knowledge of standard breakpoints.",
+      "evidence": [
+        "Page review opportunity: 'Consider adding visual previews or examples of what each screen size captures'",
+        "Screen Sizes section with 0 images listed in content analysis",
+        "No helper text explaining breakpoint dimensions or viewport sizes",
+        "imageCount: 0 confirms no visual aids or examples present"
+      ],
+      "businessImpact": "Lack of visual context makes it difficult for users to understand the impact of their screen size selections, potentially leading to incomplete breakpoint coverage or unnecessary captures. This is particularly problematic for non-technical users who may not know standard mobile/tablet/desktop dimensions. Users may need to run test reviews to understand output, increasing time-to-value.",
+      "siteContextRelevance": "This aligns with the site-wide pattern of minimal visual examples and empty states lacking context. The cross-page analysis notes 'Empty states lack actionable CTAs - most show only instructional text and icon without prominent button to take action' as a medium-severity issue, and recommends adding visual examples and guidance to improve user understanding."
+    }
+  ],
+  "optimizationOpportunities": [
+    {
+      "title": "Add Clear Multi-Select Visual Indicators to Screen Size Buttons",
+      "description": "Transform the Screen Sizes section from ambiguous border-only selection to clear multi-select with checkboxes or prominent selected state styling. Use the purple accent color (#8B5CF6) as a filled background for selected sizes with white text, and add checkmark icons for additional clarity. Include a visual indicator showing '3 of 4 selected' or similar count.",
+      "expectedImpact": "high",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add checkbox icons inside each screen size button (mobile, tablet, desktop, wide) to make multi-select pattern explicit",
+        "Apply purple background fill (#8B5CF6) with white text for selected sizes, maintaining current border-only style for unselected",
+        "Add checkmark icon (✓) in the top-right corner of selected buttons for redundant visual feedback",
+        "Include selection count indicator below buttons: 'X of 4 screen sizes selected'",
+        "Ensure keyboard navigation allows toggling selections with spacebar and arrow keys",
+        "Add aria-pressed or aria-checked attributes for screen reader accessibility"
+      ],
+      "relatedElements": [
+        "screen-sizes-section",
+        "mobile-button",
+        "tablet-button",
+        "desktop-button",
+        "wide-button",
+        "selection-count-indicator"
+      ]
+    },
+    {
+      "title": "Implement Tooltip System with Info Icons for Technical Settings",
+      "description": "Add small info icons (ℹ️ or ? in circle) next to technical labels that trigger tooltips on hover/focus. Provide concise explanations of what each setting does, its impact on screenshot output, and recommended values. This addresses the site-wide issue of missing contextual help while maintaining clean visual design.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add info icon component next to these labels: 'Screen Sizes', 'Light Mode Screenshots', 'Dark Mode Screenshots', 'Full Page Screenshots', 'Wait for Images', 'Wait for Fonts', 'Additional Wait (ms)'",
+        "Screen Sizes tooltip: 'Captures screenshots at multiple viewport widths to test responsive design. Mobile: 375px, Tablet: 768px, Desktop: 1440px, Wide: 1920px'",
+        "Light/Dark Mode tooltips: 'Simulates prefers-color-scheme CSS media query to capture how your site renders in different color modes'",
+        "Full Page tooltip: 'Captures entire scrollable document height instead of just visible viewport (above the fold)'",
+        "Wait for Images/Fonts tooltips: 'Delays screenshot until all images/fonts fully load to avoid capturing partially-rendered pages'",
+        "Additional Wait tooltip: 'Extra delay in milliseconds after page load to allow dynamic content, animations, or lazy-loaded elements to render. Recommended: 500-2000ms for most sites'",
+        "Use consistent tooltip styling: dark background (#1E293B), white text, 300px max-width, subtle drop shadow",
+        "Ensure tooltips are keyboard accessible (show on focus, dismiss on ESC) and screen reader compatible"
+      ],
+      "relatedElements": [
+        "screen-sizes-heading",
+        "light-mode-label",
+        "dark-mode-label",
+        "full-page-label",
+        "wait-images-label",
+        "wait-fonts-label",
+        "additional-wait-label",
+        "info-icon-components",
+        "tooltip-overlay"
+      ]
+    },
+    {
+      "title": "Add Inline Validation for Additional Wait Input with Visual Feedback",
+      "description": "Implement real-time validation for the 'Additional Wait (ms)' numeric input field with visual success/error states. Show green checkmark for valid values (0-10000), red warning for invalid values (negative, non-numeric, > 10000), and helpful error messages. This addresses the critical site-wide gap in form validation feedback.",
+      "expectedImpact": "high",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add input validation on blur and keyup events to check for valid millisecond values",
+        "Valid range: 0-10000ms (0-10 seconds is reasonable for most page loads)",
+        "Show green border + checkmark icon for valid input within range",
+        "Show red border + warning icon for invalid input with specific error message below field",
+        "Error messages: 'Must be a positive number' (for negative), 'Must be between 0 and 10000' (for out of range), 'Must be a number' (for non-numeric)",
+        "Add helper text below input: 'Recommended: 500-2000ms for most sites' in gray (#64748B) when no error",
+        "Prevent form submission if validation fails, highlighting the invalid field",
+        "Consider adding increment/decrement buttons (+100ms, -100ms) for easier value adjustment"
+      ],
+      "relatedElements": [
+        "additional-wait-input",
+        "input-validation-message",
+        "input-helper-text",
+        "form-submit-button"
+      ]
+    },
+    {
+      "title": "Implement Unsaved Changes Indicator with Save Confirmation",
+      "description": "Add visual feedback showing when form values have been modified but not saved ('dirty state'). Display a subtle indicator next to the 'Save Settings' button and show a warning dialog if users attempt to navigate away with unsaved changes. This prevents accidental loss of configuration work.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Track form state on component mount to establish baseline saved values",
+        "Compare current form values to baseline on any input change (toggle, button selection, text input)",
+        "When changes detected, add orange dot indicator next to 'Save Settings' button with text 'Unsaved changes'",
+        "Change 'Save Settings' button color to more prominent purple (#8B5CF6) when unsaved changes exist",
+        "Implement beforeunload event handler to show browser dialog: 'You have unsaved changes. Do you want to leave?'",
+        "Add custom navigation interceptor for internal routing (Settings tabs) showing modal: 'Save changes before switching tabs?'",
+        "After successful save, show green toast notification: 'Settings saved successfully' for 3 seconds",
+        "Reset dirty state indicator after save or when 'Reset to Defaults' is clicked",
+        "Consider auto-save after 2 seconds of inactivity as an alternative to manual save (with visual confirmation)"
+      ],
+      "relatedElements": [
+        "save-settings-button",
+        "unsaved-indicator-dot",
+        "navigation-tabs",
+        "confirmation-dialog-modal",
+        "save-success-toast"
+      ]
+    },
+    {
+      "title": "Add ON/OFF Text Labels to Toggle Switches",
+      "description": "Enhance toggle switches with explicit 'ON' or 'OFF' text labels inside or adjacent to the toggle element. This improves accessibility for colorblind users and provides clearer state indication for all users. Align with site-wide accessibility improvements for form controls.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add 'ON' text label inside toggle switch when enabled (white text on purple #8B5CF6 background)",
+        "Add 'OFF' text label inside toggle switch when disabled (gray #64748B text on darker background)",
+        "Ensure text is vertically centered and uses 10-12px font size to fit within toggle",
+        "Alternatively, place 'Enabled' / 'Disabled' status text adjacent to toggle (right side) if internal labels don't fit design",
+        "Maintain existing color/position indicators as redundant signals (color + position + text = robust accessibility)",
+        "Apply consistently across all 5+ toggles: Light Mode, Dark Mode, Full Page, Wait for Images, Wait for Fonts",
+        "Test with screen readers to ensure state changes are announced clearly",
+        "Consider adding subtle transition animation when toggling between ON/OFF states"
+      ],
+      "relatedElements": [
+        "light-mode-toggle",
+        "dark-mode-toggle",
+        "full-page-toggle",
+        "wait-images-toggle",
+        "wait-fonts-toggle",
+        "toggle-label-text"
+      ]
+    },
+    {
+      "title": "Increase Footer Text Contrast and Size for Accessibility",
+      "description": "Improve footer readability by increasing text color contrast and font size to meet WCAG AA standards. Change footer timestamp color from #64748B to #94A3B8 or lighter for better contrast against dark background, and increase minimum font size from 12px to 14px.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Audit current footer contrast ratio using WebAIM contrast checker tool",
+        "Change footer text color from #64748B to #94A3B8 (lighter gray) for improved contrast against #0F172A background",
+        "Target minimum 4.5:1 contrast ratio for WCAG AA compliance (small text)",
+        "Increase footer font size from 12px to 14px for better readability",
+        "Maintain version info and branding tagline in footer but ensure consistent styling",
+        "Standardize footer across all Settings pages to match this improved contrast/size",
+        "Consider making timestamp slightly less prominent than version number (secondary hierarchy) while still accessible",
+        "Test readability with browser zoom at 200% to ensure text remains legible"
+      ],
+      "relatedElements": [
+        "footer-container",
+        "footer-timestamp",
+        "footer-version",
+        "footer-tagline"
+      ]
+    },
+    {
+      "title": "Add Visual Dimension Indicators to Screen Size Buttons",
+      "description": "Display actual viewport dimensions (e.g., '375×667', '768×1024', '1440×900', '1920×1080') inside or below each screen size button to provide context about what will be captured. This helps users understand the impact of their selections without needing prior knowledge of standard breakpoints.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add dimension text below each screen size label: 'Mobile 375×667', 'Tablet 768×1024', 'Desktop 1440×900', 'Wide 1920×1080'",
+        "Use smaller, lighter text (#64748B) for dimensions to create visual hierarchy below primary label",
+        "Consider adding device icons (📱 for mobile, 💻 for desktop) as additional visual context",
+        "Optionally add tooltip with example preview: 'Typical smartphone viewport' for mobile, 'Standard laptop screen' for desktop",
+        "Ensure dimension text scales appropriately on smaller breakpoints (tablet/mobile views of Settings page itself)",
+        "If space allows, consider adding thumbnail preview showing aspect ratio difference between breakpoints",
+        "Update dimensions if configurable breakpoints are introduced in future versions"
+      ],
+      "relatedElements": [
+        "mobile-button",
+        "tablet-button",
+        "desktop-button",
+        "wide-button",
+        "dimension-labels",
+        "device-icons"
+      ]
+    },
+    {
+      "title": "Add Preset Configuration System for Common Screenshot Scenarios",
+      "description": "Implement a preset system that allows users to quickly select common screenshot configurations (e.g., 'All Breakpoints', 'Mobile Only', 'Dark Mode Test', 'Quick Preview'). This reduces configuration time for repeat users and provides helpful starting points for new users.",
+      "expectedImpact": "medium",
+      "effort": "moderate",
+      "recommendations": [
+        "Add 'Quick Presets' section at top of form (above Screen Sizes) with dropdown or button group",
+        "Define 4-5 common presets: (1) 'Complete Review' - all sizes, both modes, full page, max waits; (2) 'Mobile Only' - mobile size, both modes, full page; (3) 'Desktop Only' - desktop + wide, light mode, viewport; (4) 'Dark Mode Test' - all sizes, dark only, full page; (5) 'Quick Preview' - desktop, light mode, viewport, minimal waits",
+        "Clicking preset auto-fills form fields with corresponding values and shows visual confirmation: 'Preset applied: Complete Review'",
+        "Allow users to modify preset values - preset acts as starting point, not locked configuration",
+        "Add 'Save as Custom Preset' option for users to save their frequently-used configurations",
+        "Store custom presets in browser localStorage or user preferences database",
+        "Show preset name in page header when active: 'Using: Complete Review preset (modified)' if user changes values",
+        "Include tooltip explaining preset purpose: 'Complete Review: Captures all breakpoints and color schemes for comprehensive analysis'"
+      ],
+      "relatedElements": [
+        "preset-selector-dropdown",
+        "preset-buttons-group",
+        "preset-applied-notification",
+        "save-custom-preset-button",
+        "active-preset-indicator"
+      ]
+    },
+    {
+      "title": "Implement Keyboard Shortcuts for Common Actions",
+      "description": "Add keyboard shortcuts for frequent Settings page actions to improve power user efficiency. Focus on save, reset, and navigation shortcuts. Display shortcuts in tooltips and provide a keyboard shortcut reference modal accessible via '?' key.",
+      "expectedImpact": "low",
+      "effort": "moderate",
+      "recommendations": [
+        "Implement Cmd/Ctrl+S for 'Save Settings' (prevent browser default save dialog)",
+        "Implement Cmd/Ctrl+R for 'Reset to Defaults' with confirmation dialog",
+        "Implement Cmd/Ctrl+K to focus search/filter if added in future",
+        "Implement Tab navigation through form fields with visual focus indicators",
+        "Add keyboard shortcut hints to button tooltips: 'Save Settings (⌘S)' on Mac, 'Save Settings (Ctrl+S)' on Windows",
+        "Create keyboard shortcuts help modal triggered by '?' key showing all available shortcuts",
+        "Display subtle footer hint: 'Press ? for keyboard shortcuts' in light gray",
+        "Ensure shortcuts don't conflict with browser defaults or screen reader commands",
+        "Test keyboard navigation flow: Tab order should follow visual hierarchy (top to bottom, left to right)"
+      ],
+      "relatedElements": [
+        "save-settings-button",
+        "reset-button",
+        "keyboard-shortcuts-modal",
+        "footer-hint",
+        "form-inputs"
+      ]
+    },
+    {
+      "title": "Add Visual Example Screenshots Showing Full Page vs. Viewport Capture",
+      "description": "Include small thumbnail examples or an expandable comparison showing the difference between Full Page (entire scrollable document) and viewport-only (above the fold) screenshot captures. This helps users understand the impact of the 'Full Page Screenshots' toggle setting.",
+      "expectedImpact": "low",
+      "effort": "moderate",
+      "recommendations": [
+        "Add 'View Example' link or info icon next to 'Full Page Screenshots' toggle",
+        "Clicking link opens modal with side-by-side comparison: viewport screenshot (shows only top of page) vs. full page screenshot (shows entire scrolled page)",
+        "Use actual DesignForge homepage or a generic landing page as example to make comparison concrete",
+        "Label images clearly: 'Viewport Only (above the fold)' vs. 'Full Page (entire document)'",
+        "Add caption explaining: 'Full page captures scroll the entire document and stitch screenshots together. Useful for reviewing long-form content, but takes longer to process.'",
+        "Consider adding file size indication: 'Viewport: ~200KB, Full Page: ~800KB' to show storage/performance tradeoff",
+        "Ensure modal is responsive and example images scale appropriately on smaller screens",
+        "Include close button (X) and keyboard ESC to dismiss modal"
+      ],
+      "relatedElements": [
+        "full-page-toggle-section",
+        "view-example-link",
+        "comparison-modal",
+        "example-viewport-screenshot",
+        "example-fullpage-screenshot",
+        "modal-close-button"
+      ]
+    },
+    {
+      "title": "Standardize Purple Accent Color Across All Interactive Elements",
+      "description": "The site-wide color inconsistency issue affects this page's purple accent usage. Audit all purple color values on this page (#8B5CF6 currently used) and standardize to a single CSS custom property (--color-primary-purple) that can be applied site-wide. This aligns with the cross-page recommendation to 'Define a single primary purple accent color variable.'",
+      "expectedImpact": "low",
+      "effort": "quick-win",
+      "recommendations": [
+        "Define CSS custom property in global stylesheet: --color-primary-purple: #8B5CF6",
+        "Replace all hardcoded purple values (#8B5CF6, #7C3AED, #6366F1) with var(--color-primary-purple)",
+        "Apply to: toggle switches (active state), Save Settings button, selected screen size buttons, active tab indicators, focus rings",
+        "Ensure hover states use slightly darker purple: --color-primary-purple-hover: #7C3AED",
+        "Test contrast ratios for all purple applications to maintain WCAG AA compliance",
+        "Document color system in design system documentation for consistency across development team",
+        "Consider creating secondary purple variable for less prominent interactive elements if needed"
+      ],
+      "relatedElements": [
+        "global-css-variables",
+        "toggle-switches",
+        "save-button",
+        "screen-size-buttons",
+        "active-tab-indicator",
+        "focus-rings"
+      ]
+    },
+    {
+      "title": "Add Breadcrumb Navigation to Settings Header",
+      "description": "Implement breadcrumb navigation showing the current location hierarchy ('Settings > Capture') to help users orient themselves within the deep Settings structure. This addresses the site-wide navigation issue where 'No breadcrumb navigation despite deep information architecture (3-4 levels deep in some sections).'",
+      "expectedImpact": "medium",
+      "effort": "moderate",
+      "recommendations": [
+        "Add breadcrumb component below main header, above 'Settings' H1: 'Home > Settings > Capture'",
+        "Make breadcrumb links clickable to enable quick navigation: 'Home' → /, 'Settings' → /settings",
+        "Use subtle gray text (#64748B) with purple (#8B5CF6) for current page to match brand",
+        "Add chevron separators (>) or slash (/) between breadcrumb segments",
+        "On mobile/tablet, consider collapsing to '< Back to Settings' to save space",
+        "Implement breadcrumb schema markup for SEO if applicable to application structure",
+        "Apply breadcrumb pattern consistently across all Settings pages: General, Workflow, Crawler, Capture, Analysis, Projects, Knowledge Base",
+        "Ensure breadcrumbs update dynamically when navigating between tabs"
+      ],
+      "relatedElements": [
+        "breadcrumb-navigation",
+        "settings-header",
+        "breadcrumb-links",
+        "breadcrumb-separators"
+      ]
+    }
+  ],
+  "priorityScore": 78,
+  "quickWins": [
+    "Add checkbox icons and purple fill to selected screen size buttons to clarify multi-select state",
+    "Increase footer text color from #64748B to #94A3B8 and size from 12px to 14px for better accessibility",
+    "Add 'ON' and 'OFF' text labels inside toggle switches for clearer state indication",
+    "Implement inline validation for Additional Wait input with green/red borders and error messages for invalid values",
+    "Add viewport dimension labels to screen size buttons ('Mobile 375×667', 'Tablet 768×1024', etc.)",
+    "Replace all hardcoded purple color values with CSS custom property --color-primary-purple: #8B5CF6",
+    "Add orange dot 'Unsaved changes' indicator next to Save Settings button when form is modified"
+  ],
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":203061,\"duration_api_ms\":201985,\"num_turns\":1,\"result\":\"```json\\n{\\n  \\\"pageId\\\": \\\"settings-capture-wide\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/settings/capture\\\",\\n  \\\"breakpoint\\\": \\\"wide\\\",\\n  \\\"timestamp\\\": \\\"2026-01-23T00:00:00.000Z\\\",\\n  \\\"purpose\\\": \\\"This is a configuration page within the Settings section of DesignForge that allows users to customize screenshot capture settings for design review analysis. The page enables users to define which screen sizes to capture, color scheme preferences (light/dark mode), full-page capture options, and timing parameters to ensure screenshots capture fully-loaded pages. This is a critical utility page that directly impacts the quality and comprehensiveness of automated design reviews.\\\",\\n  \\\"targetAudience\\\": \\\"The target audience is DesignForge users (developers and designers) who are configuring their screenshot capture settings to ensure comprehensive design reviews. These users need technical control over capture parameters to optimize for their specific testing scenarios, whether they're reviewing responsive designs across multiple breakpoints, testing dark mode implementations, or ensuring dynamic content is fully loaded before capture. They expect clear labels, helpful guidance, and the ability to fine-tune technical parameters without excessive complexity.\\\",\\n  \\\"conversionGoals\\\": [\\n    \\\"Primary: Successfully save screenshot capture configuration that will enable comprehensive, accurate design reviews across all desired breakpoints and color schemes\\\",\\n    \\\"Secondary: Understand the purpose and impact of each setting through clear labels and contextual help, enabling users to make informed configuration choices\\\",\\n    \\\"Tertiary: Quickly access and modify settings as review needs evolve, with clear feedback on current configuration state and changes made\\\"\\n  ],\\n  \\\"strengths\\\": [\\n    {\\n      \\\"title\\\": \\\"Excellent Visual Hierarchy and Content Organization\\\",\\n      \\\"description\\\": \\\"The page demonstrates strong information architecture with clear heading hierarchy (H1 'Settings', H2 'Screenshot Capture', multiple H3s for setting groups) and logical grouping of related controls. Form controls are organized into coherent sections (Screen Sizes, color scheme toggles, timing parameters) with consistent spacing (16-24px between sections, 12-16px between controls). This structure makes it easy for users to scan and locate specific settings.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Clear H1 > H2 > H3 heading hierarchy with descriptive labels\\\",\\n        \\\"Related controls grouped under semantic headings (Screen Sizes, Light/Dark Mode, Wait parameters)\\\",\\n        \\\"Consistent 16-24px spacing between major sections creates visual separation\\\",\\n        \\\"Settings title with action buttons (Save/Reset) positioned prominently\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Clear organization reduces cognitive load and time-to-task completion, enabling users to configure settings efficiently and confidently. This increases successful configuration rates and reduces support requests about where to find specific settings.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Strong Contrast Ratio and Typography Readability\\\",\\n      \\\"description\\\": \\\"The page achieves excellent readability through strong contrast between primary text and dark backgrounds, with consistent use of a professional sans-serif font (likely Inter). The typography system uses appropriate font sizes (32px for H1, 18px for H2, 14px for body) with clear hierarchy. The purple accent color (#8B5CF6) provides strong visual feedback for active states and primary actions.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review confirms 'Strong contrast ratio between text and background for readability'\\\",\\n        \\\"Typography uses professional sans-serif with clear size hierarchy (32px, 18px, 14px, 12px)\\\",\\n        \\\"Purple accent color (#8B5CF6) consistently applied to active states\\\",\\n        \\\"Page review notes 'excellent' readability assessment\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"High readability reduces eye strain and errors during configuration, particularly important for technical settings that require precision. Strong contrast supports accessibility and ensures users of varying visual abilities can successfully configure settings.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Comprehensive Configuration Options with Helpful Labels\\\",\\n      \\\"description\\\": \\\"The page provides thorough control over screenshot capture parameters with descriptive labels and helper text. The 8-field form covers all critical aspects: screen sizes (responsive testing), color schemes (light/dark mode testing), full-page capture, and loading wait times. Each control has clear labeling that explains what it does without excessive technical jargon.\\\",\\n      \\\"evidence\\\": [\\n        \\\"8 distinct configuration fields covering screen sizes, color schemes, capture depth, and timing\\\",\\n        \\\"Page review confirms 'Well-organized form controls with descriptive labels and helper text'\\\",\\n        \\\"Screen Sizes section provides granular breakpoint selection\\\",\\n        \\\"Separate toggles for Light Mode, Dark Mode, Full Page, Wait for Images, Wait for Fonts\\\",\\n        \\\"Numeric input for Additional Wait (ms) allows precise timing control\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Comprehensive options enable users to tailor screenshot capture to their specific testing needs, increasing the value and accuracy of design reviews. Clear labeling reduces configuration errors and increases user confidence in their settings choices.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Consistent Brand Alignment with Site-Wide Design System\\\",\\n      \\\"description\\\": \\\"This page aligns well with DesignForge's site-wide visual language: dark theme with purple accents, card-based UI, consistent spacing, and professional typography. The page uses the established color palette (#0F172A, #1E293B, #334155, #64748B, #8B5CF6, #FFFFFF) and matches the sidebar navigation + centered content panel layout used across Settings pages.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Color usage matches site palette: backgrounds (#0F172A, #1E293B), text (#64748B, #FFFFFF), accent (#8B5CF6)\\\",\\n        \\\"Layout type 'Sidebar navigation with centered content panel' consistent with Settings pattern\\\",\\n        \\\"Horizontal tab navigation matches site-wide navigation pattern\\\",\\n        \\\"Card-based UI with rounded corners aligns with site's 92% brand consistency score\\\",\\n        \\\"Toggle switches use same design pattern as other Settings pages (/settings/analysis, /settings/general)\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Visual consistency creates familiarity and reduces learning curve as users navigate between different Settings pages. Adherence to the design system ensures maintainability and reinforces DesignForge's professional brand identity.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Clear Visual Distinction for Toggle States\\\",\\n      \\\"description\\\": \\\"The page uses clear visual indicators for enabled/disabled toggle states through color and position changes. When enabled, toggles use the purple accent color (#8B5CF6) and move to the 'on' position; when disabled, they remain in neutral gray tones. This provides immediate visual feedback about current configuration state.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review confirms 'Clear visual distinction between enabled/disabled toggles using color and position'\\\",\\n        \\\"Purple accent color (#8B5CF6) indicates active/enabled state\\\",\\n        \\\"Consistent toggle design across 5+ boolean settings (Light Mode, Dark Mode, Full Page, Wait for Images, Wait for Fonts)\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Clear state indication reduces configuration errors and helps users quickly verify their current settings at a glance. This is particularly important for boolean settings where the difference between enabled/disabled has significant impact on screenshot output.\\\"\\n    }\\n  ],\\n  \\\"weaknesses\\\": [\\n    {\\n      \\\"title\\\": \\\"Screen Size Selection Lacks Clear Visual Indication\\\",\\n      \\\"description\\\": \\\"The Screen Sizes section presents multiple button options for different breakpoints (mobile, tablet, desktop, wide) but lacks clear visual feedback showing which sizes are currently selected. The page review notes 'Screen size buttons lack visual indication of which are currently selected beyond the border treatment,' making it difficult for users to understand their current configuration at a glance. This is a critical usability issue for a multi-select interface.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review specifically identifies: 'Screen size buttons lack visual indication of which are currently selected beyond the border treatment'\\\",\\n        \\\"Screen Sizes section is listed as an H3 heading suggesting prominent placement but insufficient state feedback\\\",\\n        \\\"Multi-select pattern without checkboxes or clear selected state indicators\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Ambiguous selection state leads to configuration errors where users may not realize which screen sizes they've selected, resulting in incomplete design reviews that miss critical breakpoints. This directly undermines the value of the screenshot capture feature and may cause users to re-run reviews after discovering missing breakpoints.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is part of a site-wide issue with insufficient visual feedback for interactive elements. The site context identifies 'No visible validation feedback or error states shown for form inputs across the application' as a high-severity cross-page issue affecting all Settings pages and form-heavy interfaces throughout DesignForge.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Missing Tooltips and Contextual Help for Technical Settings\\\",\\n      \\\"description\\\": \\\"The page lacks tooltips or info icons to explain technical settings and their implications. Terms like 'prefers-color-scheme: dark' (CSS media query), 'Full Page Screenshots' (viewport vs. full document), and 'Additional Wait (ms)' (millisecond timing) may be unclear to less technical users. The page review explicitly recommends adding 'tooltips or info icons to explain technical settings like prefers-color-scheme: dark.'\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review opportunity: 'Add tooltips or info icons to explain technical settings like prefers-color-scheme: dark'\\\",\\n        \\\"9 paragraph elements with only 85 estimated words suggests minimal explanatory text\\\",\\n        \\\"Technical terms like 'prefers-color-scheme', milliseconds, and full-page capture without definitions\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Lack of contextual help creates friction for users who are uncertain about setting implications, leading to suboptimal configurations or abandonment. Users may configure settings incorrectly (e.g., not waiting long enough for fonts to load) resulting in poor-quality screenshots and misleading design reviews.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This aligns with a high-severity site-wide issue identified in cross-page analysis: 'Missing tooltips and help text for technical terms like Code-Aware Analysis, Review Mode, Discovery Mode, Transformer AI' affecting /, /settings/general, /settings/knowledge-base/competitor-analysis, and /brand-kits/inspire. The suggested fix is to 'Add tooltip components with info icons next to technical terms to provide contextual help without cluttering the interface.'\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"No Visible Error States or Input Validation Feedback\\\",\\n      \\\"description\\\": \\\"The 'Additional Wait (ms)' numeric input field has minimal visual treatment and lacks visible validation feedback for invalid values (negative numbers, non-numeric input, excessively large values). The page review identifies 'No visible error states or validation feedback for the number input' as a concern. Users have no way to know if their input is valid until attempting to save.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review concern: 'No visible error states or validation feedback for the number input'\\\",\\n        \\\"Additional Wait (ms) input field described as having 'minimal visual treatment'\\\",\\n        \\\"Only 1 form element identified with 8 fields, suggesting no dedicated validation UI\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Lack of inline validation leads to delayed error discovery, frustrating users who fill out the form only to encounter save failures. Invalid timing values can cause screenshot capture to fail silently or produce incomplete captures, undermining review quality without clear feedback about the root cause.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is part of a critical site-wide issue affecting all Settings pages and forms. The cross-page analysis identifies 'No visible validation feedback or error states shown for form inputs across the application' as a high-severity issue on /, /brand-kits/create, /settings/*, with the recommended fix: 'Implement inline validation with success/error states showing helpful error messages as users interact with form fields.'\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Missing Unsaved Changes Indicator\\\",\\n      \\\"description\\\": \\\"The page provides no visual feedback when form values have been modified but not yet saved. Users cannot tell at a glance whether their current configuration differs from the saved state or whether they need to click 'Save Settings' before navigating away. This is particularly problematic given the Settings section's deep navigation structure with 8+ tabs.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Site context user journey friction point for 'Configure Settings': 'No visible indication of unsaved changes or auto-save status'\\\",\\n        \\\"Cross-page issue affecting /settings/*: 'No indication of unsaved changes when form values are modified across settings pages'\\\",\\n        \\\"Save Settings button present but no 'dirty state' indicator showing when it's necessary\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Users may lose configuration changes by navigating away before saving, leading to frustration and wasted time. This is especially problematic for settings that require careful consideration (like timing parameters), where users may navigate away to test values elsewhere and forget to return to save. Lost work reduces user satisfaction and increases support burden.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is a medium-severity site-wide issue identified in cross-page analysis: 'No indication of unsaved changes when form values are modified across settings pages' affecting all /settings/* pages. The suggested fix is to 'Add visual indicator for dirty state (modified but not saved) and consider warning dialog when navigating away with unsaved changes.'\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Footer Timestamp with Low Contrast and Small Size\\\",\\n      \\\"description\\\": \\\"The footer contains a timestamp that is both small (likely 12px or smaller based on the typography system) and low contrast (#64748B on dark background), making it difficult to read. The page review notes 'Footer timestamp is small and low contrast, potentially difficult to read.' While this is tertiary information, it contributes to accessibility concerns.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review concern: 'Footer timestamp is small and low contrast, potentially difficult to read'\\\",\\n        \\\"Typography system shows 12px as smallest font size, likely used for footer content\\\",\\n        \\\"Color usage includes #64748B (gray) which has lower contrast against dark backgrounds\\\",\\n        \\\"Footer type described as 'Minimal footer with version information and branding tagline'\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Low-contrast, small footer text creates accessibility barriers for users with visual impairments and may fail WCAG AA contrast requirements (4.5:1 for small text). While the timestamp is non-critical, it may provide useful context for troubleshooting or understanding when settings were last modified.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This relates to multiple site-wide accessibility issues: (1) 'Low contrast text throughout the application - gray descriptive text (#64748B, #6B7280) on dark backgrounds may not meet WCAG AA standards' (high severity), and (2) 'Small font sizes (12px or smaller) used extensively for metadata, timestamps, helper text, and footer content may be difficult to read' (medium severity). Both affect all pages and require contrast/size audits.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Toggle Switches Lack Explicit ON/OFF Labels\\\",\\n      \\\"description\\\": \\\"While the toggles have clear color and position indicators, they rely solely on visual cues (purple color + right position = on, gray + left position = off) without explicit textual 'ON' or 'OFF' labels. The page review suggests 'Toggle switches may benefit from additional visual feedback (icons or labels) for on/off states.' This creates accessibility challenges for users who cannot perceive color differences.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review concern: 'Toggle switches may benefit from additional visual feedback (icons or labels) for on/off states'\\\",\\n        \\\"5+ toggle switches (Light Mode, Dark Mode, Full Page, Wait for Images, Wait for Fonts) without text labels\\\",\\n        \\\"Cross-page issue: 'Toggle switches lack clear ON/OFF labels or state indicators beyond position and color' affecting /settings/analysis, /settings/capture, /settings/general, /settings/knowledge-base\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Color-only state indicators create accessibility barriers for colorblind users and reduce clarity for all users, particularly when quickly scanning settings. Users may need to click toggles to verify their state, increasing interaction cost and potential for errors.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is a medium-severity site-wide accessibility issue identified in cross-page analysis affecting /settings/analysis, /settings/capture, /settings/general, /settings/knowledge-base. The suggested fix is to 'Add ON/OFF text labels inside or adjacent to toggle switches for clarity, especially for users who may not perceive color differences.'\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"No Visual Previews or Examples of Screen Size Impacts\\\",\\n      \\\"description\\\": \\\"The Screen Sizes section offers breakpoint selection (mobile, tablet, desktop, wide) but provides no visual indication of what dimensions these represent or how the captured screenshots will differ. The page review identifies this as an opportunity: 'Consider adding visual previews or examples of what each screen size captures.' Users must rely on prior knowledge of standard breakpoints.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review opportunity: 'Consider adding visual previews or examples of what each screen size captures'\\\",\\n        \\\"Screen Sizes section with 0 images listed in content analysis\\\",\\n        \\\"No helper text explaining breakpoint dimensions or viewport sizes\\\",\\n        \\\"imageCount: 0 confirms no visual aids or examples present\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Lack of visual context makes it difficult for users to understand the impact of their screen size selections, potentially leading to incomplete breakpoint coverage or unnecessary captures. This is particularly problematic for non-technical users who may not know standard mobile/tablet/desktop dimensions. Users may need to run test reviews to understand output, increasing time-to-value.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This aligns with the site-wide pattern of minimal visual examples and empty states lacking context. The cross-page analysis notes 'Empty states lack actionable CTAs - most show only instructional text and icon without prominent button to take action' as a medium-severity issue, and recommends adding visual examples and guidance to improve user understanding.\\\"\\n    }\\n  ],\\n  \\\"optimizationOpportunities\\\": [\\n    {\\n      \\\"title\\\": \\\"Add Clear Multi-Select Visual Indicators to Screen Size Buttons\\\",\\n      \\\"description\\\": \\\"Transform the Screen Sizes section from ambiguous border-only selection to clear multi-select with checkboxes or prominent selected state styling. Use the purple accent color (#8B5CF6) as a filled background for selected sizes with white text, and add checkmark icons for additional clarity. Include a visual indicator showing '3 of 4 selected' or similar count.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add checkbox icons inside each screen size button (mobile, tablet, desktop, wide) to make multi-select pattern explicit\\\",\\n        \\\"Apply purple background fill (#8B5CF6) with white text for selected sizes, maintaining current border-only style for unselected\\\",\\n        \\\"Add checkmark icon (✓) in the top-right corner of selected buttons for redundant visual feedback\\\",\\n        \\\"Include selection count indicator below buttons: 'X of 4 screen sizes selected'\\\",\\n        \\\"Ensure keyboard navigation allows toggling selections with spacebar and arrow keys\\\",\\n        \\\"Add aria-pressed or aria-checked attributes for screen reader accessibility\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"screen-sizes-section\\\",\\n        \\\"mobile-button\\\",\\n        \\\"tablet-button\\\",\\n        \\\"desktop-button\\\",\\n        \\\"wide-button\\\",\\n        \\\"selection-count-indicator\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Implement Tooltip System with Info Icons for Technical Settings\\\",\\n      \\\"description\\\": \\\"Add small info icons (ℹ️ or ? in circle) next to technical labels that trigger tooltips on hover/focus. Provide concise explanations of what each setting does, its impact on screenshot output, and recommended values. This addresses the site-wide issue of missing contextual help while maintaining clean visual design.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add info icon component next to these labels: 'Screen Sizes', 'Light Mode Screenshots', 'Dark Mode Screenshots', 'Full Page Screenshots', 'Wait for Images', 'Wait for Fonts', 'Additional Wait (ms)'\\\",\\n        \\\"Screen Sizes tooltip: 'Captures screenshots at multiple viewport widths to test responsive design. Mobile: 375px, Tablet: 768px, Desktop: 1440px, Wide: 1920px'\\\",\\n        \\\"Light/Dark Mode tooltips: 'Simulates prefers-color-scheme CSS media query to capture how your site renders in different color modes'\\\",\\n        \\\"Full Page tooltip: 'Captures entire scrollable document height instead of just visible viewport (above the fold)'\\\",\\n        \\\"Wait for Images/Fonts tooltips: 'Delays screenshot until all images/fonts fully load to avoid capturing partially-rendered pages'\\\",\\n        \\\"Additional Wait tooltip: 'Extra delay in milliseconds after page load to allow dynamic content, animations, or lazy-loaded elements to render. Recommended: 500-2000ms for most sites'\\\",\\n        \\\"Use consistent tooltip styling: dark background (#1E293B), white text, 300px max-width, subtle drop shadow\\\",\\n        \\\"Ensure tooltips are keyboard accessible (show on focus, dismiss on ESC) and screen reader compatible\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"screen-sizes-heading\\\",\\n        \\\"light-mode-label\\\",\\n        \\\"dark-mode-label\\\",\\n        \\\"full-page-label\\\",\\n        \\\"wait-images-label\\\",\\n        \\\"wait-fonts-label\\\",\\n        \\\"additional-wait-label\\\",\\n        \\\"info-icon-components\\\",\\n        \\\"tooltip-overlay\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Inline Validation for Additional Wait Input with Visual Feedback\\\",\\n      \\\"description\\\": \\\"Implement real-time validation for the 'Additional Wait (ms)' numeric input field with visual success/error states. Show green checkmark for valid values (0-10000), red warning for invalid values (negative, non-numeric, > 10000), and helpful error messages. This addresses the critical site-wide gap in form validation feedback.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add input validation on blur and keyup events to check for valid millisecond values\\\",\\n        \\\"Valid range: 0-10000ms (0-10 seconds is reasonable for most page loads)\\\",\\n        \\\"Show green border + checkmark icon for valid input within range\\\",\\n        \\\"Show red border + warning icon for invalid input with specific error message below field\\\",\\n        \\\"Error messages: 'Must be a positive number' (for negative), 'Must be between 0 and 10000' (for out of range), 'Must be a number' (for non-numeric)\\\",\\n        \\\"Add helper text below input: 'Recommended: 500-2000ms for most sites' in gray (#64748B) when no error\\\",\\n        \\\"Prevent form submission if validation fails, highlighting the invalid field\\\",\\n        \\\"Consider adding increment/decrement buttons (+100ms, -100ms) for easier value adjustment\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"additional-wait-input\\\",\\n        \\\"input-validation-message\\\",\\n        \\\"input-helper-text\\\",\\n        \\\"form-submit-button\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Implement Unsaved Changes Indicator with Save Confirmation\\\",\\n      \\\"description\\\": \\\"Add visual feedback showing when form values have been modified but not saved ('dirty state'). Display a subtle indicator next to the 'Save Settings' button and show a warning dialog if users attempt to navigate away with unsaved changes. This prevents accidental loss of configuration work.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Track form state on component mount to establish baseline saved values\\\",\\n        \\\"Compare current form values to baseline on any input change (toggle, button selection, text input)\\\",\\n        \\\"When changes detected, add orange dot indicator next to 'Save Settings' button with text 'Unsaved changes'\\\",\\n        \\\"Change 'Save Settings' button color to more prominent purple (#8B5CF6) when unsaved changes exist\\\",\\n        \\\"Implement beforeunload event handler to show browser dialog: 'You have unsaved changes. Do you want to leave?'\\\",\\n        \\\"Add custom navigation interceptor for internal routing (Settings tabs) showing modal: 'Save changes before switching tabs?'\\\",\\n        \\\"After successful save, show green toast notification: 'Settings saved successfully' for 3 seconds\\\",\\n        \\\"Reset dirty state indicator after save or when 'Reset to Defaults' is clicked\\\",\\n        \\\"Consider auto-save after 2 seconds of inactivity as an alternative to manual save (with visual confirmation)\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"save-settings-button\\\",\\n        \\\"unsaved-indicator-dot\\\",\\n        \\\"navigation-tabs\\\",\\n        \\\"confirmation-dialog-modal\\\",\\n        \\\"save-success-toast\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add ON/OFF Text Labels to Toggle Switches\\\",\\n      \\\"description\\\": \\\"Enhance toggle switches with explicit 'ON' or 'OFF' text labels inside or adjacent to the toggle element. This improves accessibility for colorblind users and provides clearer state indication for all users. Align with site-wide accessibility improvements for form controls.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add 'ON' text label inside toggle switch when enabled (white text on purple #8B5CF6 background)\\\",\\n        \\\"Add 'OFF' text label inside toggle switch when disabled (gray #64748B text on darker background)\\\",\\n        \\\"Ensure text is vertically centered and uses 10-12px font size to fit within toggle\\\",\\n        \\\"Alternatively, place 'Enabled' / 'Disabled' status text adjacent to toggle (right side) if internal labels don't fit design\\\",\\n        \\\"Maintain existing color/position indicators as redundant signals (color + position + text = robust accessibility)\\\",\\n        \\\"Apply consistently across all 5+ toggles: Light Mode, Dark Mode, Full Page, Wait for Images, Wait for Fonts\\\",\\n        \\\"Test with screen readers to ensure state changes are announced clearly\\\",\\n        \\\"Consider adding subtle transition animation when toggling between ON/OFF states\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"light-mode-toggle\\\",\\n        \\\"dark-mode-toggle\\\",\\n        \\\"full-page-toggle\\\",\\n        \\\"wait-images-toggle\\\",\\n        \\\"wait-fonts-toggle\\\",\\n        \\\"toggle-label-text\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Increase Footer Text Contrast and Size for Accessibility\\\",\\n      \\\"description\\\": \\\"Improve footer readability by increasing text color contrast and font size to meet WCAG AA standards. Change footer timestamp color from #64748B to #94A3B8 or lighter for better contrast against dark background, and increase minimum font size from 12px to 14px.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Audit current footer contrast ratio using WebAIM contrast checker tool\\\",\\n        \\\"Change footer text color from #64748B to #94A3B8 (lighter gray) for improved contrast against #0F172A background\\\",\\n        \\\"Target minimum 4.5:1 contrast ratio for WCAG AA compliance (small text)\\\",\\n        \\\"Increase footer font size from 12px to 14px for better readability\\\",\\n        \\\"Maintain version info and branding tagline in footer but ensure consistent styling\\\",\\n        \\\"Standardize footer across all Settings pages to match this improved contrast/size\\\",\\n        \\\"Consider making timestamp slightly less prominent than version number (secondary hierarchy) while still accessible\\\",\\n        \\\"Test readability with browser zoom at 200% to ensure text remains legible\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"footer-container\\\",\\n        \\\"footer-timestamp\\\",\\n        \\\"footer-version\\\",\\n        \\\"footer-tagline\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Visual Dimension Indicators to Screen Size Buttons\\\",\\n      \\\"description\\\": \\\"Display actual viewport dimensions (e.g., '375×667', '768×1024', '1440×900', '1920×1080') inside or below each screen size button to provide context about what will be captured. This helps users understand the impact of their selections without needing prior knowledge of standard breakpoints.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add dimension text below each screen size label: 'Mobile 375×667', 'Tablet 768×1024', 'Desktop 1440×900', 'Wide 1920×1080'\\\",\\n        \\\"Use smaller, lighter text (#64748B) for dimensions to create visual hierarchy below primary label\\\",\\n        \\\"Consider adding device icons (📱 for mobile, 💻 for desktop) as additional visual context\\\",\\n        \\\"Optionally add tooltip with example preview: 'Typical smartphone viewport' for mobile, 'Standard laptop screen' for desktop\\\",\\n        \\\"Ensure dimension text scales appropriately on smaller breakpoints (tablet/mobile views of Settings page itself)\\\",\\n        \\\"If space allows, consider adding thumbnail preview showing aspect ratio difference between breakpoints\\\",\\n        \\\"Update dimensions if configurable breakpoints are introduced in future versions\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"mobile-button\\\",\\n        \\\"tablet-button\\\",\\n        \\\"desktop-button\\\",\\n        \\\"wide-button\\\",\\n        \\\"dimension-labels\\\",\\n        \\\"device-icons\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Preset Configuration System for Common Screenshot Scenarios\\\",\\n      \\\"description\\\": \\\"Implement a preset system that allows users to quickly select common screenshot configurations (e.g., 'All Breakpoints', 'Mobile Only', 'Dark Mode Test', 'Quick Preview'). This reduces configuration time for repeat users and provides helpful starting points for new users.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add 'Quick Presets' section at top of form (above Screen Sizes) with dropdown or button group\\\",\\n        \\\"Define 4-5 common presets: (1) 'Complete Review' - all sizes, both modes, full page, max waits; (2) 'Mobile Only' - mobile size, both modes, full page; (3) 'Desktop Only' - desktop + wide, light mode, viewport; (4) 'Dark Mode Test' - all sizes, dark only, full page; (5) 'Quick Preview' - desktop, light mode, viewport, minimal waits\\\",\\n        \\\"Clicking preset auto-fills form fields with corresponding values and shows visual confirmation: 'Preset applied: Complete Review'\\\",\\n        \\\"Allow users to modify preset values - preset acts as starting point, not locked configuration\\\",\\n        \\\"Add 'Save as Custom Preset' option for users to save their frequently-used configurations\\\",\\n        \\\"Store custom presets in browser localStorage or user preferences database\\\",\\n        \\\"Show preset name in page header when active: 'Using: Complete Review preset (modified)' if user changes values\\\",\\n        \\\"Include tooltip explaining preset purpose: 'Complete Review: Captures all breakpoints and color schemes for comprehensive analysis'\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"preset-selector-dropdown\\\",\\n        \\\"preset-buttons-group\\\",\\n        \\\"preset-applied-notification\\\",\\n        \\\"save-custom-preset-button\\\",\\n        \\\"active-preset-indicator\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Implement Keyboard Shortcuts for Common Actions\\\",\\n      \\\"description\\\": \\\"Add keyboard shortcuts for frequent Settings page actions to improve power user efficiency. Focus on save, reset, and navigation shortcuts. Display shortcuts in tooltips and provide a keyboard shortcut reference modal accessible via '?' key.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Implement Cmd/Ctrl+S for 'Save Settings' (prevent browser default save dialog)\\\",\\n        \\\"Implement Cmd/Ctrl+R for 'Reset to Defaults' with confirmation dialog\\\",\\n        \\\"Implement Cmd/Ctrl+K to focus search/filter if added in future\\\",\\n        \\\"Implement Tab navigation through form fields with visual focus indicators\\\",\\n        \\\"Add keyboard shortcut hints to button tooltips: 'Save Settings (⌘S)' on Mac, 'Save Settings (Ctrl+S)' on Windows\\\",\\n        \\\"Create keyboard shortcuts help modal triggered by '?' key showing all available shortcuts\\\",\\n        \\\"Display subtle footer hint: 'Press ? for keyboard shortcuts' in light gray\\\",\\n        \\\"Ensure shortcuts don't conflict with browser defaults or screen reader commands\\\",\\n        \\\"Test keyboard navigation flow: Tab order should follow visual hierarchy (top to bottom, left to right)\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"save-settings-button\\\",\\n        \\\"reset-button\\\",\\n        \\\"keyboard-shortcuts-modal\\\",\\n        \\\"footer-hint\\\",\\n        \\\"form-inputs\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Visual Example Screenshots Showing Full Page vs. Viewport Capture\\\",\\n      \\\"description\\\": \\\"Include small thumbnail examples or an expandable comparison showing the difference between Full Page (entire scrollable document) and viewport-only (above the fold) screenshot captures. This helps users understand the impact of the 'Full Page Screenshots' toggle setting.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add 'View Example' link or info icon next to 'Full Page Screenshots' toggle\\\",\\n        \\\"Clicking link opens modal with side-by-side comparison: viewport screenshot (shows only top of page) vs. full page screenshot (shows entire scrolled page)\\\",\\n        \\\"Use actual DesignForge homepage or a generic landing page as example to make comparison concrete\\\",\\n        \\\"Label images clearly: 'Viewport Only (above the fold)' vs. 'Full Page (entire document)'\\\",\\n        \\\"Add caption explaining: 'Full page captures scroll the entire document and stitch screenshots together. Useful for reviewing long-form content, but takes longer to process.'\\\",\\n        \\\"Consider adding file size indication: 'Viewport: ~200KB, Full Page: ~800KB' to show storage/performance tradeoff\\\",\\n        \\\"Ensure modal is responsive and example images scale appropriately on smaller screens\\\",\\n        \\\"Include close button (X) and keyboard ESC to dismiss modal\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"full-page-toggle-section\\\",\\n        \\\"view-example-link\\\",\\n        \\\"comparison-modal\\\",\\n        \\\"example-viewport-screenshot\\\",\\n        \\\"example-fullpage-screenshot\\\",\\n        \\\"modal-close-button\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Standardize Purple Accent Color Across All Interactive Elements\\\",\\n      \\\"description\\\": \\\"The site-wide color inconsistency issue affects this page's purple accent usage. Audit all purple color values on this page (#8B5CF6 currently used) and standardize to a single CSS custom property (--color-primary-purple) that can be applied site-wide. This aligns with the cross-page recommendation to 'Define a single primary purple accent color variable.'\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Define CSS custom property in global stylesheet: --color-primary-purple: #8B5CF6\\\",\\n        \\\"Replace all hardcoded purple values (#8B5CF6, #7C3AED, #6366F1) with var(--color-primary-purple)\\\",\\n        \\\"Apply to: toggle switches (active state), Save Settings button, selected screen size buttons, active tab indicators, focus rings\\\",\\n        \\\"Ensure hover states use slightly darker purple: --color-primary-purple-hover: #7C3AED\\\",\\n        \\\"Test contrast ratios for all purple applications to maintain WCAG AA compliance\\\",\\n        \\\"Document color system in design system documentation for consistency across development team\\\",\\n        \\\"Consider creating secondary purple variable for less prominent interactive elements if needed\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"global-css-variables\\\",\\n        \\\"toggle-switches\\\",\\n        \\\"save-button\\\",\\n        \\\"screen-size-buttons\\\",\\n        \\\"active-tab-indicator\\\",\\n        \\\"focus-rings\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Breadcrumb Navigation to Settings Header\\\",\\n      \\\"description\\\": \\\"Implement breadcrumb navigation showing the current location hierarchy ('Settings > Capture') to help users orient themselves within the deep Settings structure. This addresses the site-wide navigation issue where 'No breadcrumb navigation despite deep information architecture (3-4 levels deep in some sections).'\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add breadcrumb component below main header, above 'Settings' H1: 'Home > Settings > Capture'\\\",\\n        \\\"Make breadcrumb links clickable to enable quick navigation: 'Home' → /, 'Settings' → /settings\\\",\\n        \\\"Use subtle gray text (#64748B) with purple (#8B5CF6) for current page to match brand\\\",\\n        \\\"Add chevron separators (>) or slash (/) between breadcrumb segments\\\",\\n        \\\"On mobile/tablet, consider collapsing to '< Back to Settings' to save space\\\",\\n        \\\"Implement breadcrumb schema markup for SEO if applicable to application structure\\\",\\n        \\\"Apply breadcrumb pattern consistently across all Settings pages: General, Workflow, Crawler, Capture, Analysis, Projects, Knowledge Base\\\",\\n        \\\"Ensure breadcrumbs update dynamically when navigating between tabs\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"breadcrumb-navigation\\\",\\n        \\\"settings-header\\\",\\n        \\\"breadcrumb-links\\\",\\n        \\\"breadcrumb-separators\\\"\\n      ]\\n    }\\n  ],\\n  \\\"priorityScore\\\": 78,\\n  \\\"quickWins\\\": [\\n    \\\"Add checkbox icons and purple fill to selected screen size buttons to clarify multi-select state\\\",\\n    \\\"Increase footer text color from #64748B to #94A3B8 and size from 12px to 14px for better accessibility\\\",\\n    \\\"Add 'ON' and 'OFF' text labels inside toggle switches for clearer state indication\\\",\\n    \\\"Implement inline validation for Additional Wait input with green/red borders and error messages for invalid values\\\",\\n    \\\"Add viewport dimension labels to screen size buttons ('Mobile 375×667', 'Tablet 768×1024', etc.)\\\",\\n    \\\"Replace all hardcoded purple color values with CSS custom property --color-primary-purple: #8B5CF6\\\",\\n    \\\"Add orange dot 'Unsaved changes' indicator next to Save Settings button when form is modified\\\"\\n  ]\\n}\\n```\",\"session_id\":\"4229e1f4-d723-4fa1-89fc-f209346d508f\",\"total_cost_usd\":0.2538444,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":29966,\"cache_read_input_tokens\":17343,\"output_tokens\":9084,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":29966}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":3,\"outputTokens\":9084,\"cacheReadInputTokens\":17343,\"cacheCreationInputTokens\":29966,\"webSearchRequests\":0,\"costUSD\":0.2538444,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"9f1e9588-ecdb-4b4e-b110-eeb05ca34bc3\"}"
+}

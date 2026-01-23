@@ -1,0 +1,143 @@
+{
+  "pageId": "projects-mobile",
+  "url": "http://localhost:4000/projects",
+  "breakpoint": "mobile",
+  "screenshotPath": "C:/Users/samro/GitHub/designforge/qa/run-2026-01-23T11-20-59-179Z-sl2yd5/evidence/pack-462f0a81/projects-mobile.png",
+  "timestamp": "2026-01-23T11:21:00.000Z",
+  "content": {
+    "headings": [
+      {
+        "level": 1,
+        "text": "Projects"
+      },
+      {
+        "level": 2,
+        "text": "Corica"
+      }
+    ],
+    "paragraphCount": 2,
+    "estimatedWordCount": 35,
+    "images": [
+      {
+        "src": "DesignForge logo",
+        "purpose": "logo",
+        "dimensions": {
+          "width": 64,
+          "height": 64
+        },
+        "quality": "high"
+      },
+      {
+        "src": "Corica project avatar",
+        "purpose": "avatar",
+        "dimensions": {
+          "width": 96,
+          "height": 96
+        },
+        "quality": "high"
+      },
+      {
+        "src": "Brand color swatches",
+        "purpose": "decorative",
+        "dimensions": {
+          "width": 360,
+          "height": 40
+        },
+        "quality": "high"
+      }
+    ],
+    "links": [
+      {
+        "text": "Dashboard",
+        "href": "/",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Runs",
+        "href": "/runs",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Settings",
+        "href": "/settings",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Corica",
+        "href": "/projects/corica",
+        "purpose": "inline"
+      },
+      {
+        "text": "+ New Project",
+        "href": "/projects/new",
+        "purpose": "cta"
+      }
+    ],
+    "forms": [
+      {
+        "purpose": "Search projects",
+        "fieldCount": 1,
+        "fieldTypes": [
+          "search"
+        ],
+        "hasValidation": false,
+        "hasSubmitCta": false
+      }
+    ],
+    "media": []
+  },
+  "ui": {
+    "layoutType": "Single column layout with header navigation, search bar, and card-based content",
+    "visualHierarchy": "Header at top, followed by breadcrumb, page title with CTA, search bar, and project cards below. Statistics cards at bottom.",
+    "colorUsage": [
+      "#0F172A",
+      "#8B5CF6",
+      "#F97316",
+      "#78716C",
+      "#DC2626",
+      "#FACC15",
+      "#84CC16",
+      "#94A3B8",
+      "#FFFFFF"
+    ],
+    "typography": {
+      "headingFont": "Modern sans-serif, likely Inter or similar geometric sans",
+      "bodyFont": "Same sans-serif family as headings",
+      "fontSizes": [
+        "48px",
+        "32px",
+        "18px",
+        "16px",
+        "14px"
+      ],
+      "readability": "excellent"
+    },
+    "spacing": "Consistent spacing with generous padding between sections. 16-24px vertical rhythm between major elements.",
+    "navigationType": "Horizontal header navigation with logo on left and nav links on right",
+    "footerType": "Minimal footer with version information and tagline"
+  },
+  "quality": {
+    "strengths": [
+      "Clean, modern dark theme design with excellent contrast",
+      "Clear visual hierarchy with strong typography and spacing",
+      "Prominent CTA button with good color contrast (purple)",
+      "Brand colors displayed visually with color swatches for quick recognition",
+      "Good use of icons and visual indicators (Brand Kit badge, chevron for navigation)"
+    ],
+    "concerns": [
+      "Low contrast between gray text and dark background for 'Updated 1d ago' and stat labels",
+      "Avatar circle in bottom left corner appears cut off or misplaced",
+      "Search bar placeholder text may have insufficient contrast",
+      "Only one project visible - unclear if this is intentional or if there's missing content",
+      "Statistics cards lack interactive affordance - unclear if clickable"
+    ],
+    "opportunities": [
+      "Add empty state messaging if no projects exist yet",
+      "Consider adding filters or sort options for project list",
+      "Add hover states to project cards to indicate interactivity",
+      "Display more project metadata (date created, last run, etc.)",
+      "Add quick actions to project cards (run, edit, delete) for efficiency"
+    ]
+  },
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":22735,\"duration_api_ms\":21256,\"num_turns\":1,\"result\":\"```json\\n{\\n  \\\"pageId\\\": \\\"projects-mobile\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/projects\\\",\\n  \\\"breakpoint\\\": \\\"mobile\\\",\\n  \\\"screenshotPath\\\": \\\"C:/Users/samro/GitHub/designforge/qa/run-2026-01-23T11-20-59-179Z-sl2yd5/evidence/pack-462f0a81/projects-mobile.png\\\",\\n  \\\"timestamp\\\": \\\"2026-01-23T11:21:00.000Z\\\",\\n  \\\"content\\\": {\\n    \\\"headings\\\": [\\n      { \\\"level\\\": 1, \\\"text\\\": \\\"Projects\\\" },\\n      { \\\"level\\\": 2, \\\"text\\\": \\\"Corica\\\" }\\n    ],\\n    \\\"paragraphCount\\\": 2,\\n    \\\"estimatedWordCount\\\": 35,\\n    \\\"images\\\": [\\n      {\\n        \\\"src\\\": \\\"DesignForge logo\\\",\\n        \\\"purpose\\\": \\\"logo\\\",\\n        \\\"quality\\\": \\\"high\\\",\\n        \\\"dimensions\\\": { \\\"width\\\": 64, \\\"height\\\": 64 }\\n      },\\n      {\\n        \\\"src\\\": \\\"Corica project avatar\\\",\\n        \\\"purpose\\\": \\\"avatar\\\",\\n        \\\"quality\\\": \\\"high\\\",\\n        \\\"dimensions\\\": { \\\"width\\\": 96, \\\"height\\\": 96 }\\n      },\\n      {\\n        \\\"src\\\": \\\"Brand color swatches\\\",\\n        \\\"purpose\\\": \\\"decorative\\\",\\n        \\\"quality\\\": \\\"high\\\",\\n        \\\"dimensions\\\": { \\\"width\\\": 360, \\\"height\\\": 40 }\\n      }\\n    ],\\n    \\\"links\\\": [\\n      { \\\"text\\\": \\\"Dashboard\\\", \\\"href\\\": \\\"/\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Runs\\\", \\\"href\\\": \\\"/runs\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Settings\\\", \\\"href\\\": \\\"/settings\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Corica\\\", \\\"href\\\": \\\"/projects/corica\\\", \\\"purpose\\\": \\\"inline\\\" },\\n      { \\\"text\\\": \\\"+ New Project\\\", \\\"href\\\": \\\"/projects/new\\\", \\\"purpose\\\": \\\"cta\\\" }\\n    ],\\n    \\\"forms\\\": [\\n      {\\n        \\\"purpose\\\": \\\"Search projects\\\",\\n        \\\"fieldCount\\\": 1,\\n        \\\"fieldTypes\\\": [\\\"search\\\"],\\n        \\\"hasValidation\\\": false,\\n        \\\"hasSubmitCta\\\": false\\n      }\\n    ],\\n    \\\"media\\\": []\\n  },\\n  \\\"ui\\\": {\\n    \\\"layoutType\\\": \\\"Single column layout with header navigation, search bar, and card-based content\\\",\\n    \\\"visualHierarchy\\\": \\\"Header at top, followed by breadcrumb, page title with CTA, search bar, and project cards below. Statistics cards at bottom.\\\",\\n    \\\"colorUsage\\\": [\\\"#0F172A\\\", \\\"#8B5CF6\\\", \\\"#F97316\\\", \\\"#78716C\\\", \\\"#DC2626\\\", \\\"#FACC15\\\", \\\"#84CC16\\\", \\\"#94A3B8\\\", \\\"#FFFFFF\\\"],\\n    \\\"typography\\\": {\\n      \\\"headingFont\\\": \\\"Modern sans-serif, likely Inter or similar geometric sans\\\",\\n      \\\"bodyFont\\\": \\\"Same sans-serif family as headings\\\",\\n      \\\"fontSizes\\\": [\\\"48px\\\", \\\"32px\\\", \\\"18px\\\", \\\"16px\\\", \\\"14px\\\"],\\n      \\\"readability\\\": \\\"excellent\\\"\\n    },\\n    \\\"spacing\\\": \\\"Consistent spacing with generous padding between sections. 16-24px vertical rhythm between major elements.\\\",\\n    \\\"navigationType\\\": \\\"Horizontal header navigation with logo on left and nav links on right\\\",\\n    \\\"footerType\\\": \\\"Minimal footer with version information and tagline\\\"\\n  },\\n  \\\"quality\\\": {\\n    \\\"strengths\\\": [\\n      \\\"Clean, modern dark theme design with excellent contrast\\\",\\n      \\\"Clear visual hierarchy with strong typography and spacing\\\",\\n      \\\"Prominent CTA button with good color contrast (purple)\\\",\\n      \\\"Brand colors displayed visually with color swatches for quick recognition\\\",\\n      \\\"Good use of icons and visual indicators (Brand Kit badge, chevron for navigation)\\\"\\n    ],\\n    \\\"concerns\\\": [\\n      \\\"Low contrast between gray text and dark background for 'Updated 1d ago' and stat labels\\\",\\n      \\\"Avatar circle in bottom left corner appears cut off or misplaced\\\",\\n      \\\"Search bar placeholder text may have insufficient contrast\\\",\\n      \\\"Only one project visible - unclear if this is intentional or if there's missing content\\\",\\n      \\\"Statistics cards lack interactive affordance - unclear if clickable\\\"\\n    ],\\n    \\\"opportunities\\\": [\\n      \\\"Add empty state messaging if no projects exist yet\\\",\\n      \\\"Consider adding filters or sort options for project list\\\",\\n      \\\"Add hover states to project cards to indicate interactivity\\\",\\n      \\\"Display more project metadata (date created, last run, etc.)\\\",\\n      \\\"Add quick actions to project cards (run, edit, delete) for efficiency\\\"\\n    ]\\n  }\\n}\\n```\",\"session_id\":\"cb6db375-5fa8-4d2f-b63e-29c54699aa30\",\"total_cost_usd\":0.05124764999999999,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":6723,\"cache_read_input_tokens\":30558,\"output_tokens\":1124,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":6723}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":3,\"outputTokens\":1124,\"cacheReadInputTokens\":30558,\"cacheCreationInputTokens\":6723,\"webSearchRequests\":0,\"costUSD\":0.05124764999999999,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"97527ffd-bb5e-4a2c-904e-9be83713a845\"}"
+}

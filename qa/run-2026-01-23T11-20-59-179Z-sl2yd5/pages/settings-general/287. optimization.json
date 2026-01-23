@@ -1,0 +1,400 @@
+{
+  "pageId": "settings-general-desktop",
+  "url": "http://localhost:4000/settings/general",
+  "breakpoint": "desktop",
+  "timestamp": "2026-01-23T00:00:00.000Z",
+  "purpose": "The Settings General page serves as the primary configuration hub for default review parameters in DesignForge. It allows users to set application-wide defaults for target URLs, review modes, environment settings, codebase paths, project names, and code awareness features. This reduces friction when initiating new design reviews by pre-populating common values.",
+  "targetAudience": "Developers and designers who regularly use DesignForge for design reviews and quality assessments. These users need to configure default settings once and have them persist across multiple review sessions, improving workflow efficiency and reducing repetitive data entry.",
+  "conversionGoals": [
+    "Primary: Successfully save settings configuration with valid input values that will be used as defaults in future design reviews",
+    "Secondary: Understand the purpose and impact of each setting through clear labels, helper text, and contextual tooltips",
+    "Tertiary: Discover advanced features like Code Awareness through the settings interface"
+  ],
+  "strengths": [
+    {
+      "title": "Clear Form Organization with Descriptive Labels",
+      "description": "The settings form follows a logical structure with clear field labels and helper text under each input. Each setting has both a heading (H3) and descriptive text explaining its purpose, making the interface self-documenting.",
+      "evidence": [
+        "H3 headings for each field: 'Default Target URL', 'Default Review Mode', etc.",
+        "Helper text under each field providing context",
+        "Logical grouping under 'Review Defaults' H2 section"
+      ],
+      "businessImpact": "Reduces user confusion and support requests by making settings self-explanatory. Improves successful configuration completion rates and reduces errors from misconfiguration."
+    },
+    {
+      "title": "Consistent Dark Theme Implementation",
+      "description": "The page implements the DesignForge dark theme consistently with appropriate color usage (#0F172A, #1E293B backgrounds, #8B5CF6 purple accents, #64748B for secondary text). The visual design aligns with the 92% brand consistency score across the site.",
+      "evidence": [
+        "Dark backgrounds (#0F172A, #1E293B) match site-wide palette",
+        "Purple accent color (#8B5CF6) used for interactive elements",
+        "Consistent with card-based UI patterns found throughout application"
+      ],
+      "businessImpact": "Reinforces brand identity and creates a cohesive user experience across the application. Professional appearance builds trust and credibility with technical users."
+    },
+    {
+      "title": "Intuitive Icon-Based Tab Navigation",
+      "description": "The settings subsection navigation uses clear iconography to represent different categories (General, Workflow, Crawler, Capture, Analysis, Projects, Knowledge Base), making navigation scannable and discoverable.",
+      "evidence": [
+        "Icon-based tabs for settings categories",
+        "Clear visual hierarchy in navigation",
+        "Consistent with site-wide navigation patterns"
+      ],
+      "businessImpact": "Improves discoverability of settings categories and reduces time to find specific configurations. Visual icons provide faster recognition than text-only navigation."
+    },
+    {
+      "title": "Appropriate Input Types for Each Field",
+      "description": "The form uses appropriate input controls for different data types: text inputs for URLs and paths, dropdowns for predefined options (Review Mode, Environment), and a toggle switch for the boolean Code Awareness setting.",
+      "evidence": [
+        "Text inputs for URL and path fields",
+        "Dropdown/select controls for mode and environment",
+        "Toggle switch for Code Awareness boolean",
+        "6 total form fields with appropriate controls"
+      ],
+      "businessImpact": "Reduces input errors by constraining options where appropriate and providing the right interaction pattern for each data type. Improves form completion accuracy."
+    },
+    {
+      "title": "Dual Action Buttons for Save and Reset",
+      "description": "The page provides both 'Save Settings' and 'Reset to Defaults' actions, giving users control over configuration persistence and the ability to recover from mistakes.",
+      "evidence": [
+        "Right-aligned action buttons in header area",
+        "Both save and reset functionality available",
+        "Clear labeling of button purposes"
+      ],
+      "businessImpact": "Provides safety net for users to experiment with settings and easily reset if needed. Reduces anxiety about configuration changes."
+    }
+  ],
+  "weaknesses": [
+    {
+      "title": "Missing Form Validation Feedback",
+      "description": "The page shows no visible validation states, error messages, or success feedback for form inputs. This is consistent with a critical site-wide issue affecting all forms (/, /brand-kits/create, /settings/*). Users cannot tell if their input is valid before attempting to save, and may not know if save succeeded.",
+      "evidence": [
+        "No visible error states shown for invalid inputs",
+        "No success confirmation after saving",
+        "No inline validation as users type or blur fields",
+        "Page-specific concern identified in review: 'No visible validation feedback or error states shown for form fields'"
+      ],
+      "businessImpact": "Increases user frustration and wasted time when invalid settings are rejected on submit. May lead to users abandoning configuration or repeatedly entering invalid data. Reduces trust in the application's reliability.",
+      "siteContextRelevance": "This is a HIGH severity site-wide issue affecting all forms. The cross-page issue states: 'No visible validation feedback or error states shown for form inputs across the application' with suggested fix: 'Implement inline validation with success/error states showing helpful error messages as users interact with form fields.'"
+    },
+    {
+      "title": "No Unsaved Changes Indicator",
+      "description": "When users modify form values, there is no visual indication that changes are unsaved. This is a site-wide issue affecting all settings pages (/settings/*) with MEDIUM severity, creating risk of data loss.",
+      "evidence": [
+        "No 'dirty state' indicator when values change",
+        "No warning when navigating away with unsaved changes",
+        "Settings last updated timestamp is static",
+        "Page-specific concern: 'No confirmation dialog or undo mechanism visible for destructive actions like Reset to Defaults'"
+      ],
+      "businessImpact": "Users may lose configuration work by accidentally navigating away or forgetting to save. Increases cognitive load as users must remember whether they've saved. May lead to confusion about which settings are currently active.",
+      "siteContextRelevance": "Site-wide MEDIUM severity issue: 'No indication of unsaved changes when form values are modified across settings pages' with suggested fix: 'Add visual indicator for dirty state (modified but not saved) and consider warning dialog when navigating away with unsaved changes.'"
+    },
+    {
+      "title": "Missing Tooltips for Technical Terms",
+      "description": "Complex technical settings like 'Code Awareness', 'Review Mode', and 'Environment' lack tooltips or info icons to explain their meaning and impact. This is a HIGH severity site-wide content issue affecting multiple pages including this one.",
+      "evidence": [
+        "No info icons or tooltips next to technical field labels",
+        "Helper text is minimal and may not fully explain implications",
+        "Page specifically listed in cross-page issue for missing tooltips",
+        "Toggle switch for 'Enable Code Awareness' lacks visual indication of what happens when toggled"
+      ],
+      "businessImpact": "Creates barrier to entry for new users who don't understand technical terminology. May lead to misconfiguration and suboptimal use of features. Increases support burden with questions about setting meanings.",
+      "siteContextRelevance": "HIGH severity site-wide issue: 'Missing tooltips and help text for technical terms like Code-Aware Analysis, Review Mode, Discovery Mode' affecting /, /settings/general, and other pages. Suggested fix: 'Add tooltip components with info icons next to technical terms to provide contextual help without cluttering the interface.'"
+    },
+    {
+      "title": "Insufficient Visual Hierarchy Between Primary and Secondary Actions",
+      "description": "The 'Reset to Defaults' button has similar visual weight to 'Save Settings', creating potential for accidental destructive actions. There is no confirmation dialog for the potentially destructive reset action.",
+      "evidence": [
+        "Both buttons appear in same area with similar styling",
+        "Page-specific concern: 'Reset to Defaults button could be confused with the primary Save Settings action due to similar visual weight'",
+        "No confirmation dialog mentioned for reset action",
+        "Inconsistent with site-wide button hierarchy patterns"
+      ],
+      "businessImpact": "Risk of users accidentally resetting settings when intending to save, causing frustration and lost work. Destructive action without confirmation violates usability best practices.",
+      "siteContextRelevance": "Related to MEDIUM severity site-wide issue: 'Button styles vary - primary CTA buttons inconsistently styled with different shades of purple, sizes, and hover states' with suggested fix: 'Create a standardized button component library with primary, secondary, and tertiary variants.'"
+    },
+    {
+      "title": "Low Contrast Helper Text May Fail WCAG AA",
+      "description": "The gray helper text (#64748B) on dark backgrounds likely does not meet WCAG AA contrast requirements (4.5:1 minimum). This is a HIGH severity accessibility issue affecting all pages.",
+      "evidence": [
+        "Helper text uses #64748B gray color",
+        "Dark background (#1E293B or #0F172A)",
+        "Site-wide issue: 'Low contrast text throughout the application - gray descriptive text (#64748B, #6B7280) on dark backgrounds may not meet WCAG AA standards'",
+        "Small font sizes (12px) compound readability issues"
+      ],
+      "businessImpact": "Creates accessibility barriers for users with visual impairments or color blindness. May violate accessibility compliance requirements. Reduces overall readability and increases eye strain for all users.",
+      "siteContextRelevance": "HIGH severity site-wide accessibility issue affecting all pages. Suggested fix: 'Audit all text color combinations and increase contrast for secondary/helper text to meet WCAG AA minimum (4.5:1 for small text). Consider using #94A3B8 or lighter for better readability.'"
+    },
+    {
+      "title": "Small Timestamp Text Difficult to Read",
+      "description": "The 'Settings last updated' timestamp at the bottom of the page uses very small font size (likely 12px or smaller), making it easy to overlook. This relates to the site-wide issue of small font sizes used extensively.",
+      "evidence": [
+        "Page-specific concern: 'Settings last updated timestamp at bottom is very small and may be overlooked'",
+        "Site-wide issue mentions 12px font sizes used extensively",
+        "Footer content inconsistency across pages"
+      ],
+      "businessImpact": "Users may not notice when settings were last modified, reducing confidence in configuration state. Small text reduces accessibility and readability.",
+      "siteContextRelevance": "MEDIUM severity site-wide issue: 'Small font sizes (12px or smaller) used extensively for metadata, timestamps, helper text, and footer content may be difficult to read.' Suggested fix: 'Increase minimum font size to 14px for better readability.'"
+    },
+    {
+      "title": "No Keyboard Shortcuts for Common Actions",
+      "description": "Common actions like Save (Cmd/Ctrl+S) lack keyboard shortcuts, reducing efficiency for power users. This is a site-wide accessibility and usability gap.",
+      "evidence": [
+        "Page-specific opportunity: 'Add keyboard shortcuts for common actions like Save (Cmd/Ctrl+S)'",
+        "Site-wide issue: 'No keyboard shortcuts visible or documented for common actions (save, reset, navigation)'",
+        "No visible hint system for keyboard shortcuts"
+      ],
+      "businessImpact": "Reduces efficiency for frequent users who prefer keyboard navigation. May frustrate power users accustomed to standard shortcuts. Creates accessibility barriers for users who rely on keyboard navigation.",
+      "siteContextRelevance": "INFO severity site-wide issue with suggested fix: 'Implement keyboard shortcuts (e.g., Cmd/Ctrl+S for save) and add keyboard shortcut hints in tooltips or a help modal.'"
+    },
+    {
+      "title": "Toggle Switch Lacks Clear ON/OFF State Indicators",
+      "description": "The Code Awareness toggle switch relies on position and color alone without clear ON/OFF labels, creating potential confusion about current state. This is a MEDIUM severity site-wide accessibility issue.",
+      "evidence": [
+        "Page-specific concern: 'Toggle switch for Enable Code Awareness lacks visual indication of what happens when toggled'",
+        "Site-wide issue: 'Toggle switches lack clear ON/OFF labels or state indicators beyond position and color'",
+        "Affects multiple settings pages with toggle controls"
+      ],
+      "businessImpact": "Users may be uncertain about current state or outcome of toggling. Creates accessibility issues for colorblind users or those using screen readers. May lead to unintended configuration.",
+      "siteContextRelevance": "MEDIUM severity site-wide accessibility issue affecting /settings/analysis, /settings/capture, /settings/general, /settings/knowledge-base. Suggested fix: 'Add ON/OFF text labels inside or adjacent to toggle switches for clarity, especially for users who may not perceive color differences.'"
+    }
+  ],
+  "optimizationOpportunities": [
+    {
+      "title": "Implement Inline Form Validation with Error States",
+      "description": "Add real-time validation feedback as users interact with form fields. Show success checkmarks for valid inputs and clear error messages for invalid ones. Include field-specific validation rules (e.g., URL format for Target URL field, valid path format for Codebase Path).",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add validation logic for each field type (URL validation, path validation, required field checks)",
+        "Display green checkmark icon next to valid fields",
+        "Show red error message text below invalid fields with specific guidance (e.g., 'Please enter a valid URL starting with http:// or https://')",
+        "Validate on blur event to provide immediate feedback without being intrusive",
+        "Add visual border color changes (green for valid, red for invalid)",
+        "Ensure error messages meet WCAG AA contrast requirements"
+      ],
+      "relatedElements": [
+        "Default Target URL input",
+        "Default Codebase Path input",
+        "All form input fields",
+        "Save Settings button (disable when validation fails)"
+      ]
+    },
+    {
+      "title": "Add Unsaved Changes Warning System",
+      "description": "Implement a 'dirty state' tracking system that visually indicates when form values have been modified but not saved. Add browser confirmation dialog when attempting to navigate away with unsaved changes.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add visual indicator in page header (e.g., orange dot or 'Unsaved changes' badge next to Settings title)",
+        "Enable Save button only when changes exist (keep disabled when form is clean)",
+        "Implement beforeunload browser event to warn when navigating away",
+        "Show confirmation modal: 'You have unsaved changes. Are you sure you want to leave?'",
+        "Update 'Settings last updated' timestamp immediately after successful save",
+        "Add subtle background color change to modified fields to indicate dirty state"
+      ],
+      "relatedElements": [
+        "Settings page header",
+        "Save Settings button",
+        "All form input fields",
+        "Settings last updated timestamp",
+        "Browser navigation"
+      ]
+    },
+    {
+      "title": "Add Contextual Tooltips with Info Icons",
+      "description": "Implement tooltip components next to technical terms and complex settings to provide contextual help without cluttering the interface. Focus on fields where users need additional explanation to make informed decisions.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add info icon (ⓘ) next to 'Default Review Mode' label with tooltip explaining each mode option",
+        "Add tooltip for 'Enable Code Awareness' explaining what code-aware analysis does and its benefits",
+        "Add tooltip for 'Default Environment' explaining the difference between development, staging, production",
+        "Ensure tooltips appear on hover and focus for keyboard accessibility",
+        "Use consistent tooltip styling matching site design system (dark background, white text, purple accent border)",
+        "Keep tooltip content concise (1-2 sentences max) with option to link to documentation for more details",
+        "Position tooltips to avoid obscuring form fields or buttons"
+      ],
+      "relatedElements": [
+        "Default Review Mode field label",
+        "Enable Code Awareness toggle label",
+        "Default Environment field label",
+        "All H3 field labels with technical terminology"
+      ]
+    },
+    {
+      "title": "Improve Button Hierarchy and Add Reset Confirmation",
+      "description": "Redesign the action button area to clearly distinguish between primary (Save) and secondary/destructive (Reset) actions. Add confirmation dialog for the Reset to Defaults action to prevent accidental data loss.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Style Save Settings as primary button (solid purple #8B5CF6 background, white text)",
+        "Style Reset to Defaults as secondary button (transparent background, purple border, purple text)",
+        "Reduce visual weight of Reset button (smaller size or ghost button style)",
+        "Add confirmation modal when Reset is clicked: 'Reset all settings to defaults? This action cannot be undone.'",
+        "Position Save button on right (primary position) and Reset on left or further away",
+        "Add loading state to Save button during save operation",
+        "Show success toast notification after successful save: 'Settings saved successfully'"
+      ],
+      "relatedElements": [
+        "Save Settings button",
+        "Reset to Defaults button",
+        "Page header action area",
+        "Confirmation modal component (new)"
+      ]
+    },
+    {
+      "title": "Increase Helper Text Contrast to Meet WCAG AA",
+      "description": "Audit and update all helper text colors to meet WCAG AA minimum contrast ratio of 4.5:1 for small text. Use lighter gray values that maintain readability while preserving visual hierarchy.",
+      "expectedImpact": "high",
+      "effort": "quick-win",
+      "recommendations": [
+        "Replace current helper text color #64748B with #94A3B8 or lighter for better contrast",
+        "Test contrast ratios using WebAIM contrast checker or similar tools",
+        "Ensure minimum 4.5:1 contrast ratio on both #0F172A and #1E293B backgrounds",
+        "Update color tokens in design system for consistent application across all pages",
+        "Maintain visual hierarchy by keeping helper text slightly less prominent than labels (but still accessible)",
+        "Consider using #CBD5E1 for helper text on darkest backgrounds"
+      ],
+      "relatedElements": [
+        "All helper text under form fields",
+        "Settings last updated timestamp",
+        "Any descriptive text in cards",
+        "Site-wide text color tokens"
+      ]
+    },
+    {
+      "title": "Enhance Toggle Switch with ON/OFF Labels",
+      "description": "Add clear textual indicators to the Code Awareness toggle switch showing its current state and making it accessible to all users regardless of color perception.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add 'ON' text inside toggle when enabled (white text on purple background)",
+        "Add 'OFF' text inside toggle when disabled (gray text on dark background)",
+        "Alternatively, add state label adjacent to toggle: 'Code Awareness: Enabled' or 'Code Awareness: Disabled'",
+        "Ensure toggle meets WCAG AA contrast requirements in both states",
+        "Add aria-label attribute describing current state for screen readers",
+        "Consider adding subtle animation when toggling to reinforce state change",
+        "Add tooltip explaining what enabling/disabling code awareness does"
+      ],
+      "relatedElements": [
+        "Enable Code Awareness toggle switch",
+        "Toggle switch component (site-wide)",
+        "All toggle switches in settings pages"
+      ]
+    },
+    {
+      "title": "Implement Auto-Save with Visual Feedback",
+      "description": "Add auto-save functionality that automatically persists changes after a short delay, reducing cognitive load and preventing data loss. Provide clear visual feedback about save status.",
+      "expectedImpact": "medium",
+      "effort": "significant",
+      "recommendations": [
+        "Implement debounced auto-save (save 2-3 seconds after user stops typing)",
+        "Show saving indicator: 'Saving...' with spinner icon during save operation",
+        "Show success indicator: 'All changes saved' with checkmark icon after successful save",
+        "Update 'Settings last updated' timestamp in real-time after each auto-save",
+        "Keep manual Save button for users who prefer explicit saving",
+        "Add setting to disable auto-save for users who prefer manual control",
+        "Handle save errors gracefully with retry mechanism and clear error messages"
+      ],
+      "relatedElements": [
+        "All form input fields",
+        "Save status indicator (new element in header)",
+        "Settings last updated timestamp",
+        "Save Settings button (keep as manual override)"
+      ]
+    },
+    {
+      "title": "Add Keyboard Shortcuts for Common Actions",
+      "description": "Implement keyboard shortcuts for save and reset actions to improve efficiency for power users and keyboard-only navigation. Make shortcuts discoverable through UI hints.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Implement Cmd/Ctrl+S keyboard shortcut for Save Settings action",
+        "Implement Cmd/Ctrl+R keyboard shortcut for Reset to Defaults (with confirmation)",
+        "Add keyboard shortcut hints to button tooltips: 'Save Settings (⌘S)' or 'Save Settings (Ctrl+S)'",
+        "Show keyboard shortcut reference in footer or help modal accessible via '?' key",
+        "Prevent browser default behavior for these shortcuts (e.g., Ctrl+S normally saves page)",
+        "Ensure shortcuts work when focus is anywhere on the page, not just on buttons",
+        "Add visual feedback when shortcut is triggered (button pulse animation)"
+      ],
+      "relatedElements": [
+        "Save Settings button",
+        "Reset to Defaults button",
+        "Page-level keyboard event handlers",
+        "Button tooltips",
+        "Help modal or keyboard shortcut reference"
+      ]
+    },
+    {
+      "title": "Increase Timestamp Font Size and Prominence",
+      "description": "Make the 'Settings last updated' timestamp more visible by increasing font size to minimum 14px and improving its positioning and styling.",
+      "expectedImpact": "low",
+      "effort": "quick-win",
+      "recommendations": [
+        "Increase timestamp font size from ~12px to 14px minimum",
+        "Add subtle icon (clock) next to timestamp for visual reinforcement",
+        "Consider moving timestamp to a more prominent position (card header or near Save button)",
+        "Use relative time format for recent updates ('Saved 5 minutes ago') with absolute time in tooltip",
+        "Update timestamp color to meet WCAG AA contrast requirements (#94A3B8 or lighter)",
+        "Add transition animation when timestamp updates to draw attention to change"
+      ],
+      "relatedElements": [
+        "Settings last updated timestamp",
+        "Footer area or card header",
+        "Time formatting utilities"
+      ]
+    },
+    {
+      "title": "Add Field Grouping with Visual Separators",
+      "description": "Improve visual organization by grouping related fields and adding subtle separators or spacing to create clearer sections within the form.",
+      "expectedImpact": "low",
+      "effort": "quick-win",
+      "recommendations": [
+        "Group URL and codebase path fields together as 'Project Settings'",
+        "Group review mode and environment as 'Review Configuration'",
+        "Group project name and code awareness as 'Advanced Options'",
+        "Add subtle horizontal divider lines (1px, #334155) between groups",
+        "Add slightly more vertical spacing (32px) between groups vs. within groups (16-24px)",
+        "Consider using subtle background color changes (#1E293B vs #0F172A) to distinguish groups",
+        "Add optional collapsible sections for advanced settings to reduce visual complexity"
+      ],
+      "relatedElements": [
+        "All form fields",
+        "Card content area",
+        "Form layout structure",
+        "Visual separator elements (new)"
+      ]
+    },
+    {
+      "title": "Standardize Color Palette Tokens",
+      "description": "As part of the site-wide design system standardization, ensure this page uses consistent color tokens for backgrounds, accents, and text that align with the standardized palette.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Define and use consistent background color tokens: --bg-primary (#0F172A), --bg-secondary (#1E293B), --bg-tertiary (#334155)",
+        "Standardize purple accent to single value: --accent-primary (#8B5CF6) used consistently for all interactive elements",
+        "Use standardized text color tokens: --text-primary (#FFFFFF), --text-secondary (#94A3B8), --text-tertiary (#64748B with increased contrast)",
+        "Apply these tokens throughout the page replacing hard-coded color values",
+        "Ensure consistency with site-wide color standardization effort",
+        "Document color usage guidelines in design system"
+      ],
+      "relatedElements": [
+        "All page elements using color",
+        "CSS color values",
+        "Design system color tokens",
+        "Site-wide color palette"
+      ]
+    }
+  ],
+  "priorityScore": 78,
+  "quickWins": [
+    "Increase helper text contrast from #64748B to #94A3B8 to meet WCAG AA standards",
+    "Add ON/OFF text labels to Code Awareness toggle switch for clarity",
+    "Restyle Reset to Defaults as secondary button (outline/ghost style) to reduce visual weight",
+    "Add confirmation dialog to Reset to Defaults button to prevent accidental data loss",
+    "Increase Settings last updated timestamp font size from 12px to 14px minimum",
+    "Implement Cmd/Ctrl+S keyboard shortcut for Save Settings action",
+    "Add info icon tooltips next to technical terms (Review Mode, Code Awareness, Environment)"
+  ],
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":136904,\"duration_api_ms\":135749,\"num_turns\":1,\"result\":\"```json\\n{\\n  \\\"pageId\\\": \\\"settings-general-desktop\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/settings/general\\\",\\n  \\\"breakpoint\\\": \\\"desktop\\\",\\n  \\\"timestamp\\\": \\\"2026-01-23T00:00:00.000Z\\\",\\n  \\\"purpose\\\": \\\"The Settings General page serves as the primary configuration hub for default review parameters in DesignForge. It allows users to set application-wide defaults for target URLs, review modes, environment settings, codebase paths, project names, and code awareness features. This reduces friction when initiating new design reviews by pre-populating common values.\\\",\\n  \\\"targetAudience\\\": \\\"Developers and designers who regularly use DesignForge for design reviews and quality assessments. These users need to configure default settings once and have them persist across multiple review sessions, improving workflow efficiency and reducing repetitive data entry.\\\",\\n  \\\"conversionGoals\\\": [\\n    \\\"Primary: Successfully save settings configuration with valid input values that will be used as defaults in future design reviews\\\",\\n    \\\"Secondary: Understand the purpose and impact of each setting through clear labels, helper text, and contextual tooltips\\\",\\n    \\\"Tertiary: Discover advanced features like Code Awareness through the settings interface\\\"\\n  ],\\n  \\\"strengths\\\": [\\n    {\\n      \\\"title\\\": \\\"Clear Form Organization with Descriptive Labels\\\",\\n      \\\"description\\\": \\\"The settings form follows a logical structure with clear field labels and helper text under each input. Each setting has both a heading (H3) and descriptive text explaining its purpose, making the interface self-documenting.\\\",\\n      \\\"evidence\\\": [\\n        \\\"H3 headings for each field: 'Default Target URL', 'Default Review Mode', etc.\\\",\\n        \\\"Helper text under each field providing context\\\",\\n        \\\"Logical grouping under 'Review Defaults' H2 section\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces user confusion and support requests by making settings self-explanatory. Improves successful configuration completion rates and reduces errors from misconfiguration.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Consistent Dark Theme Implementation\\\",\\n      \\\"description\\\": \\\"The page implements the DesignForge dark theme consistently with appropriate color usage (#0F172A, #1E293B backgrounds, #8B5CF6 purple accents, #64748B for secondary text). The visual design aligns with the 92% brand consistency score across the site.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Dark backgrounds (#0F172A, #1E293B) match site-wide palette\\\",\\n        \\\"Purple accent color (#8B5CF6) used for interactive elements\\\",\\n        \\\"Consistent with card-based UI patterns found throughout application\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reinforces brand identity and creates a cohesive user experience across the application. Professional appearance builds trust and credibility with technical users.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Intuitive Icon-Based Tab Navigation\\\",\\n      \\\"description\\\": \\\"The settings subsection navigation uses clear iconography to represent different categories (General, Workflow, Crawler, Capture, Analysis, Projects, Knowledge Base), making navigation scannable and discoverable.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Icon-based tabs for settings categories\\\",\\n        \\\"Clear visual hierarchy in navigation\\\",\\n        \\\"Consistent with site-wide navigation patterns\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Improves discoverability of settings categories and reduces time to find specific configurations. Visual icons provide faster recognition than text-only navigation.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Appropriate Input Types for Each Field\\\",\\n      \\\"description\\\": \\\"The form uses appropriate input controls for different data types: text inputs for URLs and paths, dropdowns for predefined options (Review Mode, Environment), and a toggle switch for the boolean Code Awareness setting.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Text inputs for URL and path fields\\\",\\n        \\\"Dropdown/select controls for mode and environment\\\",\\n        \\\"Toggle switch for Code Awareness boolean\\\",\\n        \\\"6 total form fields with appropriate controls\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces input errors by constraining options where appropriate and providing the right interaction pattern for each data type. Improves form completion accuracy.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Dual Action Buttons for Save and Reset\\\",\\n      \\\"description\\\": \\\"The page provides both 'Save Settings' and 'Reset to Defaults' actions, giving users control over configuration persistence and the ability to recover from mistakes.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Right-aligned action buttons in header area\\\",\\n        \\\"Both save and reset functionality available\\\",\\n        \\\"Clear labeling of button purposes\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Provides safety net for users to experiment with settings and easily reset if needed. Reduces anxiety about configuration changes.\\\"\\n    }\\n  ],\\n  \\\"weaknesses\\\": [\\n    {\\n      \\\"title\\\": \\\"Missing Form Validation Feedback\\\",\\n      \\\"description\\\": \\\"The page shows no visible validation states, error messages, or success feedback for form inputs. This is consistent with a critical site-wide issue affecting all forms (/, /brand-kits/create, /settings/*). Users cannot tell if their input is valid before attempting to save, and may not know if save succeeded.\\\",\\n      \\\"evidence\\\": [\\n        \\\"No visible error states shown for invalid inputs\\\",\\n        \\\"No success confirmation after saving\\\",\\n        \\\"No inline validation as users type or blur fields\\\",\\n        \\\"Page-specific concern identified in review: 'No visible validation feedback or error states shown for form fields'\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Increases user frustration and wasted time when invalid settings are rejected on submit. May lead to users abandoning configuration or repeatedly entering invalid data. Reduces trust in the application's reliability.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is a HIGH severity site-wide issue affecting all forms. The cross-page issue states: 'No visible validation feedback or error states shown for form inputs across the application' with suggested fix: 'Implement inline validation with success/error states showing helpful error messages as users interact with form fields.'\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"No Unsaved Changes Indicator\\\",\\n      \\\"description\\\": \\\"When users modify form values, there is no visual indication that changes are unsaved. This is a site-wide issue affecting all settings pages (/settings/*) with MEDIUM severity, creating risk of data loss.\\\",\\n      \\\"evidence\\\": [\\n        \\\"No 'dirty state' indicator when values change\\\",\\n        \\\"No warning when navigating away with unsaved changes\\\",\\n        \\\"Settings last updated timestamp is static\\\",\\n        \\\"Page-specific concern: 'No confirmation dialog or undo mechanism visible for destructive actions like Reset to Defaults'\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Users may lose configuration work by accidentally navigating away or forgetting to save. Increases cognitive load as users must remember whether they've saved. May lead to confusion about which settings are currently active.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Site-wide MEDIUM severity issue: 'No indication of unsaved changes when form values are modified across settings pages' with suggested fix: 'Add visual indicator for dirty state (modified but not saved) and consider warning dialog when navigating away with unsaved changes.'\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Missing Tooltips for Technical Terms\\\",\\n      \\\"description\\\": \\\"Complex technical settings like 'Code Awareness', 'Review Mode', and 'Environment' lack tooltips or info icons to explain their meaning and impact. This is a HIGH severity site-wide content issue affecting multiple pages including this one.\\\",\\n      \\\"evidence\\\": [\\n        \\\"No info icons or tooltips next to technical field labels\\\",\\n        \\\"Helper text is minimal and may not fully explain implications\\\",\\n        \\\"Page specifically listed in cross-page issue for missing tooltips\\\",\\n        \\\"Toggle switch for 'Enable Code Awareness' lacks visual indication of what happens when toggled\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Creates barrier to entry for new users who don't understand technical terminology. May lead to misconfiguration and suboptimal use of features. Increases support burden with questions about setting meanings.\\\",\\n      \\\"siteContextRelevance\\\": \\\"HIGH severity site-wide issue: 'Missing tooltips and help text for technical terms like Code-Aware Analysis, Review Mode, Discovery Mode' affecting /, /settings/general, and other pages. Suggested fix: 'Add tooltip components with info icons next to technical terms to provide contextual help without cluttering the interface.'\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Insufficient Visual Hierarchy Between Primary and Secondary Actions\\\",\\n      \\\"description\\\": \\\"The 'Reset to Defaults' button has similar visual weight to 'Save Settings', creating potential for accidental destructive actions. There is no confirmation dialog for the potentially destructive reset action.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Both buttons appear in same area with similar styling\\\",\\n        \\\"Page-specific concern: 'Reset to Defaults button could be confused with the primary Save Settings action due to similar visual weight'\\\",\\n        \\\"No confirmation dialog mentioned for reset action\\\",\\n        \\\"Inconsistent with site-wide button hierarchy patterns\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Risk of users accidentally resetting settings when intending to save, causing frustration and lost work. Destructive action without confirmation violates usability best practices.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Related to MEDIUM severity site-wide issue: 'Button styles vary - primary CTA buttons inconsistently styled with different shades of purple, sizes, and hover states' with suggested fix: 'Create a standardized button component library with primary, secondary, and tertiary variants.'\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Low Contrast Helper Text May Fail WCAG AA\\\",\\n      \\\"description\\\": \\\"The gray helper text (#64748B) on dark backgrounds likely does not meet WCAG AA contrast requirements (4.5:1 minimum). This is a HIGH severity accessibility issue affecting all pages.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Helper text uses #64748B gray color\\\",\\n        \\\"Dark background (#1E293B or #0F172A)\\\",\\n        \\\"Site-wide issue: 'Low contrast text throughout the application - gray descriptive text (#64748B, #6B7280) on dark backgrounds may not meet WCAG AA standards'\\\",\\n        \\\"Small font sizes (12px) compound readability issues\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Creates accessibility barriers for users with visual impairments or color blindness. May violate accessibility compliance requirements. Reduces overall readability and increases eye strain for all users.\\\",\\n      \\\"siteContextRelevance\\\": \\\"HIGH severity site-wide accessibility issue affecting all pages. Suggested fix: 'Audit all text color combinations and increase contrast for secondary/helper text to meet WCAG AA minimum (4.5:1 for small text). Consider using #94A3B8 or lighter for better readability.'\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Small Timestamp Text Difficult to Read\\\",\\n      \\\"description\\\": \\\"The 'Settings last updated' timestamp at the bottom of the page uses very small font size (likely 12px or smaller), making it easy to overlook. This relates to the site-wide issue of small font sizes used extensively.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page-specific concern: 'Settings last updated timestamp at bottom is very small and may be overlooked'\\\",\\n        \\\"Site-wide issue mentions 12px font sizes used extensively\\\",\\n        \\\"Footer content inconsistency across pages\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Users may not notice when settings were last modified, reducing confidence in configuration state. Small text reduces accessibility and readability.\\\",\\n      \\\"siteContextRelevance\\\": \\\"MEDIUM severity site-wide issue: 'Small font sizes (12px or smaller) used extensively for metadata, timestamps, helper text, and footer content may be difficult to read.' Suggested fix: 'Increase minimum font size to 14px for better readability.'\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"No Keyboard Shortcuts for Common Actions\\\",\\n      \\\"description\\\": \\\"Common actions like Save (Cmd/Ctrl+S) lack keyboard shortcuts, reducing efficiency for power users. This is a site-wide accessibility and usability gap.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page-specific opportunity: 'Add keyboard shortcuts for common actions like Save (Cmd/Ctrl+S)'\\\",\\n        \\\"Site-wide issue: 'No keyboard shortcuts visible or documented for common actions (save, reset, navigation)'\\\",\\n        \\\"No visible hint system for keyboard shortcuts\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces efficiency for frequent users who prefer keyboard navigation. May frustrate power users accustomed to standard shortcuts. Creates accessibility barriers for users who rely on keyboard navigation.\\\",\\n      \\\"siteContextRelevance\\\": \\\"INFO severity site-wide issue with suggested fix: 'Implement keyboard shortcuts (e.g., Cmd/Ctrl+S for save) and add keyboard shortcut hints in tooltips or a help modal.'\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Toggle Switch Lacks Clear ON/OFF State Indicators\\\",\\n      \\\"description\\\": \\\"The Code Awareness toggle switch relies on position and color alone without clear ON/OFF labels, creating potential confusion about current state. This is a MEDIUM severity site-wide accessibility issue.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page-specific concern: 'Toggle switch for Enable Code Awareness lacks visual indication of what happens when toggled'\\\",\\n        \\\"Site-wide issue: 'Toggle switches lack clear ON/OFF labels or state indicators beyond position and color'\\\",\\n        \\\"Affects multiple settings pages with toggle controls\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Users may be uncertain about current state or outcome of toggling. Creates accessibility issues for colorblind users or those using screen readers. May lead to unintended configuration.\\\",\\n      \\\"siteContextRelevance\\\": \\\"MEDIUM severity site-wide accessibility issue affecting /settings/analysis, /settings/capture, /settings/general, /settings/knowledge-base. Suggested fix: 'Add ON/OFF text labels inside or adjacent to toggle switches for clarity, especially for users who may not perceive color differences.'\\\"\\n    }\\n  ],\\n  \\\"optimizationOpportunities\\\": [\\n    {\\n      \\\"title\\\": \\\"Implement Inline Form Validation with Error States\\\",\\n      \\\"description\\\": \\\"Add real-time validation feedback as users interact with form fields. Show success checkmarks for valid inputs and clear error messages for invalid ones. Include field-specific validation rules (e.g., URL format for Target URL field, valid path format for Codebase Path).\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add validation logic for each field type (URL validation, path validation, required field checks)\\\",\\n        \\\"Display green checkmark icon next to valid fields\\\",\\n        \\\"Show red error message text below invalid fields with specific guidance (e.g., 'Please enter a valid URL starting with http:// or https://')\\\",\\n        \\\"Validate on blur event to provide immediate feedback without being intrusive\\\",\\n        \\\"Add visual border color changes (green for valid, red for invalid)\\\",\\n        \\\"Ensure error messages meet WCAG AA contrast requirements\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"Default Target URL input\\\",\\n        \\\"Default Codebase Path input\\\",\\n        \\\"All form input fields\\\",\\n        \\\"Save Settings button (disable when validation fails)\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Unsaved Changes Warning System\\\",\\n      \\\"description\\\": \\\"Implement a 'dirty state' tracking system that visually indicates when form values have been modified but not saved. Add browser confirmation dialog when attempting to navigate away with unsaved changes.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add visual indicator in page header (e.g., orange dot or 'Unsaved changes' badge next to Settings title)\\\",\\n        \\\"Enable Save button only when changes exist (keep disabled when form is clean)\\\",\\n        \\\"Implement beforeunload browser event to warn when navigating away\\\",\\n        \\\"Show confirmation modal: 'You have unsaved changes. Are you sure you want to leave?'\\\",\\n        \\\"Update 'Settings last updated' timestamp immediately after successful save\\\",\\n        \\\"Add subtle background color change to modified fields to indicate dirty state\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"Settings page header\\\",\\n        \\\"Save Settings button\\\",\\n        \\\"All form input fields\\\",\\n        \\\"Settings last updated timestamp\\\",\\n        \\\"Browser navigation\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Contextual Tooltips with Info Icons\\\",\\n      \\\"description\\\": \\\"Implement tooltip components next to technical terms and complex settings to provide contextual help without cluttering the interface. Focus on fields where users need additional explanation to make informed decisions.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add info icon (ⓘ) next to 'Default Review Mode' label with tooltip explaining each mode option\\\",\\n        \\\"Add tooltip for 'Enable Code Awareness' explaining what code-aware analysis does and its benefits\\\",\\n        \\\"Add tooltip for 'Default Environment' explaining the difference between development, staging, production\\\",\\n        \\\"Ensure tooltips appear on hover and focus for keyboard accessibility\\\",\\n        \\\"Use consistent tooltip styling matching site design system (dark background, white text, purple accent border)\\\",\\n        \\\"Keep tooltip content concise (1-2 sentences max) with option to link to documentation for more details\\\",\\n        \\\"Position tooltips to avoid obscuring form fields or buttons\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"Default Review Mode field label\\\",\\n        \\\"Enable Code Awareness toggle label\\\",\\n        \\\"Default Environment field label\\\",\\n        \\\"All H3 field labels with technical terminology\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Improve Button Hierarchy and Add Reset Confirmation\\\",\\n      \\\"description\\\": \\\"Redesign the action button area to clearly distinguish between primary (Save) and secondary/destructive (Reset) actions. Add confirmation dialog for the Reset to Defaults action to prevent accidental data loss.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Style Save Settings as primary button (solid purple #8B5CF6 background, white text)\\\",\\n        \\\"Style Reset to Defaults as secondary button (transparent background, purple border, purple text)\\\",\\n        \\\"Reduce visual weight of Reset button (smaller size or ghost button style)\\\",\\n        \\\"Add confirmation modal when Reset is clicked: 'Reset all settings to defaults? This action cannot be undone.'\\\",\\n        \\\"Position Save button on right (primary position) and Reset on left or further away\\\",\\n        \\\"Add loading state to Save button during save operation\\\",\\n        \\\"Show success toast notification after successful save: 'Settings saved successfully'\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"Save Settings button\\\",\\n        \\\"Reset to Defaults button\\\",\\n        \\\"Page header action area\\\",\\n        \\\"Confirmation modal component (new)\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Increase Helper Text Contrast to Meet WCAG AA\\\",\\n      \\\"description\\\": \\\"Audit and update all helper text colors to meet WCAG AA minimum contrast ratio of 4.5:1 for small text. Use lighter gray values that maintain readability while preserving visual hierarchy.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Replace current helper text color #64748B with #94A3B8 or lighter for better contrast\\\",\\n        \\\"Test contrast ratios using WebAIM contrast checker or similar tools\\\",\\n        \\\"Ensure minimum 4.5:1 contrast ratio on both #0F172A and #1E293B backgrounds\\\",\\n        \\\"Update color tokens in design system for consistent application across all pages\\\",\\n        \\\"Maintain visual hierarchy by keeping helper text slightly less prominent than labels (but still accessible)\\\",\\n        \\\"Consider using #CBD5E1 for helper text on darkest backgrounds\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"All helper text under form fields\\\",\\n        \\\"Settings last updated timestamp\\\",\\n        \\\"Any descriptive text in cards\\\",\\n        \\\"Site-wide text color tokens\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Enhance Toggle Switch with ON/OFF Labels\\\",\\n      \\\"description\\\": \\\"Add clear textual indicators to the Code Awareness toggle switch showing its current state and making it accessible to all users regardless of color perception.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add 'ON' text inside toggle when enabled (white text on purple background)\\\",\\n        \\\"Add 'OFF' text inside toggle when disabled (gray text on dark background)\\\",\\n        \\\"Alternatively, add state label adjacent to toggle: 'Code Awareness: Enabled' or 'Code Awareness: Disabled'\\\",\\n        \\\"Ensure toggle meets WCAG AA contrast requirements in both states\\\",\\n        \\\"Add aria-label attribute describing current state for screen readers\\\",\\n        \\\"Consider adding subtle animation when toggling to reinforce state change\\\",\\n        \\\"Add tooltip explaining what enabling/disabling code awareness does\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"Enable Code Awareness toggle switch\\\",\\n        \\\"Toggle switch component (site-wide)\\\",\\n        \\\"All toggle switches in settings pages\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Implement Auto-Save with Visual Feedback\\\",\\n      \\\"description\\\": \\\"Add auto-save functionality that automatically persists changes after a short delay, reducing cognitive load and preventing data loss. Provide clear visual feedback about save status.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"significant\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Implement debounced auto-save (save 2-3 seconds after user stops typing)\\\",\\n        \\\"Show saving indicator: 'Saving...' with spinner icon during save operation\\\",\\n        \\\"Show success indicator: 'All changes saved' with checkmark icon after successful save\\\",\\n        \\\"Update 'Settings last updated' timestamp in real-time after each auto-save\\\",\\n        \\\"Keep manual Save button for users who prefer explicit saving\\\",\\n        \\\"Add setting to disable auto-save for users who prefer manual control\\\",\\n        \\\"Handle save errors gracefully with retry mechanism and clear error messages\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"All form input fields\\\",\\n        \\\"Save status indicator (new element in header)\\\",\\n        \\\"Settings last updated timestamp\\\",\\n        \\\"Save Settings button (keep as manual override)\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Keyboard Shortcuts for Common Actions\\\",\\n      \\\"description\\\": \\\"Implement keyboard shortcuts for save and reset actions to improve efficiency for power users and keyboard-only navigation. Make shortcuts discoverable through UI hints.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Implement Cmd/Ctrl+S keyboard shortcut for Save Settings action\\\",\\n        \\\"Implement Cmd/Ctrl+R keyboard shortcut for Reset to Defaults (with confirmation)\\\",\\n        \\\"Add keyboard shortcut hints to button tooltips: 'Save Settings (⌘S)' or 'Save Settings (Ctrl+S)'\\\",\\n        \\\"Show keyboard shortcut reference in footer or help modal accessible via '?' key\\\",\\n        \\\"Prevent browser default behavior for these shortcuts (e.g., Ctrl+S normally saves page)\\\",\\n        \\\"Ensure shortcuts work when focus is anywhere on the page, not just on buttons\\\",\\n        \\\"Add visual feedback when shortcut is triggered (button pulse animation)\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"Save Settings button\\\",\\n        \\\"Reset to Defaults button\\\",\\n        \\\"Page-level keyboard event handlers\\\",\\n        \\\"Button tooltips\\\",\\n        \\\"Help modal or keyboard shortcut reference\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Increase Timestamp Font Size and Prominence\\\",\\n      \\\"description\\\": \\\"Make the 'Settings last updated' timestamp more visible by increasing font size to minimum 14px and improving its positioning and styling.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Increase timestamp font size from ~12px to 14px minimum\\\",\\n        \\\"Add subtle icon (clock) next to timestamp for visual reinforcement\\\",\\n        \\\"Consider moving timestamp to a more prominent position (card header or near Save button)\\\",\\n        \\\"Use relative time format for recent updates ('Saved 5 minutes ago') with absolute time in tooltip\\\",\\n        \\\"Update timestamp color to meet WCAG AA contrast requirements (#94A3B8 or lighter)\\\",\\n        \\\"Add transition animation when timestamp updates to draw attention to change\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"Settings last updated timestamp\\\",\\n        \\\"Footer area or card header\\\",\\n        \\\"Time formatting utilities\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Field Grouping with Visual Separators\\\",\\n      \\\"description\\\": \\\"Improve visual organization by grouping related fields and adding subtle separators or spacing to create clearer sections within the form.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Group URL and codebase path fields together as 'Project Settings'\\\",\\n        \\\"Group review mode and environment as 'Review Configuration'\\\",\\n        \\\"Group project name and code awareness as 'Advanced Options'\\\",\\n        \\\"Add subtle horizontal divider lines (1px, #334155) between groups\\\",\\n        \\\"Add slightly more vertical spacing (32px) between groups vs. within groups (16-24px)\\\",\\n        \\\"Consider using subtle background color changes (#1E293B vs #0F172A) to distinguish groups\\\",\\n        \\\"Add optional collapsible sections for advanced settings to reduce visual complexity\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"All form fields\\\",\\n        \\\"Card content area\\\",\\n        \\\"Form layout structure\\\",\\n        \\\"Visual separator elements (new)\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Standardize Color Palette Tokens\\\",\\n      \\\"description\\\": \\\"As part of the site-wide design system standardization, ensure this page uses consistent color tokens for backgrounds, accents, and text that align with the standardized palette.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Define and use consistent background color tokens: --bg-primary (#0F172A), --bg-secondary (#1E293B), --bg-tertiary (#334155)\\\",\\n        \\\"Standardize purple accent to single value: --accent-primary (#8B5CF6) used consistently for all interactive elements\\\",\\n        \\\"Use standardized text color tokens: --text-primary (#FFFFFF), --text-secondary (#94A3B8), --text-tertiary (#64748B with increased contrast)\\\",\\n        \\\"Apply these tokens throughout the page replacing hard-coded color values\\\",\\n        \\\"Ensure consistency with site-wide color standardization effort\\\",\\n        \\\"Document color usage guidelines in design system\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"All page elements using color\\\",\\n        \\\"CSS color values\\\",\\n        \\\"Design system color tokens\\\",\\n        \\\"Site-wide color palette\\\"\\n      ]\\n    }\\n  ],\\n  \\\"priorityScore\\\": 78,\\n  \\\"quickWins\\\": [\\n    \\\"Increase helper text contrast from #64748B to #94A3B8 to meet WCAG AA standards\\\",\\n    \\\"Add ON/OFF text labels to Code Awareness toggle switch for clarity\\\",\\n    \\\"Restyle Reset to Defaults as secondary button (outline/ghost style) to reduce visual weight\\\",\\n    \\\"Add confirmation dialog to Reset to Defaults button to prevent accidental data loss\\\",\\n    \\\"Increase Settings last updated timestamp font size from 12px to 14px minimum\\\",\\n    \\\"Implement Cmd/Ctrl+S keyboard shortcut for Save Settings action\\\",\\n    \\\"Add info icon tooltips next to technical terms (Review Mode, Code Awareness, Environment)\\\"\\n  ]\\n}\\n```\",\"session_id\":\"ae03ce4c-7a97-4e94-8dbc-d463aa2b6985\",\"total_cost_usd\":0.16809659999999998,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":16534,\"cache_read_input_tokens\":30817,\"output_tokens\":6456,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":16534}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":3,\"outputTokens\":6456,\"cacheReadInputTokens\":30817,\"cacheCreationInputTokens\":16534,\"webSearchRequests\":0,\"costUSD\":0.16809659999999998,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"b8757044-0672-46a7-ab15-b688cb18e5cd\"}"
+}

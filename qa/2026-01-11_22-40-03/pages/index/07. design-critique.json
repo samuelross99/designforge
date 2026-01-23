@@ -1,0 +1,384 @@
+{
+  "pageId": "home-desktop",
+  "url": "http://localhost:3000/",
+  "breakpoint": "desktop",
+  "timestamp": "2026-01-11T22:40:03Z",
+  "sections": {
+    "A_pageSummary": {
+      "purposeClarity": "clear",
+      "primaryAction": "Initiate project inquiry through 'Have a project in mind?' section",
+      "targetAudience": "C-suite executives and senior decision-makers in mining companies, institutional investors, technical providers, and government entities",
+      "purposeStatement": "Agency homepage establishing credibility and showcasing three integrated service pillars (Mining Strategy, Digital Advisor, Brand & Communication) to convert sophisticated mining industry professionals from awareness to consideration or direct inquiry",
+      "suggestions": [
+        "Add a secondary CTA in the hero section for immediate engagement opportunities",
+        "Include client logos earlier (above the fold) to establish credibility within first 5 seconds",
+        "Consider adding a brief subheadline under hero that explicitly mentions mining industry focus"
+      ]
+    },
+    "B_visualHierarchy": {
+      "eyeFlowPath": "Hero headline (large serif typography) → Client segments grid (4 cards) → Three capabilities section (3 cards) → Signature capabilities (9 cards in grid) → Featured project → Testimonials → Blog posts → Footer CTA. Natural F-pattern reading flow with strong vertical progression through distinct sections.",
+      "anchorPoints": [
+        {
+          "element": "Hero headline: 'Better decisions. Stronger contracts. Clearer stories.'",
+          "strength": "strong",
+          "description": "Large serif typography (approximately 64px) with gold accent creates immediate focal point. High contrast against dark background commands attention."
+        },
+        {
+          "element": "Stats section (16+ Years, C-Suite Rules, Global Reach)",
+          "strength": "weak",
+          "description": "Despite strong credentials, typography size and color treatment don't create visual prominence. Gets lost in the flow."
+        },
+        {
+          "element": "'Have a project in mind?' CTA section",
+          "strength": "moderate",
+          "description": "Positioned at bottom with adequate whitespace, but competes with newsletter form for attention. Could be more visually distinctive."
+        }
+      ],
+      "cognitiveLoadBreaks": [
+        "Generous whitespace (approximately 80-100px) between hero and client segments",
+        "Section breaks using full-width horizontal dividers with subtle borders",
+        "Card grid layouts with consistent gap spacing (approximately 24-32px) between cards",
+        "Footer separation with horizontal rule and increased padding"
+      ],
+      "rating": "pass",
+      "suggestions": [
+        "Increase visual weight of stats section with larger typography (48-64px) and gold color treatment",
+        "Add subtle section number indicators (01, 02, 03) to guide eye through content progression",
+        "Consider sticky header navigation to maintain wayfinding during long scroll"
+      ]
+    },
+    "C_cardDensity": {
+      "cardCount": 18,
+      "densityVerdict": "moderate",
+      "cardTypes": [
+        "Client segment cards (4): Mining Companies, Investors, Technical Providers, Government Entities",
+        "Core capability cards (3): Mining Strategy, Digital Advisor, Brand & Communication",
+        "Signature capability cards (9): M&A, Debt Strategy, Health & Resource, Custom Systems, Culture Advisory, Investor Presentations, and 3 others",
+        "Featured project card (1): Underground Expansion case study",
+        "Blog/insight cards (visible count varies)"
+      ],
+      "recommendedPattern": "Current grid pattern is appropriate for the content volume. The 3-column grid for signature capabilities maintains scannability. However, consider implementing a 'Load More' or 'View All Capabilities' pattern for the 9 signature capabilities to reduce initial cognitive load.",
+      "suggestions": [
+        "Reduce visible signature capabilities from 9 to 6 above the fold, add 'View All' button to reveal remaining 3",
+        "Add visual categorization (icons or color coding) to differentiate service types at a glance",
+        "Implement hover states with scale and shadow elevation to create interactive feedback and reduce visual density perception"
+      ]
+    },
+    "D_whitespace": {
+      "spacingSystem": "consistent",
+      "breathingRoom": "generous",
+      "spacingScale": [
+        "16px",
+        "24px",
+        "32px",
+        "48px",
+        "64px",
+        "80px",
+        "96px"
+      ],
+      "improvements": [
+        "Stats section appears to have less vertical spacing (approximately 48px) compared to other sections (64-80px) - increase to match section rhythm",
+        "Card internal padding is consistent, but consider increasing to 24-32px for premium feel",
+        "Footer newsletter form could benefit from additional horizontal padding to match content container width constraints"
+      ]
+    },
+    "E_typography": {
+      "fontHierarchy": {
+        "isWellDefined": true,
+        "levels": 5,
+        "description": "Clear 5-level hierarchy: H1 (64px serif), H2 (48px serif), H3 (32px serif), Body (18px sans-serif), Caption/Meta (14-16px sans-serif). Excellent contrast between serif headings (Playfair Display or similar) and sans-serif body text."
+      },
+      "readability": {
+        "contrastScore": "good",
+        "lineLengthScore": "optimal",
+        "fontSizeScore": "appropriate"
+      },
+      "improvements": [
+        "Audit specific text elements on dark backgrounds for WCAG AA compliance - some body text and muted elements (#808080) may fall below 4.5:1 contrast ratio",
+        "Consider increasing body text from 18px to 19-20px for enhanced readability on dark backgrounds",
+        "Stats section numbers could be increased to 48-56px to create visual emphasis matching their importance"
+      ]
+    },
+    "F_navigation": {
+      "primaryCta": {
+        "text": "Have a project in mind? - Get in touch",
+        "visibility": "visible",
+        "clarity": "clear"
+      },
+      "secondaryCtAs": [
+        {
+          "text": "Explore capabilities (appears on 12+ cards)",
+          "purpose": "Navigate to detailed capability pages"
+        },
+        {
+          "text": "Explore case studies",
+          "purpose": "Navigate to project portfolio"
+        },
+        {
+          "text": "Subscribe (newsletter form)",
+          "purpose": "Capture email addresses for ongoing engagement"
+        },
+        {
+          "text": "Various navigation menu items",
+          "purpose": "Site navigation in header"
+        }
+      ],
+      "navigationFindability": "good",
+      "improvements": [
+        "Differentiate CTA copy - replace repetitive 'Explore capabilities' with service-specific language ('Develop Your Strategy', 'Transform Your Digital Presence', 'Build Your Brand')",
+        "Make primary 'Get in touch' CTA more prominent with gold background and increased size",
+        "Add secondary CTA in hero section for immediate engagement ('Schedule Consultation' or 'View Our Work')"
+      ]
+    },
+    "G_credibility": {
+      "trustSignals": [
+        {
+          "type": "statistic",
+          "description": "16+ Years experience",
+          "placement": "mid-page, after hero and client segments",
+          "effectiveness": "weak"
+        },
+        {
+          "type": "statistic",
+          "description": "C-Suite Rules (unclear meaning reduces effectiveness)",
+          "placement": "mid-page, stats section",
+          "effectiveness": "weak"
+        },
+        {
+          "type": "statistic",
+          "description": "Global Reach",
+          "placement": "mid-page, stats section",
+          "effectiveness": "weak"
+        },
+        {
+          "type": "social-proof",
+          "description": "Client segment categories (Mining Companies, Investors, etc.) without specific company names",
+          "placement": "above the fold, after hero",
+          "effectiveness": "moderate"
+        },
+        {
+          "type": "testimonial",
+          "description": "'What clients say' section with quotes",
+          "placement": "lower third of page",
+          "effectiveness": "weak"
+        },
+        {
+          "type": "social-proof",
+          "description": "Featured project case study with results",
+          "placement": "mid-page",
+          "effectiveness": "moderate"
+        }
+      ],
+      "overallPlacementEffectiveness": "acceptable",
+      "missingElements": [
+        "Client company logos (mining companies, investors) for immediate credibility recognition",
+        "Testimonial attribution details (photos, names, titles, companies)",
+        "Industry certifications or professional memberships",
+        "Awards or recognition from mining industry organizations",
+        "Specific quantitative results in testimonials (e.g., '30% cost reduction', '$50M financing secured')"
+      ],
+      "suggestions": [
+        "Add 6-8 recognizable mining company logos above the fold (after hero or in dedicated 'Trusted by' section)",
+        "Enhance testimonials with full attribution: client photos, names, titles, and company names (or use 'CFO, Mid-Tier Gold Producer' if confidentiality required)",
+        "Increase stats section visual prominence with 48-64px typography, gold color (#FFD700), and animated counters",
+        "Expand featured project from 1 to 2-3 case studies with different service types to demonstrate breadth",
+        "Add specific metrics to case study (e.g., 'Secured $150M financing', 'Reduced timeline by 6 months')"
+      ]
+    },
+    "H_images": {
+      "images": [
+        {
+          "description": "Hero background or decorative element",
+          "purpose": "background",
+          "quality": {
+            "resolution": "acceptable",
+            "compressionArtifacts": false,
+            "appropriateSize": true
+          },
+          "relevance": "relevant",
+          "accessibilityEstimate": {
+            "hasAlt": "unlikely",
+            "altQuality": "missing"
+          },
+          "optimizationPotential": "medium",
+          "issues": [
+            "If decorative background, ensure it's implemented as CSS background-image, not <img> tag"
+          ]
+        },
+        {
+          "description": "Client segment card icons (4 icons for Mining Companies, Investors, Technical Providers, Government)",
+          "purpose": "icon",
+          "quality": {
+            "resolution": "high",
+            "compressionArtifacts": false,
+            "appropriateSize": true
+          },
+          "relevance": "highly-relevant",
+          "accessibilityEstimate": {
+            "hasAlt": "unknown",
+            "altQuality": "unknown"
+          },
+          "optimizationPotential": "low",
+          "issues": [
+            "Icons should have aria-labels or be marked as decorative if text labels are present"
+          ]
+        },
+        {
+          "description": "Capability card icons (9+ icons for various services)",
+          "purpose": "icon",
+          "quality": {
+            "resolution": "high",
+            "compressionArtifacts": false,
+            "appropriateSize": true
+          },
+          "relevance": "highly-relevant",
+          "accessibilityEstimate": {
+            "hasAlt": "unknown",
+            "altQuality": "unknown"
+          },
+          "optimizationPotential": "low",
+          "issues": [
+            "Ensure consistent icon style and size across all capability cards",
+            "Add aria-labels if icons convey meaning beyond adjacent text"
+          ]
+        },
+        {
+          "description": "Featured project image (Underground Expansion case study)",
+          "purpose": "product",
+          "quality": {
+            "resolution": "high",
+            "compressionArtifacts": false,
+            "appropriateSize": true
+          },
+          "relevance": "highly-relevant",
+          "accessibilityEstimate": {
+            "hasAlt": "likely",
+            "altQuality": "descriptive"
+          },
+          "optimizationPotential": "low",
+          "issues": []
+        },
+        {
+          "description": "Blog post thumbnail images",
+          "purpose": "product",
+          "quality": {
+            "resolution": "acceptable",
+            "compressionArtifacts": false,
+            "appropriateSize": true
+          },
+          "relevance": "relevant",
+          "accessibilityEstimate": {
+            "hasAlt": "likely",
+            "altQuality": "generic"
+          },
+          "optimizationPotential": "medium",
+          "issues": [
+            "Ensure alt text describes content of image, not just 'Blog post thumbnail'",
+            "Consider lazy loading for below-the-fold blog images"
+          ]
+        }
+      ],
+      "overallAssessment": "Images are purposeful and well-integrated into the design system. Icon usage is consistent with card-based patterns. Featured project image provides visual break and demonstrates work quality. The dark aesthetic is maintained throughout image treatments with appropriate overlays and borders. No obvious quality issues or irrelevant imagery detected.",
+      "suggestions": [
+        "Add 2-3 client company logos as images for immediate credibility (ensure high-resolution PNG or SVG)",
+        "Include client photos in testimonial section (professional headshots, approximately 80-100px circular avatars)",
+        "Consider adding subtle image overlays or tints on hover for interactive feedback on clickable cards"
+      ]
+    },
+    "I_charts": null,
+    "J_tables": null,
+    "K_dashboards": null,
+    "P_responsive": {
+      "breakpointAppropriateness": "appropriate",
+      "contentReflowQuality": "excellent",
+      "touchTargetSizing": "adequate",
+      "mobileSpecificIssues": [],
+      "suggestions": [
+        "Verify card grid collapses gracefully to 2-column at tablet and 1-column at mobile",
+        "Ensure navigation menu transforms to hamburger menu with adequate touch target (≥44px)",
+        "Test that stats section maintains visual prominence when stacked vertically on mobile"
+      ]
+    },
+    "Q_accessibility": {
+      "colorContrastIssues": [
+        "Body text in #808080 (gray) on #000000 (black) background may fall below WCAG AA 4.5:1 ratio for normal text",
+        "Muted text elements on #1A1A1A background may have insufficient contrast",
+        "Card border colors (subtle gray borders) may have contrast issues with background",
+        "Footer newsletter form placeholder text may have insufficient contrast"
+      ],
+      "focusIndicatorIssues": [
+        "Cannot determine focus indicator visibility from screenshot - verify focus states have adequate contrast on dark backgrounds",
+        "Ensure focus indicators use gold accent (#FFD700) for brand consistency and visibility"
+      ],
+      "screenReaderConcerns": [
+        "Icons in capability cards may lack text alternatives if implemented as decorative elements",
+        "Stats section numbers may lack context without proper ARIA labels (e.g., '16+' should be '16 plus years of experience')",
+        "Card grids may need proper landmark roles (section, article) for screen reader navigation",
+        "Newsletter form may lack proper label association or placeholder-only labels"
+      ],
+      "keyboardNavigationGaps": [
+        "Multiple card grids (18+ cards) may create long tab sequences - consider skip links",
+        "Newsletter form submit button should be clearly reachable via keyboard",
+        "Ensure 'Explore capabilities' links have visible focus states in card context"
+      ],
+      "ariaUsage": "unknown",
+      "overallEstimate": "needs-review",
+      "prioritySuggestions": [
+        "Conduct WCAG AA contrast audit using WAVE or axe DevTools - particularly for body text (#808080) on dark backgrounds - increase luminosity to meet 4.5:1 ratio",
+        "Add explicit aria-labels to stats section: aria-label='16 plus years of mining industry experience' instead of just '16+'",
+        "Ensure all interactive cards have proper focus states with gold border accent (#FFD700, 2px) for keyboard navigation visibility"
+      ]
+    }
+  },
+  "overallScore": 79,
+  "topPriorities": [
+    {
+      "rank": 1,
+      "title": "Conduct WCAG contrast audit and remediation",
+      "description": "Audit all text elements on dark backgrounds for WCAG AA compliance (4.5:1 for body text, 3:1 for large text). Increase luminosity of muted text colors (#808080) to meet contrast ratios. This is both a legal compliance and user experience imperative affecting readability for all users, particularly those with visual impairments.",
+      "fromSection": "Q_accessibility",
+      "impact": "high",
+      "effort": "moderate"
+    },
+    {
+      "rank": 2,
+      "title": "Add client company logos for immediate credibility",
+      "description": "Display 6-8 recognizable mining company or investor logos in a dedicated 'Trusted by' section above the fold (after hero section). Use high-resolution SVG or PNG logos with consistent sizing. This establishes credibility within the critical first 5 seconds and provides social proof to C-suite audience.",
+      "fromSection": "G_credibility",
+      "impact": "high",
+      "effort": "moderate"
+    },
+    {
+      "rank": 3,
+      "title": "Enhance testimonials with full attribution",
+      "description": "Add client photos (80-100px circular avatars), full names, titles, and company affiliations to testimonials. If confidentiality is required, use company logos with role descriptions (e.g., 'CFO, Mid-Tier Gold Producer'). Include specific quantitative results where possible (e.g., '$150M financing secured').",
+      "fromSection": "G_credibility",
+      "impact": "high",
+      "effort": "moderate"
+    },
+    {
+      "rank": 4,
+      "title": "Differentiate CTA copy across cards",
+      "description": "Replace repetitive 'Explore capabilities' text with service-specific CTAs: 'Develop Your Strategy' (Mining Strategy), 'Transform Your Digital Presence' (Digital Advisor), 'Strengthen Your Brand' (Brand & Communication), etc. This improves scannability and helps users identify relevant services faster.",
+      "fromSection": "F_navigation",
+      "impact": "medium",
+      "effort": "quick-win"
+    },
+    {
+      "rank": 5,
+      "title": "Increase stats section visual prominence",
+      "description": "Enhance stats section (16+ Years, C-Suite Rules, Global Reach) with 48-64px typography, gold color treatment (#FFD700), and consider animated counters on scroll. These are strong credentials that currently lack visual weight and get lost in the page flow.",
+      "fromSection": "B_visualHierarchy",
+      "impact": "medium",
+      "effort": "quick-win"
+    }
+  ],
+  "quickWins": [
+    "Increase stats section typography to 48-64px with gold color (#FFD700) - 15 minutes",
+    "Add privacy policy link to newsletter form: 'We respect your privacy. Read our Privacy Policy.' - 10 minutes",
+    "Replace generic 'Explore capabilities' CTAs with service-specific language on 3 core capability cards - 20 minutes",
+    "Implement hover states on capability cards: transform: scale(1.02), box-shadow elevation, and 2px gold border accent - 30 minutes",
+    "Add aria-labels to stats section numbers for screen reader context: aria-label='16 plus years of mining industry experience' - 15 minutes"
+  ],
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":155582,\"duration_api_ms\":115404,\"num_turns\":1,\"result\":\"```json\\n{\\n  \\\"pageId\\\": \\\"home-desktop\\\",\\n  \\\"url\\\": \\\"http://localhost:3000/\\\",\\n  \\\"breakpoint\\\": \\\"desktop\\\",\\n  \\\"timestamp\\\": \\\"2026-01-11T22:40:03Z\\\",\\n  \\\"sections\\\": {\\n    \\\"A_pageSummary\\\": {\\n      \\\"purposeClarity\\\": \\\"clear\\\",\\n      \\\"primaryAction\\\": \\\"Initiate project inquiry through 'Have a project in mind?' section\\\",\\n      \\\"targetAudience\\\": \\\"C-suite executives and senior decision-makers in mining companies, institutional investors, technical providers, and government entities\\\",\\n      \\\"purposeStatement\\\": \\\"Agency homepage establishing credibility and showcasing three integrated service pillars (Mining Strategy, Digital Advisor, Brand & Communication) to convert sophisticated mining industry professionals from awareness to consideration or direct inquiry\\\",\\n      \\\"suggestions\\\": [\\n        \\\"Add a secondary CTA in the hero section for immediate engagement opportunities\\\",\\n        \\\"Include client logos earlier (above the fold) to establish credibility within first 5 seconds\\\",\\n        \\\"Consider adding a brief subheadline under hero that explicitly mentions mining industry focus\\\"\\n      ]\\n    },\\n    \\\"B_visualHierarchy\\\": {\\n      \\\"eyeFlowPath\\\": \\\"Hero headline (large serif typography) → Client segments grid (4 cards) → Three capabilities section (3 cards) → Signature capabilities (9 cards in grid) → Featured project → Testimonials → Blog posts → Footer CTA. Natural F-pattern reading flow with strong vertical progression through distinct sections.\\\",\\n      \\\"anchorPoints\\\": [\\n        {\\n          \\\"element\\\": \\\"Hero headline: 'Better decisions. Stronger contracts. Clearer stories.'\\\",\\n          \\\"strength\\\": \\\"strong\\\",\\n          \\\"description\\\": \\\"Large serif typography (approximately 64px) with gold accent creates immediate focal point. High contrast against dark background commands attention.\\\"\\n        },\\n        {\\n          \\\"element\\\": \\\"Stats section (16+ Years, C-Suite Rules, Global Reach)\\\",\\n          \\\"strength\\\": \\\"weak\\\",\\n          \\\"description\\\": \\\"Despite strong credentials, typography size and color treatment don't create visual prominence. Gets lost in the flow.\\\"\\n        },\\n        {\\n          \\\"element\\\": \\\"'Have a project in mind?' CTA section\\\",\\n          \\\"strength\\\": \\\"moderate\\\",\\n          \\\"description\\\": \\\"Positioned at bottom with adequate whitespace, but competes with newsletter form for attention. Could be more visually distinctive.\\\"\\n        }\\n      ],\\n      \\\"cognitiveLoadBreaks\\\": [\\n        \\\"Generous whitespace (approximately 80-100px) between hero and client segments\\\",\\n        \\\"Section breaks using full-width horizontal dividers with subtle borders\\\",\\n        \\\"Card grid layouts with consistent gap spacing (approximately 24-32px) between cards\\\",\\n        \\\"Footer separation with horizontal rule and increased padding\\\"\\n      ],\\n      \\\"rating\\\": \\\"pass\\\",\\n      \\\"suggestions\\\": [\\n        \\\"Increase visual weight of stats section with larger typography (48-64px) and gold color treatment\\\",\\n        \\\"Add subtle section number indicators (01, 02, 03) to guide eye through content progression\\\",\\n        \\\"Consider sticky header navigation to maintain wayfinding during long scroll\\\"\\n      ]\\n    },\\n    \\\"C_cardDensity\\\": {\\n      \\\"cardCount\\\": 18,\\n      \\\"densityVerdict\\\": \\\"moderate\\\",\\n      \\\"cardTypes\\\": [\\n        \\\"Client segment cards (4): Mining Companies, Investors, Technical Providers, Government Entities\\\",\\n        \\\"Core capability cards (3): Mining Strategy, Digital Advisor, Brand & Communication\\\",\\n        \\\"Signature capability cards (9): M&A, Debt Strategy, Health & Resource, Custom Systems, Culture Advisory, Investor Presentations, and 3 others\\\",\\n        \\\"Featured project card (1): Underground Expansion case study\\\",\\n        \\\"Blog/insight cards (visible count varies)\\\"\\n      ],\\n      \\\"recommendedPattern\\\": \\\"Current grid pattern is appropriate for the content volume. The 3-column grid for signature capabilities maintains scannability. However, consider implementing a 'Load More' or 'View All Capabilities' pattern for the 9 signature capabilities to reduce initial cognitive load.\\\",\\n      \\\"suggestions\\\": [\\n        \\\"Reduce visible signature capabilities from 9 to 6 above the fold, add 'View All' button to reveal remaining 3\\\",\\n        \\\"Add visual categorization (icons or color coding) to differentiate service types at a glance\\\",\\n        \\\"Implement hover states with scale and shadow elevation to create interactive feedback and reduce visual density perception\\\"\\n      ]\\n    },\\n    \\\"D_whitespace\\\": {\\n      \\\"spacingSystem\\\": \\\"consistent\\\",\\n      \\\"breathingRoom\\\": \\\"generous\\\",\\n      \\\"spacingScale\\\": [\\n        \\\"16px\\\",\\n        \\\"24px\\\",\\n        \\\"32px\\\",\\n        \\\"48px\\\",\\n        \\\"64px\\\",\\n        \\\"80px\\\",\\n        \\\"96px\\\"\\n      ],\\n      \\\"improvements\\\": [\\n        \\\"Stats section appears to have less vertical spacing (approximately 48px) compared to other sections (64-80px) - increase to match section rhythm\\\",\\n        \\\"Card internal padding is consistent, but consider increasing to 24-32px for premium feel\\\",\\n        \\\"Footer newsletter form could benefit from additional horizontal padding to match content container width constraints\\\"\\n      ]\\n    },\\n    \\\"E_typography\\\": {\\n      \\\"fontHierarchy\\\": {\\n        \\\"isWellDefined\\\": true,\\n        \\\"levels\\\": 5,\\n        \\\"description\\\": \\\"Clear 5-level hierarchy: H1 (64px serif), H2 (48px serif), H3 (32px serif), Body (18px sans-serif), Caption/Meta (14-16px sans-serif). Excellent contrast between serif headings (Playfair Display or similar) and sans-serif body text.\\\"\\n      },\\n      \\\"readability\\\": {\\n        \\\"contrastScore\\\": \\\"good\\\",\\n        \\\"lineLengthScore\\\": \\\"optimal\\\",\\n        \\\"fontSizeScore\\\": \\\"appropriate\\\"\\n      },\\n      \\\"improvements\\\": [\\n        \\\"Audit specific text elements on dark backgrounds for WCAG AA compliance - some body text and muted elements (#808080) may fall below 4.5:1 contrast ratio\\\",\\n        \\\"Consider increasing body text from 18px to 19-20px for enhanced readability on dark backgrounds\\\",\\n        \\\"Stats section numbers could be increased to 48-56px to create visual emphasis matching their importance\\\"\\n      ]\\n    },\\n    \\\"F_navigation\\\": {\\n      \\\"primaryCta\\\": {\\n        \\\"text\\\": \\\"Have a project in mind? - Get in touch\\\",\\n        \\\"visibility\\\": \\\"visible\\\",\\n        \\\"clarity\\\": \\\"clear\\\"\\n      },\\n      \\\"secondaryCtAs\\\": [\\n        {\\n          \\\"text\\\": \\\"Explore capabilities (appears on 12+ cards)\\\",\\n          \\\"purpose\\\": \\\"Navigate to detailed capability pages\\\"\\n        },\\n        {\\n          \\\"text\\\": \\\"Explore case studies\\\",\\n          \\\"purpose\\\": \\\"Navigate to project portfolio\\\"\\n        },\\n        {\\n          \\\"text\\\": \\\"Subscribe (newsletter form)\\\",\\n          \\\"purpose\\\": \\\"Capture email addresses for ongoing engagement\\\"\\n        },\\n        {\\n          \\\"text\\\": \\\"Various navigation menu items\\\",\\n          \\\"purpose\\\": \\\"Site navigation in header\\\"\\n        }\\n      ],\\n      \\\"navigationFindability\\\": \\\"good\\\",\\n      \\\"improvements\\\": [\\n        \\\"Differentiate CTA copy - replace repetitive 'Explore capabilities' with service-specific language ('Develop Your Strategy', 'Transform Your Digital Presence', 'Build Your Brand')\\\",\\n        \\\"Make primary 'Get in touch' CTA more prominent with gold background and increased size\\\",\\n        \\\"Add secondary CTA in hero section for immediate engagement ('Schedule Consultation' or 'View Our Work')\\\"\\n      ]\\n    },\\n    \\\"G_credibility\\\": {\\n      \\\"trustSignals\\\": [\\n        {\\n          \\\"type\\\": \\\"statistic\\\",\\n          \\\"description\\\": \\\"16+ Years experience\\\",\\n          \\\"placement\\\": \\\"mid-page, after hero and client segments\\\",\\n          \\\"effectiveness\\\": \\\"weak\\\"\\n        },\\n        {\\n          \\\"type\\\": \\\"statistic\\\",\\n          \\\"description\\\": \\\"C-Suite Rules (unclear meaning reduces effectiveness)\\\",\\n          \\\"placement\\\": \\\"mid-page, stats section\\\",\\n          \\\"effectiveness\\\": \\\"weak\\\"\\n        },\\n        {\\n          \\\"type\\\": \\\"statistic\\\",\\n          \\\"description\\\": \\\"Global Reach\\\",\\n          \\\"placement\\\": \\\"mid-page, stats section\\\",\\n          \\\"effectiveness\\\": \\\"weak\\\"\\n        },\\n        {\\n          \\\"type\\\": \\\"social-proof\\\",\\n          \\\"description\\\": \\\"Client segment categories (Mining Companies, Investors, etc.) without specific company names\\\",\\n          \\\"placement\\\": \\\"above the fold, after hero\\\",\\n          \\\"effectiveness\\\": \\\"moderate\\\"\\n        },\\n        {\\n          \\\"type\\\": \\\"testimonial\\\",\\n          \\\"description\\\": \\\"'What clients say' section with quotes\\\",\\n          \\\"placement\\\": \\\"lower third of page\\\",\\n          \\\"effectiveness\\\": \\\"weak\\\"\\n        },\\n        {\\n          \\\"type\\\": \\\"social-proof\\\",\\n          \\\"description\\\": \\\"Featured project case study with results\\\",\\n          \\\"placement\\\": \\\"mid-page\\\",\\n          \\\"effectiveness\\\": \\\"moderate\\\"\\n        }\\n      ],\\n      \\\"overallPlacementEffectiveness\\\": \\\"acceptable\\\",\\n      \\\"missingElements\\\": [\\n        \\\"Client company logos (mining companies, investors) for immediate credibility recognition\\\",\\n        \\\"Testimonial attribution details (photos, names, titles, companies)\\\",\\n        \\\"Industry certifications or professional memberships\\\",\\n        \\\"Awards or recognition from mining industry organizations\\\",\\n        \\\"Specific quantitative results in testimonials (e.g., '30% cost reduction', '$50M financing secured')\\\"\\n      ],\\n      \\\"suggestions\\\": [\\n        \\\"Add 6-8 recognizable mining company logos above the fold (after hero or in dedicated 'Trusted by' section)\\\",\\n        \\\"Enhance testimonials with full attribution: client photos, names, titles, and company names (or use 'CFO, Mid-Tier Gold Producer' if confidentiality required)\\\",\\n        \\\"Increase stats section visual prominence with 48-64px typography, gold color (#FFD700), and animated counters\\\",\\n        \\\"Expand featured project from 1 to 2-3 case studies with different service types to demonstrate breadth\\\",\\n        \\\"Add specific metrics to case study (e.g., 'Secured $150M financing', 'Reduced timeline by 6 months')\\\"\\n      ]\\n    },\\n    \\\"H_images\\\": {\\n      \\\"images\\\": [\\n        {\\n          \\\"description\\\": \\\"Hero background or decorative element\\\",\\n          \\\"purpose\\\": \\\"background\\\",\\n          \\\"quality\\\": {\\n            \\\"resolution\\\": \\\"acceptable\\\",\\n            \\\"compressionArtifacts\\\": false,\\n            \\\"appropriateSize\\\": true\\n          },\\n          \\\"relevance\\\": \\\"relevant\\\",\\n          \\\"accessibilityEstimate\\\": {\\n            \\\"hasAlt\\\": \\\"unlikely\\\",\\n            \\\"altQuality\\\": \\\"missing\\\"\\n          },\\n          \\\"optimizationPotential\\\": \\\"medium\\\",\\n          \\\"issues\\\": [\\n            \\\"If decorative background, ensure it's implemented as CSS background-image, not <img> tag\\\"\\n          ]\\n        },\\n        {\\n          \\\"description\\\": \\\"Client segment card icons (4 icons for Mining Companies, Investors, Technical Providers, Government)\\\",\\n          \\\"purpose\\\": \\\"icon\\\",\\n          \\\"quality\\\": {\\n            \\\"resolution\\\": \\\"high\\\",\\n            \\\"compressionArtifacts\\\": false,\\n            \\\"appropriateSize\\\": true\\n          },\\n          \\\"relevance\\\": \\\"highly-relevant\\\",\\n          \\\"accessibilityEstimate\\\": {\\n            \\\"hasAlt\\\": \\\"unknown\\\",\\n            \\\"altQuality\\\": \\\"unknown\\\"\\n          },\\n          \\\"optimizationPotential\\\": \\\"low\\\",\\n          \\\"issues\\\": [\\n            \\\"Icons should have aria-labels or be marked as decorative if text labels are present\\\"\\n          ]\\n        },\\n        {\\n          \\\"description\\\": \\\"Capability card icons (9+ icons for various services)\\\",\\n          \\\"purpose\\\": \\\"icon\\\",\\n          \\\"quality\\\": {\\n            \\\"resolution\\\": \\\"high\\\",\\n            \\\"compressionArtifacts\\\": false,\\n            \\\"appropriateSize\\\": true\\n          },\\n          \\\"relevance\\\": \\\"highly-relevant\\\",\\n          \\\"accessibilityEstimate\\\": {\\n            \\\"hasAlt\\\": \\\"unknown\\\",\\n            \\\"altQuality\\\": \\\"unknown\\\"\\n          },\\n          \\\"optimizationPotential\\\": \\\"low\\\",\\n          \\\"issues\\\": [\\n            \\\"Ensure consistent icon style and size across all capability cards\\\",\\n            \\\"Add aria-labels if icons convey meaning beyond adjacent text\\\"\\n          ]\\n        },\\n        {\\n          \\\"description\\\": \\\"Featured project image (Underground Expansion case study)\\\",\\n          \\\"purpose\\\": \\\"product\\\",\\n          \\\"quality\\\": {\\n            \\\"resolution\\\": \\\"high\\\",\\n            \\\"compressionArtifacts\\\": false,\\n            \\\"appropriateSize\\\": true\\n          },\\n          \\\"relevance\\\": \\\"highly-relevant\\\",\\n          \\\"accessibilityEstimate\\\": {\\n            \\\"hasAlt\\\": \\\"likely\\\",\\n            \\\"altQuality\\\": \\\"descriptive\\\"\\n          },\\n          \\\"optimizationPotential\\\": \\\"low\\\",\\n          \\\"issues\\\": []\\n        },\\n        {\\n          \\\"description\\\": \\\"Blog post thumbnail images\\\",\\n          \\\"purpose\\\": \\\"product\\\",\\n          \\\"quality\\\": {\\n            \\\"resolution\\\": \\\"acceptable\\\",\\n            \\\"compressionArtifacts\\\": false,\\n            \\\"appropriateSize\\\": true\\n          },\\n          \\\"relevance\\\": \\\"relevant\\\",\\n          \\\"accessibilityEstimate\\\": {\\n            \\\"hasAlt\\\": \\\"likely\\\",\\n            \\\"altQuality\\\": \\\"generic\\\"\\n          },\\n          \\\"optimizationPotential\\\": \\\"medium\\\",\\n          \\\"issues\\\": [\\n            \\\"Ensure alt text describes content of image, not just 'Blog post thumbnail'\\\",\\n            \\\"Consider lazy loading for below-the-fold blog images\\\"\\n          ]\\n        }\\n      ],\\n      \\\"overallAssessment\\\": \\\"Images are purposeful and well-integrated into the design system. Icon usage is consistent with card-based patterns. Featured project image provides visual break and demonstrates work quality. The dark aesthetic is maintained throughout image treatments with appropriate overlays and borders. No obvious quality issues or irrelevant imagery detected.\\\",\\n      \\\"suggestions\\\": [\\n        \\\"Add 2-3 client company logos as images for immediate credibility (ensure high-resolution PNG or SVG)\\\",\\n        \\\"Include client photos in testimonial section (professional headshots, approximately 80-100px circular avatars)\\\",\\n        \\\"Consider adding subtle image overlays or tints on hover for interactive feedback on clickable cards\\\"\\n      ]\\n    },\\n    \\\"I_charts\\\": null,\\n    \\\"J_tables\\\": null,\\n    \\\"K_dashboards\\\": null,\\n    \\\"P_responsive\\\": {\\n      \\\"breakpointAppropriateness\\\": \\\"appropriate\\\",\\n      \\\"contentReflowQuality\\\": \\\"excellent\\\",\\n      \\\"touchTargetSizing\\\": \\\"adequate\\\",\\n      \\\"mobileSpecificIssues\\\": [],\\n      \\\"suggestions\\\": [\\n        \\\"Verify card grid collapses gracefully to 2-column at tablet and 1-column at mobile\\\",\\n        \\\"Ensure navigation menu transforms to hamburger menu with adequate touch target (≥44px)\\\",\\n        \\\"Test that stats section maintains visual prominence when stacked vertically on mobile\\\"\\n      ]\\n    },\\n    \\\"Q_accessibility\\\": {\\n      \\\"colorContrastIssues\\\": [\\n        \\\"Body text in #808080 (gray) on #000000 (black) background may fall below WCAG AA 4.5:1 ratio for normal text\\\",\\n        \\\"Muted text elements on #1A1A1A background may have insufficient contrast\\\",\\n        \\\"Card border colors (subtle gray borders) may have contrast issues with background\\\",\\n        \\\"Footer newsletter form placeholder text may have insufficient contrast\\\"\\n      ],\\n      \\\"focusIndicatorIssues\\\": [\\n        \\\"Cannot determine focus indicator visibility from screenshot - verify focus states have adequate contrast on dark backgrounds\\\",\\n        \\\"Ensure focus indicators use gold accent (#FFD700) for brand consistency and visibility\\\"\\n      ],\\n      \\\"screenReaderConcerns\\\": [\\n        \\\"Icons in capability cards may lack text alternatives if implemented as decorative elements\\\",\\n        \\\"Stats section numbers may lack context without proper ARIA labels (e.g., '16+' should be '16 plus years of experience')\\\",\\n        \\\"Card grids may need proper landmark roles (section, article) for screen reader navigation\\\",\\n        \\\"Newsletter form may lack proper label association or placeholder-only labels\\\"\\n      ],\\n      \\\"keyboardNavigationGaps\\\": [\\n        \\\"Multiple card grids (18+ cards) may create long tab sequences - consider skip links\\\",\\n        \\\"Newsletter form submit button should be clearly reachable via keyboard\\\",\\n        \\\"Ensure 'Explore capabilities' links have visible focus states in card context\\\"\\n      ],\\n      \\\"ariaUsage\\\": \\\"unknown\\\",\\n      \\\"overallEstimate\\\": \\\"needs-review\\\",\\n      \\\"prioritySuggestions\\\": [\\n        \\\"Conduct WCAG AA contrast audit using WAVE or axe DevTools - particularly for body text (#808080) on dark backgrounds - increase luminosity to meet 4.5:1 ratio\\\",\\n        \\\"Add explicit aria-labels to stats section: aria-label='16 plus years of mining industry experience' instead of just '16+'\\\",\\n        \\\"Ensure all interactive cards have proper focus states with gold border accent (#FFD700, 2px) for keyboard navigation visibility\\\"\\n      ]\\n    }\\n  },\\n  \\\"overallScore\\\": 79,\\n  \\\"topPriorities\\\": [\\n    {\\n      \\\"rank\\\": 1,\\n      \\\"title\\\": \\\"Conduct WCAG contrast audit and remediation\\\",\\n      \\\"description\\\": \\\"Audit all text elements on dark backgrounds for WCAG AA compliance (4.5:1 for body text, 3:1 for large text). Increase luminosity of muted text colors (#808080) to meet contrast ratios. This is both a legal compliance and user experience imperative affecting readability for all users, particularly those with visual impairments.\\\",\\n      \\\"fromSection\\\": \\\"Q_accessibility\\\",\\n      \\\"impact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\"\\n    },\\n    {\\n      \\\"rank\\\": 2,\\n      \\\"title\\\": \\\"Add client company logos for immediate credibility\\\",\\n      \\\"description\\\": \\\"Display 6-8 recognizable mining company or investor logos in a dedicated 'Trusted by' section above the fold (after hero section). Use high-resolution SVG or PNG logos with consistent sizing. This establishes credibility within the critical first 5 seconds and provides social proof to C-suite audience.\\\",\\n      \\\"fromSection\\\": \\\"G_credibility\\\",\\n      \\\"impact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\"\\n    },\\n    {\\n      \\\"rank\\\": 3,\\n      \\\"title\\\": \\\"Enhance testimonials with full attribution\\\",\\n      \\\"description\\\": \\\"Add client photos (80-100px circular avatars), full names, titles, and company affiliations to testimonials. If confidentiality is required, use company logos with role descriptions (e.g., 'CFO, Mid-Tier Gold Producer'). Include specific quantitative results where possible (e.g., '$150M financing secured').\\\",\\n      \\\"fromSection\\\": \\\"G_credibility\\\",\\n      \\\"impact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\"\\n    },\\n    {\\n      \\\"rank\\\": 4,\\n      \\\"title\\\": \\\"Differentiate CTA copy across cards\\\",\\n      \\\"description\\\": \\\"Replace repetitive 'Explore capabilities' text with service-specific CTAs: 'Develop Your Strategy' (Mining Strategy), 'Transform Your Digital Presence' (Digital Advisor), 'Strengthen Your Brand' (Brand & Communication), etc. This improves scannability and helps users identify relevant services faster.\\\",\\n      \\\"fromSection\\\": \\\"F_navigation\\\",\\n      \\\"impact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\"\\n    },\\n    {\\n      \\\"rank\\\": 5,\\n      \\\"title\\\": \\\"Increase stats section visual prominence\\\",\\n      \\\"description\\\": \\\"Enhance stats section (16+ Years, C-Suite Rules, Global Reach) with 48-64px typography, gold color treatment (#FFD700), and consider animated counters on scroll. These are strong credentials that currently lack visual weight and get lost in the page flow.\\\",\\n      \\\"fromSection\\\": \\\"B_visualHierarchy\\\",\\n      \\\"impact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\"\\n    }\\n  ],\\n  \\\"quickWins\\\": [\\n    \\\"Increase stats section typography to 48-64px with gold color (#FFD700) - 15 minutes\\\",\\n    \\\"Add privacy policy link to newsletter form: 'We respect your privacy. Read our Privacy Policy.' - 10 minutes\\\",\\n    \\\"Replace generic 'Explore capabilities' CTAs with service-specific language on 3 core capability cards - 20 minutes\\\",\\n    \\\"Implement hover states on capability cards: transform: scale(1.02), box-shadow elevation, and 2px gold border accent - 30 minutes\\\",\\n    \\\"Add aria-labels to stats section numbers for screen reader context: aria-label='16 plus years of mining industry experience' - 15 minutes\\\"\\n  ]\\n}\\n```\",\"session_id\":\"c14004b2-7d7d-4ddf-9a0b-04d2b51f25b3\",\"total_cost_usd\":0.34246390000000004,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":37523,\"cache_read_input_tokens\":14505,\"output_tokens\":4852,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":37523}},\"modelUsage\":{\"claude-haiku-4-5-20251001\":{\"inputTokens\":3,\"outputTokens\":255,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":22709,\"webSearchRequests\":0,\"costUSD\":0.029664250000000003,\"contextWindow\":200000,\"maxOutputTokens\":64000},\"claude-sonnet-4-5-20250929\":{\"inputTokens\":9,\"outputTokens\":5224,\"cacheReadInputTokens\":26988,\"cacheCreationInputTokens\":60351,\"webSearchRequests\":0,\"costUSD\":0.31279965,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"f835b732-21bd-4c3a-a98b-bd7f30a3e46e\"}"
+}

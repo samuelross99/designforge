@@ -1,0 +1,175 @@
+{
+  "pageId": "home-mobile",
+  "url": "http://localhost:4000/",
+  "breakpoint": "mobile",
+  "screenshotPath": "C:/Users/samro/GitHub/designforge/qa/run-2026-01-23T11-20-59-179Z-sl2yd5/evidence/pack-462f0a81/home-mobile.png",
+  "timestamp": "2026-01-23T11:20:59.179Z",
+  "content": {
+    "headings": [
+      {
+        "level": 1,
+        "text": "Design Review Dashboard"
+      },
+      {
+        "level": 2,
+        "text": "Start New Review"
+      },
+      {
+        "level": 2,
+        "text": "Research Phases"
+      },
+      {
+        "level": 3,
+        "text": "Design Inspiration"
+      },
+      {
+        "level": 3,
+        "text": "Competitor Analysis"
+      },
+      {
+        "level": 2,
+        "text": "Active Review"
+      },
+      {
+        "level": 2,
+        "text": "Total Runs"
+      },
+      {
+        "level": 2,
+        "text": "Issues Found"
+      },
+      {
+        "level": 2,
+        "text": "Critical Issues"
+      },
+      {
+        "level": 2,
+        "text": "Success Rate"
+      },
+      {
+        "level": 2,
+        "text": "Recent Runs"
+      }
+    ],
+    "paragraphCount": 12,
+    "estimatedWordCount": 180,
+    "images": [
+      {
+        "src": "DesignForge logo",
+        "purpose": "logo",
+        "dimensions": {
+          "width": 24,
+          "height": 24
+        },
+        "quality": "high"
+      }
+    ],
+    "links": [
+      {
+        "text": "Dashboard",
+        "href": "/",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Runs",
+        "href": "/runs",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Settings",
+        "href": "/settings",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Settings",
+        "href": "/settings",
+        "purpose": "inline"
+      },
+      {
+        "text": "Hide Codebase Options",
+        "href": "#",
+        "purpose": "inline"
+      },
+      {
+        "text": "View Details →",
+        "href": "/runs/[id]",
+        "purpose": "cta"
+      },
+      {
+        "text": "View All →",
+        "href": "/runs",
+        "purpose": "cta"
+      }
+    ],
+    "forms": [
+      {
+        "purpose": "Start new design review",
+        "fieldCount": 6,
+        "fieldTypes": [
+          "text",
+          "select",
+          "select",
+          "text",
+          "text",
+          "checkbox"
+        ],
+        "hasValidation": true,
+        "hasSubmitCta": true
+      }
+    ],
+    "media": []
+  },
+  "ui": {
+    "layoutType": "Single column, full-width layout with card-based sections",
+    "visualHierarchy": "Clear top-down hierarchy: header navigation, hero section with H1, prominent form card, active review status, metrics dashboard (4 stat cards), and recent runs list at bottom",
+    "colorUsage": [
+      "#1E1B4B",
+      "#3B82F6",
+      "#10B981",
+      "#EF4444",
+      "#8B5CF6",
+      "#F9FAFB",
+      "#FFFFFF"
+    ],
+    "typography": {
+      "headingFont": "Sans-serif, likely Inter or system font",
+      "bodyFont": "Sans-serif, system font stack",
+      "fontSizes": [
+        "32px",
+        "24px",
+        "18px",
+        "16px",
+        "14px",
+        "12px"
+      ],
+      "readability": "excellent"
+    },
+    "spacing": "Consistent 16px-24px padding within cards, 24px-32px between major sections, follows 8px grid system",
+    "navigationType": "Horizontal header navigation with logo and text links",
+    "footerType": "Minimal footer with copyright text"
+  },
+  "quality": {
+    "strengths": [
+      "Excellent visual hierarchy with clear information architecture",
+      "Strong color coding system for status indicators (green for complete, blue for review, red for critical)",
+      "Consistent dark theme with good contrast ratios throughout",
+      "Well-organized form with logical field grouping and clear labels",
+      "Effective use of metrics cards for quick dashboard overview"
+    ],
+    "concerns": [
+      "Form is quite long (6 fields) which may increase abandonment on mobile",
+      "Small font sizes in Recent Runs table (12px) may be difficult to read on mobile",
+      "Checkbox label 'Code-Aware Analysis' could benefit from more explanation",
+      "Active Review section shows 'Running checkers...' which may indicate loading state without animation",
+      "Footer copyright text is very small and may not meet minimum touch target size"
+    ],
+    "opportunities": [
+      "Add collapsible sections for the form to reduce initial cognitive load",
+      "Implement skeleton loading states for 'Running checkers...' to improve perceived performance",
+      "Add tooltips or info icons for technical terms like 'Code-Aware Analysis' and 'Review Mode'",
+      "Consider making Recent Runs cards instead of a table for better mobile touch targets",
+      "Add pull-to-refresh functionality for dashboard metrics and recent runs"
+    ]
+  },
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":72986,\"duration_api_ms\":64587,\"num_turns\":3,\"result\":\"```json\\n{\\n  \\\"pageId\\\": \\\"home-mobile\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/\\\",\\n  \\\"breakpoint\\\": \\\"mobile\\\",\\n  \\\"screenshotPath\\\": \\\"C:/Users/samro/GitHub/designforge/qa/run-2026-01-23T11-20-59-179Z-sl2yd5/evidence/pack-462f0a81/home-mobile.png\\\",\\n  \\\"timestamp\\\": \\\"2026-01-23T11:20:59.179Z\\\",\\n  \\\"content\\\": {\\n    \\\"headings\\\": [\\n      { \\\"level\\\": 1, \\\"text\\\": \\\"Design Review Dashboard\\\" },\\n      { \\\"level\\\": 2, \\\"text\\\": \\\"Start New Review\\\" },\\n      { \\\"level\\\": 2, \\\"text\\\": \\\"Research Phases\\\" },\\n      { \\\"level\\\": 3, \\\"text\\\": \\\"Design Inspiration\\\" },\\n      { \\\"level\\\": 3, \\\"text\\\": \\\"Competitor Analysis\\\" },\\n      { \\\"level\\\": 2, \\\"text\\\": \\\"Active Review\\\" },\\n      { \\\"level\\\": 2, \\\"text\\\": \\\"Total Runs\\\" },\\n      { \\\"level\\\": 2, \\\"text\\\": \\\"Issues Found\\\" },\\n      { \\\"level\\\": 2, \\\"text\\\": \\\"Critical Issues\\\" },\\n      { \\\"level\\\": 2, \\\"text\\\": \\\"Success Rate\\\" },\\n      { \\\"level\\\": 2, \\\"text\\\": \\\"Recent Runs\\\" }\\n    ],\\n    \\\"paragraphCount\\\": 12,\\n    \\\"estimatedWordCount\\\": 180,\\n    \\\"images\\\": [\\n      {\\n        \\\"src\\\": \\\"DesignForge logo\\\",\\n        \\\"purpose\\\": \\\"logo\\\",\\n        \\\"quality\\\": \\\"high\\\",\\n        \\\"dimensions\\\": { \\\"width\\\": 24, \\\"height\\\": 24 }\\n      }\\n    ],\\n    \\\"links\\\": [\\n      { \\\"text\\\": \\\"Dashboard\\\", \\\"href\\\": \\\"/\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Runs\\\", \\\"href\\\": \\\"/runs\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Settings\\\", \\\"href\\\": \\\"/settings\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Settings\\\", \\\"href\\\": \\\"/settings\\\", \\\"purpose\\\": \\\"inline\\\" },\\n      { \\\"text\\\": \\\"Hide Codebase Options\\\", \\\"href\\\": \\\"#\\\", \\\"purpose\\\": \\\"inline\\\" },\\n      { \\\"text\\\": \\\"View Details →\\\", \\\"href\\\": \\\"/runs/[id]\\\", \\\"purpose\\\": \\\"cta\\\" },\\n      { \\\"text\\\": \\\"View All →\\\", \\\"href\\\": \\\"/runs\\\", \\\"purpose\\\": \\\"cta\\\" }\\n    ],\\n    \\\"forms\\\": [\\n      {\\n        \\\"purpose\\\": \\\"Start new design review\\\",\\n        \\\"fieldCount\\\": 6,\\n        \\\"fieldTypes\\\": [\\\"text\\\", \\\"select\\\", \\\"select\\\", \\\"text\\\", \\\"text\\\", \\\"checkbox\\\"],\\n        \\\"hasValidation\\\": true,\\n        \\\"hasSubmitCta\\\": true\\n      }\\n    ],\\n    \\\"media\\\": []\\n  },\\n  \\\"ui\\\": {\\n    \\\"layoutType\\\": \\\"Single column, full-width layout with card-based sections\\\",\\n    \\\"visualHierarchy\\\": \\\"Clear top-down hierarchy: header navigation, hero section with H1, prominent form card, active review status, metrics dashboard (4 stat cards), and recent runs list at bottom\\\",\\n    \\\"colorUsage\\\": [\\\"#1E1B4B\\\", \\\"#3B82F6\\\", \\\"#10B981\\\", \\\"#EF4444\\\", \\\"#8B5CF6\\\", \\\"#F9FAFB\\\", \\\"#FFFFFF\\\"],\\n    \\\"typography\\\": {\\n      \\\"headingFont\\\": \\\"Sans-serif, likely Inter or system font\\\",\\n      \\\"bodyFont\\\": \\\"Sans-serif, system font stack\\\",\\n      \\\"fontSizes\\\": [\\\"32px\\\", \\\"24px\\\", \\\"18px\\\", \\\"16px\\\", \\\"14px\\\", \\\"12px\\\"],\\n      \\\"readability\\\": \\\"excellent\\\"\\n    },\\n    \\\"spacing\\\": \\\"Consistent 16px-24px padding within cards, 24px-32px between major sections, follows 8px grid system\\\",\\n    \\\"navigationType\\\": \\\"Horizontal header navigation with logo and text links\\\",\\n    \\\"footerType\\\": \\\"Minimal footer with copyright text\\\"\\n  },\\n  \\\"quality\\\": {\\n    \\\"strengths\\\": [\\n      \\\"Excellent visual hierarchy with clear information architecture\\\",\\n      \\\"Strong color coding system for status indicators (green for complete, blue for review, red for critical)\\\",\\n      \\\"Consistent dark theme with good contrast ratios throughout\\\",\\n      \\\"Well-organized form with logical field grouping and clear labels\\\",\\n      \\\"Effective use of metrics cards for quick dashboard overview\\\"\\n    ],\\n    \\\"concerns\\\": [\\n      \\\"Form is quite long (6 fields) which may increase abandonment on mobile\\\",\\n      \\\"Small font sizes in Recent Runs table (12px) may be difficult to read on mobile\\\",\\n      \\\"Checkbox label 'Code-Aware Analysis' could benefit from more explanation\\\",\\n      \\\"Active Review section shows 'Running checkers...' which may indicate loading state without animation\\\",\\n      \\\"Footer copyright text is very small and may not meet minimum touch target size\\\"\\n    ],\\n    \\\"opportunities\\\": [\\n      \\\"Add collapsible sections for the form to reduce initial cognitive load\\\",\\n      \\\"Implement skeleton loading states for 'Running checkers...' to improve perceived performance\\\",\\n      \\\"Add tooltips or info icons for technical terms like 'Code-Aware Analysis' and 'Review Mode'\\\",\\n      \\\"Consider making Recent Runs cards instead of a table for better mobile touch targets\\\",\\n      \\\"Add pull-to-refresh functionality for dashboard metrics and recent runs\\\"\\n    ]\\n  }\\n}\\n```\",\"session_id\":\"e199965d-1944-494d-a6a4-258a3f86a207\",\"total_cost_usd\":0.16674509999999998,\"usage\":{\"input_tokens\":6,\"cache_creation_input_tokens\":36006,\"cache_read_input_tokens\":35432,\"output_tokens\":1405,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":36006}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":6,\"outputTokens\":1405,\"cacheReadInputTokens\":35432,\"cacheCreationInputTokens\":36006,\"webSearchRequests\":0,\"costUSD\":0.16674509999999998,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"11b2b7b5-f8b4-4227-bb1f-e0622518e155\"}"
+}

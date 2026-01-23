@@ -1,0 +1,170 @@
+{
+  "pageId": "home-tablet",
+  "url": "http://localhost:4000/",
+  "breakpoint": "tablet",
+  "screenshotPath": "C:/Users/samro/GitHub/designforge/qa/run-2026-01-23T11-20-59-179Z-sl2yd5/evidence/pack-462f0a81/home-tablet.png",
+  "timestamp": "2026-01-23T11:20:59.179Z",
+  "content": {
+    "headings": [
+      {
+        "level": 1,
+        "text": "Design Review Dashboard"
+      },
+      {
+        "level": 2,
+        "text": "Start New Review"
+      },
+      {
+        "level": 3,
+        "text": "Codebase Configuration (Optional)"
+      },
+      {
+        "level": 3,
+        "text": "Research Phases"
+      },
+      {
+        "level": 3,
+        "text": "Active Review"
+      },
+      {
+        "level": 3,
+        "text": "Recent Runs"
+      }
+    ],
+    "paragraphCount": 12,
+    "estimatedWordCount": 180,
+    "images": [
+      {
+        "src": "DesignForge logo",
+        "purpose": "logo",
+        "dimensions": {
+          "width": 40,
+          "height": 40
+        },
+        "quality": "high"
+      },
+      {
+        "src": "Design Inspiration icon",
+        "purpose": "icon",
+        "dimensions": {
+          "width": 24,
+          "height": 24
+        },
+        "quality": "high"
+      },
+      {
+        "src": "Competitor Analysis icon",
+        "purpose": "icon",
+        "dimensions": {
+          "width": 24,
+          "height": 24
+        },
+        "quality": "high"
+      }
+    ],
+    "links": [
+      {
+        "text": "Dashboard",
+        "href": "/",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Runs",
+        "href": "/runs",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Settings",
+        "href": "/settings",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Hide Codebase Options",
+        "href": "#",
+        "purpose": "inline"
+      },
+      {
+        "text": "View Details →",
+        "href": "#",
+        "purpose": "cta"
+      },
+      {
+        "text": "View All →",
+        "href": "/runs",
+        "purpose": "cta"
+      }
+    ],
+    "forms": [
+      {
+        "purpose": "Start a new design review",
+        "fieldCount": 6,
+        "fieldTypes": [
+          "text",
+          "select",
+          "select",
+          "text",
+          "text",
+          "toggle",
+          "radio",
+          "radio"
+        ],
+        "hasValidation": false,
+        "hasSubmitCta": true
+      }
+    ],
+    "media": []
+  },
+  "ui": {
+    "layoutType": "Single column dashboard layout with card-based sections",
+    "visualHierarchy": "Clear top-down hierarchy starting with page title, main action form, active status section, and metrics cards followed by list view",
+    "colorUsage": [
+      "#0F172A",
+      "#1E293B",
+      "#334155",
+      "#6366F1",
+      "#10B981",
+      "#EF4444",
+      "#8B5CF6"
+    ],
+    "typography": {
+      "headingFont": "Sans-serif, likely Inter or similar modern UI font",
+      "bodyFont": "System sans-serif, consistent with heading font",
+      "fontSizes": [
+        "32px",
+        "20px",
+        "16px",
+        "14px",
+        "12px"
+      ],
+      "readability": "excellent"
+    },
+    "spacing": "Consistent spacing system with generous padding in cards (16-24px), clear section breaks, and aligned grid layout",
+    "navigationType": "Horizontal header navigation with three main links",
+    "footerType": "Simple text footer with version and tagline"
+  },
+  "quality": {
+    "strengths": [
+      "Excellent dark mode design with strong contrast and visual appeal",
+      "Clear information architecture with logical section grouping",
+      "Consistent component styling using card-based UI pattern",
+      "Strong use of color coding for status indicators (green for complete, purple for review, red for critical)",
+      "Well-organized form with logical field grouping and clear labels"
+    ],
+    "concerns": [
+      "Form lacks visible validation feedback or error states",
+      "No visible loading states or skeleton screens mentioned in static view",
+      "Toggle switch for 'Code-Aware Analysis' could benefit from more prominent labeling",
+      "Radio button groups could use more visual separation between options",
+      "Progress bar in 'Active Review' section lacks percentage or time remaining indicator"
+    ],
+    "opportunities": [
+      "Add tooltips or help text for technical terms like 'Code-Aware Analysis'",
+      "Include success/error toast notifications for form submission feedback",
+      "Add skeleton loading states for the metrics cards",
+      "Consider adding filters or search functionality to the 'Recent Runs' section",
+      "Add empty state messaging when no active reviews are running",
+      "Include keyboard shortcuts or quick actions for power users"
+    ]
+  },
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":75480,\"duration_api_ms\":67169,\"num_turns\":2,\"result\":\"```json\\n{\\n  \\\"pageId\\\": \\\"home-tablet\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/\\\",\\n  \\\"breakpoint\\\": \\\"tablet\\\",\\n  \\\"screenshotPath\\\": \\\"C:/Users/samro/GitHub/designforge/qa/run-2026-01-23T11-20-59-179Z-sl2yd5/evidence/pack-462f0a81/home-tablet.png\\\",\\n  \\\"timestamp\\\": \\\"2026-01-23T11:20:59.179Z\\\",\\n  \\\"content\\\": {\\n    \\\"headings\\\": [\\n      { \\\"level\\\": 1, \\\"text\\\": \\\"Design Review Dashboard\\\" },\\n      { \\\"level\\\": 2, \\\"text\\\": \\\"Start New Review\\\" },\\n      { \\\"level\\\": 3, \\\"text\\\": \\\"Codebase Configuration (Optional)\\\" },\\n      { \\\"level\\\": 3, \\\"text\\\": \\\"Research Phases\\\" },\\n      { \\\"level\\\": 3, \\\"text\\\": \\\"Active Review\\\" },\\n      { \\\"level\\\": 3, \\\"text\\\": \\\"Recent Runs\\\" }\\n    ],\\n    \\\"paragraphCount\\\": 12,\\n    \\\"estimatedWordCount\\\": 180,\\n    \\\"images\\\": [\\n      {\\n        \\\"src\\\": \\\"DesignForge logo\\\",\\n        \\\"purpose\\\": \\\"logo\\\",\\n        \\\"quality\\\": \\\"high\\\",\\n        \\\"dimensions\\\": { \\\"width\\\": 40, \\\"height\\\": 40 }\\n      },\\n      {\\n        \\\"src\\\": \\\"Design Inspiration icon\\\",\\n        \\\"purpose\\\": \\\"icon\\\",\\n        \\\"quality\\\": \\\"high\\\",\\n        \\\"dimensions\\\": { \\\"width\\\": 24, \\\"height\\\": 24 }\\n      },\\n      {\\n        \\\"src\\\": \\\"Competitor Analysis icon\\\",\\n        \\\"purpose\\\": \\\"icon\\\",\\n        \\\"quality\\\": \\\"high\\\",\\n        \\\"dimensions\\\": { \\\"width\\\": 24, \\\"height\\\": 24 }\\n      }\\n    ],\\n    \\\"links\\\": [\\n      { \\\"text\\\": \\\"Dashboard\\\", \\\"href\\\": \\\"/\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Runs\\\", \\\"href\\\": \\\"/runs\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Settings\\\", \\\"href\\\": \\\"/settings\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Hide Codebase Options\\\", \\\"href\\\": \\\"#\\\", \\\"purpose\\\": \\\"inline\\\" },\\n      { \\\"text\\\": \\\"View Details →\\\", \\\"href\\\": \\\"#\\\", \\\"purpose\\\": \\\"cta\\\" },\\n      { \\\"text\\\": \\\"View All →\\\", \\\"href\\\": \\\"/runs\\\", \\\"purpose\\\": \\\"cta\\\" }\\n    ],\\n    \\\"forms\\\": [\\n      {\\n        \\\"purpose\\\": \\\"Start a new design review\\\",\\n        \\\"fieldCount\\\": 6,\\n        \\\"fieldTypes\\\": [\\\"text\\\", \\\"select\\\", \\\"select\\\", \\\"text\\\", \\\"text\\\", \\\"toggle\\\", \\\"radio\\\", \\\"radio\\\"],\\n        \\\"hasValidation\\\": false,\\n        \\\"hasSubmitCta\\\": true\\n      }\\n    ],\\n    \\\"media\\\": []\\n  },\\n  \\\"ui\\\": {\\n    \\\"layoutType\\\": \\\"Single column dashboard layout with card-based sections\\\",\\n    \\\"visualHierarchy\\\": \\\"Clear top-down hierarchy starting with page title, main action form, active status section, and metrics cards followed by list view\\\",\\n    \\\"colorUsage\\\": [\\\"#0F172A\\\", \\\"#1E293B\\\", \\\"#334155\\\", \\\"#6366F1\\\", \\\"#10B981\\\", \\\"#EF4444\\\", \\\"#8B5CF6\\\"],\\n    \\\"typography\\\": {\\n      \\\"headingFont\\\": \\\"Sans-serif, likely Inter or similar modern UI font\\\",\\n      \\\"bodyFont\\\": \\\"System sans-serif, consistent with heading font\\\",\\n      \\\"fontSizes\\\": [\\\"32px\\\", \\\"20px\\\", \\\"16px\\\", \\\"14px\\\", \\\"12px\\\"],\\n      \\\"readability\\\": \\\"excellent\\\"\\n    },\\n    \\\"spacing\\\": \\\"Consistent spacing system with generous padding in cards (16-24px), clear section breaks, and aligned grid layout\\\",\\n    \\\"navigationType\\\": \\\"Horizontal header navigation with three main links\\\",\\n    \\\"footerType\\\": \\\"Simple text footer with version and tagline\\\"\\n  },\\n  \\\"quality\\\": {\\n    \\\"strengths\\\": [\\n      \\\"Excellent dark mode design with strong contrast and visual appeal\\\",\\n      \\\"Clear information architecture with logical section grouping\\\",\\n      \\\"Consistent component styling using card-based UI pattern\\\",\\n      \\\"Strong use of color coding for status indicators (green for complete, purple for review, red for critical)\\\",\\n      \\\"Well-organized form with logical field grouping and clear labels\\\"\\n    ],\\n    \\\"concerns\\\": [\\n      \\\"Form lacks visible validation feedback or error states\\\",\\n      \\\"No visible loading states or skeleton screens mentioned in static view\\\",\\n      \\\"Toggle switch for 'Code-Aware Analysis' could benefit from more prominent labeling\\\",\\n      \\\"Radio button groups could use more visual separation between options\\\",\\n      \\\"Progress bar in 'Active Review' section lacks percentage or time remaining indicator\\\"\\n    ],\\n    \\\"opportunities\\\": [\\n      \\\"Add tooltips or help text for technical terms like 'Code-Aware Analysis'\\\",\\n      \\\"Include success/error toast notifications for form submission feedback\\\",\\n      \\\"Add skeleton loading states for the metrics cards\\\",\\n      \\\"Consider adding filters or search functionality to the 'Recent Runs' section\\\",\\n      \\\"Add empty state messaging when no active reviews are running\\\",\\n      \\\"Include keyboard shortcuts or quick actions for power users\\\"\\n    ]\\n  }\\n}\\n```\",\"session_id\":\"52952335-c49e-4ced-877f-e1e7debc6f71\",\"total_cost_usd\":0.16978335,\"usage\":{\"input_tokens\":10,\"cache_creation_input_tokens\":36997,\"cache_read_input_tokens\":35682,\"output_tokens\":1354,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":36997}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":10,\"outputTokens\":1354,\"cacheReadInputTokens\":35682,\"cacheCreationInputTokens\":36997,\"webSearchRequests\":0,\"costUSD\":0.16978335,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"40f13aa6-a220-43d7-ac87-4cede6f6b8a5\"}"
+}

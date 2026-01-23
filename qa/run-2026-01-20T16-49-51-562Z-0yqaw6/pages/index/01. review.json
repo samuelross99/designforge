@@ -1,0 +1,128 @@
+{
+  "pageId": "home-desktop",
+  "url": "http://localhost:4000/",
+  "breakpoint": "desktop",
+  "screenshotPath": "C:/Users/samro/GitHub/designforge/qa/run-2026-01-20T16-49-51-562Z-0yqaw6/evidence/pack-9f1b6c8f/home-desktop.png",
+  "timestamp": "2026-01-20T16:49:51.562Z",
+  "content": {
+    "headings": [
+      {
+        "level": 1,
+        "text": "Design Review Dashboard"
+      },
+      {
+        "level": 2,
+        "text": "Start New Review"
+      },
+      {
+        "level": 2,
+        "text": "Recent Runs"
+      }
+    ],
+    "paragraphCount": 3,
+    "estimatedWordCount": 35,
+    "images": [
+      {
+        "src": "DesignForge logo",
+        "purpose": "logo",
+        "dimensions": {
+          "width": 40,
+          "height": 40
+        },
+        "quality": "high"
+      }
+    ],
+    "links": [
+      {
+        "text": "Dashboard",
+        "href": "/",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Runs",
+        "href": "/runs",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Settings",
+        "href": "/settings",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Show Codebase Options",
+        "href": "#",
+        "purpose": "inline"
+      },
+      {
+        "text": "View All →",
+        "href": "/runs",
+        "purpose": "inline"
+      }
+    ],
+    "forms": [
+      {
+        "purpose": "Start a new design review",
+        "fieldCount": 3,
+        "fieldTypes": [
+          "text",
+          "select",
+          "select"
+        ],
+        "hasValidation": false,
+        "hasSubmitCta": true
+      }
+    ],
+    "media": []
+  },
+  "ui": {
+    "layoutType": "Dashboard layout with full-width header, centered content container with form and statistics grid",
+    "visualHierarchy": "Top navigation bar, followed by large H1 heading with tagline, prominent form section, then statistics cards grid, and recent runs section at bottom",
+    "colorUsage": [
+      "#1E293B",
+      "#7C3AED",
+      "#EF4444",
+      "#10B981",
+      "#3B82F6",
+      "#FFFFFF"
+    ],
+    "typography": {
+      "headingFont": "Sans-serif, appears to be Inter or system-ui",
+      "bodyFont": "Sans-serif system font",
+      "fontSizes": [
+        "32px",
+        "18px",
+        "16px",
+        "14px",
+        "12px"
+      ],
+      "readability": "good"
+    },
+    "spacing": "Consistent spacing with generous padding around sections. Form has good internal spacing. Statistics cards have uniform gaps. Overall follows an 8px or 16px grid system.",
+    "navigationType": "Horizontal header navigation with logo on left and navigation links on right",
+    "footerType": "Simple footer with centered version text and branding"
+  },
+  "quality": {
+    "strengths": [
+      "Clean, professional dashboard design with clear visual hierarchy",
+      "Excellent use of color coding for statistics (green for success, red for critical)",
+      "Well-organized form with clear labels and helper text",
+      "Consistent spacing and alignment throughout the interface",
+      "Good contrast between content sections and background"
+    ],
+    "concerns": [
+      "Statistics show all zeros which may confuse first-time users (could benefit from onboarding state)",
+      "Recent Runs section shows 'Loading...' indefinitely with no content",
+      "The purple brand color (#7C3AED) is used sparingly and could be more consistent",
+      "No breadcrumbs or current page indicator in navigation",
+      "Form dropdown selections don't show what other options are available without interaction"
+    ],
+    "opportunities": [
+      "Add onboarding tooltips or empty state guidance for new users",
+      "Include skeleton loaders or better empty state messaging for Recent Runs",
+      "Add keyboard shortcuts or quick actions for power users",
+      "Consider adding search or filtering for runs when the list grows",
+      "Add visual feedback or examples of what each review mode does"
+    ]
+  },
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":26753,\"duration_api_ms\":23430,\"num_turns\":1,\"result\":\"```json\\n{\\n  \\\"pageId\\\": \\\"home-desktop\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/\\\",\\n  \\\"breakpoint\\\": \\\"desktop\\\",\\n  \\\"screenshotPath\\\": \\\"C:/Users/samro/GitHub/designforge/qa/run-2026-01-20T16-49-51-562Z-0yqaw6/evidence/pack-9f1b6c8f/home-desktop.png\\\",\\n  \\\"timestamp\\\": \\\"2026-01-20T16:49:51.562Z\\\",\\n  \\\"content\\\": {\\n    \\\"headings\\\": [\\n      { \\\"level\\\": 1, \\\"text\\\": \\\"Design Review Dashboard\\\" },\\n      { \\\"level\\\": 2, \\\"text\\\": \\\"Start New Review\\\" },\\n      { \\\"level\\\": 2, \\\"text\\\": \\\"Recent Runs\\\" }\\n    ],\\n    \\\"paragraphCount\\\": 3,\\n    \\\"estimatedWordCount\\\": 35,\\n    \\\"images\\\": [\\n      {\\n        \\\"src\\\": \\\"DesignForge logo\\\",\\n        \\\"purpose\\\": \\\"logo\\\",\\n        \\\"quality\\\": \\\"high\\\",\\n        \\\"dimensions\\\": { \\\"width\\\": 40, \\\"height\\\": 40 }\\n      }\\n    ],\\n    \\\"links\\\": [\\n      { \\\"text\\\": \\\"Dashboard\\\", \\\"href\\\": \\\"/\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Runs\\\", \\\"href\\\": \\\"/runs\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Settings\\\", \\\"href\\\": \\\"/settings\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Show Codebase Options\\\", \\\"href\\\": \\\"#\\\", \\\"purpose\\\": \\\"inline\\\" },\\n      { \\\"text\\\": \\\"View All →\\\", \\\"href\\\": \\\"/runs\\\", \\\"purpose\\\": \\\"inline\\\" }\\n    ],\\n    \\\"forms\\\": [\\n      {\\n        \\\"purpose\\\": \\\"Start a new design review\\\",\\n        \\\"fieldCount\\\": 3,\\n        \\\"fieldTypes\\\": [\\\"text\\\", \\\"select\\\", \\\"select\\\"],\\n        \\\"hasValidation\\\": false,\\n        \\\"hasSubmitCta\\\": true\\n      }\\n    ],\\n    \\\"media\\\": []\\n  },\\n  \\\"ui\\\": {\\n    \\\"layoutType\\\": \\\"Dashboard layout with full-width header, centered content container with form and statistics grid\\\",\\n    \\\"visualHierarchy\\\": \\\"Top navigation bar, followed by large H1 heading with tagline, prominent form section, then statistics cards grid, and recent runs section at bottom\\\",\\n    \\\"colorUsage\\\": [\\\"#1E293B\\\", \\\"#7C3AED\\\", \\\"#EF4444\\\", \\\"#10B981\\\", \\\"#3B82F6\\\", \\\"#FFFFFF\\\"],\\n    \\\"typography\\\": {\\n      \\\"headingFont\\\": \\\"Sans-serif, appears to be Inter or system-ui\\\",\\n      \\\"bodyFont\\\": \\\"Sans-serif system font\\\",\\n      \\\"fontSizes\\\": [\\\"32px\\\", \\\"18px\\\", \\\"16px\\\", \\\"14px\\\", \\\"12px\\\"],\\n      \\\"readability\\\": \\\"good\\\"\\n    },\\n    \\\"spacing\\\": \\\"Consistent spacing with generous padding around sections. Form has good internal spacing. Statistics cards have uniform gaps. Overall follows an 8px or 16px grid system.\\\",\\n    \\\"navigationType\\\": \\\"Horizontal header navigation with logo on left and navigation links on right\\\",\\n    \\\"footerType\\\": \\\"Simple footer with centered version text and branding\\\"\\n  },\\n  \\\"quality\\\": {\\n    \\\"strengths\\\": [\\n      \\\"Clean, professional dashboard design with clear visual hierarchy\\\",\\n      \\\"Excellent use of color coding for statistics (green for success, red for critical)\\\",\\n      \\\"Well-organized form with clear labels and helper text\\\",\\n      \\\"Consistent spacing and alignment throughout the interface\\\",\\n      \\\"Good contrast between content sections and background\\\"\\n    ],\\n    \\\"concerns\\\": [\\n      \\\"Statistics show all zeros which may confuse first-time users (could benefit from onboarding state)\\\",\\n      \\\"Recent Runs section shows 'Loading...' indefinitely with no content\\\",\\n      \\\"The purple brand color (#7C3AED) is used sparingly and could be more consistent\\\",\\n      \\\"No breadcrumbs or current page indicator in navigation\\\",\\n      \\\"Form dropdown selections don't show what other options are available without interaction\\\"\\n    ],\\n    \\\"opportunities\\\": [\\n      \\\"Add onboarding tooltips or empty state guidance for new users\\\",\\n      \\\"Include skeleton loaders or better empty state messaging for Recent Runs\\\",\\n      \\\"Add keyboard shortcuts or quick actions for power users\\\",\\n      \\\"Consider adding search or filtering for runs when the list grows\\\",\\n      \\\"Add visual feedback or examples of what each review mode does\\\"\\n    ]\\n  }\\n}\\n```\",\"session_id\":\"24bb10e1-3d38-46cc-b392-191cba2c63fb\",\"total_cost_usd\":0.1345335,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":31682,\"cache_read_input_tokens\":0,\"output_tokens\":1048,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":31682}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":2,\"outputTokens\":1048,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":31682,\"webSearchRequests\":0,\"costUSD\":0.1345335,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"d9f5ee3c-ea0c-4382-85b2-ae3e836a4fc6\"}"
+}

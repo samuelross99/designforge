@@ -1,0 +1,228 @@
+{
+  "timestamp": "2026-01-11T00:00:00.000Z",
+  "pagesAnalyzed": 1,
+  "baseUrl": "http://localhost:3000",
+  "siteStructure": {
+    "navigation": {
+      "primaryNav": [
+        {
+          "label": "Home",
+          "url": "/"
+        }
+      ],
+      "footerNav": [
+        {
+          "label": "Social Links",
+          "url": "#"
+        },
+        {
+          "label": "Newsletter Signup",
+          "url": "#"
+        }
+      ],
+      "utilityNav": [
+        {
+          "label": "Contact CTA",
+          "url": "#",
+          "purpose": "Lead generation"
+        }
+      ]
+    },
+    "informationArchitecture": "Single-page architecture with clear sectional flow: Hero → Trust/Social Proof → Services Overview → Detailed Capabilities → Featured Work → Testimonials → Thought Leadership → Contact CTA. The site follows a classic conversion-focused structure designed to guide visitors from awareness through consideration to action.",
+    "userJourneys": [
+      {
+        "name": "Visitor → Lead Conversion",
+        "description": "First-time visitor learns about services and submits project inquiry",
+        "steps": [
+          {
+            "page": "/",
+            "action": "Read hero value proposition",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Review trust indicators and client types",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Explore signature capabilities",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "View featured project and testimonials",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Click 'Have a project in mind?' CTA",
+            "nextPage": "/contact"
+          }
+        ],
+        "frictionPoints": [
+          "Multiple 'Explore' CTAs create decision paralysis - unclear which to click first",
+          "No clear differentiation between primary and secondary actions",
+          "Statistics section lacks prominence - may be scrolled past without notice"
+        ]
+      },
+      {
+        "name": "Service Discovery → Deep Dive",
+        "description": "Visitor interested in specific capability explores detailed offerings",
+        "steps": [
+          {
+            "page": "/",
+            "action": "Scan 'Three integrated capabilities' overview",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Click 'Explore' on specific capability card",
+            "nextPage": "/services/[capability]"
+          }
+        ],
+        "frictionPoints": [
+          "All 'Explore' CTAs look identical - no visual hierarchy to guide priority",
+          "No preview of what 'Explore' will reveal - may hesitate to click"
+        ]
+      },
+      {
+        "name": "Thought Leadership Engagement",
+        "description": "Returning visitor or newsletter subscriber checks latest insights",
+        "steps": [
+          {
+            "page": "/",
+            "action": "Scroll to 'Latest thinking' section",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Click on featured article or view all",
+            "nextPage": "/insights/[article]"
+          }
+        ],
+        "frictionPoints": [
+          "Latest thinking section appears late in page flow - may be missed by visitors focused on services",
+          "No clear RSS or email subscription option visible in this section"
+        ]
+      }
+    ]
+  },
+  "brandConsistency": {
+    "colorPalette": [
+      "#000000",
+      "#D4AF37",
+      "#FFFFFF",
+      "#1A1A1A",
+      "#2A2A2A"
+    ],
+    "typographySystem": "Elegant serif headings (Playfair Display or similar) paired with clean sans-serif body text (system font or Inter). Font hierarchy spans 56px for hero down to 14px for fine print, with clear distinction between display and body text.",
+    "visualLanguage": "Premium, sophisticated dark theme with gold accents. Card-based layouts for services and capabilities. Generous whitespace and consistent padding create breathing room. Full-width hero with centered content patterns throughout. Minimal use of imagery focuses attention on typography and content hierarchy.",
+    "tone": "Professional, authoritative, and consultative. Language emphasizes strategic outcomes ('Better decisions. Stronger contracts. Clearer stories.') over tactical features. Speaks to C-suite and institutional clients with confidence and restraint.",
+    "consistencyScore": 95
+  },
+  "contentStrategy": {
+    "messagingThemes": [
+      "Strategic decision-making and business outcomes",
+      "Integration of three core capabilities (Writing Strategy, Digital Advising, Brand & Communication)",
+      "Mining industry specialization and domain expertise",
+      "C-suite and institutional client focus",
+      "Trust and credibility through experience (16+ years)"
+    ],
+    "ctaPatterns": [
+      "Primary: 'Have a project in mind?' (main conversion CTA)",
+      "Secondary: 'Explore' (repeated across multiple capability cards)",
+      "Tertiary: Newsletter signup (footer utility)",
+      "Navigation: 'View All' or 'Read More' for content sections"
+    ],
+    "proofPoints": [
+      {
+        "type": "statistic",
+        "description": "16+ Years of industry experience",
+        "page": "/"
+      },
+      {
+        "type": "statistic",
+        "description": "C-Suite Rules - emphasis on executive-level relationships",
+        "page": "/"
+      },
+      {
+        "type": "statistic",
+        "description": "Global Reach - international scope",
+        "page": "/"
+      },
+      {
+        "type": "testimonial",
+        "description": "Client testimonials in 'What clients say' section",
+        "page": "/"
+      }
+    ]
+  },
+  "crossPageIssues": [
+    {
+      "type": "accessibility",
+      "description": "Dark theme body text may have insufficient contrast ratio for WCAG AA compliance on certain background combinations",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "medium",
+      "suggestedFix": "Audit all text/background combinations to ensure minimum 4.5:1 contrast ratio for body text and 3:1 for large text. Consider lightening body text color or darkening backgrounds."
+    },
+    {
+      "type": "content",
+      "description": "CTA language is repetitive and non-specific - multiple 'Explore' buttons create ambiguity about destination and value",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "high",
+      "suggestedFix": "Differentiate CTA language to indicate specific outcomes: 'View Writing Services', 'See Digital Advisory Approach', 'Explore Brand Solutions', etc. Reserve 'Explore' for discovery-oriented sections only."
+    },
+    {
+      "type": "inconsistency",
+      "description": "Statistics section (16+ Years, C-Suite Rules, Global Reach) uses small font sizes and subtle styling despite being key trust indicators",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "medium",
+      "suggestedFix": "Increase prominence of statistics with larger numbers, bolder typography, or accent color treatment. Consider dedicated statistics bar or badge-style presentation."
+    },
+    {
+      "type": "content",
+      "description": "Heavy use of dark backgrounds throughout entire page may create monotony and visual fatigue",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "low",
+      "suggestedFix": "Introduce 1-2 light-themed sections (possibly testimonials or thought leadership) to create visual rhythm and prevent monotony. Could use subtle gray (#F5F5F5) rather than pure white."
+    },
+    {
+      "type": "content",
+      "description": "Featured project section lacks visual differentiation from other sections - blends into overall card-based layout",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "medium",
+      "suggestedFix": "Give featured project section unique treatment: larger imagery, different card style, or full-width presentation to signal importance and showcase work quality."
+    },
+    {
+      "type": "content",
+      "description": "Trust section lacks client logos or recognizable brand badges to provide immediate credibility",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "medium",
+      "suggestedFix": "Add client logo grid or industry certification badges in the 'Trusted by...' section. Consider rotating client logos or 'Featured In' media badges."
+    },
+    {
+      "type": "content",
+      "description": "Testimonial cards lack visual proof elements (photos, company logos, LinkedIn links) that enhance authenticity",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "low",
+      "suggestedFix": "Add client headshots, company logos, or LinkedIn verification badges to testimonials. Include role titles and company names in larger, more prominent typography."
+    }
+  ],
+  "overallAssessment": "The site demonstrates exceptional design sophistication with a premium dark theme, elegant typography hierarchy, and clear content flow optimized for lead conversion. The gold-on-black color palette creates immediate differentiation from competitors and signals institutional-grade positioning. The brand consistency score of 95 reflects cohesive visual language and messaging tone.\n\nKey Strengths:\n- Exceptional visual hierarchy guides visitor attention from hero through to conversion CTA\n- Sophisticated color palette with strategic gold accents creates premium, memorable brand impression\n- Strong typography contrast (serif headings + sans-serif body) enhances readability and brand personality\n- Card-based service presentation provides clear mental models for capability organization\n- Generous spacing and consistent padding create professional, uncluttered reading experience\n\nCritical Concerns:\n- Repetitive CTA language ('Explore' used 5+ times) creates decision paralysis and reduces conversion clarity\n- Dark theme accessibility risks with potential WCAG AA contrast failures on body text\n- Statistics section under-leverages powerful trust indicators (16+ years, C-suite relationships, global reach)\n- Missing visual proof elements (client logos, testimonial photos) that drive credibility in B2B contexts\n\nStrategic Recommendations (Prioritized):\n1. **CTA Hierarchy Redesign** (High Impact): Replace generic 'Explore' CTAs with outcome-specific language ('View Writing Strategy', 'See Digital Advisory', 'Explore Brand Solutions'). Establish clear primary CTA ('Have a project in mind?') vs. secondary actions.\n\n2. **Trust Signal Enhancement** (High Impact): Add client logo grid to 'Trusted by...' section. Include headshots/company logos in testimonial cards. Consider industry certifications or 'Featured In' media badges.\n\n3. **Accessibility Audit** (High Impact): Verify all text/background combinations meet WCAG AA standards (4.5:1 for body, 3:1 for large text). Adjust body text color or background shades as needed.\n\n4. **Statistics Prominence** (Medium Impact): Redesign statistics section with larger numbers, bold typography, or gold accent treatment. Consider animated counters or badge-style presentation.\n\n5. **Visual Rhythm** (Medium Impact): Introduce 1-2 light-themed sections (subtle gray, not pure white) to break up dark aesthetic and prevent monotony. Ideal candidates: testimonials or thought leadership sections.\n\n6. **Featured Project Showcase** (Medium Impact): Give featured project unique visual treatment - larger imagery, different card style, or full-width presentation to differentiate from standard service cards.\n\n7. **Micro-interactions** (Low Impact): Add subtle animations on scroll, hover states, or CTA interactions to enhance premium feel without sacrificing performance.\n\nOverall Quality Assessment: This is a well-executed, conversion-focused homepage with strong brand positioning. The primary opportunities lie in enhancing trust signals, clarifying CTAs, and ensuring accessibility compliance. With recommended improvements, this site could achieve industry-leading conversion performance for professional services in the mining sector.",
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":62855,\"duration_api_ms\":80190,\"num_turns\":1,\"result\":\"```json\\n{\\n  \\\"timestamp\\\": \\\"2026-01-11T00:00:00.000Z\\\",\\n  \\\"pagesAnalyzed\\\": 1,\\n  \\\"baseUrl\\\": \\\"http://localhost:3000\\\",\\n  \\\"siteStructure\\\": {\\n    \\\"navigation\\\": {\\n      \\\"primaryNav\\\": [\\n        {\\n          \\\"label\\\": \\\"Home\\\",\\n          \\\"url\\\": \\\"/\\\"\\n        }\\n      ],\\n      \\\"footerNav\\\": [\\n        {\\n          \\\"label\\\": \\\"Social Links\\\",\\n          \\\"url\\\": \\\"#\\\"\\n        },\\n        {\\n          \\\"label\\\": \\\"Newsletter Signup\\\",\\n          \\\"url\\\": \\\"#\\\"\\n        }\\n      ],\\n      \\\"utilityNav\\\": [\\n        {\\n          \\\"label\\\": \\\"Contact CTA\\\",\\n          \\\"url\\\": \\\"#\\\",\\n          \\\"purpose\\\": \\\"Lead generation\\\"\\n        }\\n      ]\\n    },\\n    \\\"informationArchitecture\\\": \\\"Single-page architecture with clear sectional flow: Hero → Trust/Social Proof → Services Overview → Detailed Capabilities → Featured Work → Testimonials → Thought Leadership → Contact CTA. The site follows a classic conversion-focused structure designed to guide visitors from awareness through consideration to action.\\\",\\n    \\\"userJourneys\\\": [\\n      {\\n        \\\"name\\\": \\\"Visitor → Lead Conversion\\\",\\n        \\\"description\\\": \\\"First-time visitor learns about services and submits project inquiry\\\",\\n        \\\"steps\\\": [\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Read hero value proposition\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Review trust indicators and client types\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Explore signature capabilities\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"View featured project and testimonials\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Click 'Have a project in mind?' CTA\\\",\\n            \\\"nextPage\\\": \\\"/contact\\\"\\n          }\\n        ],\\n        \\\"frictionPoints\\\": [\\n          \\\"Multiple 'Explore' CTAs create decision paralysis - unclear which to click first\\\",\\n          \\\"No clear differentiation between primary and secondary actions\\\",\\n          \\\"Statistics section lacks prominence - may be scrolled past without notice\\\"\\n        ]\\n      },\\n      {\\n        \\\"name\\\": \\\"Service Discovery → Deep Dive\\\",\\n        \\\"description\\\": \\\"Visitor interested in specific capability explores detailed offerings\\\",\\n        \\\"steps\\\": [\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Scan 'Three integrated capabilities' overview\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Click 'Explore' on specific capability card\\\",\\n            \\\"nextPage\\\": \\\"/services/[capability]\\\"\\n          }\\n        ],\\n        \\\"frictionPoints\\\": [\\n          \\\"All 'Explore' CTAs look identical - no visual hierarchy to guide priority\\\",\\n          \\\"No preview of what 'Explore' will reveal - may hesitate to click\\\"\\n        ]\\n      },\\n      {\\n        \\\"name\\\": \\\"Thought Leadership Engagement\\\",\\n        \\\"description\\\": \\\"Returning visitor or newsletter subscriber checks latest insights\\\",\\n        \\\"steps\\\": [\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Scroll to 'Latest thinking' section\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Click on featured article or view all\\\",\\n            \\\"nextPage\\\": \\\"/insights/[article]\\\"\\n          }\\n        ],\\n        \\\"frictionPoints\\\": [\\n          \\\"Latest thinking section appears late in page flow - may be missed by visitors focused on services\\\",\\n          \\\"No clear RSS or email subscription option visible in this section\\\"\\n        ]\\n      }\\n    ]\\n  },\\n  \\\"brandConsistency\\\": {\\n    \\\"colorPalette\\\": [\\n      \\\"#000000\\\",\\n      \\\"#D4AF37\\\",\\n      \\\"#FFFFFF\\\",\\n      \\\"#1A1A1A\\\",\\n      \\\"#2A2A2A\\\"\\n    ],\\n    \\\"typographySystem\\\": \\\"Elegant serif headings (Playfair Display or similar) paired with clean sans-serif body text (system font or Inter). Font hierarchy spans 56px for hero down to 14px for fine print, with clear distinction between display and body text.\\\",\\n    \\\"visualLanguage\\\": \\\"Premium, sophisticated dark theme with gold accents. Card-based layouts for services and capabilities. Generous whitespace and consistent padding create breathing room. Full-width hero with centered content patterns throughout. Minimal use of imagery focuses attention on typography and content hierarchy.\\\",\\n    \\\"tone\\\": \\\"Professional, authoritative, and consultative. Language emphasizes strategic outcomes ('Better decisions. Stronger contracts. Clearer stories.') over tactical features. Speaks to C-suite and institutional clients with confidence and restraint.\\\",\\n    \\\"consistencyScore\\\": 95\\n  },\\n  \\\"contentStrategy\\\": {\\n    \\\"messagingThemes\\\": [\\n      \\\"Strategic decision-making and business outcomes\\\",\\n      \\\"Integration of three core capabilities (Writing Strategy, Digital Advising, Brand & Communication)\\\",\\n      \\\"Mining industry specialization and domain expertise\\\",\\n      \\\"C-suite and institutional client focus\\\",\\n      \\\"Trust and credibility through experience (16+ years)\\\"\\n    ],\\n    \\\"ctaPatterns\\\": [\\n      \\\"Primary: 'Have a project in mind?' (main conversion CTA)\\\",\\n      \\\"Secondary: 'Explore' (repeated across multiple capability cards)\\\",\\n      \\\"Tertiary: Newsletter signup (footer utility)\\\",\\n      \\\"Navigation: 'View All' or 'Read More' for content sections\\\"\\n    ],\\n    \\\"proofPoints\\\": [\\n      {\\n        \\\"type\\\": \\\"statistic\\\",\\n        \\\"description\\\": \\\"16+ Years of industry experience\\\",\\n        \\\"page\\\": \\\"/\\\"\\n      },\\n      {\\n        \\\"type\\\": \\\"statistic\\\",\\n        \\\"description\\\": \\\"C-Suite Rules - emphasis on executive-level relationships\\\",\\n        \\\"page\\\": \\\"/\\\"\\n      },\\n      {\\n        \\\"type\\\": \\\"statistic\\\",\\n        \\\"description\\\": \\\"Global Reach - international scope\\\",\\n        \\\"page\\\": \\\"/\\\"\\n      },\\n      {\\n        \\\"type\\\": \\\"testimonial\\\",\\n        \\\"description\\\": \\\"Client testimonials in 'What clients say' section\\\",\\n        \\\"page\\\": \\\"/\\\"\\n      }\\n    ]\\n  },\\n  \\\"crossPageIssues\\\": [\\n    {\\n      \\\"type\\\": \\\"accessibility\\\",\\n      \\\"description\\\": \\\"Dark theme body text may have insufficient contrast ratio for WCAG AA compliance on certain background combinations\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"medium\\\",\\n      \\\"suggestedFix\\\": \\\"Audit all text/background combinations to ensure minimum 4.5:1 contrast ratio for body text and 3:1 for large text. Consider lightening body text color or darkening backgrounds.\\\"\\n    },\\n    {\\n      \\\"type\\\": \\\"content\\\",\\n      \\\"description\\\": \\\"CTA language is repetitive and non-specific - multiple 'Explore' buttons create ambiguity about destination and value\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"high\\\",\\n      \\\"suggestedFix\\\": \\\"Differentiate CTA language to indicate specific outcomes: 'View Writing Services', 'See Digital Advisory Approach', 'Explore Brand Solutions', etc. Reserve 'Explore' for discovery-oriented sections only.\\\"\\n    },\\n    {\\n      \\\"type\\\": \\\"inconsistency\\\",\\n      \\\"description\\\": \\\"Statistics section (16+ Years, C-Suite Rules, Global Reach) uses small font sizes and subtle styling despite being key trust indicators\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"medium\\\",\\n      \\\"suggestedFix\\\": \\\"Increase prominence of statistics with larger numbers, bolder typography, or accent color treatment. Consider dedicated statistics bar or badge-style presentation.\\\"\\n    },\\n    {\\n      \\\"type\\\": \\\"content\\\",\\n      \\\"description\\\": \\\"Heavy use of dark backgrounds throughout entire page may create monotony and visual fatigue\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"low\\\",\\n      \\\"suggestedFix\\\": \\\"Introduce 1-2 light-themed sections (possibly testimonials or thought leadership) to create visual rhythm and prevent monotony. Could use subtle gray (#F5F5F5) rather than pure white.\\\"\\n    },\\n    {\\n      \\\"type\\\": \\\"content\\\",\\n      \\\"description\\\": \\\"Featured project section lacks visual differentiation from other sections - blends into overall card-based layout\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"medium\\\",\\n      \\\"suggestedFix\\\": \\\"Give featured project section unique treatment: larger imagery, different card style, or full-width presentation to signal importance and showcase work quality.\\\"\\n    },\\n    {\\n      \\\"type\\\": \\\"content\\\",\\n      \\\"description\\\": \\\"Trust section lacks client logos or recognizable brand badges to provide immediate credibility\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"medium\\\",\\n      \\\"suggestedFix\\\": \\\"Add client logo grid or industry certification badges in the 'Trusted by...' section. Consider rotating client logos or 'Featured In' media badges.\\\"\\n    },\\n    {\\n      \\\"type\\\": \\\"content\\\",\\n      \\\"description\\\": \\\"Testimonial cards lack visual proof elements (photos, company logos, LinkedIn links) that enhance authenticity\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"low\\\",\\n      \\\"suggestedFix\\\": \\\"Add client headshots, company logos, or LinkedIn verification badges to testimonials. Include role titles and company names in larger, more prominent typography.\\\"\\n    }\\n  ],\\n  \\\"overallAssessment\\\": \\\"The site demonstrates exceptional design sophistication with a premium dark theme, elegant typography hierarchy, and clear content flow optimized for lead conversion. The gold-on-black color palette creates immediate differentiation from competitors and signals institutional-grade positioning. The brand consistency score of 95 reflects cohesive visual language and messaging tone.\\\\n\\\\nKey Strengths:\\\\n- Exceptional visual hierarchy guides visitor attention from hero through to conversion CTA\\\\n- Sophisticated color palette with strategic gold accents creates premium, memorable brand impression\\\\n- Strong typography contrast (serif headings + sans-serif body) enhances readability and brand personality\\\\n- Card-based service presentation provides clear mental models for capability organization\\\\n- Generous spacing and consistent padding create professional, uncluttered reading experience\\\\n\\\\nCritical Concerns:\\\\n- Repetitive CTA language ('Explore' used 5+ times) creates decision paralysis and reduces conversion clarity\\\\n- Dark theme accessibility risks with potential WCAG AA contrast failures on body text\\\\n- Statistics section under-leverages powerful trust indicators (16+ years, C-suite relationships, global reach)\\\\n- Missing visual proof elements (client logos, testimonial photos) that drive credibility in B2B contexts\\\\n\\\\nStrategic Recommendations (Prioritized):\\\\n1. **CTA Hierarchy Redesign** (High Impact): Replace generic 'Explore' CTAs with outcome-specific language ('View Writing Strategy', 'See Digital Advisory', 'Explore Brand Solutions'). Establish clear primary CTA ('Have a project in mind?') vs. secondary actions.\\\\n\\\\n2. **Trust Signal Enhancement** (High Impact): Add client logo grid to 'Trusted by...' section. Include headshots/company logos in testimonial cards. Consider industry certifications or 'Featured In' media badges.\\\\n\\\\n3. **Accessibility Audit** (High Impact): Verify all text/background combinations meet WCAG AA standards (4.5:1 for body, 3:1 for large text). Adjust body text color or background shades as needed.\\\\n\\\\n4. **Statistics Prominence** (Medium Impact): Redesign statistics section with larger numbers, bold typography, or gold accent treatment. Consider animated counters or badge-style presentation.\\\\n\\\\n5. **Visual Rhythm** (Medium Impact): Introduce 1-2 light-themed sections (subtle gray, not pure white) to break up dark aesthetic and prevent monotony. Ideal candidates: testimonials or thought leadership sections.\\\\n\\\\n6. **Featured Project Showcase** (Medium Impact): Give featured project unique visual treatment - larger imagery, different card style, or full-width presentation to differentiate from standard service cards.\\\\n\\\\n7. **Micro-interactions** (Low Impact): Add subtle animations on scroll, hover states, or CTA interactions to enhance premium feel without sacrificing performance.\\\\n\\\\nOverall Quality Assessment: This is a well-executed, conversion-focused homepage with strong brand positioning. The primary opportunities lie in enhancing trust signals, clarifying CTAs, and ensuring accessibility compliance. With recommended improvements, this site could achieve industry-leading conversion performance for professional services in the mining sector.\\\"\\n}\\n```\",\"session_id\":\"ea6c544f-08c3-48dd-b466-159c2d3366dd\",\"total_cost_usd\":0.28740530000000003,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":30585,\"cache_read_input_tokens\":14505,\"output_tokens\":2997,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":30585}},\"modelUsage\":{\"claude-haiku-4-5-20251001\":{\"inputTokens\":3,\"outputTokens\":188,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":22622,\"webSearchRequests\":0,\"costUSD\":0.0292205,\"contextWindow\":200000,\"maxOutputTokens\":64000},\"claude-sonnet-4-5-20250929\":{\"inputTokens\":9,\"outputTokens\":3341,\"cacheReadInputTokens\":26901,\"cacheCreationInputTokens\":53326,\"webSearchRequests\":0,\"costUSD\":0.2581848,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"ef0c616a-1580-4399-b5ca-652a97b4877e\"}"
+}

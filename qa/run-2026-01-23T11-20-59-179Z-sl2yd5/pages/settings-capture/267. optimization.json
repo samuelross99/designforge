@@ -1,0 +1,397 @@
+{
+  "pageId": "settings-capture-mobile",
+  "url": "http://localhost:4000/settings/capture",
+  "breakpoint": "mobile",
+  "timestamp": "2026-01-23T00:00:00.000Z",
+  "purpose": "This page allows users to configure screenshot capture settings for the DesignForge design review workflow. Users can customize which breakpoints to capture, color schemes (light/dark mode), page rendering options (full page vs viewport), and loading behavior (wait for images/fonts, additional delays). The page serves as a critical configuration hub that directly impacts the quality and comprehensiveness of design reviews.",
+  "targetAudience": "Developers, designers, and product teams who use DesignForge to run design reviews. These users are technically proficient and need granular control over screenshot capture behavior to ensure accurate representation of their designs across different viewport sizes and rendering conditions. They expect clear, actionable settings without excessive hand-holding.",
+  "conversionGoals": [
+    "Primary: Successfully configure screenshot capture settings and save configuration",
+    "Secondary: Understand the impact of each setting on screenshot quality and review accuracy",
+    "Tertiary: Navigate efficiently between different settings categories using the tabbed interface"
+  ],
+  "strengths": [
+    {
+      "title": "Excellent Settings Organization and Grouping",
+      "description": "Settings are logically grouped by category with clear H3 headings for each setting cluster (Screen Sizes, Light Mode Screenshots, Dark Mode Screenshots, etc.). Each setting includes a descriptive label and helper text explaining its purpose, which reduces cognitive load and helps users make informed decisions.",
+      "evidence": [
+        "9 distinct H3 headings organize settings into logical groups",
+        "Helper text provides context for technical settings like 'Additional Wait (ms)'",
+        "Toggle switches for boolean settings provide familiar interaction patterns"
+      ],
+      "businessImpact": "Clear organization reduces configuration errors, improves user confidence, and decreases support requests. Users can quickly locate and modify specific settings without confusion, leading to faster onboarding and higher feature adoption."
+    },
+    {
+      "title": "Strong Visual Hierarchy Aligned with Site Standards",
+      "description": "The page follows DesignForge's established visual hierarchy with proper heading progression (H1 'Settings' → H2 'Screenshot Capture' → H3 setting categories). The dark theme (#1E293B background, #64748B secondary text, #8B5CF6 purple accents) maintains consistency with the site-wide 92% brand consistency score.",
+      "evidence": [
+        "Proper heading hierarchy from H1 to H3 levels",
+        "Consistent color usage matching site palette (#1E293B, #334155, #64748B, #8B5CF6)",
+        "Vertical flow matches single-column mobile layout pattern used across the site"
+      ],
+      "businessImpact": "Visual consistency reinforces brand identity and reduces cognitive load as users navigate between different sections. Familiar patterns increase user confidence and reduce learning curve for new features."
+    },
+    {
+      "title": "Accessible Toggle Switch Design",
+      "description": "The page uses consistent, visually distinct toggle switches for boolean settings (Light Mode Screenshots, Dark Mode Screenshots, Full Page Screenshots, etc.). These follow familiar design patterns with clear on/off positioning and visual feedback.",
+      "evidence": [
+        "Multiple toggle switches for boolean configuration options",
+        "Switches follow consistent styling and behavior patterns",
+        "Descriptive labels next to each toggle provide clear context"
+      ],
+      "businessImpact": "Familiar interaction patterns reduce friction and errors. Users can quickly scan and modify multiple settings without confusion, improving configuration efficiency and reducing mistakes."
+    },
+    {
+      "title": "Clear Call-to-Action Buttons with Appropriate Hierarchy",
+      "description": "The page includes two action buttons ('Save Settings' and 'Reset to Defaults') that provide clear next steps after configuration. The presence of both save and reset options gives users confidence to experiment with settings.",
+      "evidence": [
+        "Prominent 'Save Settings' button for primary action",
+        "Secondary 'Reset to Defaults' button provides safety net",
+        "Action buttons are placed after form controls, following natural reading flow"
+      ],
+      "businessImpact": "Clear action buttons reduce abandonment and configuration errors. The reset option encourages experimentation, leading to better settings optimization and higher user satisfaction."
+    },
+    {
+      "title": "Tabbed Navigation Provides Efficient Settings Access",
+      "description": "The page uses tabbed navigation to organize the 8 settings categories (General, Workflow, Crawler, Capture, Analysis, Projects, Knowledge Base), allowing users to quickly jump between configuration sections without losing context.",
+      "evidence": [
+        "Tab navigation below page title for settings categories",
+        "Current tab (Capture) is visually indicated",
+        "6 navigation links identified in the page review"
+      ],
+      "businessImpact": "Tabbed organization reduces scrolling and cognitive load when managing complex configuration. Users can quickly access relevant settings categories, improving task completion time and reducing frustration."
+    }
+  ],
+  "weaknesses": [
+    {
+      "title": "No Visual Indicator for Unsaved Changes",
+      "description": "The page lacks any visual feedback when settings values are modified but not yet saved. This is a critical site-wide issue affecting all /settings/* pages. Users have no way to know if their changes will be lost when navigating away or if they've already saved their work.",
+      "evidence": [
+        "Page review notes: 'No visible indication of unsaved changes or auto-save status'",
+        "Site context identifies this as high-severity cross-page issue affecting /settings/*",
+        "No 'dirty' state indicator visible on form controls or page header"
+      ],
+      "businessImpact": "High risk of lost work and user frustration. Users may navigate away without saving, lose configuration changes, and need to re-enter settings. This increases support requests and reduces trust in the application.",
+      "siteContextRelevance": "This weakness affects all settings pages across the site (cross-page issue affecting /settings/*). Fixing it here would establish a pattern that should be applied site-wide."
+    },
+    {
+      "title": "Confusing Desktop Breakpoint Selection State on Mobile View",
+      "description": "The page shows the desktop breakpoint button as selected/active despite this being the mobile view (320-767px). This creates confusion about which breakpoint is actually being displayed and may lead users to make incorrect configuration assumptions.",
+      "evidence": [
+        "Page review notes: 'Desktop breakpoint button appears selected but this is mobile view, potentially confusing state'",
+        "Page metadata confirms breakpoint is 'mobile' but UI suggests 'desktop' is active"
+      ],
+      "businessImpact": "Creates confusion about which screen size settings apply to the current view. Users may modify the wrong breakpoint settings or question the reliability of the interface, reducing confidence and increasing configuration errors.",
+      "siteContextRelevance": "This appears to be a page-specific issue but may indicate broader problems with responsive breakpoint handling across the application."
+    },
+    {
+      "title": "Low Contrast Helper Text May Not Meet WCAG AA Standards",
+      "description": "The gray helper text (#64748B) on dark background (#1E293B) likely fails to meet WCAG AA contrast ratio of 4.5:1 for small text. This is a high-severity site-wide accessibility issue affecting all pages. On mobile, where font sizes may already be constrained, this is especially problematic.",
+      "evidence": [
+        "UI review shows #64748B color used for secondary text",
+        "Site context identifies 'Low contrast text throughout the application' as high-severity cross-page issue",
+        "Font sizes include 12px which is below recommended minimum for mobile (14px per site assessment)"
+      ],
+      "businessImpact": "Accessibility barrier for users with visual impairments or using devices in bright environments. May violate WCAG standards, creating legal risk and excluding users. Reduces readability and comprehension of setting descriptions, leading to configuration errors.",
+      "siteContextRelevance": "Critical site-wide accessibility issue affecting 'All pages' per cross-page issues analysis. This page exemplifies the broader problem that requires systematic remediation across the design system."
+    },
+    {
+      "title": "Missing Tooltips for Technical Settings",
+      "description": "Technical settings like 'Additional Wait (ms)' and the relationship between 'Dark Mode Screenshots' and 'prefers-color-scheme:dark' lack tooltips or info icons to provide contextual help. This is part of a high-severity site-wide content issue affecting technical terminology across the application.",
+      "evidence": [
+        "Page review notes: 'Consider adding tooltips or info icons for more complex settings like Additional Wait'",
+        "Site context identifies 'Missing tooltips and help text for technical terms' as high-severity cross-page issue",
+        "9 settings on page but no visible info icons or expandable help text"
+      ],
+      "businessImpact": "Users may misconfigure settings due to misunderstanding technical terminology. Increases support burden and reduces feature adoption. Power users may configure correctly but novices struggle, creating experience disparity.",
+      "siteContextRelevance": "High-severity site-wide issue affecting /, /settings/general, /settings/knowledge-base/competitor-analysis, and other technical pages. Adding tooltips here establishes pattern for broader implementation."
+    },
+    {
+      "title": "No Input Validation Feedback for 'Additional Wait (ms)' Field",
+      "description": "The numeric input field for 'Additional Wait (ms)' lacks visible validation indicators, range constraints, or error states. This is part of a high-severity site-wide issue where form inputs lack validation feedback across the application.",
+      "evidence": [
+        "Page review notes: 'Additional Wait (ms) input field could benefit from range validation indicators'",
+        "Site context identifies 'No visible validation feedback or error states shown for form inputs' as high-severity cross-page issue",
+        "No min/max indicators, no real-time validation, no error messaging visible"
+      ],
+      "businessImpact": "Users may enter invalid values (negative numbers, excessively large values) that break screenshot capture or cause performance issues. No feedback means errors are discovered late in the workflow, wasting time and causing frustration.",
+      "siteContextRelevance": "High-severity cross-page issue affecting /, /brand-kits/create, /settings/* per site assessment. Implementing validation here creates reusable pattern for other form inputs."
+    },
+    {
+      "title": "Insufficient Visual Separation Between Primary and Secondary Actions",
+      "description": "The 'Save Settings' (primary) and 'Reset to Defaults' (secondary) buttons lack strong visual differentiation. This is part of a medium-severity site-wide button styling inconsistency issue. Users may accidentally click the wrong action, especially on mobile where touch targets may overlap.",
+      "evidence": [
+        "Page review notes: 'Save Settings and Reset to Defaults buttons may need more visual separation'",
+        "Site context identifies 'Button styles vary - primary CTA buttons inconsistently styled' as medium-severity cross-page issue",
+        "Both buttons appear to use similar styling without clear primary/secondary hierarchy"
+      ],
+      "businessImpact": "Risk of accidental data loss if users click 'Reset to Defaults' instead of 'Save Settings'. Requires additional confirmation dialogs or undo mechanisms to prevent errors, adding friction to the workflow.",
+      "siteContextRelevance": "Medium-severity cross-page issue affecting 'All pages' per site assessment. Standardizing button hierarchy here contributes to broader design system consistency."
+    },
+    {
+      "title": "Toggle Switch Missing Clear ON/OFF Labels",
+      "description": "Toggle switches rely solely on position and color to indicate state, without text labels showing 'ON' or 'OFF'. This is a medium-severity site-wide accessibility issue affecting users who cannot perceive color differences or positional changes.",
+      "evidence": [
+        "Multiple toggle switches for Light Mode, Dark Mode, Full Page, Wait for Images, Wait for Fonts settings",
+        "Site context identifies 'Toggle switches lack clear ON/OFF labels or state indicators beyond position and color' as medium-severity cross-page issue",
+        "Affects /settings/analysis, /settings/capture, /settings/general, /settings/knowledge-base per site assessment"
+      ],
+      "businessImpact": "Accessibility barrier for colorblind users and users with cognitive disabilities. Increases cognitive load for all users who must interpret state from visual cues alone. May lead to configuration errors where users believe a setting is enabled when it's disabled.",
+      "siteContextRelevance": "Medium-severity cross-page issue affecting multiple settings pages. Fixing toggle design here establishes pattern for site-wide implementation."
+    }
+  ],
+  "optimizationOpportunities": [
+    {
+      "title": "Add Unsaved Changes Indicator with Auto-Save Status",
+      "description": "Implement a visual indicator (e.g., asterisk next to page title, colored dot on Save button, or banner message) that appears when form values change. Show either 'Unsaved changes' warning or 'All changes saved' confirmation. Consider implementing auto-save for settings to eliminate this friction entirely.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add a FormDirtyState context/hook that tracks when any form value changes from its saved state",
+        "Display 'Unsaved changes' indicator in page header or near Save button when dirty state is true",
+        "Show 'All changes saved' confirmation message for 2-3 seconds after successful save",
+        "Consider warning dialog when navigating away with unsaved changes: 'You have unsaved changes. Are you sure you want to leave?'",
+        "Alternative: Implement auto-save that persists changes 1-2 seconds after user stops typing/toggling, with 'Saving...' and 'Saved' status messages",
+        "Use #10B981 (green) for saved state and #F59E0B (orange/yellow) for unsaved state to align with site's semantic color system"
+      ],
+      "relatedElements": [
+        "page-header",
+        "save-settings-button",
+        "all-form-controls",
+        "tab-navigation"
+      ]
+    },
+    {
+      "title": "Fix Breakpoint Selection State to Match Current View",
+      "description": "Ensure the breakpoint selector accurately reflects the current view (mobile). If showing desktop as selected is intentional (e.g., selecting which breakpoint settings to edit), add clear labeling like 'Editing: Desktop Settings' vs 'Current View: Mobile'. Otherwise, sync the selected state with actual breakpoint.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Verify intended behavior: Is breakpoint selector for (a) current view or (b) which settings to edit?",
+        "If (a): Set mobile breakpoint button as active/selected state with visual indicator (purple background #8B5CF6)",
+        "If (b): Add clear label above selector: 'Editing settings for:' to clarify this controls which settings are shown, not current view",
+        "Add tooltip on hover: 'Select which breakpoint settings to configure' to eliminate confusion",
+        "Ensure selected state uses consistent visual indicator (purple background + white text) matching tab navigation pattern"
+      ],
+      "relatedElements": [
+        "breakpoint-selector-buttons",
+        "page-header-section"
+      ]
+    },
+    {
+      "title": "Increase Helper Text Contrast to Meet WCAG AA Standards",
+      "description": "Audit and increase contrast ratio of all helper/secondary text from #64748B to a lighter gray (e.g., #94A3B8 or #CBD5E1) to meet WCAG AA minimum of 4.5:1 against dark backgrounds. This is part of critical site-wide accessibility remediation.",
+      "expectedImpact": "high",
+      "effort": "quick-win",
+      "recommendations": [
+        "Replace #64748B with #94A3B8 for helper text to achieve ~7:1 contrast ratio on #1E293B backgrounds",
+        "Use contrast checker tool to verify all text meets WCAG AA minimum (4.5:1 for small text, 3:1 for large text)",
+        "Update design system color tokens: define 'text-secondary' variable that can be updated site-wide",
+        "Apply this fix to all 9 helper text instances on this page as starting point for site-wide rollout",
+        "Document new contrast standards in design system for consistency across all pages"
+      ],
+      "relatedElements": [
+        "all-helper-text-labels",
+        "setting-descriptions",
+        "form-field-hints"
+      ]
+    },
+    {
+      "title": "Add Tooltips with Info Icons for Technical Settings",
+      "description": "Implement tooltip component with info icon (ⓘ) next to complex or technical settings labels. Tooltips should appear on hover/click and provide concise explanations without cluttering the interface. This establishes pattern for site-wide contextual help implementation.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add info icon component (using Lucide 'Info' icon or similar) in light gray that changes to purple on hover",
+        "Position info icon to the right of setting labels for 'Additional Wait (ms)', 'Screen Sizes', and any other technical terms",
+        "Tooltip content examples:",
+        "  - 'Additional Wait (ms)': 'Time in milliseconds to wait after page load before capturing screenshot. Useful for animations or delayed content. Recommended: 500-2000ms.'",
+        "  - 'Dark Mode Screenshots': 'Captures screenshots with dark color scheme enabled. Uses prefers-color-scheme:dark media query.'",
+        "  - 'Wait for Images': 'Ensures all images are fully loaded before screenshot. Recommended: ON for accurate captures.'",
+        "Use consistent tooltip styling: dark background (#1E293B), white text, subtle shadow, 300px max-width",
+        "Ensure tooltips are keyboard accessible (focusable, dismissible with Esc key)",
+        "Position tooltips to avoid covering form controls, prefer above or to the right on mobile"
+      ],
+      "relatedElements": [
+        "setting-labels",
+        "h3-headings",
+        "additional-wait-input-label",
+        "dark-mode-toggle-label"
+      ]
+    },
+    {
+      "title": "Implement Real-Time Input Validation for 'Additional Wait (ms)'",
+      "description": "Add inline validation to the numeric input field showing acceptable range, real-time error/success states, and helpful error messages. This establishes pattern for form validation site-wide.",
+      "expectedImpact": "medium",
+      "effort": "moderate",
+      "recommendations": [
+        "Define acceptable range: minimum 0ms, maximum 10000ms (10 seconds), with recommended range 500-2000ms",
+        "Add helper text below input: 'Enter value between 0-10000ms. Recommended: 500-2000ms for most cases.'",
+        "Implement real-time validation:",
+        "  - Show green checkmark icon + green border (#10B981) when value is within recommended range",
+        "  - Show yellow warning icon + yellow border (#F59E0B) when valid but outside recommended range with message: 'Valid but unusually high/low'",
+        "  - Show red error icon + red border (#EF4444) when invalid (negative, >10000, or non-numeric) with message: 'Must be between 0-10000'",
+        "Use debounced validation (300ms delay) to avoid excessive feedback while user is typing",
+        "Ensure validation state is accessible via aria-invalid and aria-describedby attributes",
+        "Disable Save button when validation errors exist and show error count: 'Cannot save: 1 error'"
+      ],
+      "relatedElements": [
+        "additional-wait-input-field",
+        "save-settings-button",
+        "form-validation-messaging"
+      ]
+    },
+    {
+      "title": "Strengthen Visual Hierarchy Between Primary and Secondary Actions",
+      "description": "Apply distinct visual styling to differentiate 'Save Settings' (primary) from 'Reset to Defaults' (secondary) using color, size, and prominence. Align with site-wide button component standardization.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Primary button ('Save Settings'):",
+        "  - Use purple background (#8B5CF6) with white text",
+        "  - Larger size: min-height 44px for adequate touch target on mobile",
+        "  - Full width or prominent placement on left side",
+        "  - Subtle shadow for depth: box-shadow: 0 1px 3px rgba(0,0,0,0.2)",
+        "Secondary button ('Reset to Defaults'):",
+        "  - Use transparent background with gray border (#64748B) and gray text",
+        "  - Same height (44px) but less visual weight",
+        "  - Positioned to the right of primary or below with reduced emphasis",
+        "  - Optional: Add confirmation dialog on click: 'Reset all settings to defaults? This cannot be undone.'",
+        "Ensure both buttons meet WCAG touch target minimum of 44x44px on mobile",
+        "Add loading state for Save button: disable + show spinner during save operation",
+        "Document button patterns in design system for consistency across settings pages"
+      ],
+      "relatedElements": [
+        "save-settings-button",
+        "reset-to-defaults-button",
+        "form-actions-container"
+      ]
+    },
+    {
+      "title": "Add ON/OFF Text Labels to Toggle Switches",
+      "description": "Enhance toggle switch component with clear 'ON'/'OFF' text labels either inside the switch or adjacent to it. This improves accessibility and reduces cognitive load for all users.",
+      "expectedImpact": "medium",
+      "effort": "moderate",
+      "recommendations": [
+        "Option A (Inside switch): Show 'ON' text in white on purple background when active, 'OFF' text in gray when inactive",
+        "Option B (Adjacent label): Display current state as text next to toggle: 'Light Mode Screenshots: ON' or 'Dark Mode Screenshots: OFF'",
+        "Option C (Status badge): Add small badge/chip next to toggle showing 'ENABLED' (green) or 'DISABLED' (gray)",
+        "Ensure text labels are announced by screen readers via aria-label or aria-checked attributes",
+        "Recommended: Option B for clarity and accessibility - state is explicit without relying on visual interpretation",
+        "Use color coding: #10B981 (green) for ON state, #64748B (gray) for OFF state as supplementary indicator",
+        "Ensure toggle is keyboard accessible: spacebar to toggle, focus indicator visible",
+        "Apply this pattern to all 5+ toggle switches on the page and standardize for site-wide use"
+      ],
+      "relatedElements": [
+        "light-mode-toggle",
+        "dark-mode-toggle",
+        "full-page-toggle",
+        "wait-for-images-toggle",
+        "wait-for-fonts-toggle"
+      ]
+    },
+    {
+      "title": "Add Screen Size Preview to Help Users Understand Breakpoints",
+      "description": "Show visual preview or dimensions (e.g., '320x568px - iPhone SE') next to screen size checkboxes to help users understand which breakpoints they're enabling. This reduces guesswork and improves configuration accuracy.",
+      "expectedImpact": "medium",
+      "effort": "moderate",
+      "recommendations": [
+        "For each breakpoint option in 'Screen Sizes' section, add:",
+        "  - Dimension label: 'Mobile (320-767px)', 'Tablet (768-1023px)', 'Desktop (1024-1439px)', 'Wide (1440px+)'",
+        "  - Common device examples: 'Mobile (iPhone SE, Galaxy S)', 'Tablet (iPad)', 'Desktop (MacBook)', 'Wide (iMac, 4K)'",
+        "Optional: Add small visual icon representing each screen size (phone, tablet, laptop, monitor icons)",
+        "Consider preview mode: Show miniature screenshot preview of how the page renders at each selected breakpoint",
+        "Highlight recommended defaults: Add '(Recommended)' badge to Mobile and Desktop options for most users",
+        "Add helper text: 'Select which screen sizes to capture during design review. More sizes = longer processing time.'",
+        "Group checkboxes with clear labels and adequate spacing (16px between options) for touch accessibility"
+      ],
+      "relatedElements": [
+        "screen-sizes-section",
+        "breakpoint-checkboxes",
+        "screen-size-labels"
+      ]
+    },
+    {
+      "title": "Add Confirmation Dialog for 'Reset to Defaults' Action",
+      "description": "Prevent accidental data loss by requiring explicit confirmation before resetting all settings to defaults. This is especially important on mobile where accidental taps are more common.",
+      "expectedImpact": "low",
+      "effort": "quick-win",
+      "recommendations": [
+        "Implement modal confirmation dialog triggered on 'Reset to Defaults' button click",
+        "Dialog content:",
+        "  - Title: 'Reset All Settings?'",
+        "  - Message: 'This will reset all screenshot capture settings to their default values. Any custom configuration will be lost. This action cannot be undone.'",
+        "  - Actions: 'Cancel' (gray button) and 'Reset to Defaults' (red button #EF4444) to indicate destructive action",
+        "Ensure dialog is centered on mobile, keyboard accessible (Esc to cancel, Enter to confirm)",
+        "Optional: Add checkbox 'Don't ask me again' for power users who reset frequently",
+        "After successful reset: Show confirmation toast message: 'Settings reset to defaults' with undo option (if technically feasible)",
+        "Log reset action for analytics to understand user behavior and potential usability issues"
+      ],
+      "relatedElements": [
+        "reset-to-defaults-button",
+        "confirmation-dialog-component"
+      ]
+    },
+    {
+      "title": "Increase Font Sizes to Meet Mobile Readability Standards",
+      "description": "Audit and increase font sizes across the page to meet the site-wide recommendation of 14px minimum for mobile. This improves readability on small screens and supports accessibility.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Current font sizes: 32px (H1), 20px (H2), 16px (H3), 14px (body), 12px (small) per page review",
+        "Increase minimum from 12px to 14px:",
+        "  - Helper text: 12px → 14px",
+        "  - Input labels: 12px → 14px",
+        "  - Footer text: 12px → 14px (if present)",
+        "Maintain heading hierarchy but optimize for mobile:",
+        "  - H1: 32px → 28px (large enough for impact but not overwhelming on small screens)",
+        "  - H2: 20px → 24px (better prominence)",
+        "  - H3: 16px → 18px (clearer hierarchy)",
+        "  - Body/labels: 14px → 16px (improved readability)",
+        "Ensure line-height is at least 1.5 for body text (24px at 16px font size) per WCAG",
+        "Test readability on actual mobile devices (not just browser emulation) to validate improvements",
+        "Document new mobile typography scale in design system"
+      ],
+      "relatedElements": [
+        "all-text-elements",
+        "h1-h2-h3-headings",
+        "helper-text-labels",
+        "input-field-labels"
+      ]
+    },
+    {
+      "title": "Add Keyboard Shortcuts for Common Actions",
+      "description": "Implement keyboard shortcuts for Save (Cmd/Ctrl+S) and Reset actions to improve power user efficiency. Display shortcuts in tooltips or button labels.",
+      "expectedImpact": "low",
+      "effort": "moderate",
+      "recommendations": [
+        "Implement keyboard shortcut handler:",
+        "  - Cmd/Ctrl+S: Trigger Save Settings action (prevent browser save dialog)",
+        "  - Cmd/Ctrl+R: Trigger Reset to Defaults with confirmation (override browser refresh)",
+        "  - Esc: Close any open dialogs or tooltips",
+        "Show keyboard hints in UI:",
+        "  - 'Save Settings' button shows '⌘S' or 'Ctrl+S' as subtle label/tooltip",
+        "  - 'Reset to Defaults' button shows '⌘R' or 'Ctrl+R'",
+        "Add keyboard shortcuts help: Info icon in page header that opens modal listing all shortcuts",
+        "Ensure shortcuts don't conflict with browser or OS shortcuts",
+        "Test on both Mac (Cmd) and Windows/Linux (Ctrl) to ensure cross-platform compatibility",
+        "Consider adding to site-wide keyboard shortcut system if one exists"
+      ],
+      "relatedElements": [
+        "save-settings-button",
+        "reset-to-defaults-button",
+        "keyboard-shortcut-handler",
+        "help-modal"
+      ]
+    }
+  ],
+  "priorityScore": 78,
+  "quickWins": [
+    "Increase helper text contrast from #64748B to #94A3B8 for WCAG AA compliance (5 min)",
+    "Fix breakpoint selector to show mobile as active instead of desktop (10 min)",
+    "Strengthen visual hierarchy between Save (purple background) and Reset (gray outline) buttons (10 min)",
+    "Increase minimum font size from 12px to 14px for helper text and labels (15 min)",
+    "Add confirmation dialog to 'Reset to Defaults' button to prevent accidental data loss (30 min)"
+  ],
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":152120,\"duration_api_ms\":151160,\"num_turns\":1,\"result\":\"{\\n  \\\"pageId\\\": \\\"settings-capture-mobile\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/settings/capture\\\",\\n  \\\"breakpoint\\\": \\\"mobile\\\",\\n  \\\"timestamp\\\": \\\"2026-01-23T00:00:00.000Z\\\",\\n  \\\"purpose\\\": \\\"This page allows users to configure screenshot capture settings for the DesignForge design review workflow. Users can customize which breakpoints to capture, color schemes (light/dark mode), page rendering options (full page vs viewport), and loading behavior (wait for images/fonts, additional delays). The page serves as a critical configuration hub that directly impacts the quality and comprehensiveness of design reviews.\\\",\\n  \\\"targetAudience\\\": \\\"Developers, designers, and product teams who use DesignForge to run design reviews. These users are technically proficient and need granular control over screenshot capture behavior to ensure accurate representation of their designs across different viewport sizes and rendering conditions. They expect clear, actionable settings without excessive hand-holding.\\\",\\n  \\\"conversionGoals\\\": [\\n    \\\"Primary: Successfully configure screenshot capture settings and save configuration\\\",\\n    \\\"Secondary: Understand the impact of each setting on screenshot quality and review accuracy\\\",\\n    \\\"Tertiary: Navigate efficiently between different settings categories using the tabbed interface\\\"\\n  ],\\n  \\\"strengths\\\": [\\n    {\\n      \\\"title\\\": \\\"Excellent Settings Organization and Grouping\\\",\\n      \\\"description\\\": \\\"Settings are logically grouped by category with clear H3 headings for each setting cluster (Screen Sizes, Light Mode Screenshots, Dark Mode Screenshots, etc.). Each setting includes a descriptive label and helper text explaining its purpose, which reduces cognitive load and helps users make informed decisions.\\\",\\n      \\\"evidence\\\": [\\n        \\\"9 distinct H3 headings organize settings into logical groups\\\",\\n        \\\"Helper text provides context for technical settings like 'Additional Wait (ms)'\\\",\\n        \\\"Toggle switches for boolean settings provide familiar interaction patterns\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Clear organization reduces configuration errors, improves user confidence, and decreases support requests. Users can quickly locate and modify specific settings without confusion, leading to faster onboarding and higher feature adoption.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Strong Visual Hierarchy Aligned with Site Standards\\\",\\n      \\\"description\\\": \\\"The page follows DesignForge's established visual hierarchy with proper heading progression (H1 'Settings' → H2 'Screenshot Capture' → H3 setting categories). The dark theme (#1E293B background, #64748B secondary text, #8B5CF6 purple accents) maintains consistency with the site-wide 92% brand consistency score.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Proper heading hierarchy from H1 to H3 levels\\\",\\n        \\\"Consistent color usage matching site palette (#1E293B, #334155, #64748B, #8B5CF6)\\\",\\n        \\\"Vertical flow matches single-column mobile layout pattern used across the site\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Visual consistency reinforces brand identity and reduces cognitive load as users navigate between different sections. Familiar patterns increase user confidence and reduce learning curve for new features.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Accessible Toggle Switch Design\\\",\\n      \\\"description\\\": \\\"The page uses consistent, visually distinct toggle switches for boolean settings (Light Mode Screenshots, Dark Mode Screenshots, Full Page Screenshots, etc.). These follow familiar design patterns with clear on/off positioning and visual feedback.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Multiple toggle switches for boolean configuration options\\\",\\n        \\\"Switches follow consistent styling and behavior patterns\\\",\\n        \\\"Descriptive labels next to each toggle provide clear context\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Familiar interaction patterns reduce friction and errors. Users can quickly scan and modify multiple settings without confusion, improving configuration efficiency and reducing mistakes.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Clear Call-to-Action Buttons with Appropriate Hierarchy\\\",\\n      \\\"description\\\": \\\"The page includes two action buttons ('Save Settings' and 'Reset to Defaults') that provide clear next steps after configuration. The presence of both save and reset options gives users confidence to experiment with settings.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Prominent 'Save Settings' button for primary action\\\",\\n        \\\"Secondary 'Reset to Defaults' button provides safety net\\\",\\n        \\\"Action buttons are placed after form controls, following natural reading flow\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Clear action buttons reduce abandonment and configuration errors. The reset option encourages experimentation, leading to better settings optimization and higher user satisfaction.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Tabbed Navigation Provides Efficient Settings Access\\\",\\n      \\\"description\\\": \\\"The page uses tabbed navigation to organize the 8 settings categories (General, Workflow, Crawler, Capture, Analysis, Projects, Knowledge Base), allowing users to quickly jump between configuration sections without losing context.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Tab navigation below page title for settings categories\\\",\\n        \\\"Current tab (Capture) is visually indicated\\\",\\n        \\\"6 navigation links identified in the page review\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Tabbed organization reduces scrolling and cognitive load when managing complex configuration. Users can quickly access relevant settings categories, improving task completion time and reducing frustration.\\\"\\n    }\\n  ],\\n  \\\"weaknesses\\\": [\\n    {\\n      \\\"title\\\": \\\"No Visual Indicator for Unsaved Changes\\\",\\n      \\\"description\\\": \\\"The page lacks any visual feedback when settings values are modified but not yet saved. This is a critical site-wide issue affecting all /settings/* pages. Users have no way to know if their changes will be lost when navigating away or if they've already saved their work.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review notes: 'No visible indication of unsaved changes or auto-save status'\\\",\\n        \\\"Site context identifies this as high-severity cross-page issue affecting /settings/*\\\",\\n        \\\"No 'dirty' state indicator visible on form controls or page header\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"High risk of lost work and user frustration. Users may navigate away without saving, lose configuration changes, and need to re-enter settings. This increases support requests and reduces trust in the application.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This weakness affects all settings pages across the site (cross-page issue affecting /settings/*). Fixing it here would establish a pattern that should be applied site-wide.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Confusing Desktop Breakpoint Selection State on Mobile View\\\",\\n      \\\"description\\\": \\\"The page shows the desktop breakpoint button as selected/active despite this being the mobile view (320-767px). This creates confusion about which breakpoint is actually being displayed and may lead users to make incorrect configuration assumptions.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review notes: 'Desktop breakpoint button appears selected but this is mobile view, potentially confusing state'\\\",\\n        \\\"Page metadata confirms breakpoint is 'mobile' but UI suggests 'desktop' is active\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Creates confusion about which screen size settings apply to the current view. Users may modify the wrong breakpoint settings or question the reliability of the interface, reducing confidence and increasing configuration errors.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This appears to be a page-specific issue but may indicate broader problems with responsive breakpoint handling across the application.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Low Contrast Helper Text May Not Meet WCAG AA Standards\\\",\\n      \\\"description\\\": \\\"The gray helper text (#64748B) on dark background (#1E293B) likely fails to meet WCAG AA contrast ratio of 4.5:1 for small text. This is a high-severity site-wide accessibility issue affecting all pages. On mobile, where font sizes may already be constrained, this is especially problematic.\\\",\\n      \\\"evidence\\\": [\\n        \\\"UI review shows #64748B color used for secondary text\\\",\\n        \\\"Site context identifies 'Low contrast text throughout the application' as high-severity cross-page issue\\\",\\n        \\\"Font sizes include 12px which is below recommended minimum for mobile (14px per site assessment)\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Accessibility barrier for users with visual impairments or using devices in bright environments. May violate WCAG standards, creating legal risk and excluding users. Reduces readability and comprehension of setting descriptions, leading to configuration errors.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Critical site-wide accessibility issue affecting 'All pages' per cross-page issues analysis. This page exemplifies the broader problem that requires systematic remediation across the design system.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Missing Tooltips for Technical Settings\\\",\\n      \\\"description\\\": \\\"Technical settings like 'Additional Wait (ms)' and the relationship between 'Dark Mode Screenshots' and 'prefers-color-scheme:dark' lack tooltips or info icons to provide contextual help. This is part of a high-severity site-wide content issue affecting technical terminology across the application.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review notes: 'Consider adding tooltips or info icons for more complex settings like Additional Wait'\\\",\\n        \\\"Site context identifies 'Missing tooltips and help text for technical terms' as high-severity cross-page issue\\\",\\n        \\\"9 settings on page but no visible info icons or expandable help text\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Users may misconfigure settings due to misunderstanding technical terminology. Increases support burden and reduces feature adoption. Power users may configure correctly but novices struggle, creating experience disparity.\\\",\\n      \\\"siteContextRelevance\\\": \\\"High-severity site-wide issue affecting /, /settings/general, /settings/knowledge-base/competitor-analysis, and other technical pages. Adding tooltips here establishes pattern for broader implementation.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"No Input Validation Feedback for 'Additional Wait (ms)' Field\\\",\\n      \\\"description\\\": \\\"The numeric input field for 'Additional Wait (ms)' lacks visible validation indicators, range constraints, or error states. This is part of a high-severity site-wide issue where form inputs lack validation feedback across the application.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review notes: 'Additional Wait (ms) input field could benefit from range validation indicators'\\\",\\n        \\\"Site context identifies 'No visible validation feedback or error states shown for form inputs' as high-severity cross-page issue\\\",\\n        \\\"No min/max indicators, no real-time validation, no error messaging visible\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Users may enter invalid values (negative numbers, excessively large values) that break screenshot capture or cause performance issues. No feedback means errors are discovered late in the workflow, wasting time and causing frustration.\\\",\\n      \\\"siteContextRelevance\\\": \\\"High-severity cross-page issue affecting /, /brand-kits/create, /settings/* per site assessment. Implementing validation here creates reusable pattern for other form inputs.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Insufficient Visual Separation Between Primary and Secondary Actions\\\",\\n      \\\"description\\\": \\\"The 'Save Settings' (primary) and 'Reset to Defaults' (secondary) buttons lack strong visual differentiation. This is part of a medium-severity site-wide button styling inconsistency issue. Users may accidentally click the wrong action, especially on mobile where touch targets may overlap.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review notes: 'Save Settings and Reset to Defaults buttons may need more visual separation'\\\",\\n        \\\"Site context identifies 'Button styles vary - primary CTA buttons inconsistently styled' as medium-severity cross-page issue\\\",\\n        \\\"Both buttons appear to use similar styling without clear primary/secondary hierarchy\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Risk of accidental data loss if users click 'Reset to Defaults' instead of 'Save Settings'. Requires additional confirmation dialogs or undo mechanisms to prevent errors, adding friction to the workflow.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Medium-severity cross-page issue affecting 'All pages' per site assessment. Standardizing button hierarchy here contributes to broader design system consistency.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Toggle Switch Missing Clear ON/OFF Labels\\\",\\n      \\\"description\\\": \\\"Toggle switches rely solely on position and color to indicate state, without text labels showing 'ON' or 'OFF'. This is a medium-severity site-wide accessibility issue affecting users who cannot perceive color differences or positional changes.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Multiple toggle switches for Light Mode, Dark Mode, Full Page, Wait for Images, Wait for Fonts settings\\\",\\n        \\\"Site context identifies 'Toggle switches lack clear ON/OFF labels or state indicators beyond position and color' as medium-severity cross-page issue\\\",\\n        \\\"Affects /settings/analysis, /settings/capture, /settings/general, /settings/knowledge-base per site assessment\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Accessibility barrier for colorblind users and users with cognitive disabilities. Increases cognitive load for all users who must interpret state from visual cues alone. May lead to configuration errors where users believe a setting is enabled when it's disabled.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Medium-severity cross-page issue affecting multiple settings pages. Fixing toggle design here establishes pattern for site-wide implementation.\\\"\\n    }\\n  ],\\n  \\\"optimizationOpportunities\\\": [\\n    {\\n      \\\"title\\\": \\\"Add Unsaved Changes Indicator with Auto-Save Status\\\",\\n      \\\"description\\\": \\\"Implement a visual indicator (e.g., asterisk next to page title, colored dot on Save button, or banner message) that appears when form values change. Show either 'Unsaved changes' warning or 'All changes saved' confirmation. Consider implementing auto-save for settings to eliminate this friction entirely.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add a FormDirtyState context/hook that tracks when any form value changes from its saved state\\\",\\n        \\\"Display 'Unsaved changes' indicator in page header or near Save button when dirty state is true\\\",\\n        \\\"Show 'All changes saved' confirmation message for 2-3 seconds after successful save\\\",\\n        \\\"Consider warning dialog when navigating away with unsaved changes: 'You have unsaved changes. Are you sure you want to leave?'\\\",\\n        \\\"Alternative: Implement auto-save that persists changes 1-2 seconds after user stops typing/toggling, with 'Saving...' and 'Saved' status messages\\\",\\n        \\\"Use #10B981 (green) for saved state and #F59E0B (orange/yellow) for unsaved state to align with site's semantic color system\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"page-header\\\",\\n        \\\"save-settings-button\\\",\\n        \\\"all-form-controls\\\",\\n        \\\"tab-navigation\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Fix Breakpoint Selection State to Match Current View\\\",\\n      \\\"description\\\": \\\"Ensure the breakpoint selector accurately reflects the current view (mobile). If showing desktop as selected is intentional (e.g., selecting which breakpoint settings to edit), add clear labeling like 'Editing: Desktop Settings' vs 'Current View: Mobile'. Otherwise, sync the selected state with actual breakpoint.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Verify intended behavior: Is breakpoint selector for (a) current view or (b) which settings to edit?\\\",\\n        \\\"If (a): Set mobile breakpoint button as active/selected state with visual indicator (purple background #8B5CF6)\\\",\\n        \\\"If (b): Add clear label above selector: 'Editing settings for:' to clarify this controls which settings are shown, not current view\\\",\\n        \\\"Add tooltip on hover: 'Select which breakpoint settings to configure' to eliminate confusion\\\",\\n        \\\"Ensure selected state uses consistent visual indicator (purple background + white text) matching tab navigation pattern\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"breakpoint-selector-buttons\\\",\\n        \\\"page-header-section\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Increase Helper Text Contrast to Meet WCAG AA Standards\\\",\\n      \\\"description\\\": \\\"Audit and increase contrast ratio of all helper/secondary text from #64748B to a lighter gray (e.g., #94A3B8 or #CBD5E1) to meet WCAG AA minimum of 4.5:1 against dark backgrounds. This is part of critical site-wide accessibility remediation.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Replace #64748B with #94A3B8 for helper text to achieve ~7:1 contrast ratio on #1E293B backgrounds\\\",\\n        \\\"Use contrast checker tool to verify all text meets WCAG AA minimum (4.5:1 for small text, 3:1 for large text)\\\",\\n        \\\"Update design system color tokens: define 'text-secondary' variable that can be updated site-wide\\\",\\n        \\\"Apply this fix to all 9 helper text instances on this page as starting point for site-wide rollout\\\",\\n        \\\"Document new contrast standards in design system for consistency across all pages\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"all-helper-text-labels\\\",\\n        \\\"setting-descriptions\\\",\\n        \\\"form-field-hints\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Tooltips with Info Icons for Technical Settings\\\",\\n      \\\"description\\\": \\\"Implement tooltip component with info icon (ⓘ) next to complex or technical settings labels. Tooltips should appear on hover/click and provide concise explanations without cluttering the interface. This establishes pattern for site-wide contextual help implementation.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add info icon component (using Lucide 'Info' icon or similar) in light gray that changes to purple on hover\\\",\\n        \\\"Position info icon to the right of setting labels for 'Additional Wait (ms)', 'Screen Sizes', and any other technical terms\\\",\\n        \\\"Tooltip content examples:\\\",\\n        \\\"  - 'Additional Wait (ms)': 'Time in milliseconds to wait after page load before capturing screenshot. Useful for animations or delayed content. Recommended: 500-2000ms.'\\\",\\n        \\\"  - 'Dark Mode Screenshots': 'Captures screenshots with dark color scheme enabled. Uses prefers-color-scheme:dark media query.'\\\",\\n        \\\"  - 'Wait for Images': 'Ensures all images are fully loaded before screenshot. Recommended: ON for accurate captures.'\\\",\\n        \\\"Use consistent tooltip styling: dark background (#1E293B), white text, subtle shadow, 300px max-width\\\",\\n        \\\"Ensure tooltips are keyboard accessible (focusable, dismissible with Esc key)\\\",\\n        \\\"Position tooltips to avoid covering form controls, prefer above or to the right on mobile\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"setting-labels\\\",\\n        \\\"h3-headings\\\",\\n        \\\"additional-wait-input-label\\\",\\n        \\\"dark-mode-toggle-label\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Implement Real-Time Input Validation for 'Additional Wait (ms)'\\\",\\n      \\\"description\\\": \\\"Add inline validation to the numeric input field showing acceptable range, real-time error/success states, and helpful error messages. This establishes pattern for form validation site-wide.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Define acceptable range: minimum 0ms, maximum 10000ms (10 seconds), with recommended range 500-2000ms\\\",\\n        \\\"Add helper text below input: 'Enter value between 0-10000ms. Recommended: 500-2000ms for most cases.'\\\",\\n        \\\"Implement real-time validation:\\\",\\n        \\\"  - Show green checkmark icon + green border (#10B981) when value is within recommended range\\\",\\n        \\\"  - Show yellow warning icon + yellow border (#F59E0B) when valid but outside recommended range with message: 'Valid but unusually high/low'\\\",\\n        \\\"  - Show red error icon + red border (#EF4444) when invalid (negative, >10000, or non-numeric) with message: 'Must be between 0-10000'\\\",\\n        \\\"Use debounced validation (300ms delay) to avoid excessive feedback while user is typing\\\",\\n        \\\"Ensure validation state is accessible via aria-invalid and aria-describedby attributes\\\",\\n        \\\"Disable Save button when validation errors exist and show error count: 'Cannot save: 1 error'\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"additional-wait-input-field\\\",\\n        \\\"save-settings-button\\\",\\n        \\\"form-validation-messaging\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Strengthen Visual Hierarchy Between Primary and Secondary Actions\\\",\\n      \\\"description\\\": \\\"Apply distinct visual styling to differentiate 'Save Settings' (primary) from 'Reset to Defaults' (secondary) using color, size, and prominence. Align with site-wide button component standardization.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Primary button ('Save Settings'):\\\",\\n        \\\"  - Use purple background (#8B5CF6) with white text\\\",\\n        \\\"  - Larger size: min-height 44px for adequate touch target on mobile\\\",\\n        \\\"  - Full width or prominent placement on left side\\\",\\n        \\\"  - Subtle shadow for depth: box-shadow: 0 1px 3px rgba(0,0,0,0.2)\\\",\\n        \\\"Secondary button ('Reset to Defaults'):\\\",\\n        \\\"  - Use transparent background with gray border (#64748B) and gray text\\\",\\n        \\\"  - Same height (44px) but less visual weight\\\",\\n        \\\"  - Positioned to the right of primary or below with reduced emphasis\\\",\\n        \\\"  - Optional: Add confirmation dialog on click: 'Reset all settings to defaults? This cannot be undone.'\\\",\\n        \\\"Ensure both buttons meet WCAG touch target minimum of 44x44px on mobile\\\",\\n        \\\"Add loading state for Save button: disable + show spinner during save operation\\\",\\n        \\\"Document button patterns in design system for consistency across settings pages\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"save-settings-button\\\",\\n        \\\"reset-to-defaults-button\\\",\\n        \\\"form-actions-container\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add ON/OFF Text Labels to Toggle Switches\\\",\\n      \\\"description\\\": \\\"Enhance toggle switch component with clear 'ON'/'OFF' text labels either inside the switch or adjacent to it. This improves accessibility and reduces cognitive load for all users.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Option A (Inside switch): Show 'ON' text in white on purple background when active, 'OFF' text in gray when inactive\\\",\\n        \\\"Option B (Adjacent label): Display current state as text next to toggle: 'Light Mode Screenshots: ON' or 'Dark Mode Screenshots: OFF'\\\",\\n        \\\"Option C (Status badge): Add small badge/chip next to toggle showing 'ENABLED' (green) or 'DISABLED' (gray)\\\",\\n        \\\"Ensure text labels are announced by screen readers via aria-label or aria-checked attributes\\\",\\n        \\\"Recommended: Option B for clarity and accessibility - state is explicit without relying on visual interpretation\\\",\\n        \\\"Use color coding: #10B981 (green) for ON state, #64748B (gray) for OFF state as supplementary indicator\\\",\\n        \\\"Ensure toggle is keyboard accessible: spacebar to toggle, focus indicator visible\\\",\\n        \\\"Apply this pattern to all 5+ toggle switches on the page and standardize for site-wide use\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"light-mode-toggle\\\",\\n        \\\"dark-mode-toggle\\\",\\n        \\\"full-page-toggle\\\",\\n        \\\"wait-for-images-toggle\\\",\\n        \\\"wait-for-fonts-toggle\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Screen Size Preview to Help Users Understand Breakpoints\\\",\\n      \\\"description\\\": \\\"Show visual preview or dimensions (e.g., '320x568px - iPhone SE') next to screen size checkboxes to help users understand which breakpoints they're enabling. This reduces guesswork and improves configuration accuracy.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"For each breakpoint option in 'Screen Sizes' section, add:\\\",\\n        \\\"  - Dimension label: 'Mobile (320-767px)', 'Tablet (768-1023px)', 'Desktop (1024-1439px)', 'Wide (1440px+)'\\\",\\n        \\\"  - Common device examples: 'Mobile (iPhone SE, Galaxy S)', 'Tablet (iPad)', 'Desktop (MacBook)', 'Wide (iMac, 4K)'\\\",\\n        \\\"Optional: Add small visual icon representing each screen size (phone, tablet, laptop, monitor icons)\\\",\\n        \\\"Consider preview mode: Show miniature screenshot preview of how the page renders at each selected breakpoint\\\",\\n        \\\"Highlight recommended defaults: Add '(Recommended)' badge to Mobile and Desktop options for most users\\\",\\n        \\\"Add helper text: 'Select which screen sizes to capture during design review. More sizes = longer processing time.'\\\",\\n        \\\"Group checkboxes with clear labels and adequate spacing (16px between options) for touch accessibility\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"screen-sizes-section\\\",\\n        \\\"breakpoint-checkboxes\\\",\\n        \\\"screen-size-labels\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Confirmation Dialog for 'Reset to Defaults' Action\\\",\\n      \\\"description\\\": \\\"Prevent accidental data loss by requiring explicit confirmation before resetting all settings to defaults. This is especially important on mobile where accidental taps are more common.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Implement modal confirmation dialog triggered on 'Reset to Defaults' button click\\\",\\n        \\\"Dialog content:\\\",\\n        \\\"  - Title: 'Reset All Settings?'\\\",\\n        \\\"  - Message: 'This will reset all screenshot capture settings to their default values. Any custom configuration will be lost. This action cannot be undone.'\\\",\\n        \\\"  - Actions: 'Cancel' (gray button) and 'Reset to Defaults' (red button #EF4444) to indicate destructive action\\\",\\n        \\\"Ensure dialog is centered on mobile, keyboard accessible (Esc to cancel, Enter to confirm)\\\",\\n        \\\"Optional: Add checkbox 'Don't ask me again' for power users who reset frequently\\\",\\n        \\\"After successful reset: Show confirmation toast message: 'Settings reset to defaults' with undo option (if technically feasible)\\\",\\n        \\\"Log reset action for analytics to understand user behavior and potential usability issues\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"reset-to-defaults-button\\\",\\n        \\\"confirmation-dialog-component\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Increase Font Sizes to Meet Mobile Readability Standards\\\",\\n      \\\"description\\\": \\\"Audit and increase font sizes across the page to meet the site-wide recommendation of 14px minimum for mobile. This improves readability on small screens and supports accessibility.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Current font sizes: 32px (H1), 20px (H2), 16px (H3), 14px (body), 12px (small) per page review\\\",\\n        \\\"Increase minimum from 12px to 14px:\\\",\\n        \\\"  - Helper text: 12px → 14px\\\",\\n        \\\"  - Input labels: 12px → 14px\\\",\\n        \\\"  - Footer text: 12px → 14px (if present)\\\",\\n        \\\"Maintain heading hierarchy but optimize for mobile:\\\",\\n        \\\"  - H1: 32px → 28px (large enough for impact but not overwhelming on small screens)\\\",\\n        \\\"  - H2: 20px → 24px (better prominence)\\\",\\n        \\\"  - H3: 16px → 18px (clearer hierarchy)\\\",\\n        \\\"  - Body/labels: 14px → 16px (improved readability)\\\",\\n        \\\"Ensure line-height is at least 1.5 for body text (24px at 16px font size) per WCAG\\\",\\n        \\\"Test readability on actual mobile devices (not just browser emulation) to validate improvements\\\",\\n        \\\"Document new mobile typography scale in design system\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"all-text-elements\\\",\\n        \\\"h1-h2-h3-headings\\\",\\n        \\\"helper-text-labels\\\",\\n        \\\"input-field-labels\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Keyboard Shortcuts for Common Actions\\\",\\n      \\\"description\\\": \\\"Implement keyboard shortcuts for Save (Cmd/Ctrl+S) and Reset actions to improve power user efficiency. Display shortcuts in tooltips or button labels.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Implement keyboard shortcut handler:\\\",\\n        \\\"  - Cmd/Ctrl+S: Trigger Save Settings action (prevent browser save dialog)\\\",\\n        \\\"  - Cmd/Ctrl+R: Trigger Reset to Defaults with confirmation (override browser refresh)\\\",\\n        \\\"  - Esc: Close any open dialogs or tooltips\\\",\\n        \\\"Show keyboard hints in UI:\\\",\\n        \\\"  - 'Save Settings' button shows '⌘S' or 'Ctrl+S' as subtle label/tooltip\\\",\\n        \\\"  - 'Reset to Defaults' button shows '⌘R' or 'Ctrl+R'\\\",\\n        \\\"Add keyboard shortcuts help: Info icon in page header that opens modal listing all shortcuts\\\",\\n        \\\"Ensure shortcuts don't conflict with browser or OS shortcuts\\\",\\n        \\\"Test on both Mac (Cmd) and Windows/Linux (Ctrl) to ensure cross-platform compatibility\\\",\\n        \\\"Consider adding to site-wide keyboard shortcut system if one exists\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"save-settings-button\\\",\\n        \\\"reset-to-defaults-button\\\",\\n        \\\"keyboard-shortcut-handler\\\",\\n        \\\"help-modal\\\"\\n      ]\\n    }\\n  ],\\n  \\\"priorityScore\\\": 78,\\n  \\\"quickWins\\\": [\\n    \\\"Increase helper text contrast from #64748B to #94A3B8 for WCAG AA compliance (5 min)\\\",\\n    \\\"Fix breakpoint selector to show mobile as active instead of desktop (10 min)\\\",\\n    \\\"Strengthen visual hierarchy between Save (purple background) and Reset (gray outline) buttons (10 min)\\\",\\n    \\\"Increase minimum font size from 12px to 14px for helper text and labels (15 min)\\\",\\n    \\\"Add confirmation dialog to 'Reset to Defaults' button to prevent accidental data loss (30 min)\\\"\\n  ]\\n}\",\"session_id\":\"f6a49737-8831-4484-b462-375a73e3f9cc\",\"total_cost_usd\":0.22591440000000002,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":29894,\"cache_read_input_tokens\":17343,\"output_tokens\":7240,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":29894}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":3,\"outputTokens\":7240,\"cacheReadInputTokens\":17343,\"cacheCreationInputTokens\":29894,\"webSearchRequests\":0,\"costUSD\":0.22591440000000002,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"e83a7e78-2ce4-453f-8159-cdb8b7b90aec\"}"
+}

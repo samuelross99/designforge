@@ -1,0 +1,143 @@
+{
+  "pageId": "home-desktop",
+  "url": "http://localhost:4000/",
+  "breakpoint": "desktop",
+  "screenshotPath": "C:/Users/samro/GitHub/designforge/qa/run-2026-01-21T04-02-56-845Z-1m86of/evidence/pack-e5cacca6/home-desktop.png",
+  "timestamp": "2026-01-21T04:02:56.845Z",
+  "content": {
+    "headings": [
+      {
+        "level": 1,
+        "text": "Design Review Dashboard"
+      },
+      {
+        "level": 2,
+        "text": "Start New Review"
+      },
+      {
+        "level": 2,
+        "text": "Active Review"
+      },
+      {
+        "level": 2,
+        "text": "Recent Runs"
+      }
+    ],
+    "paragraphCount": 5,
+    "estimatedWordCount": 85,
+    "images": [
+      {
+        "src": "DesignForge logo",
+        "purpose": "logo",
+        "dimensions": {
+          "width": 32,
+          "height": 32
+        },
+        "quality": "high"
+      }
+    ],
+    "links": [
+      {
+        "text": "Dashboard",
+        "href": "/dashboard",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Runs",
+        "href": "/runs",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Settings",
+        "href": "/settings",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Hide Codebase Options",
+        "href": "#",
+        "purpose": "inline"
+      },
+      {
+        "text": "View Details →",
+        "href": "#",
+        "purpose": "cta"
+      },
+      {
+        "text": "View All →",
+        "href": "/runs",
+        "purpose": "cta"
+      }
+    ],
+    "forms": [
+      {
+        "purpose": "Start new design review",
+        "fieldCount": 5,
+        "fieldTypes": [
+          "text",
+          "select",
+          "select",
+          "text",
+          "text",
+          "toggle"
+        ],
+        "hasValidation": true,
+        "hasSubmitCta": true
+      }
+    ],
+    "media": []
+  },
+  "ui": {
+    "layoutType": "Dashboard layout with header navigation, main form section, active review card, stats grid, and recent runs list",
+    "visualHierarchy": "Header navigation at top, primary form section with clear visual grouping, active review with progress indicator prominently displayed, followed by stats cards in a grid, and recent runs list at bottom",
+    "colorUsage": [
+      "#0F172A",
+      "#1E293B",
+      "#334155",
+      "#7C3AED",
+      "#EC4899",
+      "#10B981",
+      "#EF4444",
+      "#FFFFFF"
+    ],
+    "typography": {
+      "headingFont": "Sans-serif, likely Inter or similar modern UI font",
+      "bodyFont": "Sans-serif, matching heading font",
+      "fontSizes": [
+        "32px",
+        "20px",
+        "16px",
+        "14px",
+        "12px"
+      ],
+      "readability": "excellent"
+    },
+    "spacing": "Consistent spacing with 16px-24px padding on cards, generous margins between sections, well-balanced white space",
+    "navigationType": "Horizontal header navigation with text links",
+    "footerType": "Simple text footer with version information"
+  },
+  "quality": {
+    "strengths": [
+      "Excellent dark theme implementation with strong contrast and professional aesthetic",
+      "Clear visual hierarchy with well-organized sections and card-based layout",
+      "Effective use of color coding (purple for primary actions, red for critical issues, green for success)",
+      "Comprehensive dashboard showing both active state and historical data",
+      "Good use of progress indicators and status badges for clear feedback"
+    ],
+    "concerns": [
+      "The 'Code-Aware Analysis' toggle could benefit from more prominent labeling or explanation",
+      "Some text elements may be slightly small (12px) for optimal readability",
+      "The codebase path field shows a Windows path which may not render well on all platforms",
+      "No visible loading states or error handling UI in the form section",
+      "The running checkers progress bar lacks percentage or time remaining information"
+    ],
+    "opportunities": [
+      "Add tooltips or help text for complex fields like 'Codebase Configuration'",
+      "Include keyboard shortcuts or accessibility indicators for power users",
+      "Add filters or search functionality to the Recent Runs section",
+      "Consider adding quick action buttons for common tasks in the stats cards",
+      "Implement empty states or onboarding guidance for first-time users",
+      "Add export or share functionality for review results"
+    ]
+  },
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":21638,\"duration_api_ms\":20854,\"num_turns\":1,\"result\":\"```json\\n{\\n  \\\"pageId\\\": \\\"home-desktop\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/\\\",\\n  \\\"breakpoint\\\": \\\"desktop\\\",\\n  \\\"screenshotPath\\\": \\\"C:/Users/samro/GitHub/designforge/qa/run-2026-01-21T04-02-56-845Z-1m86of/evidence/pack-e5cacca6/home-desktop.png\\\",\\n  \\\"timestamp\\\": \\\"2026-01-21T04:02:56.845Z\\\",\\n  \\\"content\\\": {\\n    \\\"headings\\\": [\\n      { \\\"level\\\": 1, \\\"text\\\": \\\"Design Review Dashboard\\\" },\\n      { \\\"level\\\": 2, \\\"text\\\": \\\"Start New Review\\\" },\\n      { \\\"level\\\": 2, \\\"text\\\": \\\"Active Review\\\" },\\n      { \\\"level\\\": 2, \\\"text\\\": \\\"Recent Runs\\\" }\\n    ],\\n    \\\"paragraphCount\\\": 5,\\n    \\\"estimatedWordCount\\\": 85,\\n    \\\"images\\\": [\\n      {\\n        \\\"src\\\": \\\"DesignForge logo\\\",\\n        \\\"purpose\\\": \\\"logo\\\",\\n        \\\"quality\\\": \\\"high\\\",\\n        \\\"dimensions\\\": { \\\"width\\\": 32, \\\"height\\\": 32 }\\n      }\\n    ],\\n    \\\"links\\\": [\\n      { \\\"text\\\": \\\"Dashboard\\\", \\\"href\\\": \\\"/dashboard\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Runs\\\", \\\"href\\\": \\\"/runs\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Settings\\\", \\\"href\\\": \\\"/settings\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Hide Codebase Options\\\", \\\"href\\\": \\\"#\\\", \\\"purpose\\\": \\\"inline\\\" },\\n      { \\\"text\\\": \\\"View Details →\\\", \\\"href\\\": \\\"#\\\", \\\"purpose\\\": \\\"cta\\\" },\\n      { \\\"text\\\": \\\"View All →\\\", \\\"href\\\": \\\"/runs\\\", \\\"purpose\\\": \\\"cta\\\" }\\n    ],\\n    \\\"forms\\\": [\\n      {\\n        \\\"purpose\\\": \\\"Start new design review\\\",\\n        \\\"fieldCount\\\": 5,\\n        \\\"fieldTypes\\\": [\\\"text\\\", \\\"select\\\", \\\"select\\\", \\\"text\\\", \\\"text\\\", \\\"toggle\\\"],\\n        \\\"hasValidation\\\": true,\\n        \\\"hasSubmitCta\\\": true\\n      }\\n    ],\\n    \\\"media\\\": []\\n  },\\n  \\\"ui\\\": {\\n    \\\"layoutType\\\": \\\"Dashboard layout with header navigation, main form section, active review card, stats grid, and recent runs list\\\",\\n    \\\"visualHierarchy\\\": \\\"Header navigation at top, primary form section with clear visual grouping, active review with progress indicator prominently displayed, followed by stats cards in a grid, and recent runs list at bottom\\\",\\n    \\\"colorUsage\\\": [\\\"#0F172A\\\", \\\"#1E293B\\\", \\\"#334155\\\", \\\"#7C3AED\\\", \\\"#EC4899\\\", \\\"#10B981\\\", \\\"#EF4444\\\", \\\"#FFFFFF\\\"],\\n    \\\"typography\\\": {\\n      \\\"headingFont\\\": \\\"Sans-serif, likely Inter or similar modern UI font\\\",\\n      \\\"bodyFont\\\": \\\"Sans-serif, matching heading font\\\",\\n      \\\"fontSizes\\\": [\\\"32px\\\", \\\"20px\\\", \\\"16px\\\", \\\"14px\\\", \\\"12px\\\"],\\n      \\\"readability\\\": \\\"excellent\\\"\\n    },\\n    \\\"spacing\\\": \\\"Consistent spacing with 16px-24px padding on cards, generous margins between sections, well-balanced white space\\\",\\n    \\\"navigationType\\\": \\\"Horizontal header navigation with text links\\\",\\n    \\\"footerType\\\": \\\"Simple text footer with version information\\\"\\n  },\\n  \\\"quality\\\": {\\n    \\\"strengths\\\": [\\n      \\\"Excellent dark theme implementation with strong contrast and professional aesthetic\\\",\\n      \\\"Clear visual hierarchy with well-organized sections and card-based layout\\\",\\n      \\\"Effective use of color coding (purple for primary actions, red for critical issues, green for success)\\\",\\n      \\\"Comprehensive dashboard showing both active state and historical data\\\",\\n      \\\"Good use of progress indicators and status badges for clear feedback\\\"\\n    ],\\n    \\\"concerns\\\": [\\n      \\\"The 'Code-Aware Analysis' toggle could benefit from more prominent labeling or explanation\\\",\\n      \\\"Some text elements may be slightly small (12px) for optimal readability\\\",\\n      \\\"The codebase path field shows a Windows path which may not render well on all platforms\\\",\\n      \\\"No visible loading states or error handling UI in the form section\\\",\\n      \\\"The running checkers progress bar lacks percentage or time remaining information\\\"\\n    ],\\n    \\\"opportunities\\\": [\\n      \\\"Add tooltips or help text for complex fields like 'Codebase Configuration'\\\",\\n      \\\"Include keyboard shortcuts or accessibility indicators for power users\\\",\\n      \\\"Add filters or search functionality to the Recent Runs section\\\",\\n      \\\"Consider adding quick action buttons for common tasks in the stats cards\\\",\\n      \\\"Implement empty states or onboarding guidance for first-time users\\\",\\n      \\\"Add export or share functionality for review results\\\"\\n    ]\\n  }\\n}\\n```\",\"session_id\":\"f6016526-ab52-419a-80f7-d543969ef26a\",\"total_cost_usd\":0.1360185,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":31754,\"cache_read_input_tokens\":0,\"output_tokens\":1129,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":31754}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":2,\"outputTokens\":1129,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":31754,\"webSearchRequests\":0,\"costUSD\":0.1360185,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"27c0fe3c-7029-42cf-95ee-44a3a11f6a34\"}"
+}

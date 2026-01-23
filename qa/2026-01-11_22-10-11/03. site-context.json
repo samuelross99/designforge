@@ -1,0 +1,241 @@
+{
+  "timestamp": "2026-01-11T00:00:00.000Z",
+  "pagesAnalyzed": 1,
+  "baseUrl": "http://localhost:3000",
+  "siteStructure": {
+    "navigation": {
+      "primaryNav": [
+        {
+          "label": "Home",
+          "url": "/"
+        },
+        {
+          "label": "Mining Companies",
+          "url": "/mining-companies"
+        },
+        {
+          "label": "Investors",
+          "url": "/investors"
+        },
+        {
+          "label": "Technical Expertise",
+          "url": "/technical-expertise"
+        },
+        {
+          "label": "Government Entities",
+          "url": "/government-entities"
+        }
+      ],
+      "footerNav": [
+        {
+          "label": "Legal",
+          "url": "/legal"
+        },
+        {
+          "label": "Social Links",
+          "url": "/social"
+        }
+      ],
+      "utilityNav": [
+        {
+          "label": "Contact CTA",
+          "url": "/contact",
+          "purpose": "Lead generation"
+        }
+      ]
+    },
+    "informationArchitecture": "The site follows a services-focused architecture targeting the mining industry. The homepage establishes credibility through social proof, then segments services by client type (Mining Companies, Investors, Technical Expertise, Government Entities) before diving into signature capabilities across three pillars: Mining Strategy, Digital Arsenal, and Brand & Communication. The structure prioritizes client segmentation and capability demonstration over product catalog browsing.",
+    "userJourneys": [
+      {
+        "name": "Visitor → Lead Conversion",
+        "description": "New visitor discovers the agency's value proposition and submits a project inquiry",
+        "steps": [
+          {
+            "page": "/",
+            "action": "Read hero value proposition and explore client segments",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Review signature capabilities and featured project",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Read testimonials and latest thinking",
+            "nextPage": "/contact"
+          },
+          {
+            "page": "/contact",
+            "action": "Submit project inquiry form"
+          }
+        ],
+        "frictionPoints": [
+          "No visible form or newsletter signup above the fold",
+          "Long scroll required to reach contact CTA",
+          "Featured project section lacks visual prominence to showcase work quality",
+          "No intermediate conversion opportunities (e.g., downloadable resources, newsletter) for visitors not ready to contact"
+        ]
+      },
+      {
+        "name": "Service Discovery",
+        "description": "Visitor explores specific service capabilities to understand offerings",
+        "steps": [
+          {
+            "page": "/",
+            "action": "Identify relevant client segment (Mining Companies, Investors, etc.)",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Browse signature capabilities grid",
+            "nextPage": "/capability-detail"
+          },
+          {
+            "page": "/capability-detail",
+            "action": "Review detailed service description"
+          }
+        ],
+        "frictionPoints": [
+          "Capability card descriptions appear lengthy, potentially reducing scannability",
+          "No clear differentiation between service tiers or packages",
+          "Limited visual hierarchy in capability cards may make comparison difficult"
+        ]
+      },
+      {
+        "name": "Credibility Assessment",
+        "description": "Prospective client evaluates agency expertise and track record",
+        "steps": [
+          {
+            "page": "/",
+            "action": "Review social proof section (trusted by mining companies, investors, industry leaders)",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Examine featured project showcase",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Read client testimonials",
+            "nextPage": "/"
+          },
+          {
+            "page": "/",
+            "action": "Browse latest thinking/blog content",
+            "nextPage": "/blog"
+          }
+        ],
+        "frictionPoints": [
+          "No quantifiable metrics (client count, project count, years in business) visible",
+          "Testimonials lack client photos or company logos for added credibility",
+          "Featured project section provides minimal visual evidence of work quality"
+        ]
+      }
+    ]
+  },
+  "brandConsistency": {
+    "colorPalette": [
+      "#000000",
+      "#FFFFFF",
+      "#D4AF37",
+      "#1A1A1A",
+      "#333333"
+    ],
+    "typographySystem": "Serif headings (likely Playfair Display or similar elegant serif) paired with sans-serif body text (appears to be Inter or system font stack). Font scale ranges from 14px to 72px with clear hierarchical steps at 16px, 18px, 24px, 32px, 48px, and 72px. Readability rated as excellent.",
+    "visualLanguage": "Sophisticated dark theme with topographic background pattern creates distinctive brand identity. Card-based layout system with subtle borders. Consistent iconography in capability cards. Gold/yellow accent color (#D4AF37) used strategically for CTAs and interactive elements. Full-width sections with single-column layout. Overall aesthetic leans toward premium, professional services with mining/geological visual metaphors.",
+    "tone": "Professional, authoritative, and strategic. Messaging emphasizes expertise, integration of capabilities, and client outcomes. Uses industry-specific terminology confidently while maintaining accessibility. Value propositions focus on tangible business outcomes (better decisions, stronger contracts, clearer stories) rather than generic marketing claims.",
+    "consistencyScore": 92
+  },
+  "contentStrategy": {
+    "messagingThemes": [
+      "Integrated capabilities across strategy, digital, and brand",
+      "Mining industry specialization and deep domain expertise",
+      "Client segmentation (mining companies, investors, technical experts, government)",
+      "Tangible business outcomes (decisions, contracts, stories)",
+      "Thought leadership and latest thinking in mining sector"
+    ],
+    "ctaPatterns": [
+      "Primary CTA: Contact button in header with gold accent",
+      "Secondary CTA: 'Have a project in mind?' section at bottom of homepage",
+      "Tertiary CTAs: Navigation links to client segment pages and capabilities",
+      "Blog/content CTAs: 'Latest thinking' section with links to articles"
+    ],
+    "proofPoints": [
+      {
+        "type": "testimonial",
+        "description": "Client testimonials in 'What clients say' section",
+        "page": "/"
+      },
+      {
+        "type": "logo",
+        "description": "Social proof claim 'Trusted by mining companies, investors, and industry leaders'",
+        "page": "/"
+      },
+      {
+        "type": "certification",
+        "description": "Featured project showcase demonstrating work quality",
+        "page": "/"
+      }
+    ]
+  },
+  "crossPageIssues": [
+    {
+      "type": "accessibility",
+      "description": "Light gray body text on dark background may not meet WCAG contrast ratio requirements (appears to be insufficient contrast for AA compliance)",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "high",
+      "suggestedFix": "Increase body text contrast to at least #CCCCCC or lighter to meet WCAG 2.1 AA standards (4.5:1 ratio for normal text)"
+    },
+    {
+      "type": "content",
+      "description": "No above-the-fold lead capture mechanism (newsletter, resource download, or contact form) limits early-stage conversion opportunities",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "medium",
+      "suggestedFix": "Add a subtle newsletter signup or resource download CTA in hero section or immediately after social proof"
+    },
+    {
+      "type": "inconsistency",
+      "description": "Card borders and edges are too subtle, making it difficult to distinguish individual capability cards",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "medium",
+      "suggestedFix": "Increase card border opacity or add subtle shadow/glow effect to improve visual separation"
+    },
+    {
+      "type": "content",
+      "description": "Featured project section lacks visual prominence and detailed imagery to showcase work quality",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "medium",
+      "suggestedFix": "Expand featured project to full-width showcase with larger hero image, project details, and clear outcomes/results"
+    },
+    {
+      "type": "content",
+      "description": "Missing quantifiable credibility metrics (client count, years in business, projects completed) that could strengthen trust signals",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "low",
+      "suggestedFix": "Add a statistics banner with key metrics (e.g., '50+ mining clients', '10+ years', '$500M+ deals advised') near hero or social proof section"
+    },
+    {
+      "type": "content",
+      "description": "Testimonials lack visual credibility indicators (client photos, company logos, job titles)",
+      "affectedPages": [
+        "/"
+      ],
+      "severity": "low",
+      "suggestedFix": "Add client headshots or company logos to testimonial cards, along with full names and titles"
+    }
+  ],
+  "overallAssessment": "The site demonstrates strong brand identity through sophisticated dark theming, distinctive topographic backgrounds, and strategic use of gold accents. The typography pairing (serif headings + sans-serif body) creates excellent hierarchy and readability. Content structure effectively segments audiences and capabilities, with clear messaging themes around integrated expertise in mining strategy, digital solutions, and brand development.\n\nKey Strengths:\n- Distinctive visual identity that avoids generic consulting aesthetics\n- Clear client segmentation and value proposition\n- Well-structured capability showcase with iconography\n- Strategic use of accent color for CTAs\n- Professional tone with industry-specific credibility\n\nCritical Concerns:\n- Accessibility issues with text contrast ratios (high severity)\n- Limited conversion opportunities above the fold (medium severity)\n- Featured work showcase lacks visual prominence (medium severity)\n\nStrategic Recommendations (Prioritized):\n1. **Fix contrast ratios immediately** - Accessibility is non-negotiable for professional services\n2. **Add intermediate conversion mechanisms** - Newsletter signup or resource downloads for visitors not ready to contact\n3. **Enhance featured project showcase** - Make it a full-width, visually compelling portfolio piece\n4. **Add quantifiable proof points** - Statistics banner with key metrics (client count, years, deal sizes)\n5. **Improve card visual hierarchy** - Increase border visibility and add micro-interactions on hover\n6. **Strengthen testimonials** - Add photos/logos for credibility\n7. **Consider adding capability comparison tools** - Help visitors understand which services fit their needs\n\nOverall Quality: 82/100 - Strong foundation with clear brand identity and content strategy, but requires accessibility fixes and conversion optimization to reach full potential.",
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":111214,\"duration_api_ms\":75869,\"num_turns\":1,\"result\":\"```json\\n{\\n  \\\"timestamp\\\": \\\"2026-01-11T00:00:00.000Z\\\",\\n  \\\"pagesAnalyzed\\\": 1,\\n  \\\"baseUrl\\\": \\\"http://localhost:3000\\\",\\n  \\\"siteStructure\\\": {\\n    \\\"navigation\\\": {\\n      \\\"primaryNav\\\": [\\n        {\\n          \\\"label\\\": \\\"Home\\\",\\n          \\\"url\\\": \\\"/\\\"\\n        },\\n        {\\n          \\\"label\\\": \\\"Mining Companies\\\",\\n          \\\"url\\\": \\\"/mining-companies\\\"\\n        },\\n        {\\n          \\\"label\\\": \\\"Investors\\\",\\n          \\\"url\\\": \\\"/investors\\\"\\n        },\\n        {\\n          \\\"label\\\": \\\"Technical Expertise\\\",\\n          \\\"url\\\": \\\"/technical-expertise\\\"\\n        },\\n        {\\n          \\\"label\\\": \\\"Government Entities\\\",\\n          \\\"url\\\": \\\"/government-entities\\\"\\n        }\\n      ],\\n      \\\"footerNav\\\": [\\n        {\\n          \\\"label\\\": \\\"Legal\\\",\\n          \\\"url\\\": \\\"/legal\\\"\\n        },\\n        {\\n          \\\"label\\\": \\\"Social Links\\\",\\n          \\\"url\\\": \\\"/social\\\"\\n        }\\n      ],\\n      \\\"utilityNav\\\": [\\n        {\\n          \\\"label\\\": \\\"Contact CTA\\\",\\n          \\\"url\\\": \\\"/contact\\\",\\n          \\\"purpose\\\": \\\"Lead generation\\\"\\n        }\\n      ]\\n    },\\n    \\\"informationArchitecture\\\": \\\"The site follows a services-focused architecture targeting the mining industry. The homepage establishes credibility through social proof, then segments services by client type (Mining Companies, Investors, Technical Expertise, Government Entities) before diving into signature capabilities across three pillars: Mining Strategy, Digital Arsenal, and Brand & Communication. The structure prioritizes client segmentation and capability demonstration over product catalog browsing.\\\",\\n    \\\"userJourneys\\\": [\\n      {\\n        \\\"name\\\": \\\"Visitor → Lead Conversion\\\",\\n        \\\"description\\\": \\\"New visitor discovers the agency's value proposition and submits a project inquiry\\\",\\n        \\\"steps\\\": [\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Read hero value proposition and explore client segments\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Review signature capabilities and featured project\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Read testimonials and latest thinking\\\",\\n            \\\"nextPage\\\": \\\"/contact\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/contact\\\",\\n            \\\"action\\\": \\\"Submit project inquiry form\\\"\\n          }\\n        ],\\n        \\\"frictionPoints\\\": [\\n          \\\"No visible form or newsletter signup above the fold\\\",\\n          \\\"Long scroll required to reach contact CTA\\\",\\n          \\\"Featured project section lacks visual prominence to showcase work quality\\\",\\n          \\\"No intermediate conversion opportunities (e.g., downloadable resources, newsletter) for visitors not ready to contact\\\"\\n        ]\\n      },\\n      {\\n        \\\"name\\\": \\\"Service Discovery\\\",\\n        \\\"description\\\": \\\"Visitor explores specific service capabilities to understand offerings\\\",\\n        \\\"steps\\\": [\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Identify relevant client segment (Mining Companies, Investors, etc.)\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Browse signature capabilities grid\\\",\\n            \\\"nextPage\\\": \\\"/capability-detail\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/capability-detail\\\",\\n            \\\"action\\\": \\\"Review detailed service description\\\"\\n          }\\n        ],\\n        \\\"frictionPoints\\\": [\\n          \\\"Capability card descriptions appear lengthy, potentially reducing scannability\\\",\\n          \\\"No clear differentiation between service tiers or packages\\\",\\n          \\\"Limited visual hierarchy in capability cards may make comparison difficult\\\"\\n        ]\\n      },\\n      {\\n        \\\"name\\\": \\\"Credibility Assessment\\\",\\n        \\\"description\\\": \\\"Prospective client evaluates agency expertise and track record\\\",\\n        \\\"steps\\\": [\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Review social proof section (trusted by mining companies, investors, industry leaders)\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Examine featured project showcase\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Read client testimonials\\\",\\n            \\\"nextPage\\\": \\\"/\\\"\\n          },\\n          {\\n            \\\"page\\\": \\\"/\\\",\\n            \\\"action\\\": \\\"Browse latest thinking/blog content\\\",\\n            \\\"nextPage\\\": \\\"/blog\\\"\\n          }\\n        ],\\n        \\\"frictionPoints\\\": [\\n          \\\"No quantifiable metrics (client count, project count, years in business) visible\\\",\\n          \\\"Testimonials lack client photos or company logos for added credibility\\\",\\n          \\\"Featured project section provides minimal visual evidence of work quality\\\"\\n        ]\\n      }\\n    ]\\n  },\\n  \\\"brandConsistency\\\": {\\n    \\\"colorPalette\\\": [\\n      \\\"#000000\\\",\\n      \\\"#FFFFFF\\\",\\n      \\\"#D4AF37\\\",\\n      \\\"#1A1A1A\\\",\\n      \\\"#333333\\\"\\n    ],\\n    \\\"typographySystem\\\": \\\"Serif headings (likely Playfair Display or similar elegant serif) paired with sans-serif body text (appears to be Inter or system font stack). Font scale ranges from 14px to 72px with clear hierarchical steps at 16px, 18px, 24px, 32px, 48px, and 72px. Readability rated as excellent.\\\",\\n    \\\"visualLanguage\\\": \\\"Sophisticated dark theme with topographic background pattern creates distinctive brand identity. Card-based layout system with subtle borders. Consistent iconography in capability cards. Gold/yellow accent color (#D4AF37) used strategically for CTAs and interactive elements. Full-width sections with single-column layout. Overall aesthetic leans toward premium, professional services with mining/geological visual metaphors.\\\",\\n    \\\"tone\\\": \\\"Professional, authoritative, and strategic. Messaging emphasizes expertise, integration of capabilities, and client outcomes. Uses industry-specific terminology confidently while maintaining accessibility. Value propositions focus on tangible business outcomes (better decisions, stronger contracts, clearer stories) rather than generic marketing claims.\\\",\\n    \\\"consistencyScore\\\": 92\\n  },\\n  \\\"contentStrategy\\\": {\\n    \\\"messagingThemes\\\": [\\n      \\\"Integrated capabilities across strategy, digital, and brand\\\",\\n      \\\"Mining industry specialization and deep domain expertise\\\",\\n      \\\"Client segmentation (mining companies, investors, technical experts, government)\\\",\\n      \\\"Tangible business outcomes (decisions, contracts, stories)\\\",\\n      \\\"Thought leadership and latest thinking in mining sector\\\"\\n    ],\\n    \\\"ctaPatterns\\\": [\\n      \\\"Primary CTA: Contact button in header with gold accent\\\",\\n      \\\"Secondary CTA: 'Have a project in mind?' section at bottom of homepage\\\",\\n      \\\"Tertiary CTAs: Navigation links to client segment pages and capabilities\\\",\\n      \\\"Blog/content CTAs: 'Latest thinking' section with links to articles\\\"\\n    ],\\n    \\\"proofPoints\\\": [\\n      {\\n        \\\"type\\\": \\\"testimonial\\\",\\n        \\\"description\\\": \\\"Client testimonials in 'What clients say' section\\\",\\n        \\\"page\\\": \\\"/\\\"\\n      },\\n      {\\n        \\\"type\\\": \\\"logo\\\",\\n        \\\"description\\\": \\\"Social proof claim 'Trusted by mining companies, investors, and industry leaders'\\\",\\n        \\\"page\\\": \\\"/\\\"\\n      },\\n      {\\n        \\\"type\\\": \\\"certification\\\",\\n        \\\"description\\\": \\\"Featured project showcase demonstrating work quality\\\",\\n        \\\"page\\\": \\\"/\\\"\\n      }\\n    ]\\n  },\\n  \\\"crossPageIssues\\\": [\\n    {\\n      \\\"type\\\": \\\"accessibility\\\",\\n      \\\"description\\\": \\\"Light gray body text on dark background may not meet WCAG contrast ratio requirements (appears to be insufficient contrast for AA compliance)\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"high\\\",\\n      \\\"suggestedFix\\\": \\\"Increase body text contrast to at least #CCCCCC or lighter to meet WCAG 2.1 AA standards (4.5:1 ratio for normal text)\\\"\\n    },\\n    {\\n      \\\"type\\\": \\\"content\\\",\\n      \\\"description\\\": \\\"No above-the-fold lead capture mechanism (newsletter, resource download, or contact form) limits early-stage conversion opportunities\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"medium\\\",\\n      \\\"suggestedFix\\\": \\\"Add a subtle newsletter signup or resource download CTA in hero section or immediately after social proof\\\"\\n    },\\n    {\\n      \\\"type\\\": \\\"inconsistency\\\",\\n      \\\"description\\\": \\\"Card borders and edges are too subtle, making it difficult to distinguish individual capability cards\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"medium\\\",\\n      \\\"suggestedFix\\\": \\\"Increase card border opacity or add subtle shadow/glow effect to improve visual separation\\\"\\n    },\\n    {\\n      \\\"type\\\": \\\"content\\\",\\n      \\\"description\\\": \\\"Featured project section lacks visual prominence and detailed imagery to showcase work quality\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"medium\\\",\\n      \\\"suggestedFix\\\": \\\"Expand featured project to full-width showcase with larger hero image, project details, and clear outcomes/results\\\"\\n    },\\n    {\\n      \\\"type\\\": \\\"content\\\",\\n      \\\"description\\\": \\\"Missing quantifiable credibility metrics (client count, years in business, projects completed) that could strengthen trust signals\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"low\\\",\\n      \\\"suggestedFix\\\": \\\"Add a statistics banner with key metrics (e.g., '50+ mining clients', '10+ years', '$500M+ deals advised') near hero or social proof section\\\"\\n    },\\n    {\\n      \\\"type\\\": \\\"content\\\",\\n      \\\"description\\\": \\\"Testimonials lack visual credibility indicators (client photos, company logos, job titles)\\\",\\n      \\\"affectedPages\\\": [\\n        \\\"/\\\"\\n      ],\\n      \\\"severity\\\": \\\"low\\\",\\n      \\\"suggestedFix\\\": \\\"Add client headshots or company logos to testimonial cards, along with full names and titles\\\"\\n    }\\n  ],\\n  \\\"overallAssessment\\\": \\\"The site demonstrates strong brand identity through sophisticated dark theming, distinctive topographic backgrounds, and strategic use of gold accents. The typography pairing (serif headings + sans-serif body) creates excellent hierarchy and readability. Content structure effectively segments audiences and capabilities, with clear messaging themes around integrated expertise in mining strategy, digital solutions, and brand development.\\\\n\\\\nKey Strengths:\\\\n- Distinctive visual identity that avoids generic consulting aesthetics\\\\n- Clear client segmentation and value proposition\\\\n- Well-structured capability showcase with iconography\\\\n- Strategic use of accent color for CTAs\\\\n- Professional tone with industry-specific credibility\\\\n\\\\nCritical Concerns:\\\\n- Accessibility issues with text contrast ratios (high severity)\\\\n- Limited conversion opportunities above the fold (medium severity)\\\\n- Featured work showcase lacks visual prominence (medium severity)\\\\n\\\\nStrategic Recommendations (Prioritized):\\\\n1. **Fix contrast ratios immediately** - Accessibility is non-negotiable for professional services\\\\n2. **Add intermediate conversion mechanisms** - Newsletter signup or resource downloads for visitors not ready to contact\\\\n3. **Enhance featured project showcase** - Make it a full-width, visually compelling portfolio piece\\\\n4. **Add quantifiable proof points** - Statistics banner with key metrics (client count, years, deal sizes)\\\\n5. **Improve card visual hierarchy** - Increase border visibility and add micro-interactions on hover\\\\n6. **Strengthen testimonials** - Add photos/logos for credibility\\\\n7. **Consider adding capability comparison tools** - Help visitors understand which services fit their needs\\\\n\\\\nOverall Quality: 82/100 - Strong foundation with clear brand identity and content strategy, but requires accessibility fixes and conversion optimization to reach full potential.\\\"\\n}\\n```\",\"session_id\":\"4b3c2e29-f73a-4f81-9cc7-899e9659856e\",\"total_cost_usd\":0.28615645,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":30540,\"cache_read_input_tokens\":14505,\"output_tokens\":2746,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":30540}},\"modelUsage\":{\"claude-haiku-4-5-20251001\":{\"inputTokens\":3,\"outputTokens\":213,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":22655,\"webSearchRequests\":0,\"costUSD\":0.029386750000000003,\"contextWindow\":200000,\"maxOutputTokens\":64000},\"claude-sonnet-4-5-20250929\":{\"inputTokens\":9,\"outputTokens\":3249,\"cacheReadInputTokens\":26934,\"cacheCreationInputTokens\":53314,\"webSearchRequests\":0,\"costUSD\":0.2567697,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"dff84bb4-b866-4899-9380-019641110bd8\"}"
+}

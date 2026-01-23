@@ -1,0 +1,318 @@
+{
+  "pageId": "path-wide",
+  "url": "http://localhost:4000/path",
+  "breakpoint": "wide",
+  "timestamp": "2026-01-23T00:00:00.000Z",
+  "purpose": "This is a 404 error page designed to inform users that the requested page does not exist. Its primary purpose is to handle navigation errors gracefully while maintaining brand consistency and helping users recover from the error state by redirecting them to valid pages or content.",
+  "targetAudience": "Developers, designers, and product managers who have encountered a broken link or mistyped URL while navigating the DesignForge application. These are technical users familiar with web applications who expect helpful error recovery options.",
+  "conversionGoals": [
+    "Guide users back to valid application pages (Dashboard, Runs, Projects, Settings, Brand Kits)",
+    "Reduce frustration and maintain user engagement despite navigation error",
+    "Prevent application abandonment by providing clear recovery paths"
+  ],
+  "strengths": [
+    {
+      "title": "Strong Brand Consistency",
+      "description": "The 404 page maintains the DesignForge brand identity with consistent header navigation, logo placement, and dark theme aesthetic matching the rest of the application.",
+      "evidence": [
+        "Logo prominently displayed in header",
+        "Primary navigation links (Dashboard, Runs, Projects, Settings, Brand Kits) maintained",
+        "Dark background (#0A0E1A) consistent with site-wide color palette",
+        "Purple accent color (#A855F7) aligns with brand colors",
+        "Minimal footer with version information matches other pages"
+      ],
+      "businessImpact": "Maintains professional appearance and user trust even during error states, reducing the likelihood of users abandoning the application due to perceived instability or unprofessionalism"
+    },
+    {
+      "title": "Clear Visual Hierarchy",
+      "description": "The error message uses excellent visual hierarchy with a prominent 72px H1 displaying '404', immediately communicating the error type to users.",
+      "evidence": [
+        "Extremely large 404 heading (72px) dominates the viewport",
+        "Centered layout focuses attention on error message",
+        "Clear contrast between white text and dark background",
+        "Simple, uncluttered design prevents cognitive overload"
+      ],
+      "businessImpact": "Users immediately understand they've encountered an error, reducing confusion and setting clear expectations for the situation"
+    },
+    {
+      "title": "Good Text Contrast",
+      "description": "Primary error text maintains good contrast ratio between white text (#FFFFFF) and dark background (#0A0E1A), ensuring readability.",
+      "evidence": [
+        "White text on very dark background provides high contrast",
+        "Large font sizes (72px for H1, 16px for body) enhance readability",
+        "Clean typography with sans-serif font stack"
+      ],
+      "businessImpact": "Ensures accessibility and readability for all users, including those with visual impairments"
+    },
+    {
+      "title": "Maintains Navigation Context",
+      "description": "The page preserves the main navigation header, allowing users to immediately navigate to any primary section without using the back button.",
+      "evidence": [
+        "All 5 primary navigation links present (Dashboard, Runs, Projects, Settings, Brand Kits)",
+        "Logo clickable for homepage navigation",
+        "Horizontal navigation layout consistent with site pattern"
+      ],
+      "businessImpact": "Reduces friction in error recovery by providing immediate access to all major sections, preventing user frustration and application abandonment"
+    }
+  ],
+  "weaknesses": [
+    {
+      "title": "Missing Recovery Options",
+      "description": "The page provides no helpful recovery mechanisms beyond the header navigation. There is no search functionality, no 'Go Back' button, no breadcrumb trail, and no suggested pages or sitemap to help users find their intended destination.",
+      "evidence": [
+        "No search bar present on error page",
+        "No 'Go Back' or 'Return to Previous Page' button",
+        "No breadcrumb navigation showing user's path",
+        "No links to popular pages or sitemap",
+        "No suggestions for similar or related content"
+      ],
+      "businessImpact": "Users who land on this page have limited options for recovery, potentially leading to frustration and application abandonment. Users must manually navigate using header links without context about where they were trying to go.",
+      "siteContextRelevance": "This is identified as a site-wide cross-page issue (#20): '404 error page lacks helpful recovery options - no search, sitemap, or suggested pages' with medium severity. Aligns with the broader pattern of missing contextual help throughout the application."
+    },
+    {
+      "title": "Generic Error Message",
+      "description": "The error message 'This page could not be found' is generic and provides no context about why the page doesn't exist or what the user might do to find their intended content.",
+      "evidence": [
+        "Only 7 words of body copy total",
+        "No explanation of possible causes (typo, outdated link, moved page)",
+        "No helpful suggestions or next steps beyond implied header navigation",
+        "No indication of whether the page never existed or was removed"
+      ],
+      "businessImpact": "Users receive no guidance on why they encountered the error or how to proceed, increasing cognitive load and frustration. This may lead to repeated unsuccessful attempts to access invalid URLs.",
+      "siteContextRelevance": "Aligns with site-wide content strategy issue of 'Empty states lack actionable CTAs' (cross-page issue #8). The technical, professional tone could accommodate more helpful, instructive language consistent with other pages."
+    },
+    {
+      "title": "No Search Functionality",
+      "description": "Unlike a typical 404 page, there is no search bar to help users find the content they were looking for, despite DesignForge having searchable content across projects, runs, and settings.",
+      "evidence": [
+        "No search input field present",
+        "No search icon or search-related UI elements",
+        "Page layout provides ample whitespace where search could be integrated"
+      ],
+      "businessImpact": "Users cannot immediately search for their intended content, forcing them to navigate manually through sections. This increases time to recovery and may result in abandonment.",
+      "siteContextRelevance": "This is specifically called out in cross-page issue #20 as a medium-severity problem. Search functionality exists elsewhere in the app (e.g., Projects page has search bar), making its absence here more noticeable."
+    },
+    {
+      "title": "Minimal Content Engagement",
+      "description": "The page shows only the bare minimum content (error code and message) with extensive empty whitespace. No attempt is made to engage users, provide value, or guide them toward useful resources.",
+      "evidence": [
+        "Only 7 words of content beyond header/footer",
+        "No links to documentation, help resources, or popular pages",
+        "No visual interest beyond the error message",
+        "Large empty space in center of viewport"
+      ],
+      "businessImpact": "The page feels abandoned and unhelpful, potentially damaging user perception of the application's polish and attention to detail. Users may perceive this as unprofessional compared to modern error page standards.",
+      "siteContextRelevance": "Contrasts with the comprehensive, feature-rich pages throughout the rest of the application. The overall site assessment notes 'professional execution' - this page feels like an afterthought."
+    },
+    {
+      "title": "No Actionable CTAs",
+      "description": "Beyond passive navigation links in the header, there are no prominent call-to-action buttons guiding users to specific recovery actions like 'Go to Homepage', 'View Recent Runs', or 'Contact Support'.",
+      "evidence": [
+        "No CTA buttons in main content area",
+        "No prominent 'Go Home' or 'Go Back' button",
+        "No suggested actions for users to take",
+        "Relies entirely on header navigation for recovery"
+      ],
+      "businessImpact": "Users are not actively guided toward recovery actions, requiring them to make decisions without guidance. This increases cognitive load and time to recovery.",
+      "siteContextRelevance": "Directly relates to cross-page issue #8 (severity: medium): 'Empty states lack actionable CTAs - most show only instructional text and icon without prominent button to take action.' This is a known pattern across the application that particularly impacts this error page."
+    },
+    {
+      "title": "Inconsistent Footer Implementation",
+      "description": "The footer shows only minimal version information, which is inconsistent with the varied footer implementations across the site and provides no additional navigation value.",
+      "evidence": [
+        "Footer contains only version attribution text",
+        "No footer navigation links present",
+        "Minimal padding and styling",
+        "Single-line layout"
+      ],
+      "businessImpact": "Missed opportunity to provide additional navigation options or helpful links in the footer, which could aid in error recovery.",
+      "siteContextRelevance": "Cross-page issue #9 (severity: low) identifies footer inconsistency site-wide: 'Footer content varies significantly - some pages have minimal version info, others include tagline, timestamps formatted inconsistently.' This page has the minimal variant."
+    }
+  ],
+  "optimizationOpportunities": [
+    {
+      "title": "Add Prominent Recovery CTA Buttons",
+      "description": "Add clear, actionable CTA buttons that guide users to helpful destinations. Include a primary 'Go to Dashboard' button and secondary options like 'View Recent Runs' or 'Browse Projects'.",
+      "expectedImpact": "high",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add a large primary CTA button below the error message: 'Go to Dashboard' using the purple accent color (#8B5CF6 or #7C3AED)",
+        "Include 2-3 secondary CTA buttons in a grid layout: 'View My Runs', 'Browse Projects', 'Check Settings'",
+        "Use consistent button styling matching site-wide CTA patterns (rounded corners, purple accent, white text)",
+        "Ensure minimum touch target size of 44x44px for mobile accessibility",
+        "Add hover states with subtle color shifts consistent with site patterns"
+      ],
+      "relatedElements": [
+        "error-message-section",
+        "main-content-area",
+        "cta-button-group"
+      ]
+    },
+    {
+      "title": "Implement Search Functionality",
+      "description": "Add a search bar directly on the 404 page to help users find their intended content without navigating through multiple sections.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add a search input field below the error message with placeholder text: 'Search for projects, runs, or settings...'",
+        "Style search bar consistently with other search implementations in the app (Projects page pattern)",
+        "Include search icon on left side of input field",
+        "Implement search functionality that queries across projects, runs, settings, and brand kits",
+        "Show search suggestions or autocomplete for common queries",
+        "Ensure search bar is keyboard-accessible and has proper ARIA labels"
+      ],
+      "relatedElements": [
+        "search-input-field",
+        "search-container",
+        "main-content-area"
+      ]
+    },
+    {
+      "title": "Add Helpful Contextual Content",
+      "description": "Expand the error message with helpful explanatory text about why the page might not exist and what users can do next. Make the copy more instructive and aligned with DesignForge's professional, technical tone.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Replace 'This page could not be found' with more helpful text: 'The page you're looking for doesn't exist. This could be due to a mistyped URL, an outdated link, or a page that has been moved or removed.'",
+        "Add a paragraph with next steps: 'Try searching for what you're looking for, or use the navigation above to browse DesignForge sections.'",
+        "Increase font size from 16px to 18px for better readability",
+        "Add subtle gray color (#94A3B8) for secondary explanatory text to create visual hierarchy",
+        "Ensure text contrast meets WCAG AA standards (4.5:1 minimum)"
+      ],
+      "relatedElements": [
+        "error-message-h2",
+        "error-description-paragraph"
+      ]
+    },
+    {
+      "title": "Include Popular Page Links",
+      "description": "Add a section showing the most commonly accessed pages or features in DesignForge to help users quickly navigate to likely destinations.",
+      "expectedImpact": "medium",
+      "effort": "moderate",
+      "recommendations": [
+        "Add a 'Popular Destinations' section with 4-6 links organized in a card grid",
+        "Include links to: Dashboard, Start New Review, Recent Runs, Projects Overview, Brand Kits, Settings",
+        "Use card-based UI pattern consistent with site-wide design (dark background #1E293B, rounded corners, subtle borders)",
+        "Add small icons next to each link for visual interest and scannability",
+        "Include brief descriptions under each link (e.g., 'Dashboard - View your design review metrics and recent activity')",
+        "Ensure hover states with purple accent color"
+      ],
+      "relatedElements": [
+        "popular-links-section",
+        "link-card-grid"
+      ]
+    },
+    {
+      "title": "Add 'Go Back' Button",
+      "description": "Implement a browser back button that allows users to return to their previous page, providing the most immediate recovery option.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add a secondary button with left arrow icon: '← Go Back'",
+        "Position button near top of main content, above or beside error message",
+        "Style as secondary CTA (outlined button or subtle gray background, not purple)",
+        "Implement using JavaScript: window.history.back()",
+        "Include keyboard shortcut hint in tooltip (e.g., 'Alt + Left Arrow')",
+        "Ensure 44x44px minimum touch target"
+      ],
+      "relatedElements": [
+        "back-button",
+        "main-content-area"
+      ]
+    },
+    {
+      "title": "Implement Breadcrumb Navigation",
+      "description": "Add breadcrumb navigation showing the user's path or the expected site hierarchy, helping them understand their location and navigate upward.",
+      "expectedImpact": "low",
+      "effort": "moderate",
+      "recommendations": [
+        "Add breadcrumb component above error message: 'Home > [Invalid Path]'",
+        "Style breadcrumbs consistently with any existing breadcrumb patterns (or establish new pattern)",
+        "Use chevron separators (>) with gray color (#64748B)",
+        "Make 'Home' link clickable to Dashboard",
+        "Show the invalid path segment in lighter gray to indicate current (error) location",
+        "This addresses cross-page issue #15 about missing breadcrumbs site-wide"
+      ],
+      "relatedElements": [
+        "breadcrumb-navigation",
+        "page-header"
+      ]
+    },
+    {
+      "title": "Add Visual Interest with Illustration",
+      "description": "Include a small, tasteful illustration or icon that makes the error page feel more polished and less stark while maintaining professional tone.",
+      "expectedImpact": "low",
+      "effort": "moderate",
+      "recommendations": [
+        "Add a subtle icon or illustration above the 404 text (e.g., broken link icon, magnifying glass, or abstract geometric shape)",
+        "Use purple accent color (#8B5CF6) for the illustration to maintain brand consistency",
+        "Keep illustration simple and professional - avoid overly playful designs given technical audience",
+        "Size illustration to 120-150px to avoid overwhelming the error message",
+        "Ensure illustration has proper alt text for accessibility"
+      ],
+      "relatedElements": [
+        "error-illustration",
+        "main-content-area"
+      ]
+    },
+    {
+      "title": "Enhance Footer with Helpful Links",
+      "description": "Expand the minimal footer to include helpful links like Documentation, Support, or Report Issue, providing additional recovery options.",
+      "expectedImpact": "low",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add footer navigation links: 'Documentation', 'Help & Support', 'Report Issue'",
+        "Maintain version information but add it as part of expanded footer",
+        "Style links with subtle gray color (#64748B) with purple hover state",
+        "Organize in horizontal layout with separator dots or pipes",
+        "This addresses cross-page issue #9 about footer inconsistency"
+      ],
+      "relatedElements": [
+        "page-footer",
+        "footer-links"
+      ]
+    },
+    {
+      "title": "Implement Sitemap Link",
+      "description": "Add a link to a full sitemap showing all sections and features of DesignForge, helping users discover or rediscover content.",
+      "expectedImpact": "low",
+      "effort": "moderate",
+      "recommendations": [
+        "Add a 'View Full Sitemap' link below the popular destinations section",
+        "Style as a text link with arrow icon: 'View Full Sitemap →'",
+        "Link to a dedicated sitemap page (if exists) or create collapsible sitemap section on 404 page",
+        "Show hierarchical structure: Dashboard, Runs, Projects, Settings (with sub-sections), Brand Kits (with tools)",
+        "Use indentation and different font sizes to show hierarchy"
+      ],
+      "relatedElements": [
+        "sitemap-link",
+        "sitemap-section"
+      ]
+    },
+    {
+      "title": "Track 404 Analytics",
+      "description": "Implement analytics tracking to log which URLs are generating 404 errors, helping identify broken links, common typos, or missing content opportunities.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add analytics event tracking when 404 page loads",
+        "Log the requested URL path, referrer, and timestamp",
+        "Send data to analytics platform (Google Analytics, Mixpanel, or custom solution)",
+        "Create dashboard to monitor most common 404 errors",
+        "Use insights to fix broken links, create redirects, or add missing pages"
+      ],
+      "relatedElements": [
+        "analytics-tracking-script"
+      ]
+    }
+  ],
+  "priorityScore": 68,
+  "quickWins": [
+    "Add primary CTA button 'Go to Dashboard' below error message using purple accent color (#8B5CF6)",
+    "Add '← Go Back' secondary button near top of content area implementing window.history.back()",
+    "Expand error message text to: 'The page you're looking for doesn't exist. This could be due to a mistyped URL, an outdated link, or a page that has been moved or removed.'",
+    "Add footer links for 'Documentation', 'Help & Support', 'Report Issue' to enhance footer utility",
+    "Implement analytics tracking to log 404 URL paths and referrers for broken link identification"
+  ],
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":102630,\"duration_api_ms\":101744,\"num_turns\":1,\"result\":\"{\\n  \\\"pageId\\\": \\\"path-wide\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/path\\\",\\n  \\\"breakpoint\\\": \\\"wide\\\",\\n  \\\"timestamp\\\": \\\"2026-01-23T00:00:00.000Z\\\",\\n  \\\"purpose\\\": \\\"This is a 404 error page designed to inform users that the requested page does not exist. Its primary purpose is to handle navigation errors gracefully while maintaining brand consistency and helping users recover from the error state by redirecting them to valid pages or content.\\\",\\n  \\\"targetAudience\\\": \\\"Developers, designers, and product managers who have encountered a broken link or mistyped URL while navigating the DesignForge application. These are technical users familiar with web applications who expect helpful error recovery options.\\\",\\n  \\\"conversionGoals\\\": [\\n    \\\"Guide users back to valid application pages (Dashboard, Runs, Projects, Settings, Brand Kits)\\\",\\n    \\\"Reduce frustration and maintain user engagement despite navigation error\\\",\\n    \\\"Prevent application abandonment by providing clear recovery paths\\\"\\n  ],\\n  \\\"strengths\\\": [\\n    {\\n      \\\"title\\\": \\\"Strong Brand Consistency\\\",\\n      \\\"description\\\": \\\"The 404 page maintains the DesignForge brand identity with consistent header navigation, logo placement, and dark theme aesthetic matching the rest of the application.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Logo prominently displayed in header\\\",\\n        \\\"Primary navigation links (Dashboard, Runs, Projects, Settings, Brand Kits) maintained\\\",\\n        \\\"Dark background (#0A0E1A) consistent with site-wide color palette\\\",\\n        \\\"Purple accent color (#A855F7) aligns with brand colors\\\",\\n        \\\"Minimal footer with version information matches other pages\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Maintains professional appearance and user trust even during error states, reducing the likelihood of users abandoning the application due to perceived instability or unprofessionalism\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Clear Visual Hierarchy\\\",\\n      \\\"description\\\": \\\"The error message uses excellent visual hierarchy with a prominent 72px H1 displaying '404', immediately communicating the error type to users.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Extremely large 404 heading (72px) dominates the viewport\\\",\\n        \\\"Centered layout focuses attention on error message\\\",\\n        \\\"Clear contrast between white text and dark background\\\",\\n        \\\"Simple, uncluttered design prevents cognitive overload\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Users immediately understand they've encountered an error, reducing confusion and setting clear expectations for the situation\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Good Text Contrast\\\",\\n      \\\"description\\\": \\\"Primary error text maintains good contrast ratio between white text (#FFFFFF) and dark background (#0A0E1A), ensuring readability.\\\",\\n      \\\"evidence\\\": [\\n        \\\"White text on very dark background provides high contrast\\\",\\n        \\\"Large font sizes (72px for H1, 16px for body) enhance readability\\\",\\n        \\\"Clean typography with sans-serif font stack\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Ensures accessibility and readability for all users, including those with visual impairments\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Maintains Navigation Context\\\",\\n      \\\"description\\\": \\\"The page preserves the main navigation header, allowing users to immediately navigate to any primary section without using the back button.\\\",\\n      \\\"evidence\\\": [\\n        \\\"All 5 primary navigation links present (Dashboard, Runs, Projects, Settings, Brand Kits)\\\",\\n        \\\"Logo clickable for homepage navigation\\\",\\n        \\\"Horizontal navigation layout consistent with site pattern\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces friction in error recovery by providing immediate access to all major sections, preventing user frustration and application abandonment\\\"\\n    }\\n  ],\\n  \\\"weaknesses\\\": [\\n    {\\n      \\\"title\\\": \\\"Missing Recovery Options\\\",\\n      \\\"description\\\": \\\"The page provides no helpful recovery mechanisms beyond the header navigation. There is no search functionality, no 'Go Back' button, no breadcrumb trail, and no suggested pages or sitemap to help users find their intended destination.\\\",\\n      \\\"evidence\\\": [\\n        \\\"No search bar present on error page\\\",\\n        \\\"No 'Go Back' or 'Return to Previous Page' button\\\",\\n        \\\"No breadcrumb navigation showing user's path\\\",\\n        \\\"No links to popular pages or sitemap\\\",\\n        \\\"No suggestions for similar or related content\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Users who land on this page have limited options for recovery, potentially leading to frustration and application abandonment. Users must manually navigate using header links without context about where they were trying to go.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is identified as a site-wide cross-page issue (#20): '404 error page lacks helpful recovery options - no search, sitemap, or suggested pages' with medium severity. Aligns with the broader pattern of missing contextual help throughout the application.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Generic Error Message\\\",\\n      \\\"description\\\": \\\"The error message 'This page could not be found' is generic and provides no context about why the page doesn't exist or what the user might do to find their intended content.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Only 7 words of body copy total\\\",\\n        \\\"No explanation of possible causes (typo, outdated link, moved page)\\\",\\n        \\\"No helpful suggestions or next steps beyond implied header navigation\\\",\\n        \\\"No indication of whether the page never existed or was removed\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Users receive no guidance on why they encountered the error or how to proceed, increasing cognitive load and frustration. This may lead to repeated unsuccessful attempts to access invalid URLs.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Aligns with site-wide content strategy issue of 'Empty states lack actionable CTAs' (cross-page issue #8). The technical, professional tone could accommodate more helpful, instructive language consistent with other pages.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"No Search Functionality\\\",\\n      \\\"description\\\": \\\"Unlike a typical 404 page, there is no search bar to help users find the content they were looking for, despite DesignForge having searchable content across projects, runs, and settings.\\\",\\n      \\\"evidence\\\": [\\n        \\\"No search input field present\\\",\\n        \\\"No search icon or search-related UI elements\\\",\\n        \\\"Page layout provides ample whitespace where search could be integrated\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Users cannot immediately search for their intended content, forcing them to navigate manually through sections. This increases time to recovery and may result in abandonment.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is specifically called out in cross-page issue #20 as a medium-severity problem. Search functionality exists elsewhere in the app (e.g., Projects page has search bar), making its absence here more noticeable.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Minimal Content Engagement\\\",\\n      \\\"description\\\": \\\"The page shows only the bare minimum content (error code and message) with extensive empty whitespace. No attempt is made to engage users, provide value, or guide them toward useful resources.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Only 7 words of content beyond header/footer\\\",\\n        \\\"No links to documentation, help resources, or popular pages\\\",\\n        \\\"No visual interest beyond the error message\\\",\\n        \\\"Large empty space in center of viewport\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"The page feels abandoned and unhelpful, potentially damaging user perception of the application's polish and attention to detail. Users may perceive this as unprofessional compared to modern error page standards.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Contrasts with the comprehensive, feature-rich pages throughout the rest of the application. The overall site assessment notes 'professional execution' - this page feels like an afterthought.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"No Actionable CTAs\\\",\\n      \\\"description\\\": \\\"Beyond passive navigation links in the header, there are no prominent call-to-action buttons guiding users to specific recovery actions like 'Go to Homepage', 'View Recent Runs', or 'Contact Support'.\\\",\\n      \\\"evidence\\\": [\\n        \\\"No CTA buttons in main content area\\\",\\n        \\\"No prominent 'Go Home' or 'Go Back' button\\\",\\n        \\\"No suggested actions for users to take\\\",\\n        \\\"Relies entirely on header navigation for recovery\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Users are not actively guided toward recovery actions, requiring them to make decisions without guidance. This increases cognitive load and time to recovery.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Directly relates to cross-page issue #8 (severity: medium): 'Empty states lack actionable CTAs - most show only instructional text and icon without prominent button to take action.' This is a known pattern across the application that particularly impacts this error page.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Inconsistent Footer Implementation\\\",\\n      \\\"description\\\": \\\"The footer shows only minimal version information, which is inconsistent with the varied footer implementations across the site and provides no additional navigation value.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Footer contains only version attribution text\\\",\\n        \\\"No footer navigation links present\\\",\\n        \\\"Minimal padding and styling\\\",\\n        \\\"Single-line layout\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Missed opportunity to provide additional navigation options or helpful links in the footer, which could aid in error recovery.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Cross-page issue #9 (severity: low) identifies footer inconsistency site-wide: 'Footer content varies significantly - some pages have minimal version info, others include tagline, timestamps formatted inconsistently.' This page has the minimal variant.\\\"\\n    }\\n  ],\\n  \\\"optimizationOpportunities\\\": [\\n    {\\n      \\\"title\\\": \\\"Add Prominent Recovery CTA Buttons\\\",\\n      \\\"description\\\": \\\"Add clear, actionable CTA buttons that guide users to helpful destinations. Include a primary 'Go to Dashboard' button and secondary options like 'View Recent Runs' or 'Browse Projects'.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add a large primary CTA button below the error message: 'Go to Dashboard' using the purple accent color (#8B5CF6 or #7C3AED)\\\",\\n        \\\"Include 2-3 secondary CTA buttons in a grid layout: 'View My Runs', 'Browse Projects', 'Check Settings'\\\",\\n        \\\"Use consistent button styling matching site-wide CTA patterns (rounded corners, purple accent, white text)\\\",\\n        \\\"Ensure minimum touch target size of 44x44px for mobile accessibility\\\",\\n        \\\"Add hover states with subtle color shifts consistent with site patterns\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"error-message-section\\\",\\n        \\\"main-content-area\\\",\\n        \\\"cta-button-group\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Implement Search Functionality\\\",\\n      \\\"description\\\": \\\"Add a search bar directly on the 404 page to help users find their intended content without navigating through multiple sections.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add a search input field below the error message with placeholder text: 'Search for projects, runs, or settings...'\\\",\\n        \\\"Style search bar consistently with other search implementations in the app (Projects page pattern)\\\",\\n        \\\"Include search icon on left side of input field\\\",\\n        \\\"Implement search functionality that queries across projects, runs, settings, and brand kits\\\",\\n        \\\"Show search suggestions or autocomplete for common queries\\\",\\n        \\\"Ensure search bar is keyboard-accessible and has proper ARIA labels\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"search-input-field\\\",\\n        \\\"search-container\\\",\\n        \\\"main-content-area\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Helpful Contextual Content\\\",\\n      \\\"description\\\": \\\"Expand the error message with helpful explanatory text about why the page might not exist and what users can do next. Make the copy more instructive and aligned with DesignForge's professional, technical tone.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Replace 'This page could not be found' with more helpful text: 'The page you're looking for doesn't exist. This could be due to a mistyped URL, an outdated link, or a page that has been moved or removed.'\\\",\\n        \\\"Add a paragraph with next steps: 'Try searching for what you're looking for, or use the navigation above to browse DesignForge sections.'\\\",\\n        \\\"Increase font size from 16px to 18px for better readability\\\",\\n        \\\"Add subtle gray color (#94A3B8) for secondary explanatory text to create visual hierarchy\\\",\\n        \\\"Ensure text contrast meets WCAG AA standards (4.5:1 minimum)\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"error-message-h2\\\",\\n        \\\"error-description-paragraph\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Include Popular Page Links\\\",\\n      \\\"description\\\": \\\"Add a section showing the most commonly accessed pages or features in DesignForge to help users quickly navigate to likely destinations.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add a 'Popular Destinations' section with 4-6 links organized in a card grid\\\",\\n        \\\"Include links to: Dashboard, Start New Review, Recent Runs, Projects Overview, Brand Kits, Settings\\\",\\n        \\\"Use card-based UI pattern consistent with site-wide design (dark background #1E293B, rounded corners, subtle borders)\\\",\\n        \\\"Add small icons next to each link for visual interest and scannability\\\",\\n        \\\"Include brief descriptions under each link (e.g., 'Dashboard - View your design review metrics and recent activity')\\\",\\n        \\\"Ensure hover states with purple accent color\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"popular-links-section\\\",\\n        \\\"link-card-grid\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add 'Go Back' Button\\\",\\n      \\\"description\\\": \\\"Implement a browser back button that allows users to return to their previous page, providing the most immediate recovery option.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add a secondary button with left arrow icon: '← Go Back'\\\",\\n        \\\"Position button near top of main content, above or beside error message\\\",\\n        \\\"Style as secondary CTA (outlined button or subtle gray background, not purple)\\\",\\n        \\\"Implement using JavaScript: window.history.back()\\\",\\n        \\\"Include keyboard shortcut hint in tooltip (e.g., 'Alt + Left Arrow')\\\",\\n        \\\"Ensure 44x44px minimum touch target\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"back-button\\\",\\n        \\\"main-content-area\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Implement Breadcrumb Navigation\\\",\\n      \\\"description\\\": \\\"Add breadcrumb navigation showing the user's path or the expected site hierarchy, helping them understand their location and navigate upward.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add breadcrumb component above error message: 'Home > [Invalid Path]'\\\",\\n        \\\"Style breadcrumbs consistently with any existing breadcrumb patterns (or establish new pattern)\\\",\\n        \\\"Use chevron separators (>) with gray color (#64748B)\\\",\\n        \\\"Make 'Home' link clickable to Dashboard\\\",\\n        \\\"Show the invalid path segment in lighter gray to indicate current (error) location\\\",\\n        \\\"This addresses cross-page issue #15 about missing breadcrumbs site-wide\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"breadcrumb-navigation\\\",\\n        \\\"page-header\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Visual Interest with Illustration\\\",\\n      \\\"description\\\": \\\"Include a small, tasteful illustration or icon that makes the error page feel more polished and less stark while maintaining professional tone.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add a subtle icon or illustration above the 404 text (e.g., broken link icon, magnifying glass, or abstract geometric shape)\\\",\\n        \\\"Use purple accent color (#8B5CF6) for the illustration to maintain brand consistency\\\",\\n        \\\"Keep illustration simple and professional - avoid overly playful designs given technical audience\\\",\\n        \\\"Size illustration to 120-150px to avoid overwhelming the error message\\\",\\n        \\\"Ensure illustration has proper alt text for accessibility\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"error-illustration\\\",\\n        \\\"main-content-area\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Enhance Footer with Helpful Links\\\",\\n      \\\"description\\\": \\\"Expand the minimal footer to include helpful links like Documentation, Support, or Report Issue, providing additional recovery options.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add footer navigation links: 'Documentation', 'Help & Support', 'Report Issue'\\\",\\n        \\\"Maintain version information but add it as part of expanded footer\\\",\\n        \\\"Style links with subtle gray color (#64748B) with purple hover state\\\",\\n        \\\"Organize in horizontal layout with separator dots or pipes\\\",\\n        \\\"This addresses cross-page issue #9 about footer inconsistency\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"page-footer\\\",\\n        \\\"footer-links\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Implement Sitemap Link\\\",\\n      \\\"description\\\": \\\"Add a link to a full sitemap showing all sections and features of DesignForge, helping users discover or rediscover content.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add a 'View Full Sitemap' link below the popular destinations section\\\",\\n        \\\"Style as a text link with arrow icon: 'View Full Sitemap →'\\\",\\n        \\\"Link to a dedicated sitemap page (if exists) or create collapsible sitemap section on 404 page\\\",\\n        \\\"Show hierarchical structure: Dashboard, Runs, Projects, Settings (with sub-sections), Brand Kits (with tools)\\\",\\n        \\\"Use indentation and different font sizes to show hierarchy\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"sitemap-link\\\",\\n        \\\"sitemap-section\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Track 404 Analytics\\\",\\n      \\\"description\\\": \\\"Implement analytics tracking to log which URLs are generating 404 errors, helping identify broken links, common typos, or missing content opportunities.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add analytics event tracking when 404 page loads\\\",\\n        \\\"Log the requested URL path, referrer, and timestamp\\\",\\n        \\\"Send data to analytics platform (Google Analytics, Mixpanel, or custom solution)\\\",\\n        \\\"Create dashboard to monitor most common 404 errors\\\",\\n        \\\"Use insights to fix broken links, create redirects, or add missing pages\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"analytics-tracking-script\\\"\\n      ]\\n    }\\n  ],\\n  \\\"priorityScore\\\": 68,\\n  \\\"quickWins\\\": [\\n    \\\"Add primary CTA button 'Go to Dashboard' below error message using purple accent color (#8B5CF6)\\\",\\n    \\\"Add '← Go Back' secondary button near top of content area implementing window.history.back()\\\",\\n    \\\"Expand error message text to: 'The page you're looking for doesn't exist. This could be due to a mistyped URL, an outdated link, or a page that has been moved or removed.'\\\",\\n    \\\"Add footer links for 'Documentation', 'Help & Support', 'Report Issue' to enhance footer utility\\\",\\n    \\\"Implement analytics tracking to log 404 URL paths and referrers for broken link identification\\\"\\n  ]\\n}\",\"session_id\":\"f376f257-cc5f-434b-b604-6cf669490f27\",\"total_cost_usd\":0.1389678,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":15846,\"cache_read_input_tokens\":30721,\"output_tokens\":4688,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":15846}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":3,\"outputTokens\":4688,\"cacheReadInputTokens\":30721,\"cacheCreationInputTokens\":15846,\"webSearchRequests\":0,\"costUSD\":0.1389678,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"13f8e04e-5645-402c-b30f-b17f768c8e86\"}"
+}

@@ -1,0 +1,441 @@
+{
+  "pageId": "settings-knowledge-base-wide",
+  "url": "http://localhost:4000/settings/knowledge-base",
+  "breakpoint": "wide",
+  "timestamp": "2026-01-23T00:00:00.000Z",
+  "purpose": "This page serves as the configuration hub for Knowledge Base settings in DesignForge, allowing users to customize how the system collects and utilizes brand toolkit information, competitor analysis data, and design inspiration for AI-powered design reviews. It enables power users and administrators to fine-tune the AI's contextual understanding to produce more relevant and personalized design recommendations.",
+  "targetAudience": "Primary users are UX designers, product managers, and developers who need to configure DesignForge's knowledge base to align with their brand guidelines, competitive landscape, and design preferences. These are technical users comfortable with configuration interfaces who want granular control over AI analysis inputs.",
+  "conversionGoals": [
+    "Primary: Successfully configure and save Knowledge Base settings to enhance AI analysis quality",
+    "Secondary: Navigate to sub-sections (Brand Toolkit, Competitor Analysis, Design Inspiration) to add specific knowledge base content",
+    "Tertiary: Understand available configuration options and their impact on design review outputs"
+  ],
+  "strengths": [
+    {
+      "title": "Excellent Visual Hierarchy and Information Architecture",
+      "description": "The page demonstrates exceptional organization with clear separation between navigation layers (primary header, settings tabs, knowledge base sub-tabs) and content areas. The two-column sidebar layout with persistent left navigation provides excellent context awareness, and the card-based content presentation creates clear visual boundaries for different setting groups.",
+      "evidence": [
+        "Clear top-to-bottom hierarchy: header navigation → settings tabs → knowledge base sub-tabs → settings content",
+        "Consistent 16px/24px spacing units creating comfortable breathing room",
+        "Card-based layout grouping related settings logically",
+        "Visual separation through color contrast (#0A0E1A background vs #1E293B cards)"
+      ],
+      "businessImpact": "Strong visual hierarchy reduces cognitive load and improves task completion rates. Users can quickly locate specific settings, reducing configuration time and support requests. Clear organization supports scalability as more settings are added."
+    },
+    {
+      "title": "Strong Brand Identity with Strategic Purple Accent Usage",
+      "description": "The page effectively leverages the DesignForge brand color (#6366F1 purple) as a strategic accent for interactive elements and active states, creating visual consistency with the broader application while maintaining professional dark theme aesthetics. This creates strong brand recognition and guides user attention to actionable elements.",
+      "evidence": [
+        "Purple accent (#6366F1) used consistently for active tab states",
+        "Interactive elements (toggles, buttons, links) maintain purple color for hover/active states",
+        "Aligns with site-wide 92% brand consistency score",
+        "Dark theme (#0A0E1A, #1E293B) provides professional context appropriate for technical users"
+      ],
+      "businessImpact": "Consistent brand identity builds trust and professionalism, critical for enterprise adoption. Strategic color usage improves usability by making interactive elements immediately recognizable, reducing interaction friction and improving user confidence."
+    },
+    {
+      "title": "Clear Labeling and Descriptive Helper Text",
+      "description": "Each setting option includes clear, descriptive labels paired with helpful explanatory text that clarifies the purpose and impact of each configuration choice. This self-documenting approach reduces learning curve and enables users to make informed decisions without external documentation.",
+      "evidence": [
+        "Setting labels are concise and action-oriented",
+        "Helper text beneath each setting explains functionality",
+        "Multi-select options (Typography, Cards, Whitespace) are clearly labeled",
+        "Toggle switches include descriptive context"
+      ],
+      "businessImpact": "Self-documenting interface reduces training costs, support burden, and configuration errors. Clear descriptions improve user confidence when making configuration changes, increasing feature adoption and reducing abandonment of complex settings."
+    },
+    {
+      "title": "Logical Settings Grouping and Nested Navigation",
+      "description": "Settings are organized into logical categories (General, Workflow, Crawler, Capture, Analysis, Projects, Knowledge Base) with Knowledge Base further subdivided into Overview, Brand Toolkit, Competitor Analysis, and Design Inspiration. This hierarchical organization matches user mental models for configuration management.",
+      "evidence": [
+        "8 top-level settings categories align with functional areas",
+        "Knowledge Base subdivisions group related content types",
+        "Persistent left navigation provides context awareness",
+        "Breadcrumb-style visual hierarchy (though actual breadcrumbs missing)"
+      ],
+      "businessImpact": "Logical organization reduces time-to-task completion and improves discoverability of advanced features. Users can develop accurate mental models of system capabilities, increasing power user efficiency and reducing frustration from settings being 'hidden' or hard to find."
+    }
+  ],
+  "weaknesses": [
+    {
+      "title": "Three-Level Navigation Hierarchy Creates Cognitive Overload",
+      "description": "The page implements three distinct navigation layers (primary header navigation, settings category tabs, knowledge base sub-tabs) that create significant cognitive burden, especially for new users. This navigation complexity is identified as a high-severity site-wide issue affecting all /settings/knowledge-base/* pages. The visual weight of three horizontal navigation bars competes for attention and increases the perceived complexity of a configuration task.",
+      "evidence": [
+        "Header navigation: Dashboard, Runs, Settings, Projects, Brand Kits",
+        "Settings tabs: General, Workflow, Crawler, Capture, Analysis, Projects, Knowledge Base",
+        "Knowledge Base sub-tabs: Overview, Brand Toolkit, Competitor Analysis, Design Inspiration",
+        "Each navigation layer uses similar visual treatment (horizontal tabs with icons)",
+        "Site context identifies this as affecting mobile/tablet usability significantly"
+      ],
+      "businessImpact": "Complex navigation increases time-to-task, raises abandonment rates for configuration tasks, and creates support burden from users unable to locate settings. New users may perceive the application as overly complex, reducing trial-to-paid conversion rates. Mobile users are disproportionately affected, limiting accessibility for on-the-go configuration.",
+      "siteContextRelevance": "This is a high-severity site-wide issue affecting all Settings and Knowledge Base pages. Site context recommends breadcrumb navigation as an alternative and collapsible/hamburger menus on mobile to reduce navigation layer visibility."
+    },
+    {
+      "title": "No Visual Indication of Unsaved Changes",
+      "description": "The settings form provides no feedback when users modify configuration values, leaving them uncertain whether changes are auto-saved or require manual save action. This is a site-wide issue affecting all /settings/* pages and creates significant user anxiety about data loss, particularly when navigating between settings tabs or closing the browser.",
+      "evidence": [
+        "No 'unsaved changes' indicator visible in UI",
+        "No warning dialog when navigating away with modified settings",
+        "Save button presence unclear from page review data",
+        "Timestamp at bottom is too small and low contrast to serve as save confirmation",
+        "Site context identifies this as medium-severity issue across all settings pages"
+      ],
+      "businessImpact": "Lack of save feedback creates user anxiety and may lead to accidental data loss, eroding trust in the application. Users may develop workarounds (taking notes, screenshots) that reduce efficiency. This particularly affects configuration-heavy workflows where users adjust multiple settings across tabs, increasing risk of lost work and support requests.",
+      "siteContextRelevance": "Medium-severity site-wide issue affecting all settings pages. Site context recommends visual indicator for 'dirty' state and warning dialog when navigating away with unsaved changes."
+    },
+    {
+      "title": "Low Contrast Text Fails WCAG AA Accessibility Standards",
+      "description": "Helper text and setting descriptions use low-contrast gray colors (#64748B, potentially #334155) on dark backgrounds (#0A0E1A, #1E293B) that likely fail WCAG AA minimum contrast ratio of 4.5:1 for small text. This is a high-severity site-wide accessibility issue affecting all pages and significantly impacts users with visual impairments, color blindness, or viewing in bright ambient lighting.",
+      "evidence": [
+        "Typography system shows font sizes as small as 12px used for helper text",
+        "Color palette includes mid-gray #64748B and #334155 likely used for secondary text",
+        "Dark backgrounds #0A0E1A and #1E293B provide insufficient contrast base",
+        "Settings timestamp noted as 'very small and low contrast'",
+        "Site context identifies this as high-severity issue across all pages"
+      ],
+      "businessImpact": "Accessibility failures create legal compliance risk (ADA, Section 508), exclude users with disabilities (reducing addressable market), and harm brand perception. Poor text contrast increases reading fatigue for all users, reducing time-on-task efficiency and increasing configuration errors from misread settings descriptions. Enterprise customers increasingly require WCAG AA compliance, making this a sales blocker.",
+      "siteContextRelevance": "High-severity site-wide accessibility issue. Site context recommends using #94A3B8 or lighter for secondary text to meet WCAG AA standards and increasing minimum font size to 14px."
+    },
+    {
+      "title": "Multi-Select Chips Lack Clear Selected State Indication",
+      "description": "The multi-select options (Typography, Cards, Whitespace) do not provide sufficiently clear visual feedback to indicate which options are currently selected versus unselected. Users may need to interact with these elements to understand their current state, creating uncertainty and requiring additional clicks to verify configuration.",
+      "evidence": [
+        "Page review identifies multi-select chips could 'benefit from visual indication that they are selected'",
+        "Color-based state changes may not be perceivable to colorblind users",
+        "No text labels (e.g., checkmarks, 'Selected' text) supplement color changes",
+        "Similar to toggle switch issue where active state 'may not be immediately obvious'"
+      ],
+      "businessImpact": "Unclear selected states increase interaction cost (users must click to verify state), create configuration errors where users believe options are selected when they're not (or vice versa), and reduce accessibility for users who cannot perceive subtle color differences. This undermines confidence in configuration changes and may lead to unexpected AI analysis results.",
+      "siteContextRelevance": "Related to site-wide pattern of insufficient state indicators on interactive elements, including toggle switches lacking ON/OFF labels (medium-severity issue across settings pages)."
+    },
+    {
+      "title": "Missing Contextual Help for Technical Configuration Options",
+      "description": "The page lacks tooltips, info icons, or help links to explain complex or technical settings that may be unfamiliar to users. While the page has helper text, some settings may require deeper explanation of trade-offs, performance implications, or example use cases that inline descriptions cannot adequately cover.",
+      "evidence": [
+        "Page review notes 'No visible help or documentation links for complex settings'",
+        "Page review opportunities include 'Add tooltips or info icons for settings that may need additional explanation'",
+        "Site context identifies this as high-severity issue with missing tooltips for technical terms across application",
+        "Knowledge Base settings likely include technical concepts requiring explanation"
+      ],
+      "businessImpact": "Missing contextual help increases support burden, creates configuration errors from misunderstood settings, and reduces feature adoption as users avoid settings they don't fully understand. Power users cannot access advanced features effectively, reducing product differentiation and competitive advantage. Time-to-value increases as users require external documentation or support to complete configuration.",
+      "siteContextRelevance": "High-severity site-wide content issue. Site context shows missing tooltips for technical terms like 'Code-Aware Analysis', 'Review Mode', 'Transformer AI' across multiple pages. Recommendation is to implement tooltip components with info icons."
+    },
+    {
+      "title": "Inconsistent Purple Accent Color Implementation",
+      "description": "The page uses #6366F1 as the primary purple accent, but site-wide analysis reveals purple accent colors vary between #8B5CF6, #7C3AED, #6366F1, and #A855F7 across different pages. This inconsistency may be present in this page's interactive states (hover, active, focus) even if the default state uses #6366F1, undermining brand consistency.",
+      "evidence": [
+        "Page shows primary purple as #6366F1",
+        "Site context identifies medium-severity issue: purple accent varies across pages",
+        "Site-wide color palette includes multiple purple variants without clear system",
+        "Brand consistency score of 92% indicates room for improvement"
+      ],
+      "businessImpact": "Color inconsistency undermines brand cohesion, creates perception of lower quality and lack of attention to detail, and complicates design system maintenance. Users may perceive different sections as separate applications or experience cognitive dissonance when switching between pages. This makes future UI updates more costly as multiple color variants must be maintained.",
+      "siteContextRelevance": "Medium-severity site-wide inconsistency issue affecting settings, brand-kits, projects, and runs sections. Site context recommends defining single primary purple accent color variable for consistent use across all interactive elements."
+    },
+    {
+      "title": "Settings Timestamp Too Small and Low Contrast",
+      "description": "The timestamp indicator at the bottom of the settings page uses very small font size (likely 12px) and low contrast, making it difficult to read and identify when settings were last modified or saved. This compounds the unsaved changes issue by failing to provide clear save confirmation feedback.",
+      "evidence": [
+        "Page review notes 'Settings timestamp at bottom is very small and low contrast'",
+        "Typography system shows 12px as smallest font size",
+        "Footer content identified as low contrast in site context",
+        "Combined with missing unsaved changes indicator creates ambiguity"
+      ],
+      "businessImpact": "Users cannot easily verify when settings were last saved, creating uncertainty about configuration state and increasing risk of using outdated settings. Small, low-contrast timestamps are particularly problematic for users with visual impairments. This reduces trust in the save/auto-save mechanism and may cause users to manually re-enter settings they've already configured.",
+      "siteContextRelevance": "Related to site-wide issues with small font sizes (12px) and low-contrast footer content. Site context recommends minimum 14px font size and standardized footer component with consistent timestamp formatting."
+    },
+    {
+      "title": "No Default Active Tab Indication",
+      "description": "Based on site context friction points for the 'Configure Settings' user journey, the Knowledge Base settings page may suffer from unclear default tab selection, leaving users uncertain about which sub-section (Overview, Brand Toolkit, Competitor Analysis, Design Inspiration) is currently active on initial page load.",
+      "evidence": [
+        "Site context user journey friction: 'No default tab is visually selected/active, leaving users uncertain about current context'",
+        "Page has nested sub-navigation tabs for Knowledge Base sections",
+        "Tab navigation styling inconsistencies identified across site",
+        "Visual hierarchy relies heavily on active state indicators"
+      ],
+      "businessImpact": "Unclear active tab state creates initial disorientation, forcing users to click tabs to identify current location. This increases time-to-task and creates perception of buggy or incomplete interface. Users may accidentally configure the wrong section, creating data integrity issues and requiring rework.",
+      "siteContextRelevance": "Part of site-wide tab navigation inconsistency issue (medium-severity). Site context shows tab styling varies between icon-based and text-based, with inconsistent active state indicators (underline vs background color)."
+    }
+  ],
+  "optimizationOpportunities": [
+    {
+      "title": "Implement Unsaved Changes Indicator with Save Confirmation",
+      "description": "Add a prominent visual indicator when settings values are modified but not saved, combined with confirmation feedback when changes are successfully saved. Include a warning dialog if users attempt to navigate away from the page with unsaved changes. This addresses both user anxiety about data loss and provides clear feedback on save state.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add a sticky notification bar at top of settings content area showing 'You have unsaved changes' with distinct background color (e.g., orange/amber #F59E0B at low opacity)",
+        "Include 'Save Settings' and 'Discard Changes' buttons in the notification bar",
+        "Show toast notification with checkmark icon when changes are successfully saved: 'Settings saved at [timestamp]'",
+        "Implement browser beforeunload event listener to warn when navigating away with unsaved changes",
+        "Add visual 'dirty' indicator (e.g., small dot) next to modified form fields",
+        "Update settings timestamp immediately on successful save with brief highlight animation",
+        "Ensure save state persists across tab switches within settings section"
+      ],
+      "relatedElements": [
+        "settings-form",
+        "save-button",
+        "settings-timestamp",
+        "knowledge-base-tabs",
+        "notification-bar-component"
+      ]
+    },
+    {
+      "title": "Increase Text Contrast for WCAG AA Compliance",
+      "description": "Audit and adjust all text colors to meet WCAG AA minimum contrast ratio of 4.5:1 for normal text and 3:1 for large text (18px+). Prioritize helper text, setting descriptions, and timestamp elements that currently use low-contrast grays. This is a critical accessibility fix that also improves readability for all users.",
+      "expectedImpact": "high",
+      "effort": "quick-win",
+      "recommendations": [
+        "Replace #64748B and #334155 secondary text colors with #94A3B8 or lighter for better contrast against dark backgrounds",
+        "Audit specific color combinations using WebAIM contrast checker: #94A3B8 on #1E293B = 5.8:1 (passes AA), #CBD5E1 on #0A0E1A = 10.5:1 (passes AAA)",
+        "Increase settings timestamp text color to #CBD5E1 for maximum legibility",
+        "Update helper text beneath settings to use #94A3B8 minimum",
+        "Maintain primary white text (#FFFFFF) for headings and labels",
+        "Document contrast-safe color combinations in design system for consistency",
+        "Run automated accessibility audit to verify all text meets WCAG AA standards"
+      ],
+      "relatedElements": [
+        "helper-text-elements",
+        "settings-descriptions",
+        "settings-timestamp",
+        "secondary-labels",
+        "footer-text"
+      ]
+    },
+    {
+      "title": "Add Breadcrumb Navigation to Reduce Navigation Complexity",
+      "description": "Implement breadcrumb navigation showing the current location hierarchy (e.g., 'Settings > Knowledge Base > Overview') to provide context awareness while reducing visual weight of three-level tab navigation. On mobile, replace secondary tab navigation with breadcrumbs and hamburger menu to reduce cognitive overload.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add breadcrumb component below primary header navigation, showing: 'Settings > Knowledge Base > [Current Section]'",
+        "Make breadcrumb segments clickable for quick navigation to parent levels",
+        "Use subtle styling (14px, #94A3B8 text with '>' separator) to avoid adding visual clutter",
+        "On mobile/tablet breakpoints (<1024px), replace Knowledge Base sub-tabs with hamburger dropdown menu",
+        "Keep only primary header navigation visible on mobile, with breadcrumbs providing hierarchical context",
+        "Add keyboard navigation support (Alt+Up to go up one level)",
+        "Include breadcrumb structured data markup for SEO benefits",
+        "Animate breadcrumb updates when navigating between sections for visual continuity"
+      ],
+      "relatedElements": [
+        "primary-navigation-header",
+        "settings-tabs-navigation",
+        "knowledge-base-tabs",
+        "mobile-navigation-menu",
+        "breadcrumb-component"
+      ]
+    },
+    {
+      "title": "Enhance Multi-Select Chips with Clear Selected State Indicators",
+      "description": "Improve the visual design of multi-select options (Typography, Cards, Whitespace) to make selected vs unselected states immediately obvious through multiple visual cues including color, iconography, and text. This reduces interaction cost and improves accessibility for colorblind users.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add checkmark icon (✓) to selected chips, positioned at left or right edge",
+        "Increase background color opacity/brightness for selected chips: use #6366F1 at 20% opacity for selected, 5% for unselected",
+        "Add subtle border to selected chips: 1px solid #6366F1",
+        "Include aria-pressed='true/false' attribute for screen reader accessibility",
+        "Add hover state that previews selection appearance before click",
+        "Consider toggle animation (scale/fade) when clicking to provide tactile feedback",
+        "Ensure keyboard navigation works with Space to toggle and Arrow keys to move between options",
+        "Test with colorblind simulation tools to verify non-color indicators are sufficient"
+      ],
+      "relatedElements": [
+        "multi-select-chips-typography",
+        "multi-select-chips-cards",
+        "multi-select-chips-whitespace",
+        "chip-component-library"
+      ]
+    },
+    {
+      "title": "Add Contextual Help Tooltips with Info Icons",
+      "description": "Implement tooltip components with info icons (ⓘ) next to setting labels that require additional explanation beyond what inline helper text can provide. Tooltips should explain technical concepts, trade-offs, performance implications, and provide example use cases to help users make informed configuration decisions.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add small info icon (ⓘ) next to settings that benefit from additional context",
+        "Implement tooltip component that appears on hover (desktop) and tap (mobile) with 200ms delay",
+        "Tooltip content should be concise (2-3 sentences max) with optional 'Learn more' link to documentation",
+        "Use consistent tooltip styling: dark background (#1E293B), white text, 14px font, max-width 280px",
+        "Position tooltips intelligently to avoid covering important UI elements",
+        "Include keyboard accessibility (focus state triggers tooltip, Escape closes)",
+        "Add tooltips for technical settings related to Knowledge Base configuration, AI analysis parameters, and data collection options",
+        "Consider progressive disclosure: 'Basic' vs 'Advanced' toggle that shows/hides advanced settings with tooltips"
+      ],
+      "relatedElements": [
+        "setting-labels",
+        "info-icon-components",
+        "tooltip-overlay",
+        "knowledge-base-form-fields"
+      ]
+    },
+    {
+      "title": "Standardize Purple Accent Color Across All Interactive States",
+      "description": "Define and implement a single primary purple accent color variable (#6366F1 recommended based on site usage) for all interactive elements, hover states, active states, and focus indicators. Create CSS custom properties or design tokens to enforce consistency across the entire settings section and eventually site-wide.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Audit all purple color usage on this page and identify variations",
+        "Define CSS custom property: --color-primary-purple: #6366F1",
+        "Create additional purple shades using consistent system: --color-purple-light: #818CF8 (hover), --color-purple-dark: #4F46E5 (active)",
+        "Update all interactive elements to use --color-primary-purple variable",
+        "Apply to: active tab indicators, toggle switches, buttons, links, checkboxes, selected chip states",
+        "Document purple color system in design system guidelines",
+        "Run visual regression tests to ensure no unintended color changes",
+        "Coordinate with site-wide color standardization effort identified in site context"
+      ],
+      "relatedElements": [
+        "tab-navigation-active-state",
+        "toggle-switches",
+        "cta-buttons",
+        "selected-chips",
+        "form-focus-states",
+        "css-variables"
+      ]
+    },
+    {
+      "title": "Improve Settings Timestamp Visibility and Formatting",
+      "description": "Increase the font size, contrast, and positioning of the settings timestamp to make it easily readable and serve as clear save confirmation feedback. Standardize timestamp formatting to show both absolute and relative time for user convenience.",
+      "expectedImpact": "low",
+      "effort": "quick-win",
+      "recommendations": [
+        "Increase timestamp font size from 12px to 14px minimum",
+        "Change timestamp color to #94A3B8 or #CBD5E1 for better contrast",
+        "Reposition timestamp from bottom footer to near save button or top of settings card",
+        "Format timestamp to show both relative and absolute time: 'Last saved 2 minutes ago (Jan 23, 2026 at 2:45 PM)'",
+        "Add brief highlight/fade animation when timestamp updates after save",
+        "Consider icon prefix (🕐 or checkmark) to draw attention to save confirmation",
+        "Make timestamp more prominent immediately after save action, then fade to subtle styling after 3 seconds",
+        "Ensure timestamp updates in real-time or on page focus to reflect latest save state"
+      ],
+      "relatedElements": [
+        "settings-timestamp",
+        "save-button",
+        "settings-footer",
+        "save-confirmation-feedback"
+      ]
+    },
+    {
+      "title": "Ensure Clear Default Active Tab Indication",
+      "description": "Implement clear visual styling for the default active tab in the Knowledge Base sub-navigation to immediately orient users on page load. Standardize active tab indicators across all tab navigation components to use consistent purple underline or background treatment.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Set 'Overview' as default active tab on initial page load to /settings/knowledge-base",
+        "Apply clear active state styling: 2-3px purple (#6366F1) bottom border with 100% opacity",
+        "Inactive tabs should have subtle hover state: purple border at 40% opacity",
+        "Ensure active tab text color is brighter (#FFFFFF) vs inactive tabs (#94A3B8)",
+        "Add aria-current='page' attribute to active tab for accessibility",
+        "Standardize tab active state pattern across all settings sections and knowledge base sub-tabs",
+        "Consider subtle background fill for active tab in addition to border: #6366F1 at 10% opacity",
+        "Test active state visibility in various lighting conditions and on different displays"
+      ],
+      "relatedElements": [
+        "knowledge-base-tabs",
+        "tab-navigation-component",
+        "overview-tab",
+        "active-tab-indicator"
+      ]
+    },
+    {
+      "title": "Add Toggle Switch ON/OFF Labels for Clarity",
+      "description": "Enhance toggle switches with clear ON/OFF text labels or state indicators to make their current state immediately obvious without relying solely on position and color. This improves accessibility for colorblind users and reduces cognitive load for all users.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add small 'ON' text inside toggle switch knob when active (purple background)",
+        "Add small 'OFF' text inside toggle switch knob when inactive (gray background)",
+        "Alternative: position 'On' / 'Off' text labels to the right of toggle switch showing current state",
+        "Use icon-based indicators as supplement: checkmark (✓) for ON, X or dash (—) for OFF",
+        "Ensure toggle animation clearly shows state transition when clicked",
+        "Increase toggle switch size slightly if needed to accommodate text labels (minimum 44px touch target)",
+        "Add aria-label describing toggle state and purpose for screen readers",
+        "Consider color-independent indicators like fill patterns or shapes for colorblind accessibility"
+      ],
+      "relatedElements": [
+        "toggle-switches",
+        "settings-toggles",
+        "form-controls"
+      ]
+    },
+    {
+      "title": "Implement Keyboard Shortcuts for Settings Navigation",
+      "description": "Add keyboard shortcuts for power users to quickly save settings, reset to defaults, and navigate between settings tabs without mouse interaction. Display shortcut hints in tooltips and consider a keyboard shortcuts help modal accessible via '?' key.",
+      "expectedImpact": "low",
+      "effort": "moderate",
+      "recommendations": [
+        "Implement Cmd/Ctrl+S to save settings from anywhere in settings section",
+        "Add Cmd/Ctrl+R to reset current settings group to defaults (with confirmation)",
+        "Use Cmd/Ctrl+K to open settings search/jump menu (future enhancement)",
+        "Implement Alt+Number (Alt+1 through Alt+8) to jump between main settings categories",
+        "Add Tab/Shift+Tab navigation through form fields with visible focus indicators",
+        "Create keyboard shortcuts help modal triggered by '?' key showing all available shortcuts",
+        "Display shortcut hints in button tooltips: 'Save Settings (Cmd+S)'",
+        "Add subtle visual feedback (brief highlight) when keyboard shortcut is triggered",
+        "Ensure shortcuts don't conflict with browser defaults or screen reader shortcuts"
+      ],
+      "relatedElements": [
+        "save-button",
+        "reset-button",
+        "settings-tabs",
+        "keyboard-shortcuts-modal",
+        "form-fields"
+      ]
+    },
+    {
+      "title": "Add Settings Search Functionality",
+      "description": "Implement search functionality to help users quickly locate specific settings as the Knowledge Base configuration grows in complexity. Search should support keyword matching on setting labels, descriptions, and category names with instant results filtering.",
+      "expectedImpact": "medium",
+      "effort": "significant",
+      "recommendations": [
+        "Add search input field at top of settings content area or in left sidebar",
+        "Implement instant search filtering that highlights matching settings and hides non-matches",
+        "Search should match against: setting labels, helper text descriptions, category names, and tab names",
+        "Show search results count: 'Found 3 settings matching \"typography\"'",
+        "Add keyboard shortcut Cmd/Ctrl+K or Cmd/Ctrl+F to focus search input",
+        "Implement fuzzy matching for typo tolerance",
+        "Highlight matching text in search results with yellow/amber background",
+        "Add 'Clear search' X button that restores full settings view",
+        "Consider search suggestions dropdown showing popular or recently accessed settings",
+        "Track search analytics to identify which settings users struggle to find"
+      ],
+      "relatedElements": [
+        "settings-search-input",
+        "settings-content-area",
+        "search-results-filter",
+        "left-sidebar-navigation"
+      ]
+    },
+    {
+      "title": "Implement Skeleton Loading States for Settings",
+      "description": "Replace text-based 'Loading...' indicators with skeleton screens that show the expected structure of settings content while data loads. This improves perceived performance and provides visual continuity, particularly for users with slower connections.",
+      "expectedImpact": "low",
+      "effort": "moderate",
+      "recommendations": [
+        "Create skeleton components matching settings card layout: header area, form fields, toggle positions",
+        "Use animated gradient shimmer effect (light-to-dark sweep) to indicate loading state",
+        "Skeleton should show approximate number and type of form elements (text inputs, toggles, chips)",
+        "Maintain consistent spacing and layout between skeleton and actual content to avoid layout shift",
+        "Set reasonable loading timeout (5-10 seconds) before showing error state if data doesn't load",
+        "Consider progressive loading: show header and navigation immediately, then load settings content",
+        "Use CSS animations with reduced motion preference support for accessibility",
+        "Test skeleton timing to ensure it shows for minimum 300ms (avoid flash of skeleton for fast loads)"
+      ],
+      "relatedElements": [
+        "settings-content-area",
+        "loading-state-component",
+        "skeleton-components",
+        "settings-cards"
+      ]
+    }
+  ],
+  "priorityScore": 78,
+  "quickWins": [
+    "Increase text contrast for helper text and timestamps to #94A3B8 minimum for WCAG AA compliance (addresses high-severity accessibility issue)",
+    "Add checkmark icons to selected multi-select chips with 1px purple border to clarify selected state",
+    "Standardize purple accent color to #6366F1 across all interactive elements by implementing CSS custom property",
+    "Increase settings timestamp font size from 12px to 14px and change color to #CBD5E1 for better visibility",
+    "Apply clear active state to default Knowledge Base tab (Overview) with 2-3px purple bottom border and aria-current='page' attribute"
+  ],
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":180487,\"duration_api_ms\":179344,\"num_turns\":1,\"result\":\"```json\\n{\\n  \\\"pageId\\\": \\\"settings-knowledge-base-wide\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/settings/knowledge-base\\\",\\n  \\\"breakpoint\\\": \\\"wide\\\",\\n  \\\"timestamp\\\": \\\"2026-01-23T00:00:00.000Z\\\",\\n  \\\"purpose\\\": \\\"This page serves as the configuration hub for Knowledge Base settings in DesignForge, allowing users to customize how the system collects and utilizes brand toolkit information, competitor analysis data, and design inspiration for AI-powered design reviews. It enables power users and administrators to fine-tune the AI's contextual understanding to produce more relevant and personalized design recommendations.\\\",\\n  \\\"targetAudience\\\": \\\"Primary users are UX designers, product managers, and developers who need to configure DesignForge's knowledge base to align with their brand guidelines, competitive landscape, and design preferences. These are technical users comfortable with configuration interfaces who want granular control over AI analysis inputs.\\\",\\n  \\\"conversionGoals\\\": [\\n    \\\"Primary: Successfully configure and save Knowledge Base settings to enhance AI analysis quality\\\",\\n    \\\"Secondary: Navigate to sub-sections (Brand Toolkit, Competitor Analysis, Design Inspiration) to add specific knowledge base content\\\",\\n    \\\"Tertiary: Understand available configuration options and their impact on design review outputs\\\"\\n  ],\\n  \\\"strengths\\\": [\\n    {\\n      \\\"title\\\": \\\"Excellent Visual Hierarchy and Information Architecture\\\",\\n      \\\"description\\\": \\\"The page demonstrates exceptional organization with clear separation between navigation layers (primary header, settings tabs, knowledge base sub-tabs) and content areas. The two-column sidebar layout with persistent left navigation provides excellent context awareness, and the card-based content presentation creates clear visual boundaries for different setting groups.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Clear top-to-bottom hierarchy: header navigation → settings tabs → knowledge base sub-tabs → settings content\\\",\\n        \\\"Consistent 16px/24px spacing units creating comfortable breathing room\\\",\\n        \\\"Card-based layout grouping related settings logically\\\",\\n        \\\"Visual separation through color contrast (#0A0E1A background vs #1E293B cards)\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Strong visual hierarchy reduces cognitive load and improves task completion rates. Users can quickly locate specific settings, reducing configuration time and support requests. Clear organization supports scalability as more settings are added.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Strong Brand Identity with Strategic Purple Accent Usage\\\",\\n      \\\"description\\\": \\\"The page effectively leverages the DesignForge brand color (#6366F1 purple) as a strategic accent for interactive elements and active states, creating visual consistency with the broader application while maintaining professional dark theme aesthetics. This creates strong brand recognition and guides user attention to actionable elements.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Purple accent (#6366F1) used consistently for active tab states\\\",\\n        \\\"Interactive elements (toggles, buttons, links) maintain purple color for hover/active states\\\",\\n        \\\"Aligns with site-wide 92% brand consistency score\\\",\\n        \\\"Dark theme (#0A0E1A, #1E293B) provides professional context appropriate for technical users\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Consistent brand identity builds trust and professionalism, critical for enterprise adoption. Strategic color usage improves usability by making interactive elements immediately recognizable, reducing interaction friction and improving user confidence.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Clear Labeling and Descriptive Helper Text\\\",\\n      \\\"description\\\": \\\"Each setting option includes clear, descriptive labels paired with helpful explanatory text that clarifies the purpose and impact of each configuration choice. This self-documenting approach reduces learning curve and enables users to make informed decisions without external documentation.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Setting labels are concise and action-oriented\\\",\\n        \\\"Helper text beneath each setting explains functionality\\\",\\n        \\\"Multi-select options (Typography, Cards, Whitespace) are clearly labeled\\\",\\n        \\\"Toggle switches include descriptive context\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Self-documenting interface reduces training costs, support burden, and configuration errors. Clear descriptions improve user confidence when making configuration changes, increasing feature adoption and reducing abandonment of complex settings.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Logical Settings Grouping and Nested Navigation\\\",\\n      \\\"description\\\": \\\"Settings are organized into logical categories (General, Workflow, Crawler, Capture, Analysis, Projects, Knowledge Base) with Knowledge Base further subdivided into Overview, Brand Toolkit, Competitor Analysis, and Design Inspiration. This hierarchical organization matches user mental models for configuration management.\\\",\\n      \\\"evidence\\\": [\\n        \\\"8 top-level settings categories align with functional areas\\\",\\n        \\\"Knowledge Base subdivisions group related content types\\\",\\n        \\\"Persistent left navigation provides context awareness\\\",\\n        \\\"Breadcrumb-style visual hierarchy (though actual breadcrumbs missing)\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Logical organization reduces time-to-task completion and improves discoverability of advanced features. Users can develop accurate mental models of system capabilities, increasing power user efficiency and reducing frustration from settings being 'hidden' or hard to find.\\\"\\n    }\\n  ],\\n  \\\"weaknesses\\\": [\\n    {\\n      \\\"title\\\": \\\"Three-Level Navigation Hierarchy Creates Cognitive Overload\\\",\\n      \\\"description\\\": \\\"The page implements three distinct navigation layers (primary header navigation, settings category tabs, knowledge base sub-tabs) that create significant cognitive burden, especially for new users. This navigation complexity is identified as a high-severity site-wide issue affecting all /settings/knowledge-base/* pages. The visual weight of three horizontal navigation bars competes for attention and increases the perceived complexity of a configuration task.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Header navigation: Dashboard, Runs, Settings, Projects, Brand Kits\\\",\\n        \\\"Settings tabs: General, Workflow, Crawler, Capture, Analysis, Projects, Knowledge Base\\\",\\n        \\\"Knowledge Base sub-tabs: Overview, Brand Toolkit, Competitor Analysis, Design Inspiration\\\",\\n        \\\"Each navigation layer uses similar visual treatment (horizontal tabs with icons)\\\",\\n        \\\"Site context identifies this as affecting mobile/tablet usability significantly\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Complex navigation increases time-to-task, raises abandonment rates for configuration tasks, and creates support burden from users unable to locate settings. New users may perceive the application as overly complex, reducing trial-to-paid conversion rates. Mobile users are disproportionately affected, limiting accessibility for on-the-go configuration.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is a high-severity site-wide issue affecting all Settings and Knowledge Base pages. Site context recommends breadcrumb navigation as an alternative and collapsible/hamburger menus on mobile to reduce navigation layer visibility.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"No Visual Indication of Unsaved Changes\\\",\\n      \\\"description\\\": \\\"The settings form provides no feedback when users modify configuration values, leaving them uncertain whether changes are auto-saved or require manual save action. This is a site-wide issue affecting all /settings/* pages and creates significant user anxiety about data loss, particularly when navigating between settings tabs or closing the browser.\\\",\\n      \\\"evidence\\\": [\\n        \\\"No 'unsaved changes' indicator visible in UI\\\",\\n        \\\"No warning dialog when navigating away with modified settings\\\",\\n        \\\"Save button presence unclear from page review data\\\",\\n        \\\"Timestamp at bottom is too small and low contrast to serve as save confirmation\\\",\\n        \\\"Site context identifies this as medium-severity issue across all settings pages\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Lack of save feedback creates user anxiety and may lead to accidental data loss, eroding trust in the application. Users may develop workarounds (taking notes, screenshots) that reduce efficiency. This particularly affects configuration-heavy workflows where users adjust multiple settings across tabs, increasing risk of lost work and support requests.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Medium-severity site-wide issue affecting all settings pages. Site context recommends visual indicator for 'dirty' state and warning dialog when navigating away with unsaved changes.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Low Contrast Text Fails WCAG AA Accessibility Standards\\\",\\n      \\\"description\\\": \\\"Helper text and setting descriptions use low-contrast gray colors (#64748B, potentially #334155) on dark backgrounds (#0A0E1A, #1E293B) that likely fail WCAG AA minimum contrast ratio of 4.5:1 for small text. This is a high-severity site-wide accessibility issue affecting all pages and significantly impacts users with visual impairments, color blindness, or viewing in bright ambient lighting.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Typography system shows font sizes as small as 12px used for helper text\\\",\\n        \\\"Color palette includes mid-gray #64748B and #334155 likely used for secondary text\\\",\\n        \\\"Dark backgrounds #0A0E1A and #1E293B provide insufficient contrast base\\\",\\n        \\\"Settings timestamp noted as 'very small and low contrast'\\\",\\n        \\\"Site context identifies this as high-severity issue across all pages\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Accessibility failures create legal compliance risk (ADA, Section 508), exclude users with disabilities (reducing addressable market), and harm brand perception. Poor text contrast increases reading fatigue for all users, reducing time-on-task efficiency and increasing configuration errors from misread settings descriptions. Enterprise customers increasingly require WCAG AA compliance, making this a sales blocker.\\\",\\n      \\\"siteContextRelevance\\\": \\\"High-severity site-wide accessibility issue. Site context recommends using #94A3B8 or lighter for secondary text to meet WCAG AA standards and increasing minimum font size to 14px.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Multi-Select Chips Lack Clear Selected State Indication\\\",\\n      \\\"description\\\": \\\"The multi-select options (Typography, Cards, Whitespace) do not provide sufficiently clear visual feedback to indicate which options are currently selected versus unselected. Users may need to interact with these elements to understand their current state, creating uncertainty and requiring additional clicks to verify configuration.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review identifies multi-select chips could 'benefit from visual indication that they are selected'\\\",\\n        \\\"Color-based state changes may not be perceivable to colorblind users\\\",\\n        \\\"No text labels (e.g., checkmarks, 'Selected' text) supplement color changes\\\",\\n        \\\"Similar to toggle switch issue where active state 'may not be immediately obvious'\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Unclear selected states increase interaction cost (users must click to verify state), create configuration errors where users believe options are selected when they're not (or vice versa), and reduce accessibility for users who cannot perceive subtle color differences. This undermines confidence in configuration changes and may lead to unexpected AI analysis results.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Related to site-wide pattern of insufficient state indicators on interactive elements, including toggle switches lacking ON/OFF labels (medium-severity issue across settings pages).\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Missing Contextual Help for Technical Configuration Options\\\",\\n      \\\"description\\\": \\\"The page lacks tooltips, info icons, or help links to explain complex or technical settings that may be unfamiliar to users. While the page has helper text, some settings may require deeper explanation of trade-offs, performance implications, or example use cases that inline descriptions cannot adequately cover.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review notes 'No visible help or documentation links for complex settings'\\\",\\n        \\\"Page review opportunities include 'Add tooltips or info icons for settings that may need additional explanation'\\\",\\n        \\\"Site context identifies this as high-severity issue with missing tooltips for technical terms across application\\\",\\n        \\\"Knowledge Base settings likely include technical concepts requiring explanation\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Missing contextual help increases support burden, creates configuration errors from misunderstood settings, and reduces feature adoption as users avoid settings they don't fully understand. Power users cannot access advanced features effectively, reducing product differentiation and competitive advantage. Time-to-value increases as users require external documentation or support to complete configuration.\\\",\\n      \\\"siteContextRelevance\\\": \\\"High-severity site-wide content issue. Site context shows missing tooltips for technical terms like 'Code-Aware Analysis', 'Review Mode', 'Transformer AI' across multiple pages. Recommendation is to implement tooltip components with info icons.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Inconsistent Purple Accent Color Implementation\\\",\\n      \\\"description\\\": \\\"The page uses #6366F1 as the primary purple accent, but site-wide analysis reveals purple accent colors vary between #8B5CF6, #7C3AED, #6366F1, and #A855F7 across different pages. This inconsistency may be present in this page's interactive states (hover, active, focus) even if the default state uses #6366F1, undermining brand consistency.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page shows primary purple as #6366F1\\\",\\n        \\\"Site context identifies medium-severity issue: purple accent varies across pages\\\",\\n        \\\"Site-wide color palette includes multiple purple variants without clear system\\\",\\n        \\\"Brand consistency score of 92% indicates room for improvement\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Color inconsistency undermines brand cohesion, creates perception of lower quality and lack of attention to detail, and complicates design system maintenance. Users may perceive different sections as separate applications or experience cognitive dissonance when switching between pages. This makes future UI updates more costly as multiple color variants must be maintained.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Medium-severity site-wide inconsistency issue affecting settings, brand-kits, projects, and runs sections. Site context recommends defining single primary purple accent color variable for consistent use across all interactive elements.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Settings Timestamp Too Small and Low Contrast\\\",\\n      \\\"description\\\": \\\"The timestamp indicator at the bottom of the settings page uses very small font size (likely 12px) and low contrast, making it difficult to read and identify when settings were last modified or saved. This compounds the unsaved changes issue by failing to provide clear save confirmation feedback.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review notes 'Settings timestamp at bottom is very small and low contrast'\\\",\\n        \\\"Typography system shows 12px as smallest font size\\\",\\n        \\\"Footer content identified as low contrast in site context\\\",\\n        \\\"Combined with missing unsaved changes indicator creates ambiguity\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Users cannot easily verify when settings were last saved, creating uncertainty about configuration state and increasing risk of using outdated settings. Small, low-contrast timestamps are particularly problematic for users with visual impairments. This reduces trust in the save/auto-save mechanism and may cause users to manually re-enter settings they've already configured.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Related to site-wide issues with small font sizes (12px) and low-contrast footer content. Site context recommends minimum 14px font size and standardized footer component with consistent timestamp formatting.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"No Default Active Tab Indication\\\",\\n      \\\"description\\\": \\\"Based on site context friction points for the 'Configure Settings' user journey, the Knowledge Base settings page may suffer from unclear default tab selection, leaving users uncertain about which sub-section (Overview, Brand Toolkit, Competitor Analysis, Design Inspiration) is currently active on initial page load.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Site context user journey friction: 'No default tab is visually selected/active, leaving users uncertain about current context'\\\",\\n        \\\"Page has nested sub-navigation tabs for Knowledge Base sections\\\",\\n        \\\"Tab navigation styling inconsistencies identified across site\\\",\\n        \\\"Visual hierarchy relies heavily on active state indicators\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Unclear active tab state creates initial disorientation, forcing users to click tabs to identify current location. This increases time-to-task and creates perception of buggy or incomplete interface. Users may accidentally configure the wrong section, creating data integrity issues and requiring rework.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Part of site-wide tab navigation inconsistency issue (medium-severity). Site context shows tab styling varies between icon-based and text-based, with inconsistent active state indicators (underline vs background color).\\\"\\n    }\\n  ],\\n  \\\"optimizationOpportunities\\\": [\\n    {\\n      \\\"title\\\": \\\"Implement Unsaved Changes Indicator with Save Confirmation\\\",\\n      \\\"description\\\": \\\"Add a prominent visual indicator when settings values are modified but not saved, combined with confirmation feedback when changes are successfully saved. Include a warning dialog if users attempt to navigate away from the page with unsaved changes. This addresses both user anxiety about data loss and provides clear feedback on save state.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add a sticky notification bar at top of settings content area showing 'You have unsaved changes' with distinct background color (e.g., orange/amber #F59E0B at low opacity)\\\",\\n        \\\"Include 'Save Settings' and 'Discard Changes' buttons in the notification bar\\\",\\n        \\\"Show toast notification with checkmark icon when changes are successfully saved: 'Settings saved at [timestamp]'\\\",\\n        \\\"Implement browser beforeunload event listener to warn when navigating away with unsaved changes\\\",\\n        \\\"Add visual 'dirty' indicator (e.g., small dot) next to modified form fields\\\",\\n        \\\"Update settings timestamp immediately on successful save with brief highlight animation\\\",\\n        \\\"Ensure save state persists across tab switches within settings section\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"settings-form\\\",\\n        \\\"save-button\\\",\\n        \\\"settings-timestamp\\\",\\n        \\\"knowledge-base-tabs\\\",\\n        \\\"notification-bar-component\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Increase Text Contrast for WCAG AA Compliance\\\",\\n      \\\"description\\\": \\\"Audit and adjust all text colors to meet WCAG AA minimum contrast ratio of 4.5:1 for normal text and 3:1 for large text (18px+). Prioritize helper text, setting descriptions, and timestamp elements that currently use low-contrast grays. This is a critical accessibility fix that also improves readability for all users.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Replace #64748B and #334155 secondary text colors with #94A3B8 or lighter for better contrast against dark backgrounds\\\",\\n        \\\"Audit specific color combinations using WebAIM contrast checker: #94A3B8 on #1E293B = 5.8:1 (passes AA), #CBD5E1 on #0A0E1A = 10.5:1 (passes AAA)\\\",\\n        \\\"Increase settings timestamp text color to #CBD5E1 for maximum legibility\\\",\\n        \\\"Update helper text beneath settings to use #94A3B8 minimum\\\",\\n        \\\"Maintain primary white text (#FFFFFF) for headings and labels\\\",\\n        \\\"Document contrast-safe color combinations in design system for consistency\\\",\\n        \\\"Run automated accessibility audit to verify all text meets WCAG AA standards\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"helper-text-elements\\\",\\n        \\\"settings-descriptions\\\",\\n        \\\"settings-timestamp\\\",\\n        \\\"secondary-labels\\\",\\n        \\\"footer-text\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Breadcrumb Navigation to Reduce Navigation Complexity\\\",\\n      \\\"description\\\": \\\"Implement breadcrumb navigation showing the current location hierarchy (e.g., 'Settings > Knowledge Base > Overview') to provide context awareness while reducing visual weight of three-level tab navigation. On mobile, replace secondary tab navigation with breadcrumbs and hamburger menu to reduce cognitive overload.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add breadcrumb component below primary header navigation, showing: 'Settings > Knowledge Base > [Current Section]'\\\",\\n        \\\"Make breadcrumb segments clickable for quick navigation to parent levels\\\",\\n        \\\"Use subtle styling (14px, #94A3B8 text with '>' separator) to avoid adding visual clutter\\\",\\n        \\\"On mobile/tablet breakpoints (<1024px), replace Knowledge Base sub-tabs with hamburger dropdown menu\\\",\\n        \\\"Keep only primary header navigation visible on mobile, with breadcrumbs providing hierarchical context\\\",\\n        \\\"Add keyboard navigation support (Alt+Up to go up one level)\\\",\\n        \\\"Include breadcrumb structured data markup for SEO benefits\\\",\\n        \\\"Animate breadcrumb updates when navigating between sections for visual continuity\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"primary-navigation-header\\\",\\n        \\\"settings-tabs-navigation\\\",\\n        \\\"knowledge-base-tabs\\\",\\n        \\\"mobile-navigation-menu\\\",\\n        \\\"breadcrumb-component\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Enhance Multi-Select Chips with Clear Selected State Indicators\\\",\\n      \\\"description\\\": \\\"Improve the visual design of multi-select options (Typography, Cards, Whitespace) to make selected vs unselected states immediately obvious through multiple visual cues including color, iconography, and text. This reduces interaction cost and improves accessibility for colorblind users.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add checkmark icon (✓) to selected chips, positioned at left or right edge\\\",\\n        \\\"Increase background color opacity/brightness for selected chips: use #6366F1 at 20% opacity for selected, 5% for unselected\\\",\\n        \\\"Add subtle border to selected chips: 1px solid #6366F1\\\",\\n        \\\"Include aria-pressed='true/false' attribute for screen reader accessibility\\\",\\n        \\\"Add hover state that previews selection appearance before click\\\",\\n        \\\"Consider toggle animation (scale/fade) when clicking to provide tactile feedback\\\",\\n        \\\"Ensure keyboard navigation works with Space to toggle and Arrow keys to move between options\\\",\\n        \\\"Test with colorblind simulation tools to verify non-color indicators are sufficient\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"multi-select-chips-typography\\\",\\n        \\\"multi-select-chips-cards\\\",\\n        \\\"multi-select-chips-whitespace\\\",\\n        \\\"chip-component-library\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Contextual Help Tooltips with Info Icons\\\",\\n      \\\"description\\\": \\\"Implement tooltip components with info icons (ⓘ) next to setting labels that require additional explanation beyond what inline helper text can provide. Tooltips should explain technical concepts, trade-offs, performance implications, and provide example use cases to help users make informed configuration decisions.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add small info icon (ⓘ) next to settings that benefit from additional context\\\",\\n        \\\"Implement tooltip component that appears on hover (desktop) and tap (mobile) with 200ms delay\\\",\\n        \\\"Tooltip content should be concise (2-3 sentences max) with optional 'Learn more' link to documentation\\\",\\n        \\\"Use consistent tooltip styling: dark background (#1E293B), white text, 14px font, max-width 280px\\\",\\n        \\\"Position tooltips intelligently to avoid covering important UI elements\\\",\\n        \\\"Include keyboard accessibility (focus state triggers tooltip, Escape closes)\\\",\\n        \\\"Add tooltips for technical settings related to Knowledge Base configuration, AI analysis parameters, and data collection options\\\",\\n        \\\"Consider progressive disclosure: 'Basic' vs 'Advanced' toggle that shows/hides advanced settings with tooltips\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"setting-labels\\\",\\n        \\\"info-icon-components\\\",\\n        \\\"tooltip-overlay\\\",\\n        \\\"knowledge-base-form-fields\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Standardize Purple Accent Color Across All Interactive States\\\",\\n      \\\"description\\\": \\\"Define and implement a single primary purple accent color variable (#6366F1 recommended based on site usage) for all interactive elements, hover states, active states, and focus indicators. Create CSS custom properties or design tokens to enforce consistency across the entire settings section and eventually site-wide.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Audit all purple color usage on this page and identify variations\\\",\\n        \\\"Define CSS custom property: --color-primary-purple: #6366F1\\\",\\n        \\\"Create additional purple shades using consistent system: --color-purple-light: #818CF8 (hover), --color-purple-dark: #4F46E5 (active)\\\",\\n        \\\"Update all interactive elements to use --color-primary-purple variable\\\",\\n        \\\"Apply to: active tab indicators, toggle switches, buttons, links, checkboxes, selected chip states\\\",\\n        \\\"Document purple color system in design system guidelines\\\",\\n        \\\"Run visual regression tests to ensure no unintended color changes\\\",\\n        \\\"Coordinate with site-wide color standardization effort identified in site context\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"tab-navigation-active-state\\\",\\n        \\\"toggle-switches\\\",\\n        \\\"cta-buttons\\\",\\n        \\\"selected-chips\\\",\\n        \\\"form-focus-states\\\",\\n        \\\"css-variables\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Improve Settings Timestamp Visibility and Formatting\\\",\\n      \\\"description\\\": \\\"Increase the font size, contrast, and positioning of the settings timestamp to make it easily readable and serve as clear save confirmation feedback. Standardize timestamp formatting to show both absolute and relative time for user convenience.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Increase timestamp font size from 12px to 14px minimum\\\",\\n        \\\"Change timestamp color to #94A3B8 or #CBD5E1 for better contrast\\\",\\n        \\\"Reposition timestamp from bottom footer to near save button or top of settings card\\\",\\n        \\\"Format timestamp to show both relative and absolute time: 'Last saved 2 minutes ago (Jan 23, 2026 at 2:45 PM)'\\\",\\n        \\\"Add brief highlight/fade animation when timestamp updates after save\\\",\\n        \\\"Consider icon prefix (🕐 or checkmark) to draw attention to save confirmation\\\",\\n        \\\"Make timestamp more prominent immediately after save action, then fade to subtle styling after 3 seconds\\\",\\n        \\\"Ensure timestamp updates in real-time or on page focus to reflect latest save state\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"settings-timestamp\\\",\\n        \\\"save-button\\\",\\n        \\\"settings-footer\\\",\\n        \\\"save-confirmation-feedback\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Ensure Clear Default Active Tab Indication\\\",\\n      \\\"description\\\": \\\"Implement clear visual styling for the default active tab in the Knowledge Base sub-navigation to immediately orient users on page load. Standardize active tab indicators across all tab navigation components to use consistent purple underline or background treatment.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Set 'Overview' as default active tab on initial page load to /settings/knowledge-base\\\",\\n        \\\"Apply clear active state styling: 2-3px purple (#6366F1) bottom border with 100% opacity\\\",\\n        \\\"Inactive tabs should have subtle hover state: purple border at 40% opacity\\\",\\n        \\\"Ensure active tab text color is brighter (#FFFFFF) vs inactive tabs (#94A3B8)\\\",\\n        \\\"Add aria-current='page' attribute to active tab for accessibility\\\",\\n        \\\"Standardize tab active state pattern across all settings sections and knowledge base sub-tabs\\\",\\n        \\\"Consider subtle background fill for active tab in addition to border: #6366F1 at 10% opacity\\\",\\n        \\\"Test active state visibility in various lighting conditions and on different displays\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"knowledge-base-tabs\\\",\\n        \\\"tab-navigation-component\\\",\\n        \\\"overview-tab\\\",\\n        \\\"active-tab-indicator\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Toggle Switch ON/OFF Labels for Clarity\\\",\\n      \\\"description\\\": \\\"Enhance toggle switches with clear ON/OFF text labels or state indicators to make their current state immediately obvious without relying solely on position and color. This improves accessibility for colorblind users and reduces cognitive load for all users.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add small 'ON' text inside toggle switch knob when active (purple background)\\\",\\n        \\\"Add small 'OFF' text inside toggle switch knob when inactive (gray background)\\\",\\n        \\\"Alternative: position 'On' / 'Off' text labels to the right of toggle switch showing current state\\\",\\n        \\\"Use icon-based indicators as supplement: checkmark (✓) for ON, X or dash (—) for OFF\\\",\\n        \\\"Ensure toggle animation clearly shows state transition when clicked\\\",\\n        \\\"Increase toggle switch size slightly if needed to accommodate text labels (minimum 44px touch target)\\\",\\n        \\\"Add aria-label describing toggle state and purpose for screen readers\\\",\\n        \\\"Consider color-independent indicators like fill patterns or shapes for colorblind accessibility\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"toggle-switches\\\",\\n        \\\"settings-toggles\\\",\\n        \\\"form-controls\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Implement Keyboard Shortcuts for Settings Navigation\\\",\\n      \\\"description\\\": \\\"Add keyboard shortcuts for power users to quickly save settings, reset to defaults, and navigate between settings tabs without mouse interaction. Display shortcut hints in tooltips and consider a keyboard shortcuts help modal accessible via '?' key.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Implement Cmd/Ctrl+S to save settings from anywhere in settings section\\\",\\n        \\\"Add Cmd/Ctrl+R to reset current settings group to defaults (with confirmation)\\\",\\n        \\\"Use Cmd/Ctrl+K to open settings search/jump menu (future enhancement)\\\",\\n        \\\"Implement Alt+Number (Alt+1 through Alt+8) to jump between main settings categories\\\",\\n        \\\"Add Tab/Shift+Tab navigation through form fields with visible focus indicators\\\",\\n        \\\"Create keyboard shortcuts help modal triggered by '?' key showing all available shortcuts\\\",\\n        \\\"Display shortcut hints in button tooltips: 'Save Settings (Cmd+S)'\\\",\\n        \\\"Add subtle visual feedback (brief highlight) when keyboard shortcut is triggered\\\",\\n        \\\"Ensure shortcuts don't conflict with browser defaults or screen reader shortcuts\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"save-button\\\",\\n        \\\"reset-button\\\",\\n        \\\"settings-tabs\\\",\\n        \\\"keyboard-shortcuts-modal\\\",\\n        \\\"form-fields\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Settings Search Functionality\\\",\\n      \\\"description\\\": \\\"Implement search functionality to help users quickly locate specific settings as the Knowledge Base configuration grows in complexity. Search should support keyword matching on setting labels, descriptions, and category names with instant results filtering.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"significant\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add search input field at top of settings content area or in left sidebar\\\",\\n        \\\"Implement instant search filtering that highlights matching settings and hides non-matches\\\",\\n        \\\"Search should match against: setting labels, helper text descriptions, category names, and tab names\\\",\\n        \\\"Show search results count: 'Found 3 settings matching \\\\\\\"typography\\\\\\\"'\\\",\\n        \\\"Add keyboard shortcut Cmd/Ctrl+K or Cmd/Ctrl+F to focus search input\\\",\\n        \\\"Implement fuzzy matching for typo tolerance\\\",\\n        \\\"Highlight matching text in search results with yellow/amber background\\\",\\n        \\\"Add 'Clear search' X button that restores full settings view\\\",\\n        \\\"Consider search suggestions dropdown showing popular or recently accessed settings\\\",\\n        \\\"Track search analytics to identify which settings users struggle to find\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"settings-search-input\\\",\\n        \\\"settings-content-area\\\",\\n        \\\"search-results-filter\\\",\\n        \\\"left-sidebar-navigation\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Implement Skeleton Loading States for Settings\\\",\\n      \\\"description\\\": \\\"Replace text-based 'Loading...' indicators with skeleton screens that show the expected structure of settings content while data loads. This improves perceived performance and provides visual continuity, particularly for users with slower connections.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Create skeleton components matching settings card layout: header area, form fields, toggle positions\\\",\\n        \\\"Use animated gradient shimmer effect (light-to-dark sweep) to indicate loading state\\\",\\n        \\\"Skeleton should show approximate number and type of form elements (text inputs, toggles, chips)\\\",\\n        \\\"Maintain consistent spacing and layout between skeleton and actual content to avoid layout shift\\\",\\n        \\\"Set reasonable loading timeout (5-10 seconds) before showing error state if data doesn't load\\\",\\n        \\\"Consider progressive loading: show header and navigation immediately, then load settings content\\\",\\n        \\\"Use CSS animations with reduced motion preference support for accessibility\\\",\\n        \\\"Test skeleton timing to ensure it shows for minimum 300ms (avoid flash of skeleton for fast loads)\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"settings-content-area\\\",\\n        \\\"loading-state-component\\\",\\n        \\\"skeleton-components\\\",\\n        \\\"settings-cards\\\"\\n      ]\\n    }\\n  ],\\n  \\\"priorityScore\\\": 78,\\n  \\\"quickWins\\\": [\\n    \\\"Increase text contrast for helper text and timestamps to #94A3B8 minimum for WCAG AA compliance (addresses high-severity accessibility issue)\\\",\\n    \\\"Add checkmark icons to selected multi-select chips with 1px purple border to clarify selected state\\\",\\n    \\\"Standardize purple accent color to #6366F1 across all interactive elements by implementing CSS custom property\\\",\\n    \\\"Increase settings timestamp font size from 12px to 14px and change color to #CBD5E1 for better visibility\\\",\\n    \\\"Apply clear active state to default Knowledge Base tab (Overview) with 2-3px purple bottom border and aria-current='page' attribute\\\"\\n  ]\\n}\\n```\",\"session_id\":\"0194738e-67df-4561-a606-8bd1af2af16c\",\"total_cost_usd\":0.1886091,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":16180,\"cache_read_input_tokens\":30817,\"output_tokens\":7912,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":16180}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":3,\"outputTokens\":7912,\"cacheReadInputTokens\":30817,\"cacheCreationInputTokens\":16180,\"webSearchRequests\":0,\"costUSD\":0.1886091,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"724bfb5f-3f0e-4198-9cf9-d5f29074a725\"}"
+}

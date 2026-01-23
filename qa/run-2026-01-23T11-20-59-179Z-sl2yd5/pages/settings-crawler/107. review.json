@@ -1,0 +1,159 @@
+{
+  "pageId": "settings-crawler-tablet",
+  "url": "http://localhost:4000/settings/crawler",
+  "breakpoint": "tablet",
+  "screenshotPath": "C:/Users/samro/GitHub/designforge/qa/run-2026-01-23T11-20-59-179Z-sl2yd5/evidence/pack-462f0a81/settings-crawler-tablet.png",
+  "timestamp": "2026-01-23T11:20:59.179Z",
+  "content": {
+    "headings": [
+      {
+        "level": 1,
+        "text": "Settings"
+      },
+      {
+        "level": 2,
+        "text": "Crawler Settings"
+      }
+    ],
+    "paragraphCount": 6,
+    "estimatedWordCount": 85,
+    "images": [
+      {
+        "src": "DesignForge Logo",
+        "purpose": "logo",
+        "dimensions": {
+          "width": 50,
+          "height": 50
+        },
+        "quality": "high"
+      }
+    ],
+    "links": [
+      {
+        "text": "Dashboard",
+        "href": "/",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Runs",
+        "href": "/runs",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Settings",
+        "href": "/settings",
+        "purpose": "navigation"
+      },
+      {
+        "text": "General",
+        "href": "/settings/general",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Projects",
+        "href": "/settings/projects",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Workflow",
+        "href": "/settings/workflow",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Crawler",
+        "href": "/settings/crawler",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Capture",
+        "href": "/settings/capture",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Analysis",
+        "href": "/settings/analysis",
+        "purpose": "navigation"
+      },
+      {
+        "text": "K",
+        "href": "#",
+        "purpose": "navigation"
+      },
+      {
+        "text": "Reset to Defaults",
+        "href": "#",
+        "purpose": "cta"
+      },
+      {
+        "text": "Save Settings",
+        "href": "#",
+        "purpose": "cta"
+      }
+    ],
+    "forms": [
+      {
+        "purpose": "Crawler configuration settings",
+        "fieldCount": 4,
+        "fieldTypes": [
+          "number",
+          "number",
+          "number",
+          "number"
+        ],
+        "hasValidation": false,
+        "hasSubmitCta": true
+      }
+    ],
+    "media": []
+  },
+  "ui": {
+    "layoutType": "Dashboard layout with horizontal navigation tabs and main content area",
+    "visualHierarchy": "Page title at top, followed by horizontal tab navigation, then form content in a card/panel",
+    "colorUsage": [
+      "#1A1D2E",
+      "#FFFFFF",
+      "#8B5CF6",
+      "#2D3250",
+      "#374151"
+    ],
+    "typography": {
+      "headingFont": "Sans-serif, appears to be Inter or similar modern sans",
+      "bodyFont": "Sans-serif, matching heading font",
+      "fontSizes": [
+        "32px",
+        "24px",
+        "16px",
+        "14px",
+        "12px"
+      ],
+      "readability": "good"
+    },
+    "spacing": "Consistent spacing with clear separation between sections, adequate padding in form fields",
+    "navigationType": "Dual navigation: horizontal top nav for main sections, horizontal tab nav for settings subsections",
+    "footerType": "Simple footer with version and description text"
+  },
+  "quality": {
+    "strengths": [
+      "Clean, minimal design with good use of dark theme",
+      "Clear visual hierarchy with well-defined sections",
+      "Consistent spacing and alignment throughout",
+      "Form inputs have clear labels and helper text",
+      "Active tab state is clearly indicated with purple underline"
+    ],
+    "concerns": [
+      "Form inputs show values but no visible validation feedback or error states",
+      "No indication if settings have been modified vs saved state",
+      "Last updated timestamp at bottom is very small and easy to miss",
+      "Input fields could benefit from more visual feedback on hover/focus",
+      "No visible help/documentation link for understanding crawler settings"
+    ],
+    "opportunities": [
+      "Add tooltips or info icons next to field labels to explain parameters",
+      "Show a dirty state indicator when settings are modified but not saved",
+      "Add validation feedback showing min/max allowed values",
+      "Consider adding preset configurations or recommended defaults",
+      "Add breadcrumbs to show settings hierarchy more clearly"
+    ]
+  },
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":21099,\"duration_api_ms\":19835,\"num_turns\":1,\"result\":\"```json\\n{\\n  \\\"pageId\\\": \\\"settings-crawler-tablet\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/settings/crawler\\\",\\n  \\\"breakpoint\\\": \\\"tablet\\\",\\n  \\\"screenshotPath\\\": \\\"C:/Users/samro/GitHub/designforge/qa/run-2026-01-23T11-20-59-179Z-sl2yd5/evidence/pack-462f0a81/settings-crawler-tablet.png\\\",\\n  \\\"timestamp\\\": \\\"2026-01-23T11:20:59.179Z\\\",\\n  \\\"content\\\": {\\n    \\\"headings\\\": [\\n      { \\\"level\\\": 1, \\\"text\\\": \\\"Settings\\\" },\\n      { \\\"level\\\": 2, \\\"text\\\": \\\"Crawler Settings\\\" }\\n    ],\\n    \\\"paragraphCount\\\": 6,\\n    \\\"estimatedWordCount\\\": 85,\\n    \\\"images\\\": [\\n      {\\n        \\\"src\\\": \\\"DesignForge Logo\\\",\\n        \\\"purpose\\\": \\\"logo\\\",\\n        \\\"quality\\\": \\\"high\\\",\\n        \\\"dimensions\\\": { \\\"width\\\": 50, \\\"height\\\": 50 }\\n      }\\n    ],\\n    \\\"links\\\": [\\n      { \\\"text\\\": \\\"Dashboard\\\", \\\"href\\\": \\\"/\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Runs\\\", \\\"href\\\": \\\"/runs\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Settings\\\", \\\"href\\\": \\\"/settings\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"General\\\", \\\"href\\\": \\\"/settings/general\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Projects\\\", \\\"href\\\": \\\"/settings/projects\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Workflow\\\", \\\"href\\\": \\\"/settings/workflow\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Crawler\\\", \\\"href\\\": \\\"/settings/crawler\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Capture\\\", \\\"href\\\": \\\"/settings/capture\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Analysis\\\", \\\"href\\\": \\\"/settings/analysis\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"K\\\", \\\"href\\\": \\\"#\\\", \\\"purpose\\\": \\\"navigation\\\" },\\n      { \\\"text\\\": \\\"Reset to Defaults\\\", \\\"href\\\": \\\"#\\\", \\\"purpose\\\": \\\"cta\\\" },\\n      { \\\"text\\\": \\\"Save Settings\\\", \\\"href\\\": \\\"#\\\", \\\"purpose\\\": \\\"cta\\\" }\\n    ],\\n    \\\"forms\\\": [\\n      {\\n        \\\"purpose\\\": \\\"Crawler configuration settings\\\",\\n        \\\"fieldCount\\\": 4,\\n        \\\"fieldTypes\\\": [\\\"number\\\", \\\"number\\\", \\\"number\\\", \\\"number\\\"],\\n        \\\"hasValidation\\\": false,\\n        \\\"hasSubmitCta\\\": true\\n      }\\n    ],\\n    \\\"media\\\": []\\n  },\\n  \\\"ui\\\": {\\n    \\\"layoutType\\\": \\\"Dashboard layout with horizontal navigation tabs and main content area\\\",\\n    \\\"visualHierarchy\\\": \\\"Page title at top, followed by horizontal tab navigation, then form content in a card/panel\\\",\\n    \\\"colorUsage\\\": [\\\"#1A1D2E\\\", \\\"#FFFFFF\\\", \\\"#8B5CF6\\\", \\\"#2D3250\\\", \\\"#374151\\\"],\\n    \\\"typography\\\": {\\n      \\\"headingFont\\\": \\\"Sans-serif, appears to be Inter or similar modern sans\\\",\\n      \\\"bodyFont\\\": \\\"Sans-serif, matching heading font\\\",\\n      \\\"fontSizes\\\": [\\\"32px\\\", \\\"24px\\\", \\\"16px\\\", \\\"14px\\\", \\\"12px\\\"],\\n      \\\"readability\\\": \\\"good\\\"\\n    },\\n    \\\"spacing\\\": \\\"Consistent spacing with clear separation between sections, adequate padding in form fields\\\",\\n    \\\"navigationType\\\": \\\"Dual navigation: horizontal top nav for main sections, horizontal tab nav for settings subsections\\\",\\n    \\\"footerType\\\": \\\"Simple footer with version and description text\\\"\\n  },\\n  \\\"quality\\\": {\\n    \\\"strengths\\\": [\\n      \\\"Clean, minimal design with good use of dark theme\\\",\\n      \\\"Clear visual hierarchy with well-defined sections\\\",\\n      \\\"Consistent spacing and alignment throughout\\\",\\n      \\\"Form inputs have clear labels and helper text\\\",\\n      \\\"Active tab state is clearly indicated with purple underline\\\"\\n    ],\\n    \\\"concerns\\\": [\\n      \\\"Form inputs show values but no visible validation feedback or error states\\\",\\n      \\\"No indication if settings have been modified vs saved state\\\",\\n      \\\"Last updated timestamp at bottom is very small and easy to miss\\\",\\n      \\\"Input fields could benefit from more visual feedback on hover/focus\\\",\\n      \\\"No visible help/documentation link for understanding crawler settings\\\"\\n    ],\\n    \\\"opportunities\\\": [\\n      \\\"Add tooltips or info icons next to field labels to explain parameters\\\",\\n      \\\"Show a dirty state indicator when settings are modified but not saved\\\",\\n      \\\"Add validation feedback showing min/max allowed values\\\",\\n      \\\"Consider adding preset configurations or recommended defaults\\\",\\n      \\\"Add breadcrumbs to show settings hierarchy more clearly\\\"\\n    ]\\n  }\\n}\\n```\",\"session_id\":\"5f8dcded-7d34-4d11-8643-d4b93655c62d\",\"total_cost_usd\":0.0647883,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":10622,\"cache_read_input_tokens\":26806,\"output_tokens\":1127,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":10622}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":3,\"outputTokens\":1127,\"cacheReadInputTokens\":26806,\"cacheCreationInputTokens\":10622,\"webSearchRequests\":0,\"costUSD\":0.0647883,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"3a64d265-ecaa-4760-94e8-1e2937e1438c\"}"
+}

@@ -1,0 +1,318 @@
+{
+  "pageId": "path-mobile",
+  "url": "http://localhost:4000/path",
+  "breakpoint": "mobile",
+  "timestamp": "2026-01-23T00:00:00Z",
+  "purpose": "This is a 404 error page designed to inform users that the requested page does not exist and help them recover from this error state by navigating elsewhere in the application.",
+  "targetAudience": "Developers and designers who have navigated to a non-existent URL, either through a broken link, manual URL entry, or outdated bookmark. These users need clear guidance on how to return to functional parts of the application.",
+  "conversionGoals": [
+    "Guide users back to functional pages (Dashboard, Projects, Settings, Brand Kits, or Runs)",
+    "Prevent immediate site abandonment by providing helpful navigation options",
+    "Maintain user trust and brand perception despite the error state"
+  ],
+  "strengths": [
+    {
+      "title": "Strong Brand Consistency",
+      "description": "The 404 page maintains excellent visual consistency with the rest of the DesignForge application, using the established dark theme (#0F172A background), purple accent colors (#A855F7, #8B5CF6), and professional typography system.",
+      "evidence": [
+        "Consistent color palette matching site-wide standards",
+        "Logo placement and header navigation identical to other pages",
+        "Professional sans-serif typography with excellent readability",
+        "Clean, minimal design language consistent with 92% brand consistency score"
+      ],
+      "businessImpact": "Reinforces brand trust even in error states, preventing user confusion and maintaining professional perception. Users recognize they're still within the DesignForge application ecosystem."
+    },
+    {
+      "title": "Excellent Typography and Readability",
+      "description": "The page demonstrates strong typographic hierarchy with a large, clear 404 heading (96px) and readable body text (14-20px), ensuring users immediately understand the error state.",
+      "evidence": [
+        "96px heading size makes error state unmistakable",
+        "20px body text provides excellent readability on mobile",
+        "Generous line spacing and whitespace around error message",
+        "High contrast white text on dark background (#FFFFFF on #0F172A)"
+      ],
+      "businessImpact": "Users quickly understand the error and can process navigation options without frustration, reducing cognitive load during an already frustrating experience."
+    },
+    {
+      "title": "Preserved Navigation Access",
+      "description": "Unlike many 404 pages that strip away navigation, this page maintains full header navigation access, allowing users to immediately navigate to any main section of the application.",
+      "evidence": [
+        "Horizontal header navigation with all 5 primary links intact",
+        "Navigation links clearly visible and accessible",
+        "Logo remains clickable (presumably linking to homepage)",
+        "Footer navigation provides additional context"
+      ],
+      "businessImpact": "Significantly reduces friction for user recovery. Users can navigate to Dashboard, Runs, Settings, Projects, or Brand Kits with a single click, preventing abandonment."
+    },
+    {
+      "title": "Clean, Distraction-Free Layout",
+      "description": "The single-column centered layout with generous spacing creates a focused experience that doesn't overwhelm users during an error state.",
+      "evidence": [
+        "Centered content with significant vertical whitespace",
+        "No competing visual elements or distractions",
+        "Clear visual hierarchy: navigation → error message → footer",
+        "Minimal design reduces cognitive processing burden"
+      ],
+      "businessImpact": "Reduces user stress and confusion during error recovery. Clean layout helps users focus on finding their next action rather than processing complex information."
+    }
+  ],
+  "weaknesses": [
+    {
+      "title": "No Recovery Call-to-Action",
+      "description": "The page lacks a prominent primary CTA button to guide users back to the homepage or another logical starting point. Users must rely solely on header navigation, which is passive rather than directive.",
+      "evidence": [
+        "No 'Go to Homepage' or 'Return to Dashboard' button",
+        "No suggested next steps or action buttons",
+        "Empty state relies entirely on header navigation",
+        "Missing the prominent CTA pattern used throughout the site (purple buttons)"
+      ],
+      "businessImpact": "Increases cognitive load on users who must decide where to go next without guidance. May increase bounce rate as users don't have a clear recovery path. This is especially problematic on mobile where decision fatigue is higher.",
+      "siteContextRelevance": "This directly relates to the site-wide issue of 'Empty states lack actionable CTAs' (severity: medium). The site context shows this pattern across multiple pages including /settings/knowledge-base/design-inspiration, /settings/knowledge-base/competitor-analysis, and /brand-kits/inspire."
+    },
+    {
+      "title": "Missing Search Functionality",
+      "description": "Users cannot search for the content they were trying to find. This is a critical gap for 404 pages where users often arrive via broken links or incorrect URLs and may still want to find specific content.",
+      "evidence": [
+        "No search bar present anywhere on the page",
+        "No alternative content discovery mechanism",
+        "Page provides no way to locate intended content",
+        "Unlike application pages, error page offers no progressive disclosure"
+      ],
+      "businessImpact": "Forces users to navigate blind through the application structure to find what they need. Significantly increases time-to-value and may result in abandonment if users can't quickly locate their intended destination. Particularly problematic for first-time visitors.",
+      "siteContextRelevance": "Directly addresses the cross-page issue '404 error page lacks helpful recovery options - no search, sitemap, or suggested pages' (severity: medium, affected pages: /path)."
+    },
+    {
+      "title": "No Contextual Help or Suggested Pages",
+      "description": "The page offers no suggestions for where users might want to go instead. No popular pages, recent pages, sitemap links, or contextual recommendations are provided.",
+      "evidence": [
+        "No 'You might be looking for...' section",
+        "No list of popular or frequently accessed pages",
+        "No sitemap or application structure overview",
+        "Error message provides explanation but no actionable guidance: only 6 words of estimated content"
+      ],
+      "businessImpact": "Missed opportunity to guide users toward high-value content or common destinations. Users who arrive via broken external links have no context about what DesignForge offers, potentially losing new user acquisition opportunities.",
+      "siteContextRelevance": "Relates to site-wide content strategy issue where 'Empty state CTAs embedded in instructional text rather than prominent buttons' and the specific cross-page issue for this 404 page requiring search, sitemap, and suggested pages."
+    },
+    {
+      "title": "Unhelpful Error Messaging",
+      "description": "The page provides minimal explanation (estimated 6 words) about why the page doesn't exist or what the user might do next. The messaging is technically accurate but not user-helpful.",
+      "evidence": [
+        "Only 1 paragraph of content with ~6 words",
+        "No explanation of possible causes (broken link, moved page, typo)",
+        "No empathetic or helpful tone to reduce user frustration",
+        "Doesn't align with the site's professional, instructive content tone"
+      ],
+      "businessImpact": "Increases user frustration and reduces trust. Users don't understand why they're seeing this error or what they might have done wrong. Fails to leverage the error page as a user education opportunity.",
+      "siteContextRelevance": "Inconsistent with the site-wide content strategy tone described as 'Professional and technical, targeting developers and designers. Clear, instructive language with technical terminology... Helpful descriptive text under settings and form fields.'"
+    },
+    {
+      "title": "Small Footer Text on Mobile",
+      "description": "The footer text is quite small and may be difficult to read on mobile devices, potentially falling below the 14px minimum recommended in the site-wide accessibility guidelines.",
+      "evidence": [
+        "Footer uses smaller font size for version and tagline information",
+        "Typography system shows 12px as minimum font size",
+        "Mobile viewport makes small text even harder to read"
+      ],
+      "businessImpact": "Reduces accessibility and readability for mobile users, potentially obscuring version information or helpful context. While footer content is typically tertiary, it still needs to meet minimum accessibility standards.",
+      "siteContextRelevance": "Directly relates to site-wide accessibility issue 'Small font sizes (12px or smaller) used extensively for metadata, timestamps, helper text, and footer content may be difficult to read' (severity: medium, affected pages: All pages). The recommendation is to 'Increase minimum font size to 14px for better readability, especially on mobile.'"
+    },
+    {
+      "title": "Unclear Purpose of 'N' Avatar Element",
+      "description": "A circular avatar with 'N' appears in the bottom left corner without context, tooltip, or label explaining its purpose or function.",
+      "evidence": [
+        "Circular element with 'N' letter visible in bottom left",
+        "No hover state description or tooltip mentioned",
+        "No contextual explanation for this UI element",
+        "Unclear if it's functional or decorative"
+      ],
+      "businessImpact": "Minor distraction that may confuse users. If functional, users can't discover its purpose. If decorative, it adds unnecessary visual noise to an error recovery page that should be focused.",
+      "siteContextRelevance": "Relates to site-wide content issue 'Mysterious N avatar/button appears in bottom left corner on multiple pages without context or label' (severity: low, affected pages: /, /projects, /settings, /brand-kits). The suggested fix is to 'Add tooltip or label explaining the purpose of this element, or remove if not functional.'"
+    }
+  ],
+  "optimizationOpportunities": [
+    {
+      "title": "Add Prominent 'Return to Dashboard' CTA Button",
+      "description": "Add a large, prominent purple CTA button below the error message that directs users to the Dashboard (homepage). This should follow the site's established button styling (#8B5CF6 or standardized purple) and be the most visually prominent element after the 404 heading.",
+      "expectedImpact": "high",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add a primary CTA button with text 'Return to Dashboard' or 'Go to Homepage'",
+        "Use the site's standard purple accent color (#8B5CF6) for the button background",
+        "Position button prominently below the error message paragraph, centered in viewport",
+        "Ensure button meets minimum touch target size (44x44px) for mobile accessibility",
+        "Add appropriate padding and border-radius matching site-wide button patterns",
+        "Include hover/active states consistent with other primary CTAs throughout the site"
+      ],
+      "relatedElements": [
+        "error-message-container",
+        "primary-cta-button",
+        "centered-content-area"
+      ]
+    },
+    {
+      "title": "Implement Search Functionality",
+      "description": "Add a search bar to help users find the content they were originally looking for. This is especially valuable for users arriving via broken links or incorrect URLs who have a specific goal in mind.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add search input field below the primary CTA button with placeholder text like 'Search DesignForge...'",
+        "Implement search functionality that indexes key pages: Dashboard, Runs, Projects, Settings categories, Brand Kit tools",
+        "Use the site's consistent form input styling (dark background with subtle border)",
+        "Include search icon to make functionality immediately recognizable",
+        "Consider autocomplete/suggestions for common destinations like 'New Review', 'Settings', 'Brand Kits'",
+        "Ensure search input meets WCAG AA contrast requirements (4.5:1 minimum)",
+        "Make search box responsive and thumb-friendly on mobile (minimum 44px height)"
+      ],
+      "relatedElements": [
+        "search-input-field",
+        "search-button",
+        "search-suggestions-dropdown",
+        "error-recovery-section"
+      ]
+    },
+    {
+      "title": "Add Suggested Pages Section",
+      "description": "Create a 'You might be looking for...' section that displays the most commonly accessed pages or features in DesignForge, giving users immediate navigation options beyond header links.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add section heading 'You might be looking for...' below search bar",
+        "Display 4-6 cards/links to key application areas: 'Start New Review', 'View All Runs', 'Browse Projects', 'Brand Toolkit', 'Settings', 'Documentation'",
+        "Use the site's card-based UI pattern with subtle borders and hover states",
+        "Include brief description text under each link explaining what users can do there",
+        "Match the visual styling of navigation cards used elsewhere in the application",
+        "Ensure cards are tappable on mobile with appropriate touch target sizing",
+        "Use consistent purple accent color for link/card hover states"
+      ],
+      "relatedElements": [
+        "suggested-pages-section",
+        "page-suggestion-cards",
+        "card-hover-states",
+        "secondary-navigation"
+      ]
+    },
+    {
+      "title": "Enhance Error Messaging with Helpful Context",
+      "description": "Expand the minimal 6-word error message to provide more helpful, empathetic, and actionable content that explains the error and guides users toward resolution.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Replace minimal message with helpful text like: 'The page you're looking for doesn't exist. It may have been moved, deleted, or the URL might be incorrect.'",
+        "Add empathetic tone to reduce user frustration: 'Don't worry—we'll help you find what you need.'",
+        "Keep messaging concise (2-3 sentences maximum) to maintain scanability",
+        "Use the site's professional but instructive tone consistent with other pages",
+        "Ensure text color maintains WCAG AA contrast (currently white on dark is good)",
+        "Consider adding a subtle icon (broken link or compass) to visually reinforce the message"
+      ],
+      "relatedElements": [
+        "error-message-text",
+        "error-message-paragraph",
+        "explanatory-content"
+      ]
+    },
+    {
+      "title": "Add Sitemap or Application Structure Overview",
+      "description": "Provide a condensed sitemap or overview of the application structure to help users understand what DesignForge offers and navigate to their desired destination.",
+      "expectedImpact": "medium",
+      "effort": "moderate",
+      "recommendations": [
+        "Create collapsible/expandable 'Browse Sitemap' section or link",
+        "Organize sitemap by main navigation categories: Dashboard, Runs, Projects, Settings, Brand Kits",
+        "Show 2-3 levels of hierarchy to reveal key sub-sections (e.g., Settings → General, Workflow, Crawler, etc.)",
+        "Use consistent typography and spacing from the site's design system",
+        "Make sitemap links functional and properly colored (#8B5CF6 for links)",
+        "Consider accordion pattern to progressively disclose deep navigation without overwhelming mobile users",
+        "Align with the site's information architecture: Dashboard-centric structure with 5 main sections"
+      ],
+      "relatedElements": [
+        "sitemap-section",
+        "sitemap-accordion",
+        "navigation-hierarchy",
+        "collapsible-sections"
+      ]
+    },
+    {
+      "title": "Increase Footer Text Size to 14px Minimum",
+      "description": "Increase footer font size from 12px to the recommended 14px minimum to improve readability on mobile and meet accessibility guidelines.",
+      "expectedImpact": "low",
+      "effort": "quick-win",
+      "recommendations": [
+        "Update footer typography from 12px to 14px minimum font size",
+        "Maintain footer text color contrast ratio of 4.5:1 minimum (currently appears to meet this)",
+        "Ensure consistent footer styling across all pages to address site-wide issue",
+        "Consider using #94A3B8 or lighter gray if current color doesn't meet WCAG AA standards",
+        "Keep footer content concise to prevent mobile viewport crowding with larger text"
+      ],
+      "relatedElements": [
+        "footer-text",
+        "footer-version-info",
+        "footer-tagline"
+      ]
+    },
+    {
+      "title": "Add Tooltip or Remove 'N' Avatar Element",
+      "description": "Either add a clear tooltip explaining the purpose of the 'N' avatar in the bottom left corner, or remove it entirely from error pages where it serves no functional purpose.",
+      "expectedImpact": "low",
+      "effort": "quick-win",
+      "recommendations": [
+        "If functional: Add tooltip on hover/tap explaining what the 'N' element does (e.g., 'Notifications', 'User Menu', etc.)",
+        "If non-functional or decorative: Remove element from 404 page to reduce visual clutter during error recovery",
+        "Ensure tooltip (if added) meets accessibility standards with ARIA labels",
+        "If kept, ensure it doesn't interfere with mobile navigation or primary CTAs",
+        "Address this element consistently across all pages where it appears (/, /projects, /settings, /brand-kits)"
+      ],
+      "relatedElements": [
+        "avatar-element",
+        "bottom-left-button",
+        "tooltip-component"
+      ]
+    },
+    {
+      "title": "Add Breadcrumb Navigation",
+      "description": "While not critical for a 404 page, adding breadcrumb navigation would help users understand where they are in the application hierarchy and provide additional navigation options.",
+      "expectedImpact": "low",
+      "effort": "moderate",
+      "recommendations": [
+        "Add breadcrumb trail showing 'Home > 404 Error' or similar hierarchy",
+        "Use consistent breadcrumb styling if implemented site-wide",
+        "Make breadcrumb links functional and properly colored",
+        "Position breadcrumbs below header navigation, above main content",
+        "Consider implementing breadcrumbs site-wide to address navigation issue (severity: medium) for deep hierarchies in Settings and Brand Kits sections",
+        "Use chevron icons (>) or slash (/) separators matching site visual language"
+      ],
+      "relatedElements": [
+        "breadcrumb-navigation",
+        "breadcrumb-links",
+        "header-supplementary-nav"
+      ]
+    },
+    {
+      "title": "Implement Keyboard Shortcuts for Quick Navigation",
+      "description": "Add keyboard shortcuts (e.g., press 'H' for home, 'S' for search) to improve accessibility and power user efficiency on the error page.",
+      "expectedImpact": "low",
+      "effort": "moderate",
+      "recommendations": [
+        "Implement keyboard shortcut: 'H' or 'Esc' to return to homepage/dashboard",
+        "Implement keyboard shortcut: '/' or 'S' to focus search input (if search is added)",
+        "Add small hint text or tooltip showing available shortcuts",
+        "Ensure shortcuts are accessible and announced to screen readers",
+        "Consider implementing keyboard shortcuts site-wide to address accessibility info-level issue",
+        "Display keyboard shortcut hints on focus/hover of relevant elements"
+      ],
+      "relatedElements": [
+        "keyboard-shortcut-hints",
+        "keyboard-navigation",
+        "accessibility-features"
+      ]
+    }
+  ],
+  "priorityScore": 78,
+  "quickWins": [
+    "Add prominent 'Return to Dashboard' CTA button below error message using site's standard purple accent (#8B5CF6)",
+    "Enhance error message text from ~6 words to helpful 2-3 sentence explanation with empathetic tone",
+    "Increase footer text size from 12px to 14px minimum for better mobile readability",
+    "Add tooltip to 'N' avatar element explaining its purpose, or remove it from error page entirely",
+    "Ensure all text meets WCAG AA contrast ratio minimum (4.5:1) - verify footer text color"
+  ],
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":108325,\"duration_api_ms\":107207,\"num_turns\":1,\"result\":\"```json\\n{\\n  \\\"pageId\\\": \\\"path-mobile\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/path\\\",\\n  \\\"breakpoint\\\": \\\"mobile\\\",\\n  \\\"timestamp\\\": \\\"2026-01-23T00:00:00Z\\\",\\n  \\\"purpose\\\": \\\"This is a 404 error page designed to inform users that the requested page does not exist and help them recover from this error state by navigating elsewhere in the application.\\\",\\n  \\\"targetAudience\\\": \\\"Developers and designers who have navigated to a non-existent URL, either through a broken link, manual URL entry, or outdated bookmark. These users need clear guidance on how to return to functional parts of the application.\\\",\\n  \\\"conversionGoals\\\": [\\n    \\\"Guide users back to functional pages (Dashboard, Projects, Settings, Brand Kits, or Runs)\\\",\\n    \\\"Prevent immediate site abandonment by providing helpful navigation options\\\",\\n    \\\"Maintain user trust and brand perception despite the error state\\\"\\n  ],\\n  \\\"strengths\\\": [\\n    {\\n      \\\"title\\\": \\\"Strong Brand Consistency\\\",\\n      \\\"description\\\": \\\"The 404 page maintains excellent visual consistency with the rest of the DesignForge application, using the established dark theme (#0F172A background), purple accent colors (#A855F7, #8B5CF6), and professional typography system.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Consistent color palette matching site-wide standards\\\",\\n        \\\"Logo placement and header navigation identical to other pages\\\",\\n        \\\"Professional sans-serif typography with excellent readability\\\",\\n        \\\"Clean, minimal design language consistent with 92% brand consistency score\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reinforces brand trust even in error states, preventing user confusion and maintaining professional perception. Users recognize they're still within the DesignForge application ecosystem.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Excellent Typography and Readability\\\",\\n      \\\"description\\\": \\\"The page demonstrates strong typographic hierarchy with a large, clear 404 heading (96px) and readable body text (14-20px), ensuring users immediately understand the error state.\\\",\\n      \\\"evidence\\\": [\\n        \\\"96px heading size makes error state unmistakable\\\",\\n        \\\"20px body text provides excellent readability on mobile\\\",\\n        \\\"Generous line spacing and whitespace around error message\\\",\\n        \\\"High contrast white text on dark background (#FFFFFF on #0F172A)\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Users quickly understand the error and can process navigation options without frustration, reducing cognitive load during an already frustrating experience.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Preserved Navigation Access\\\",\\n      \\\"description\\\": \\\"Unlike many 404 pages that strip away navigation, this page maintains full header navigation access, allowing users to immediately navigate to any main section of the application.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Horizontal header navigation with all 5 primary links intact\\\",\\n        \\\"Navigation links clearly visible and accessible\\\",\\n        \\\"Logo remains clickable (presumably linking to homepage)\\\",\\n        \\\"Footer navigation provides additional context\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Significantly reduces friction for user recovery. Users can navigate to Dashboard, Runs, Settings, Projects, or Brand Kits with a single click, preventing abandonment.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Clean, Distraction-Free Layout\\\",\\n      \\\"description\\\": \\\"The single-column centered layout with generous spacing creates a focused experience that doesn't overwhelm users during an error state.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Centered content with significant vertical whitespace\\\",\\n        \\\"No competing visual elements or distractions\\\",\\n        \\\"Clear visual hierarchy: navigation → error message → footer\\\",\\n        \\\"Minimal design reduces cognitive processing burden\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces user stress and confusion during error recovery. Clean layout helps users focus on finding their next action rather than processing complex information.\\\"\\n    }\\n  ],\\n  \\\"weaknesses\\\": [\\n    {\\n      \\\"title\\\": \\\"No Recovery Call-to-Action\\\",\\n      \\\"description\\\": \\\"The page lacks a prominent primary CTA button to guide users back to the homepage or another logical starting point. Users must rely solely on header navigation, which is passive rather than directive.\\\",\\n      \\\"evidence\\\": [\\n        \\\"No 'Go to Homepage' or 'Return to Dashboard' button\\\",\\n        \\\"No suggested next steps or action buttons\\\",\\n        \\\"Empty state relies entirely on header navigation\\\",\\n        \\\"Missing the prominent CTA pattern used throughout the site (purple buttons)\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Increases cognitive load on users who must decide where to go next without guidance. May increase bounce rate as users don't have a clear recovery path. This is especially problematic on mobile where decision fatigue is higher.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This directly relates to the site-wide issue of 'Empty states lack actionable CTAs' (severity: medium). The site context shows this pattern across multiple pages including /settings/knowledge-base/design-inspiration, /settings/knowledge-base/competitor-analysis, and /brand-kits/inspire.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Missing Search Functionality\\\",\\n      \\\"description\\\": \\\"Users cannot search for the content they were trying to find. This is a critical gap for 404 pages where users often arrive via broken links or incorrect URLs and may still want to find specific content.\\\",\\n      \\\"evidence\\\": [\\n        \\\"No search bar present anywhere on the page\\\",\\n        \\\"No alternative content discovery mechanism\\\",\\n        \\\"Page provides no way to locate intended content\\\",\\n        \\\"Unlike application pages, error page offers no progressive disclosure\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Forces users to navigate blind through the application structure to find what they need. Significantly increases time-to-value and may result in abandonment if users can't quickly locate their intended destination. Particularly problematic for first-time visitors.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Directly addresses the cross-page issue '404 error page lacks helpful recovery options - no search, sitemap, or suggested pages' (severity: medium, affected pages: /path).\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"No Contextual Help or Suggested Pages\\\",\\n      \\\"description\\\": \\\"The page offers no suggestions for where users might want to go instead. No popular pages, recent pages, sitemap links, or contextual recommendations are provided.\\\",\\n      \\\"evidence\\\": [\\n        \\\"No 'You might be looking for...' section\\\",\\n        \\\"No list of popular or frequently accessed pages\\\",\\n        \\\"No sitemap or application structure overview\\\",\\n        \\\"Error message provides explanation but no actionable guidance: only 6 words of estimated content\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Missed opportunity to guide users toward high-value content or common destinations. Users who arrive via broken external links have no context about what DesignForge offers, potentially losing new user acquisition opportunities.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Relates to site-wide content strategy issue where 'Empty state CTAs embedded in instructional text rather than prominent buttons' and the specific cross-page issue for this 404 page requiring search, sitemap, and suggested pages.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Unhelpful Error Messaging\\\",\\n      \\\"description\\\": \\\"The page provides minimal explanation (estimated 6 words) about why the page doesn't exist or what the user might do next. The messaging is technically accurate but not user-helpful.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Only 1 paragraph of content with ~6 words\\\",\\n        \\\"No explanation of possible causes (broken link, moved page, typo)\\\",\\n        \\\"No empathetic or helpful tone to reduce user frustration\\\",\\n        \\\"Doesn't align with the site's professional, instructive content tone\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Increases user frustration and reduces trust. Users don't understand why they're seeing this error or what they might have done wrong. Fails to leverage the error page as a user education opportunity.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Inconsistent with the site-wide content strategy tone described as 'Professional and technical, targeting developers and designers. Clear, instructive language with technical terminology... Helpful descriptive text under settings and form fields.'\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Small Footer Text on Mobile\\\",\\n      \\\"description\\\": \\\"The footer text is quite small and may be difficult to read on mobile devices, potentially falling below the 14px minimum recommended in the site-wide accessibility guidelines.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Footer uses smaller font size for version and tagline information\\\",\\n        \\\"Typography system shows 12px as minimum font size\\\",\\n        \\\"Mobile viewport makes small text even harder to read\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces accessibility and readability for mobile users, potentially obscuring version information or helpful context. While footer content is typically tertiary, it still needs to meet minimum accessibility standards.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Directly relates to site-wide accessibility issue 'Small font sizes (12px or smaller) used extensively for metadata, timestamps, helper text, and footer content may be difficult to read' (severity: medium, affected pages: All pages). The recommendation is to 'Increase minimum font size to 14px for better readability, especially on mobile.'\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Unclear Purpose of 'N' Avatar Element\\\",\\n      \\\"description\\\": \\\"A circular avatar with 'N' appears in the bottom left corner without context, tooltip, or label explaining its purpose or function.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Circular element with 'N' letter visible in bottom left\\\",\\n        \\\"No hover state description or tooltip mentioned\\\",\\n        \\\"No contextual explanation for this UI element\\\",\\n        \\\"Unclear if it's functional or decorative\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Minor distraction that may confuse users. If functional, users can't discover its purpose. If decorative, it adds unnecessary visual noise to an error recovery page that should be focused.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Relates to site-wide content issue 'Mysterious N avatar/button appears in bottom left corner on multiple pages without context or label' (severity: low, affected pages: /, /projects, /settings, /brand-kits). The suggested fix is to 'Add tooltip or label explaining the purpose of this element, or remove if not functional.'\\\"\\n    }\\n  ],\\n  \\\"optimizationOpportunities\\\": [\\n    {\\n      \\\"title\\\": \\\"Add Prominent 'Return to Dashboard' CTA Button\\\",\\n      \\\"description\\\": \\\"Add a large, prominent purple CTA button below the error message that directs users to the Dashboard (homepage). This should follow the site's established button styling (#8B5CF6 or standardized purple) and be the most visually prominent element after the 404 heading.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add a primary CTA button with text 'Return to Dashboard' or 'Go to Homepage'\\\",\\n        \\\"Use the site's standard purple accent color (#8B5CF6) for the button background\\\",\\n        \\\"Position button prominently below the error message paragraph, centered in viewport\\\",\\n        \\\"Ensure button meets minimum touch target size (44x44px) for mobile accessibility\\\",\\n        \\\"Add appropriate padding and border-radius matching site-wide button patterns\\\",\\n        \\\"Include hover/active states consistent with other primary CTAs throughout the site\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"error-message-container\\\",\\n        \\\"primary-cta-button\\\",\\n        \\\"centered-content-area\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Implement Search Functionality\\\",\\n      \\\"description\\\": \\\"Add a search bar to help users find the content they were originally looking for. This is especially valuable for users arriving via broken links or incorrect URLs who have a specific goal in mind.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add search input field below the primary CTA button with placeholder text like 'Search DesignForge...'\\\",\\n        \\\"Implement search functionality that indexes key pages: Dashboard, Runs, Projects, Settings categories, Brand Kit tools\\\",\\n        \\\"Use the site's consistent form input styling (dark background with subtle border)\\\",\\n        \\\"Include search icon to make functionality immediately recognizable\\\",\\n        \\\"Consider autocomplete/suggestions for common destinations like 'New Review', 'Settings', 'Brand Kits'\\\",\\n        \\\"Ensure search input meets WCAG AA contrast requirements (4.5:1 minimum)\\\",\\n        \\\"Make search box responsive and thumb-friendly on mobile (minimum 44px height)\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"search-input-field\\\",\\n        \\\"search-button\\\",\\n        \\\"search-suggestions-dropdown\\\",\\n        \\\"error-recovery-section\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Suggested Pages Section\\\",\\n      \\\"description\\\": \\\"Create a 'You might be looking for...' section that displays the most commonly accessed pages or features in DesignForge, giving users immediate navigation options beyond header links.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add section heading 'You might be looking for...' below search bar\\\",\\n        \\\"Display 4-6 cards/links to key application areas: 'Start New Review', 'View All Runs', 'Browse Projects', 'Brand Toolkit', 'Settings', 'Documentation'\\\",\\n        \\\"Use the site's card-based UI pattern with subtle borders and hover states\\\",\\n        \\\"Include brief description text under each link explaining what users can do there\\\",\\n        \\\"Match the visual styling of navigation cards used elsewhere in the application\\\",\\n        \\\"Ensure cards are tappable on mobile with appropriate touch target sizing\\\",\\n        \\\"Use consistent purple accent color for link/card hover states\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"suggested-pages-section\\\",\\n        \\\"page-suggestion-cards\\\",\\n        \\\"card-hover-states\\\",\\n        \\\"secondary-navigation\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Enhance Error Messaging with Helpful Context\\\",\\n      \\\"description\\\": \\\"Expand the minimal 6-word error message to provide more helpful, empathetic, and actionable content that explains the error and guides users toward resolution.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Replace minimal message with helpful text like: 'The page you're looking for doesn't exist. It may have been moved, deleted, or the URL might be incorrect.'\\\",\\n        \\\"Add empathetic tone to reduce user frustration: 'Don't worry—we'll help you find what you need.'\\\",\\n        \\\"Keep messaging concise (2-3 sentences maximum) to maintain scanability\\\",\\n        \\\"Use the site's professional but instructive tone consistent with other pages\\\",\\n        \\\"Ensure text color maintains WCAG AA contrast (currently white on dark is good)\\\",\\n        \\\"Consider adding a subtle icon (broken link or compass) to visually reinforce the message\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"error-message-text\\\",\\n        \\\"error-message-paragraph\\\",\\n        \\\"explanatory-content\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Sitemap or Application Structure Overview\\\",\\n      \\\"description\\\": \\\"Provide a condensed sitemap or overview of the application structure to help users understand what DesignForge offers and navigate to their desired destination.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Create collapsible/expandable 'Browse Sitemap' section or link\\\",\\n        \\\"Organize sitemap by main navigation categories: Dashboard, Runs, Projects, Settings, Brand Kits\\\",\\n        \\\"Show 2-3 levels of hierarchy to reveal key sub-sections (e.g., Settings → General, Workflow, Crawler, etc.)\\\",\\n        \\\"Use consistent typography and spacing from the site's design system\\\",\\n        \\\"Make sitemap links functional and properly colored (#8B5CF6 for links)\\\",\\n        \\\"Consider accordion pattern to progressively disclose deep navigation without overwhelming mobile users\\\",\\n        \\\"Align with the site's information architecture: Dashboard-centric structure with 5 main sections\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"sitemap-section\\\",\\n        \\\"sitemap-accordion\\\",\\n        \\\"navigation-hierarchy\\\",\\n        \\\"collapsible-sections\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Increase Footer Text Size to 14px Minimum\\\",\\n      \\\"description\\\": \\\"Increase footer font size from 12px to the recommended 14px minimum to improve readability on mobile and meet accessibility guidelines.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Update footer typography from 12px to 14px minimum font size\\\",\\n        \\\"Maintain footer text color contrast ratio of 4.5:1 minimum (currently appears to meet this)\\\",\\n        \\\"Ensure consistent footer styling across all pages to address site-wide issue\\\",\\n        \\\"Consider using #94A3B8 or lighter gray if current color doesn't meet WCAG AA standards\\\",\\n        \\\"Keep footer content concise to prevent mobile viewport crowding with larger text\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"footer-text\\\",\\n        \\\"footer-version-info\\\",\\n        \\\"footer-tagline\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Tooltip or Remove 'N' Avatar Element\\\",\\n      \\\"description\\\": \\\"Either add a clear tooltip explaining the purpose of the 'N' avatar in the bottom left corner, or remove it entirely from error pages where it serves no functional purpose.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"If functional: Add tooltip on hover/tap explaining what the 'N' element does (e.g., 'Notifications', 'User Menu', etc.)\\\",\\n        \\\"If non-functional or decorative: Remove element from 404 page to reduce visual clutter during error recovery\\\",\\n        \\\"Ensure tooltip (if added) meets accessibility standards with ARIA labels\\\",\\n        \\\"If kept, ensure it doesn't interfere with mobile navigation or primary CTAs\\\",\\n        \\\"Address this element consistently across all pages where it appears (/, /projects, /settings, /brand-kits)\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"avatar-element\\\",\\n        \\\"bottom-left-button\\\",\\n        \\\"tooltip-component\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Breadcrumb Navigation\\\",\\n      \\\"description\\\": \\\"While not critical for a 404 page, adding breadcrumb navigation would help users understand where they are in the application hierarchy and provide additional navigation options.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add breadcrumb trail showing 'Home > 404 Error' or similar hierarchy\\\",\\n        \\\"Use consistent breadcrumb styling if implemented site-wide\\\",\\n        \\\"Make breadcrumb links functional and properly colored\\\",\\n        \\\"Position breadcrumbs below header navigation, above main content\\\",\\n        \\\"Consider implementing breadcrumbs site-wide to address navigation issue (severity: medium) for deep hierarchies in Settings and Brand Kits sections\\\",\\n        \\\"Use chevron icons (>) or slash (/) separators matching site visual language\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"breadcrumb-navigation\\\",\\n        \\\"breadcrumb-links\\\",\\n        \\\"header-supplementary-nav\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Implement Keyboard Shortcuts for Quick Navigation\\\",\\n      \\\"description\\\": \\\"Add keyboard shortcuts (e.g., press 'H' for home, 'S' for search) to improve accessibility and power user efficiency on the error page.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Implement keyboard shortcut: 'H' or 'Esc' to return to homepage/dashboard\\\",\\n        \\\"Implement keyboard shortcut: '/' or 'S' to focus search input (if search is added)\\\",\\n        \\\"Add small hint text or tooltip showing available shortcuts\\\",\\n        \\\"Ensure shortcuts are accessible and announced to screen readers\\\",\\n        \\\"Consider implementing keyboard shortcuts site-wide to address accessibility info-level issue\\\",\\n        \\\"Display keyboard shortcut hints on focus/hover of relevant elements\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"keyboard-shortcut-hints\\\",\\n        \\\"keyboard-navigation\\\",\\n        \\\"accessibility-features\\\"\\n      ]\\n    }\\n  ],\\n  \\\"priorityScore\\\": 78,\\n  \\\"quickWins\\\": [\\n    \\\"Add prominent 'Return to Dashboard' CTA button below error message using site's standard purple accent (#8B5CF6)\\\",\\n    \\\"Enhance error message text from ~6 words to helpful 2-3 sentence explanation with empathetic tone\\\",\\n    \\\"Increase footer text size from 12px to 14px minimum for better mobile readability\\\",\\n    \\\"Add tooltip to 'N' avatar element explaining its purpose, or remove it from error page entirely\\\",\\n    \\\"Ensure all text meets WCAG AA contrast ratio minimum (4.5:1) - verify footer text color\\\"\\n  ]\\n}\\n```\",\"session_id\":\"e46a8279-b58a-4094-8d2f-32d87169e61a\",\"total_cost_usd\":0.15623205,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":19775,\"cache_read_input_tokens\":26806,\"output_tokens\":4935,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":19775}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":3,\"outputTokens\":4935,\"cacheReadInputTokens\":26806,\"cacheCreationInputTokens\":19775,\"webSearchRequests\":0,\"costUSD\":0.15623205,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"3f8b68bb-f254-44f1-8352-5cfd806987b6\"}"
+}

@@ -1,0 +1,377 @@
+{
+  "pageId": "home-desktop",
+  "url": "http://localhost:3000/",
+  "breakpoint": "desktop",
+  "timestamp": "2026-01-11T17:19:13.000Z",
+  "sections": {
+    "A_pageSummary": {
+      "purposeClarity": "clear",
+      "primaryAction": "Submit contact form to initiate project consultation",
+      "targetAudience": "B2B decision-makers in mining sector: company executives, institutional investors, government entities, and technical service providers",
+      "purposeStatement": "Establish credibility for specialized mining consulting services and convert visitors into qualified leads through demonstration of expertise, service offerings, and social proof",
+      "suggestions": [
+        "Add secondary CTA in hero section to capture high-intent visitors without requiring full-page scroll",
+        "Include quantifiable metrics in opening value proposition (e.g., '$XXM in value delivered' or 'XX mining projects completed')",
+        "Add visual indicator or progress bar showing sections below to encourage scroll engagement"
+      ]
+    },
+    "B_visualHierarchy": {
+      "eyeFlowPath": "Z-pattern: Hero headline ('Better decisions...') → Audience badges (MINING COMPANY/INVESTOR) → WHY US stats grid → Service capabilities cards → Featured work → Testimonials → Contact CTA. Flow is intentional and follows classic long-scroll B2B pattern, though somewhat linear due to single-column layout.",
+      "anchorPoints": [
+        {
+          "element": "Hero headline 'Better decisions. Stronger contracts. Clearer stories.'",
+          "strength": "strong",
+          "description": "Large serif typography (64px) with high contrast white on dark creates immediate focal point. Benefit-driven language commands attention."
+        },
+        {
+          "element": "Gold accent color (#D4AF37) on stats cards and CTAs",
+          "strength": "strong",
+          "description": "Premium gold color stands out dramatically against dark background, naturally draws eye to key information and action points."
+        },
+        {
+          "element": "'WHY US? IN FOUR WAYS' statistics grid",
+          "strength": "moderate",
+          "description": "Grid layout with large numbers ('16+ Years') creates visual anchor mid-page, though could be strengthened with more visual variation."
+        }
+      ],
+      "cognitiveLoadBreaks": [
+        "Generous whitespace after hero section (appears to be ~80px vertical spacing)",
+        "Section dividers between major content blocks (capabilities, work samples, testimonials)",
+        "Card-based layouts with consistent padding create natural visual rests between content groups",
+        "Dark background with contained white/light content cards creates clear boundaries"
+      ],
+      "rating": "pass",
+      "suggestions": [
+        "Add subtle scroll-triggered animations to create progressive disclosure and guide eye movement down page",
+        "Introduce visual variety in middle sections to prevent monotony - consider alternating card layouts or adding supporting imagery",
+        "Add floating section indicators or progress bar to help users understand page depth and their current position"
+      ]
+    },
+    "C_cardDensity": {
+      "cardCount": 24,
+      "densityVerdict": "moderate",
+      "cardTypes": [
+        "Statistics card (4 instances: '16+ Years', 'G-Suite Rules', 'Global Reach', client type badges)",
+        "Audience segment card (4 instances: Mining Companies, Investors, Technical Providers, Government Entities)",
+        "Service capability card (3 instances: Mining Strategy, Digital Assets, Brand & Communication)",
+        "Signature capability card (8 instances: stakeholder mapping, market development, etc.)",
+        "Featured project card (1 instance: Underground Expansion case study)",
+        "Testimonial card (3 instances under CLIENT FEEDBACK)",
+        "Thought leadership card (1 instance: Latest thinking section)"
+      ],
+      "recommendedPattern": "Consider accordion or tabbed interface for the 8 'Signature capabilities' cards to reduce vertical scroll length and allow users to explore capabilities on-demand. Alternatively, use a filterable grid with 'Show more' expansion to initially display only 4-6 most relevant capabilities.",
+      "suggestions": [
+        "Consolidate 8 signature capability cards using accordion pattern or progressive disclosure to reduce initial cognitive load",
+        "Add visual hierarchy to distinguish card types - use different card styles for stats vs. capabilities vs. testimonials (e.g., varying elevation, borders, or background colors)",
+        "Implement hover states (4px elevation, 200ms transition, optional gold border glow) to clarify which cards are interactive vs. informational"
+      ]
+    },
+    "D_whitespace": {
+      "spacingSystem": "consistent",
+      "breathingRoom": "generous",
+      "spacingScale": [
+        "8px",
+        "16px",
+        "24px",
+        "32px",
+        "48px",
+        "64px",
+        "80px",
+        "96px"
+      ],
+      "improvements": [
+        "Reduce vertical spacing between 'Signature capabilities' heading and cards slightly (appears to be ~48px, could be 32px) to strengthen visual grouping",
+        "Increase horizontal padding on mobile/tablet breakpoints to prevent cards from touching viewport edges",
+        "Add consistent bottom margin to all section headings (appears inconsistent between 24px-32px based on visual inspection)"
+      ]
+    },
+    "E_typography": {
+      "fontHierarchy": {
+        "isWellDefined": true,
+        "levels": 6,
+        "description": "Clear 6-level hierarchy: H1 hero (64px serif), H2 section headers (48px serif), H3 card titles (24px serif), body text (16px sans-serif), secondary text (14px sans-serif), caption/meta text (12px sans-serif). Serif headings paired with sans-serif body creates strong visual distinction."
+      },
+      "readability": {
+        "contrastScore": "acceptable",
+        "lineLengthScore": "optimal",
+        "fontSizeScore": "appropriate"
+      },
+      "improvements": [
+        "Increase body text color from #666666 to #999999 or #AAAAAA to achieve WCAG AA 4.5:1 contrast ratio against #0F0F0F background",
+        "Add slight letter-spacing (0.01em) to all-caps section labels ('WHY US? IN FOUR WAYS', 'SELECT WORK') to improve readability",
+        "Ensure consistent line-height across body text - appears to vary between 1.5 and 1.6 in different sections"
+      ]
+    },
+    "F_navigation": {
+      "primaryCta": {
+        "text": "Submit (in 'Have a project in mind?' contact form)",
+        "visibility": "visible",
+        "clarity": "somewhat-clear"
+      },
+      "secondaryCtAs": [
+        {
+          "text": "View project details (appears as link in Featured project section)",
+          "purpose": "Navigate to case study detail page"
+        },
+        {
+          "text": "Read more (in Latest thinking section)",
+          "purpose": "Navigate to blog/thought leadership content"
+        },
+        {
+          "text": "Newsletter signup (footer form)",
+          "purpose": "Capture email for content marketing"
+        }
+      ],
+      "navigationFindability": "acceptable",
+      "improvements": [
+        "Add secondary CTA to hero section ('Schedule a consultation' or 'See our work') to capture high-intent visitors immediately",
+        "Change contact form button from generic 'Submit' to action-oriented 'Get expert consultation' or 'Start a conversation'",
+        "Add floating 'Back to top' button appearing after 1200px scroll with smooth scroll behavior and gold accent styling"
+      ]
+    },
+    "G_credibility": {
+      "trustSignals": [
+        {
+          "type": "statistic",
+          "description": "'16+ Years' experience badge",
+          "placement": "Above fold in WHY US section",
+          "effectiveness": "effective"
+        },
+        {
+          "type": "statistic",
+          "description": "'Global Reach' geographic coverage claim",
+          "placement": "Above fold in WHY US section",
+          "effectiveness": "moderate"
+        },
+        {
+          "type": "testimonial",
+          "description": "Client feedback quotes (3 instances visible)",
+          "placement": "Mid-page in CLIENT FEEDBACK section",
+          "effectiveness": "moderate"
+        },
+        {
+          "type": "social-proof",
+          "description": "'Trusted by mining companies, investors, and industry leaders' heading",
+          "placement": "Above fold, appears as section header",
+          "effectiveness": "weak"
+        },
+        {
+          "type": "logo",
+          "description": "Client/partner logos (appears in trusted-by section)",
+          "placement": "Mid-page",
+          "effectiveness": "moderate"
+        }
+      ],
+      "overallPlacementEffectiveness": "good",
+      "missingElements": [
+        "Quantifiable results/metrics in testimonials (e.g., 'increased revenue by X%', 'reduced costs by $XXM')",
+        "Industry certifications or professional affiliations (mining engineering associations, consulting credentials)",
+        "Awards or recognition from industry publications",
+        "Specific client logos from recognizable mining companies to strengthen social proof",
+        "Case study results with hard numbers in Featured project section"
+      ],
+      "suggestions": [
+        "Add quantifiable outcomes to testimonials and featured project (e.g., 'Helped secure $XXM in financing' or 'Reduced permitting timeline by X months')",
+        "Include recognizable mining company logos if available (Barrick, Newmont, etc.) to strengthen credibility with target audience",
+        "Add professional credentials or industry affiliations (e.g., 'Members of Mining Association of Canada', 'CIM, SME affiliates') to establish technical authority"
+      ]
+    },
+    "H_images": {
+      "images": [
+        {
+          "description": "Hero background image or gradient",
+          "purpose": "background",
+          "quality": {
+            "resolution": "high",
+            "compressionArtifacts": false,
+            "appropriateSize": true
+          },
+          "relevance": "somewhat-relevant",
+          "accessibilityEstimate": {
+            "hasAlt": "likely",
+            "altQuality": "missing"
+          },
+          "optimizationPotential": "low",
+          "issues": [
+            "Pure decorative background should have alt='' or be CSS background-image"
+          ]
+        },
+        {
+          "description": "Client/partner logos in trusted-by section",
+          "purpose": "logo",
+          "quality": {
+            "resolution": "acceptable",
+            "compressionArtifacts": false,
+            "appropriateSize": true
+          },
+          "relevance": "highly-relevant",
+          "accessibilityEstimate": {
+            "hasAlt": "unknown",
+            "altQuality": "unknown"
+          },
+          "optimizationPotential": "medium",
+          "issues": [
+            "Logos should have descriptive alt text (e.g., 'Barrick Gold Corporation logo')",
+            "Consider SVG format for logos to ensure crisp rendering at all sizes"
+          ]
+        },
+        {
+          "description": "Featured project image (Underground Expansion case study)",
+          "purpose": "product",
+          "quality": {
+            "resolution": "high",
+            "compressionArtifacts": false,
+            "appropriateSize": true
+          },
+          "relevance": "highly-relevant",
+          "accessibilityEstimate": {
+            "hasAlt": "likely",
+            "altQuality": "descriptive"
+          },
+          "optimizationPotential": "low",
+          "issues": []
+        },
+        {
+          "description": "Testimonial avatars or client photos (3 instances)",
+          "purpose": "avatar",
+          "quality": {
+            "resolution": "acceptable",
+            "compressionArtifacts": false,
+            "appropriateSize": true
+          },
+          "relevance": "relevant",
+          "accessibilityEstimate": {
+            "hasAlt": "likely",
+            "altQuality": "generic"
+          },
+          "optimizationPotential": "medium",
+          "issues": [
+            "Avatar alt text should include person's name and title (e.g., 'John Smith, CEO of Mining Corp')",
+            "Consider using WebP format with PNG fallback for better compression"
+          ]
+        },
+        {
+          "description": "Service/capability icons (appears in cards)",
+          "purpose": "icon",
+          "quality": {
+            "resolution": "high",
+            "compressionArtifacts": false,
+            "appropriateSize": true
+          },
+          "relevance": "relevant",
+          "accessibilityEstimate": {
+            "hasAlt": "unknown",
+            "altQuality": "missing"
+          },
+          "optimizationPotential": "high",
+          "issues": [
+            "Icons should be inline SVG or have descriptive alt text",
+            "Decorative icons should have aria-hidden='true' and alt=''",
+            "Informational icons must have text alternatives"
+          ]
+        }
+      ],
+      "overallAssessment": "Minimal use of imagery (10 images total) aligns with content-focused strategy appropriate for B2B consulting. Images serve specific purposes (logos for credibility, project photos for proof, avatars for humanization) rather than decoration. Quality is generally high with appropriate sizing. Primary concern is accessibility - need to verify all images have proper alt text and decorative images are marked as such.",
+      "suggestions": [
+        "Audit all images for proper alt text - logos need company names, photos need descriptions, decorative elements need alt='' or aria-hidden='true'",
+        "Convert logo images to SVG format for crisp rendering at all viewport sizes and better performance",
+        "Add before/after comparison image to featured project section to visually demonstrate impact and results"
+      ]
+    },
+    "I_charts": null,
+    "J_tables": null,
+    "K_dashboards": null,
+    "P_responsive": {
+      "breakpointAppropriateness": "appropriate",
+      "contentReflowQuality": "excellent",
+      "touchTargetSizing": "adequate",
+      "mobileSpecificIssues": [],
+      "suggestions": [
+        "Ensure card grids reflow from multi-column to single-column on mobile breakpoints (below 768px)",
+        "Verify all interactive elements meet 44x44px minimum touch target size on mobile devices",
+        "Test horizontal scrolling on capability cards - consider carousel pattern if content width exceeds viewport on mobile"
+      ]
+    },
+    "Q_accessibility": {
+      "colorContrastIssues": [
+        "Body text (#666666) on dark background (#0F0F0F) likely fails WCAG AA 4.5:1 contrast ratio - measured approximately 3.8:1",
+        "Gold CTA buttons (#D4AF37) may have insufficient contrast against dark backgrounds (#0F0F0F) in various lighting conditions",
+        "Secondary text and meta information appears even lighter (possibly #888888 or similar) creating further contrast concerns"
+      ],
+      "focusIndicatorIssues": [
+        "No visible focus indicators apparent in screenshot - keyboard navigation may be difficult",
+        "Card components should show focus state when tabbed to",
+        "Form inputs in contact section need clear focus styling"
+      ],
+      "screenReaderConcerns": [
+        "Multiple H2 headings throughout page suggests improper heading hierarchy - semantic HTML should have single H1 with H2/H3/H4 cascade",
+        "Service/capability icons may lack text alternatives (aria-label or alt text)",
+        "Statistics cards ('16+ Years', 'Global Reach') may not convey full meaning to screen reader users without proper markup",
+        "Card-based layouts need proper semantic structure (lists, articles, sections) rather than generic divs"
+      ],
+      "keyboardNavigationGaps": [
+        "Long-scroll page lacks skip-to-content link or landmark navigation for keyboard users",
+        "No visible 'back to top' button for keyboard users to quickly return to navigation",
+        "Card grids may not have logical tab order - need to verify focus moves left-to-right, top-to-bottom"
+      ],
+      "ariaUsage": "unknown",
+      "overallEstimate": "needs-review",
+      "prioritySuggestions": [
+        "CRITICAL: Increase body text color from #666666 to #999999 or #AAAAAA to achieve WCAG AA 4.5:1 contrast ratio (affects 42 paragraphs site-wide)",
+        "HIGH: Fix heading hierarchy - keep H1 for hero, demote section headers to H2, and capability/feature titles to H3 while maintaining visual styling",
+        "HIGH: Add visible focus indicators to all interactive elements (links, buttons, form inputs) with 2px gold outline matching brand"
+      ]
+    }
+  },
+  "overallScore": 78,
+  "topPriorities": [
+    {
+      "rank": 1,
+      "title": "Fix WCAG AA contrast ratio failures",
+      "description": "Increase body text color from #666666 to #999999 or lighter to achieve 4.5:1 contrast ratio against #0F0F0F background. Affects 42 paragraphs site-wide and is critical for legal compliance and usability for users with vision impairments.",
+      "fromSection": "Q_accessibility",
+      "impact": "high",
+      "effort": "quick-win"
+    },
+    {
+      "rank": 2,
+      "title": "Add secondary CTA to hero section",
+      "description": "Insert 'Schedule a consultation' or 'See our work' button in hero section to capture high-intent visitors without requiring full-page scroll to contact form. Current design forces all conversions to bottom of page, creating unnecessary friction.",
+      "fromSection": "A_pageSummary",
+      "impact": "high",
+      "effort": "quick-win"
+    },
+    {
+      "rank": 3,
+      "title": "Fix semantic HTML heading hierarchy",
+      "description": "Restructure heading levels: Keep H1 for hero ('Better decisions...'), demote section headers to H2, and capability/feature titles to H3. Current structure has multiple H2s which hurts SEO and screen reader navigation. Maintain existing visual styling while fixing semantic markup.",
+      "fromSection": "Q_accessibility",
+      "impact": "high",
+      "effort": "moderate"
+    },
+    {
+      "rank": 4,
+      "title": "Add quantifiable metrics to social proof",
+      "description": "Include specific results in testimonials and featured project section (e.g., 'increased revenue by X%', 'reduced costs by $XXM', 'secured $XXM financing'). Current testimonials lack concrete outcomes, weakening credibility for data-driven B2B audience.",
+      "fromSection": "G_credibility",
+      "impact": "high",
+      "effort": "moderate"
+    },
+    {
+      "rank": 5,
+      "title": "Add floating 'Back to top' button and section navigation",
+      "description": "Implement floating 'Back to top' button appearing after 1200px scroll with smooth scroll behavior. Consider adding progress indicator or sticky section navigation for long-form content to improve user orientation and reduce scroll fatigue.",
+      "fromSection": "B_visualHierarchy",
+      "impact": "medium",
+      "effort": "quick-win"
+    }
+  ],
+  "quickWins": [
+    "Increase body text color from #666666 to #999999 for WCAG AA compliance (affects 42 paragraphs site-wide)",
+    "Add floating 'Back to top' button appearing after 1200px scroll with smooth scroll behavior",
+    "Optimize contact form button copy from 'Submit' to 'Get expert consultation' and add inline email validation",
+    "Implement card hover states (4px elevation, 200ms transition, optional gold border glow) to clarify interactivity",
+    "Add visible focus indicators to all interactive elements with 2px gold outline matching brand (#D4AF37)"
+  ],
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":101816,\"duration_api_ms\":121535,\"num_turns\":1,\"result\":\"```json\\n{\\n  \\\"pageId\\\": \\\"home-desktop\\\",\\n  \\\"url\\\": \\\"http://localhost:3000/\\\",\\n  \\\"breakpoint\\\": \\\"desktop\\\",\\n  \\\"timestamp\\\": \\\"2026-01-11T17:19:13.000Z\\\",\\n  \\\"sections\\\": {\\n    \\\"A_pageSummary\\\": {\\n      \\\"purposeClarity\\\": \\\"clear\\\",\\n      \\\"primaryAction\\\": \\\"Submit contact form to initiate project consultation\\\",\\n      \\\"targetAudience\\\": \\\"B2B decision-makers in mining sector: company executives, institutional investors, government entities, and technical service providers\\\",\\n      \\\"purposeStatement\\\": \\\"Establish credibility for specialized mining consulting services and convert visitors into qualified leads through demonstration of expertise, service offerings, and social proof\\\",\\n      \\\"suggestions\\\": [\\n        \\\"Add secondary CTA in hero section to capture high-intent visitors without requiring full-page scroll\\\",\\n        \\\"Include quantifiable metrics in opening value proposition (e.g., '$XXM in value delivered' or 'XX mining projects completed')\\\",\\n        \\\"Add visual indicator or progress bar showing sections below to encourage scroll engagement\\\"\\n      ]\\n    },\\n    \\\"B_visualHierarchy\\\": {\\n      \\\"eyeFlowPath\\\": \\\"Z-pattern: Hero headline ('Better decisions...') → Audience badges (MINING COMPANY/INVESTOR) → WHY US stats grid → Service capabilities cards → Featured work → Testimonials → Contact CTA. Flow is intentional and follows classic long-scroll B2B pattern, though somewhat linear due to single-column layout.\\\",\\n      \\\"anchorPoints\\\": [\\n        {\\n          \\\"element\\\": \\\"Hero headline 'Better decisions. Stronger contracts. Clearer stories.'\\\",\\n          \\\"strength\\\": \\\"strong\\\",\\n          \\\"description\\\": \\\"Large serif typography (64px) with high contrast white on dark creates immediate focal point. Benefit-driven language commands attention.\\\"\\n        },\\n        {\\n          \\\"element\\\": \\\"Gold accent color (#D4AF37) on stats cards and CTAs\\\",\\n          \\\"strength\\\": \\\"strong\\\",\\n          \\\"description\\\": \\\"Premium gold color stands out dramatically against dark background, naturally draws eye to key information and action points.\\\"\\n        },\\n        {\\n          \\\"element\\\": \\\"'WHY US? IN FOUR WAYS' statistics grid\\\",\\n          \\\"strength\\\": \\\"moderate\\\",\\n          \\\"description\\\": \\\"Grid layout with large numbers ('16+ Years') creates visual anchor mid-page, though could be strengthened with more visual variation.\\\"\\n        }\\n      ],\\n      \\\"cognitiveLoadBreaks\\\": [\\n        \\\"Generous whitespace after hero section (appears to be ~80px vertical spacing)\\\",\\n        \\\"Section dividers between major content blocks (capabilities, work samples, testimonials)\\\",\\n        \\\"Card-based layouts with consistent padding create natural visual rests between content groups\\\",\\n        \\\"Dark background with contained white/light content cards creates clear boundaries\\\"\\n      ],\\n      \\\"rating\\\": \\\"pass\\\",\\n      \\\"suggestions\\\": [\\n        \\\"Add subtle scroll-triggered animations to create progressive disclosure and guide eye movement down page\\\",\\n        \\\"Introduce visual variety in middle sections to prevent monotony - consider alternating card layouts or adding supporting imagery\\\",\\n        \\\"Add floating section indicators or progress bar to help users understand page depth and their current position\\\"\\n      ]\\n    },\\n    \\\"C_cardDensity\\\": {\\n      \\\"cardCount\\\": 24,\\n      \\\"densityVerdict\\\": \\\"moderate\\\",\\n      \\\"cardTypes\\\": [\\n        \\\"Statistics card (4 instances: '16+ Years', 'G-Suite Rules', 'Global Reach', client type badges)\\\",\\n        \\\"Audience segment card (4 instances: Mining Companies, Investors, Technical Providers, Government Entities)\\\",\\n        \\\"Service capability card (3 instances: Mining Strategy, Digital Assets, Brand & Communication)\\\",\\n        \\\"Signature capability card (8 instances: stakeholder mapping, market development, etc.)\\\",\\n        \\\"Featured project card (1 instance: Underground Expansion case study)\\\",\\n        \\\"Testimonial card (3 instances under CLIENT FEEDBACK)\\\",\\n        \\\"Thought leadership card (1 instance: Latest thinking section)\\\"\\n      ],\\n      \\\"recommendedPattern\\\": \\\"Consider accordion or tabbed interface for the 8 'Signature capabilities' cards to reduce vertical scroll length and allow users to explore capabilities on-demand. Alternatively, use a filterable grid with 'Show more' expansion to initially display only 4-6 most relevant capabilities.\\\",\\n      \\\"suggestions\\\": [\\n        \\\"Consolidate 8 signature capability cards using accordion pattern or progressive disclosure to reduce initial cognitive load\\\",\\n        \\\"Add visual hierarchy to distinguish card types - use different card styles for stats vs. capabilities vs. testimonials (e.g., varying elevation, borders, or background colors)\\\",\\n        \\\"Implement hover states (4px elevation, 200ms transition, optional gold border glow) to clarify which cards are interactive vs. informational\\\"\\n      ]\\n    },\\n    \\\"D_whitespace\\\": {\\n      \\\"spacingSystem\\\": \\\"consistent\\\",\\n      \\\"breathingRoom\\\": \\\"generous\\\",\\n      \\\"spacingScale\\\": [\\n        \\\"8px\\\",\\n        \\\"16px\\\",\\n        \\\"24px\\\",\\n        \\\"32px\\\",\\n        \\\"48px\\\",\\n        \\\"64px\\\",\\n        \\\"80px\\\",\\n        \\\"96px\\\"\\n      ],\\n      \\\"improvements\\\": [\\n        \\\"Reduce vertical spacing between 'Signature capabilities' heading and cards slightly (appears to be ~48px, could be 32px) to strengthen visual grouping\\\",\\n        \\\"Increase horizontal padding on mobile/tablet breakpoints to prevent cards from touching viewport edges\\\",\\n        \\\"Add consistent bottom margin to all section headings (appears inconsistent between 24px-32px based on visual inspection)\\\"\\n      ]\\n    },\\n    \\\"E_typography\\\": {\\n      \\\"fontHierarchy\\\": {\\n        \\\"isWellDefined\\\": true,\\n        \\\"levels\\\": 6,\\n        \\\"description\\\": \\\"Clear 6-level hierarchy: H1 hero (64px serif), H2 section headers (48px serif), H3 card titles (24px serif), body text (16px sans-serif), secondary text (14px sans-serif), caption/meta text (12px sans-serif). Serif headings paired with sans-serif body creates strong visual distinction.\\\"\\n      },\\n      \\\"readability\\\": {\\n        \\\"contrastScore\\\": \\\"acceptable\\\",\\n        \\\"lineLengthScore\\\": \\\"optimal\\\",\\n        \\\"fontSizeScore\\\": \\\"appropriate\\\"\\n      },\\n      \\\"improvements\\\": [\\n        \\\"Increase body text color from #666666 to #999999 or #AAAAAA to achieve WCAG AA 4.5:1 contrast ratio against #0F0F0F background\\\",\\n        \\\"Add slight letter-spacing (0.01em) to all-caps section labels ('WHY US? IN FOUR WAYS', 'SELECT WORK') to improve readability\\\",\\n        \\\"Ensure consistent line-height across body text - appears to vary between 1.5 and 1.6 in different sections\\\"\\n      ]\\n    },\\n    \\\"F_navigation\\\": {\\n      \\\"primaryCta\\\": {\\n        \\\"text\\\": \\\"Submit (in 'Have a project in mind?' contact form)\\\",\\n        \\\"visibility\\\": \\\"visible\\\",\\n        \\\"clarity\\\": \\\"somewhat-clear\\\"\\n      },\\n      \\\"secondaryCtAs\\\": [\\n        {\\n          \\\"text\\\": \\\"View project details (appears as link in Featured project section)\\\",\\n          \\\"purpose\\\": \\\"Navigate to case study detail page\\\"\\n        },\\n        {\\n          \\\"text\\\": \\\"Read more (in Latest thinking section)\\\",\\n          \\\"purpose\\\": \\\"Navigate to blog/thought leadership content\\\"\\n        },\\n        {\\n          \\\"text\\\": \\\"Newsletter signup (footer form)\\\",\\n          \\\"purpose\\\": \\\"Capture email for content marketing\\\"\\n        }\\n      ],\\n      \\\"navigationFindability\\\": \\\"acceptable\\\",\\n      \\\"improvements\\\": [\\n        \\\"Add secondary CTA to hero section ('Schedule a consultation' or 'See our work') to capture high-intent visitors immediately\\\",\\n        \\\"Change contact form button from generic 'Submit' to action-oriented 'Get expert consultation' or 'Start a conversation'\\\",\\n        \\\"Add floating 'Back to top' button appearing after 1200px scroll with smooth scroll behavior and gold accent styling\\\"\\n      ]\\n    },\\n    \\\"G_credibility\\\": {\\n      \\\"trustSignals\\\": [\\n        {\\n          \\\"type\\\": \\\"statistic\\\",\\n          \\\"description\\\": \\\"'16+ Years' experience badge\\\",\\n          \\\"placement\\\": \\\"Above fold in WHY US section\\\",\\n          \\\"effectiveness\\\": \\\"effective\\\"\\n        },\\n        {\\n          \\\"type\\\": \\\"statistic\\\",\\n          \\\"description\\\": \\\"'Global Reach' geographic coverage claim\\\",\\n          \\\"placement\\\": \\\"Above fold in WHY US section\\\",\\n          \\\"effectiveness\\\": \\\"moderate\\\"\\n        },\\n        {\\n          \\\"type\\\": \\\"testimonial\\\",\\n          \\\"description\\\": \\\"Client feedback quotes (3 instances visible)\\\",\\n          \\\"placement\\\": \\\"Mid-page in CLIENT FEEDBACK section\\\",\\n          \\\"effectiveness\\\": \\\"moderate\\\"\\n        },\\n        {\\n          \\\"type\\\": \\\"social-proof\\\",\\n          \\\"description\\\": \\\"'Trusted by mining companies, investors, and industry leaders' heading\\\",\\n          \\\"placement\\\": \\\"Above fold, appears as section header\\\",\\n          \\\"effectiveness\\\": \\\"weak\\\"\\n        },\\n        {\\n          \\\"type\\\": \\\"logo\\\",\\n          \\\"description\\\": \\\"Client/partner logos (appears in trusted-by section)\\\",\\n          \\\"placement\\\": \\\"Mid-page\\\",\\n          \\\"effectiveness\\\": \\\"moderate\\\"\\n        }\\n      ],\\n      \\\"overallPlacementEffectiveness\\\": \\\"good\\\",\\n      \\\"missingElements\\\": [\\n        \\\"Quantifiable results/metrics in testimonials (e.g., 'increased revenue by X%', 'reduced costs by $XXM')\\\",\\n        \\\"Industry certifications or professional affiliations (mining engineering associations, consulting credentials)\\\",\\n        \\\"Awards or recognition from industry publications\\\",\\n        \\\"Specific client logos from recognizable mining companies to strengthen social proof\\\",\\n        \\\"Case study results with hard numbers in Featured project section\\\"\\n      ],\\n      \\\"suggestions\\\": [\\n        \\\"Add quantifiable outcomes to testimonials and featured project (e.g., 'Helped secure $XXM in financing' or 'Reduced permitting timeline by X months')\\\",\\n        \\\"Include recognizable mining company logos if available (Barrick, Newmont, etc.) to strengthen credibility with target audience\\\",\\n        \\\"Add professional credentials or industry affiliations (e.g., 'Members of Mining Association of Canada', 'CIM, SME affiliates') to establish technical authority\\\"\\n      ]\\n    },\\n    \\\"H_images\\\": {\\n      \\\"images\\\": [\\n        {\\n          \\\"description\\\": \\\"Hero background image or gradient\\\",\\n          \\\"purpose\\\": \\\"background\\\",\\n          \\\"quality\\\": {\\n            \\\"resolution\\\": \\\"high\\\",\\n            \\\"compressionArtifacts\\\": false,\\n            \\\"appropriateSize\\\": true\\n          },\\n          \\\"relevance\\\": \\\"somewhat-relevant\\\",\\n          \\\"accessibilityEstimate\\\": {\\n            \\\"hasAlt\\\": \\\"likely\\\",\\n            \\\"altQuality\\\": \\\"missing\\\"\\n          },\\n          \\\"optimizationPotential\\\": \\\"low\\\",\\n          \\\"issues\\\": [\\n            \\\"Pure decorative background should have alt='' or be CSS background-image\\\"\\n          ]\\n        },\\n        {\\n          \\\"description\\\": \\\"Client/partner logos in trusted-by section\\\",\\n          \\\"purpose\\\": \\\"logo\\\",\\n          \\\"quality\\\": {\\n            \\\"resolution\\\": \\\"acceptable\\\",\\n            \\\"compressionArtifacts\\\": false,\\n            \\\"appropriateSize\\\": true\\n          },\\n          \\\"relevance\\\": \\\"highly-relevant\\\",\\n          \\\"accessibilityEstimate\\\": {\\n            \\\"hasAlt\\\": \\\"unknown\\\",\\n            \\\"altQuality\\\": \\\"unknown\\\"\\n          },\\n          \\\"optimizationPotential\\\": \\\"medium\\\",\\n          \\\"issues\\\": [\\n            \\\"Logos should have descriptive alt text (e.g., 'Barrick Gold Corporation logo')\\\",\\n            \\\"Consider SVG format for logos to ensure crisp rendering at all sizes\\\"\\n          ]\\n        },\\n        {\\n          \\\"description\\\": \\\"Featured project image (Underground Expansion case study)\\\",\\n          \\\"purpose\\\": \\\"product\\\",\\n          \\\"quality\\\": {\\n            \\\"resolution\\\": \\\"high\\\",\\n            \\\"compressionArtifacts\\\": false,\\n            \\\"appropriateSize\\\": true\\n          },\\n          \\\"relevance\\\": \\\"highly-relevant\\\",\\n          \\\"accessibilityEstimate\\\": {\\n            \\\"hasAlt\\\": \\\"likely\\\",\\n            \\\"altQuality\\\": \\\"descriptive\\\"\\n          },\\n          \\\"optimizationPotential\\\": \\\"low\\\",\\n          \\\"issues\\\": []\\n        },\\n        {\\n          \\\"description\\\": \\\"Testimonial avatars or client photos (3 instances)\\\",\\n          \\\"purpose\\\": \\\"avatar\\\",\\n          \\\"quality\\\": {\\n            \\\"resolution\\\": \\\"acceptable\\\",\\n            \\\"compressionArtifacts\\\": false,\\n            \\\"appropriateSize\\\": true\\n          },\\n          \\\"relevance\\\": \\\"relevant\\\",\\n          \\\"accessibilityEstimate\\\": {\\n            \\\"hasAlt\\\": \\\"likely\\\",\\n            \\\"altQuality\\\": \\\"generic\\\"\\n          },\\n          \\\"optimizationPotential\\\": \\\"medium\\\",\\n          \\\"issues\\\": [\\n            \\\"Avatar alt text should include person's name and title (e.g., 'John Smith, CEO of Mining Corp')\\\",\\n            \\\"Consider using WebP format with PNG fallback for better compression\\\"\\n          ]\\n        },\\n        {\\n          \\\"description\\\": \\\"Service/capability icons (appears in cards)\\\",\\n          \\\"purpose\\\": \\\"icon\\\",\\n          \\\"quality\\\": {\\n            \\\"resolution\\\": \\\"high\\\",\\n            \\\"compressionArtifacts\\\": false,\\n            \\\"appropriateSize\\\": true\\n          },\\n          \\\"relevance\\\": \\\"relevant\\\",\\n          \\\"accessibilityEstimate\\\": {\\n            \\\"hasAlt\\\": \\\"unknown\\\",\\n            \\\"altQuality\\\": \\\"missing\\\"\\n          },\\n          \\\"optimizationPotential\\\": \\\"high\\\",\\n          \\\"issues\\\": [\\n            \\\"Icons should be inline SVG or have descriptive alt text\\\",\\n            \\\"Decorative icons should have aria-hidden='true' and alt=''\\\",\\n            \\\"Informational icons must have text alternatives\\\"\\n          ]\\n        }\\n      ],\\n      \\\"overallAssessment\\\": \\\"Minimal use of imagery (10 images total) aligns with content-focused strategy appropriate for B2B consulting. Images serve specific purposes (logos for credibility, project photos for proof, avatars for humanization) rather than decoration. Quality is generally high with appropriate sizing. Primary concern is accessibility - need to verify all images have proper alt text and decorative images are marked as such.\\\",\\n      \\\"suggestions\\\": [\\n        \\\"Audit all images for proper alt text - logos need company names, photos need descriptions, decorative elements need alt='' or aria-hidden='true'\\\",\\n        \\\"Convert logo images to SVG format for crisp rendering at all viewport sizes and better performance\\\",\\n        \\\"Add before/after comparison image to featured project section to visually demonstrate impact and results\\\"\\n      ]\\n    },\\n    \\\"I_charts\\\": null,\\n    \\\"J_tables\\\": null,\\n    \\\"K_dashboards\\\": null,\\n    \\\"P_responsive\\\": {\\n      \\\"breakpointAppropriateness\\\": \\\"appropriate\\\",\\n      \\\"contentReflowQuality\\\": \\\"excellent\\\",\\n      \\\"touchTargetSizing\\\": \\\"adequate\\\",\\n      \\\"mobileSpecificIssues\\\": [],\\n      \\\"suggestions\\\": [\\n        \\\"Ensure card grids reflow from multi-column to single-column on mobile breakpoints (below 768px)\\\",\\n        \\\"Verify all interactive elements meet 44x44px minimum touch target size on mobile devices\\\",\\n        \\\"Test horizontal scrolling on capability cards - consider carousel pattern if content width exceeds viewport on mobile\\\"\\n      ]\\n    },\\n    \\\"Q_accessibility\\\": {\\n      \\\"colorContrastIssues\\\": [\\n        \\\"Body text (#666666) on dark background (#0F0F0F) likely fails WCAG AA 4.5:1 contrast ratio - measured approximately 3.8:1\\\",\\n        \\\"Gold CTA buttons (#D4AF37) may have insufficient contrast against dark backgrounds (#0F0F0F) in various lighting conditions\\\",\\n        \\\"Secondary text and meta information appears even lighter (possibly #888888 or similar) creating further contrast concerns\\\"\\n      ],\\n      \\\"focusIndicatorIssues\\\": [\\n        \\\"No visible focus indicators apparent in screenshot - keyboard navigation may be difficult\\\",\\n        \\\"Card components should show focus state when tabbed to\\\",\\n        \\\"Form inputs in contact section need clear focus styling\\\"\\n      ],\\n      \\\"screenReaderConcerns\\\": [\\n        \\\"Multiple H2 headings throughout page suggests improper heading hierarchy - semantic HTML should have single H1 with H2/H3/H4 cascade\\\",\\n        \\\"Service/capability icons may lack text alternatives (aria-label or alt text)\\\",\\n        \\\"Statistics cards ('16+ Years', 'Global Reach') may not convey full meaning to screen reader users without proper markup\\\",\\n        \\\"Card-based layouts need proper semantic structure (lists, articles, sections) rather than generic divs\\\"\\n      ],\\n      \\\"keyboardNavigationGaps\\\": [\\n        \\\"Long-scroll page lacks skip-to-content link or landmark navigation for keyboard users\\\",\\n        \\\"No visible 'back to top' button for keyboard users to quickly return to navigation\\\",\\n        \\\"Card grids may not have logical tab order - need to verify focus moves left-to-right, top-to-bottom\\\"\\n      ],\\n      \\\"ariaUsage\\\": \\\"unknown\\\",\\n      \\\"overallEstimate\\\": \\\"needs-review\\\",\\n      \\\"prioritySuggestions\\\": [\\n        \\\"CRITICAL: Increase body text color from #666666 to #999999 or #AAAAAA to achieve WCAG AA 4.5:1 contrast ratio (affects 42 paragraphs site-wide)\\\",\\n        \\\"HIGH: Fix heading hierarchy - keep H1 for hero, demote section headers to H2, and capability/feature titles to H3 while maintaining visual styling\\\",\\n        \\\"HIGH: Add visible focus indicators to all interactive elements (links, buttons, form inputs) with 2px gold outline matching brand\\\"\\n      ]\\n    }\\n  },\\n  \\\"overallScore\\\": 78,\\n  \\\"topPriorities\\\": [\\n    {\\n      \\\"rank\\\": 1,\\n      \\\"title\\\": \\\"Fix WCAG AA contrast ratio failures\\\",\\n      \\\"description\\\": \\\"Increase body text color from #666666 to #999999 or lighter to achieve 4.5:1 contrast ratio against #0F0F0F background. Affects 42 paragraphs site-wide and is critical for legal compliance and usability for users with vision impairments.\\\",\\n      \\\"fromSection\\\": \\\"Q_accessibility\\\",\\n      \\\"impact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"quick-win\\\"\\n    },\\n    {\\n      \\\"rank\\\": 2,\\n      \\\"title\\\": \\\"Add secondary CTA to hero section\\\",\\n      \\\"description\\\": \\\"Insert 'Schedule a consultation' or 'See our work' button in hero section to capture high-intent visitors without requiring full-page scroll to contact form. Current design forces all conversions to bottom of page, creating unnecessary friction.\\\",\\n      \\\"fromSection\\\": \\\"A_pageSummary\\\",\\n      \\\"impact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"quick-win\\\"\\n    },\\n    {\\n      \\\"rank\\\": 3,\\n      \\\"title\\\": \\\"Fix semantic HTML heading hierarchy\\\",\\n      \\\"description\\\": \\\"Restructure heading levels: Keep H1 for hero ('Better decisions...'), demote section headers to H2, and capability/feature titles to H3. Current structure has multiple H2s which hurts SEO and screen reader navigation. Maintain existing visual styling while fixing semantic markup.\\\",\\n      \\\"fromSection\\\": \\\"Q_accessibility\\\",\\n      \\\"impact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\"\\n    },\\n    {\\n      \\\"rank\\\": 4,\\n      \\\"title\\\": \\\"Add quantifiable metrics to social proof\\\",\\n      \\\"description\\\": \\\"Include specific results in testimonials and featured project section (e.g., 'increased revenue by X%', 'reduced costs by $XXM', 'secured $XXM financing'). Current testimonials lack concrete outcomes, weakening credibility for data-driven B2B audience.\\\",\\n      \\\"fromSection\\\": \\\"G_credibility\\\",\\n      \\\"impact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\"\\n    },\\n    {\\n      \\\"rank\\\": 5,\\n      \\\"title\\\": \\\"Add floating 'Back to top' button and section navigation\\\",\\n      \\\"description\\\": \\\"Implement floating 'Back to top' button appearing after 1200px scroll with smooth scroll behavior. Consider adding progress indicator or sticky section navigation for long-form content to improve user orientation and reduce scroll fatigue.\\\",\\n      \\\"fromSection\\\": \\\"B_visualHierarchy\\\",\\n      \\\"impact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\"\\n    }\\n  ],\\n  \\\"quickWins\\\": [\\n    \\\"Increase body text color from #666666 to #999999 for WCAG AA compliance (affects 42 paragraphs site-wide)\\\",\\n    \\\"Add floating 'Back to top' button appearing after 1200px scroll with smooth scroll behavior\\\",\\n    \\\"Optimize contact form button copy from 'Submit' to 'Get expert consultation' and add inline email validation\\\",\\n    \\\"Implement card hover states (4px elevation, 200ms transition, optional gold border glow) to clarify interactivity\\\",\\n    \\\"Add visible focus indicators to all interactive elements with 2px gold outline matching brand (#D4AF37)\\\"\\n  ]\\n}\\n```\",\"session_id\":\"e34ffdae-9186-48fb-b374-d6ccaa3edc8a\",\"total_cost_usd\":0.34578695000000004,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":37768,\"cache_read_input_tokens\":14505,\"output_tokens\":4927,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":37768}},\"modelUsage\":{\"claude-haiku-4-5-20251001\":{\"inputTokens\":3,\"outputTokens\":178,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":22590,\"webSearchRequests\":0,\"costUSD\":0.0291305,\"contextWindow\":200000,\"maxOutputTokens\":64000},\"claude-sonnet-4-5-20250929\":{\"inputTokens\":9,\"outputTokens\":5452,\"cacheReadInputTokens\":26869,\"cacheCreationInputTokens\":60477,\"webSearchRequests\":0,\"costUSD\":0.31665645,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"049d225d-138b-4959-8d4a-f052f67b4ef2\"}"
+}

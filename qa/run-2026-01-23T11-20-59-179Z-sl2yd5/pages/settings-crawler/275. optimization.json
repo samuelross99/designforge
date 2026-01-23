@@ -1,0 +1,335 @@
+{
+  "pageId": "settings-crawler-mobile",
+  "url": "http://localhost:4000/settings/crawler",
+  "breakpoint": "mobile",
+  "timestamp": "2026-01-23T00:00:00.000Z",
+  "purpose": "Configure crawler settings for the DesignForge design review tool, including URL discovery rules, depth limits, concurrency settings, and timeout configurations. This is a power-user configuration page for developers and technical users who need to customize how the crawler behaves when analyzing websites.",
+  "targetAudience": "Technical users (developers, designers, QA engineers) who are configuring DesignForge to crawl and analyze their websites. These users need precise control over crawler behavior and understand technical concepts like concurrent requests, timeout values, and URL patterns.",
+  "conversionGoals": [
+    "Primary: Successfully save crawler configuration settings that enable optimal website analysis",
+    "Secondary: Understand the constraints and implications of each setting through helper text",
+    "Tertiary: Maintain confidence in settings through clear active tab indication and unsaved changes warnings"
+  ],
+  "strengths": [
+    {
+      "title": "Clear Form Field Labeling with Constraints",
+      "description": "Each form field has a descriptive label and helper text that clearly explains the constraints (e.g., 'Maximum concurrent requests (1-50)', 'Maximum crawl depth (1-10)'). This reduces user errors and builds confidence in the configuration process.",
+      "evidence": [
+        "Well-labeled form fields with helper text explaining constraints",
+        "6 paragraphs of descriptive text across 85 words providing context",
+        "Comfortable field spacing in form layout"
+      ],
+      "businessImpact": "Reduces support requests and configuration errors, improving user success rate and satisfaction. Users can self-serve complex configuration without documentation."
+    },
+    {
+      "title": "Professional Dark Theme with Excellent Readability",
+      "description": "The page uses a consistent dark theme (#1F2937, #374151, #6B7280) with good contrast for primary text and headings. The purple accent (#8B5CF6) creates clear visual distinction for interactive elements like the Save Settings CTA.",
+      "evidence": [
+        "Typography readability rated as 'excellent'",
+        "Font sizes range from 48px (main heading) to 14px (body text)",
+        "Good color contrast between text and backgrounds for primary content",
+        "Consistent spacing with generous padding around sections"
+      ],
+      "businessImpact": "Enhances user experience on mobile devices by ensuring text is readable without zooming. Reduces eye strain during extended configuration sessions, supporting the professional developer/designer audience."
+    },
+    {
+      "title": "Logical Visual Hierarchy for Settings Interface",
+      "description": "The page follows a clear top-down hierarchy: header navigation, page title, tabbed navigation, and form content card. This structure helps users orient themselves within the deep settings architecture (Settings > Crawler).",
+      "evidence": [
+        "Clear visual hierarchy: header with logo and main nav at top, page title and description below, horizontal tab navigation, followed by form content card",
+        "H1 'Settings' followed by H2 'Crawler Settings' providing clear context",
+        "Single column layout optimized for mobile viewing"
+      ],
+      "businessImpact": "Improves navigation success rate within the complex Settings section (8 categories, 3 levels deep). Users can quickly understand their current location and access related settings."
+    },
+    {
+      "title": "Consistent with Site-Wide Design System",
+      "description": "The page adheres to the DesignForge brand with consistent card-based UI patterns, purple accent colors, and dark theme. The 92% brand consistency score across the site is maintained on this page.",
+      "evidence": [
+        "Uses site-wide color palette: #8B5CF6 (purple accent), #1F2937, #374151, #6B7280 (dark theme grays)",
+        "Card-based layout pattern consistent with other settings pages",
+        "Sans-serif system font stack matching site typography"
+      ],
+      "businessImpact": "Reinforces brand recognition and creates a cohesive user experience across the application. Users develop muscle memory for interface patterns, improving efficiency."
+    }
+  ],
+  "weaknesses": [
+    {
+      "title": "No Visual Active State for Current Tab",
+      "description": "The horizontal tab navigation for settings subsections (General, Workflow, Crawler, Capture, Analysis, Projects, Knowledge Base) does not show which tab is currently active. Users cannot visually confirm they are on the Crawler settings page.",
+      "evidence": [
+        "Page review states: 'No visual indication of which tab is currently active in the settings navigation'",
+        "Layout includes 'horizontal tab navigation' but no active state styling mentioned"
+      ],
+      "businessImpact": "Increases cognitive load and navigation errors, especially on mobile where users may lose context after scrolling. Users may accidentally configure the wrong settings section, leading to frustration and wasted time.",
+      "siteContextRelevance": "This is a site-wide issue affecting all /settings/* pages. The site context identifies 'Tab navigation styling inconsistent - some pages use icon-based tabs, others use text-based, some show active state with underline, others with background color' as a medium severity cross-page issue affecting /settings, /brand-kits/bootstrap, and /brand-kits/inspire."
+    },
+    {
+      "title": "Missing Form Validation and Error States",
+      "description": "The form provides constraint information in helper text (e.g., '1-50', '1-10') but does not show inline validation feedback when users enter invalid values. No visible error states or success indicators are present.",
+      "evidence": [
+        "Page review notes: 'Consider adding field validation feedback beyond the helper text constraints'",
+        "Site context identifies: 'No visible validation feedback or error states shown for form inputs across the application' as high severity issue affecting /, /brand-kits/create, /settings/*"
+      ],
+      "businessImpact": "Critical: Users may submit invalid configurations and only discover errors after form submission, creating frustration and reducing trust. On mobile, scrolling to error messages is particularly cumbersome. May increase support requests for 'broken' settings.",
+      "siteContextRelevance": "This is a critical site-wide issue affecting all forms in the application. Impacts the entire 'Configure Settings' user journey, which already has friction points around empty initial states and navigation clarity."
+    },
+    {
+      "title": "No Unsaved Changes Indicator",
+      "description": "When users modify form values, there is no visual indication that changes are pending or unsaved. Users may navigate away and lose their configuration work without warning.",
+      "evidence": [
+        "Page review opportunities: 'Include a confirmation dialog for Reset to Defaults to prevent accidental data loss'",
+        "Site context identifies: 'No indication of unsaved changes when form values are modified across settings pages' as medium severity issue affecting /settings/*"
+      ],
+      "businessImpact": "High risk of data loss, especially on mobile where users may accidentally trigger navigation gestures. Creates anxiety about whether changes are saved, reducing user confidence. May lead to duplicate work and abandonment.",
+      "siteContextRelevance": "Site-wide issue across all settings pages (/settings/*). Part of the broader missing user feedback problem identified in the overall assessment."
+    },
+    {
+      "title": "Subtle Input Field Borders May Be Hard to Distinguish",
+      "description": "Input fields have very subtle borders that may be difficult to see on some displays, especially in bright environments or for users with visual impairments. This affects form field discoverability and clickability on mobile.",
+      "evidence": [
+        "Page review concern: 'Input fields have very subtle borders that may be hard to distinguish on some displays'",
+        "4 form fields with potentially low border contrast"
+      ],
+      "businessImpact": "Reduces form completion rate on mobile by making it unclear which elements are interactive. Users may tap wrong areas or miss required fields entirely. Affects accessibility for users with low vision.",
+      "siteContextRelevance": "While noted specifically on this page, this relates to the site-wide accessibility concern about low contrast elements. The site context identifies 'Low contrast text throughout the application - gray descriptive text (#64748B, #6B7280) on dark backgrounds may not meet WCAG AA standards' as a high severity issue."
+    },
+    {
+      "title": "Destructive Action Has Lower Visual Weight Than Primary CTA",
+      "description": "The 'Reset to Defaults' button, which is a destructive action that will erase user's configuration work, has lower visual prominence than the 'Save Settings' button. This may not adequately communicate the risk of clicking it.",
+      "evidence": [
+        "Page review concern: 'Reset to Defaults button has lower visual weight than Save Settings despite being a destructive action'",
+        "No mention of confirmation dialog for destructive action"
+      ],
+      "businessImpact": "Risk of accidental data loss if users click 'Reset to Defaults' without fully understanding the consequences. On mobile, accidental taps are more common due to smaller touch targets and one-handed use.",
+      "siteContextRelevance": "Relates to inconsistent button styling site-wide. Site context notes: 'Button styles vary - primary CTA buttons inconsistently styled with different shades of purple, sizes, and hover states' as medium severity issue affecting all pages."
+    },
+    {
+      "title": "Mysterious 'N' Button Without Context",
+      "description": "An unexplained 'N' button appears in the bottom left corner with no label, tooltip, or visible purpose. This creates confusion and clutters the mobile interface where screen space is limited.",
+      "evidence": [
+        "Page review concern: 'The 'N' button in the bottom left appears unexplained and could confuse users'",
+        "Site context identifies this as appearing on /, /projects, /settings, /brand-kits with low severity"
+      ],
+      "businessImpact": "Reduces UI clarity and professionalism. Users may waste time trying to understand its purpose or accidentally tap it on mobile. Creates cognitive noise during configuration tasks.",
+      "siteContextRelevance": "Site-wide issue appearing on multiple pages. Site context recommends: 'Add tooltip or label explaining the purpose of this element, or remove if not functional.'"
+    },
+    {
+      "title": "Technical Timestamp Format Lacks User-Friendliness",
+      "description": "The timestamp at the bottom of the page uses a technical format that may not be immediately understandable to users. It lacks context about what the timestamp represents (last saved? last modified? page load?)",
+      "evidence": [
+        "Page review concern: 'Timestamp at bottom uses a technical format that may not be user-friendly'",
+        "Minimal footer with version info and tagline"
+      ],
+      "businessImpact": "Reduces transparency about settings state. Users cannot determine when settings were last modified, which is critical for configuration management and troubleshooting.",
+      "siteContextRelevance": "Part of site-wide inconsistent date/time formatting issue. Site context notes: 'Date and time formatting inconsistent across the application - some use DD/MM/YYYY, others use relative time ('1d ago', '2m ago')' as low severity issue affecting all pages with timestamps."
+    }
+  ],
+  "optimizationOpportunities": [
+    {
+      "title": "Add Visual Active State to Settings Tabs",
+      "description": "Implement a clear visual indicator (purple underline or background) for the currently active tab in the horizontal settings navigation. This should use the site's purple accent color (#8B5CF6) to maintain brand consistency.",
+      "expectedImpact": "high",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add 2px purple underline (#8B5CF6) to active tab on mobile",
+        "Increase font weight of active tab text from 400 to 600",
+        "Add aria-current='page' attribute for accessibility",
+        "Ensure touch target meets 48x48px minimum on mobile",
+        "Test with site-wide tab component standardization to ensure consistency across /settings and /brand-kits pages"
+      ],
+      "relatedElements": [
+        "horizontal-tab-navigation",
+        "crawler-tab-button"
+      ]
+    },
+    {
+      "title": "Implement Inline Form Validation with Real-Time Feedback",
+      "description": "Add real-time validation as users interact with form fields, showing success states (green checkmark) when values are valid and error states (red border + message) when invalid. Validation should check against the documented constraints (e.g., 1-50 for concurrent requests).",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add onBlur validation to each input field checking against min/max constraints",
+        "Show green border (#10B981) and checkmark icon when value is valid",
+        "Show red border (#EF4444) and inline error message when invalid (e.g., 'Value must be between 1 and 50')",
+        "Position error messages directly below each field with 14px font size for mobile readability",
+        "Disable Save Settings button and show count of errors when form has validation issues",
+        "Use ARIA live regions to announce validation errors to screen readers",
+        "Implement this pattern across all /settings/* forms for consistency"
+      ],
+      "relatedElements": [
+        "max-concurrent-requests-input",
+        "max-crawl-depth-input",
+        "timeout-input",
+        "discovery-mode-select",
+        "save-settings-button"
+      ]
+    },
+    {
+      "title": "Add Unsaved Changes Detection and Warning",
+      "description": "Track form state and show a visual indicator when changes are pending. Display a confirmation dialog if users attempt to navigate away with unsaved changes, preventing accidental data loss.",
+      "expectedImpact": "high",
+      "effort": "moderate",
+      "recommendations": [
+        "Add orange indicator dot next to 'Crawler Settings' heading when form is dirty",
+        "Show 'Unsaved changes' text in small font (#F59E0B color) near Save button",
+        "Implement beforeunload browser event to warn when navigating away",
+        "Show modal dialog: 'You have unsaved changes. Leave without saving?' with Cancel/Leave buttons",
+        "Add Cmd/Ctrl+S keyboard shortcut to save (with visual hint in tooltip)",
+        "Clear dirty state immediately after successful save with success toast",
+        "Apply pattern to all settings pages for consistency"
+      ],
+      "relatedElements": [
+        "crawler-settings-form",
+        "save-settings-button",
+        "settings-page-heading"
+      ]
+    },
+    {
+      "title": "Increase Input Field Border Contrast",
+      "description": "Make input field borders more visible by increasing their contrast ratio to meet WCAG AA standards (3:1 for UI components). Use a lighter gray that stands out against the dark background while maintaining the dark theme aesthetic.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Change input border color from current subtle gray to #64748B in default state",
+        "Use #94A3B8 for hover state to provide clear affordance",
+        "Use #8B5CF6 (purple) for focus state with 2px border width",
+        "Ensure minimum 3:1 contrast ratio against #1F2937 background",
+        "Add subtle inner shadow for depth: inset 0 2px 4px rgba(0,0,0,0.1)",
+        "Test on various devices and in bright lighting conditions",
+        "Apply standardized input styling across all forms site-wide"
+      ],
+      "relatedElements": [
+        "form-input-fields",
+        "text-inputs",
+        "number-inputs",
+        "select-dropdowns"
+      ]
+    },
+    {
+      "title": "Add Confirmation Dialog for Reset to Defaults",
+      "description": "Implement a modal confirmation dialog that appears when users click 'Reset to Defaults', clearly explaining that this action will erase their custom configuration. Make the destructive nature more visually apparent.",
+      "expectedImpact": "medium",
+      "effort": "quick-win",
+      "recommendations": [
+        "Show modal dialog with heading: 'Reset to default crawler settings?'",
+        "Include warning message: 'This will replace your current settings with the default values. This action cannot be undone.'",
+        "Use red button for 'Reset to Defaults' confirmation with #EF4444 background",
+        "Add secondary 'Cancel' button in gray to encourage reconsideration",
+        "Consider adding red/warning icon to Reset button in form to signal destructive action",
+        "Optionally show preview of values that will change",
+        "Apply confirmation pattern to all destructive actions site-wide"
+      ],
+      "relatedElements": [
+        "reset-to-defaults-button",
+        "confirmation-modal"
+      ]
+    },
+    {
+      "title": "Add Tooltips for Complex Settings",
+      "description": "Implement tooltip components with info icons next to technical settings terms (e.g., 'Maximum concurrent requests', 'Crawl depth', 'Discovery mode') to provide additional context without cluttering the mobile interface.",
+      "expectedImpact": "medium",
+      "effort": "moderate",
+      "recommendations": [
+        "Add small info icon (ⓘ) next to each field label in #64748B color",
+        "Show tooltip on tap (mobile) or hover (desktop) with detailed explanation",
+        "Example tooltip for 'Maximum concurrent requests': 'Higher values speed up crawling but may overload the server or trigger rate limits. Recommended: 5-10 for most websites.'",
+        "Position tooltips to avoid covering form fields on mobile (prefer top or left placement)",
+        "Use 14px font size in tooltips for mobile readability",
+        "Include close button (×) for mobile tooltips",
+        "Ensure tooltips are accessible via keyboard navigation and screen readers",
+        "Extend pattern to all technical terms across /settings pages and /brand-kits (Transformer AI, Diffusion AI, etc.)"
+      ],
+      "relatedElements": [
+        "form-field-labels",
+        "info-icons",
+        "tooltip-components"
+      ]
+    },
+    {
+      "title": "Make Timestamp More User-Friendly",
+      "description": "Replace the technical timestamp format with a human-readable format and add a label explaining what it represents (e.g., 'Last saved:', 'Last modified:'). Use relative time for recent changes.",
+      "expectedImpact": "low",
+      "effort": "quick-win",
+      "recommendations": [
+        "Add label: 'Settings last saved: ' before timestamp",
+        "Use relative time for recent saves: 'just now', '2 minutes ago', '1 hour ago'",
+        "Switch to absolute format for >24 hours: 'Jan 22, 2026 at 3:45 PM'",
+        "Update timestamp in real-time after successful save with brief success animation",
+        "Show 'Never' if settings have never been saved",
+        "Standardize this pattern in footer across all settings pages",
+        "Consider showing both last saved and last modified if different"
+      ],
+      "relatedElements": [
+        "footer-timestamp",
+        "page-footer"
+      ]
+    },
+    {
+      "title": "Remove or Add Tooltip to Mysterious 'N' Button",
+      "description": "Either remove the unexplained 'N' button if it serves no functional purpose, or add a clear tooltip/label explaining its function. This declutters the mobile interface and reduces confusion.",
+      "expectedImpact": "low",
+      "effort": "quick-win",
+      "recommendations": [
+        "If functional: Add tooltip on hover/tap explaining purpose (e.g., 'Notifications', 'User Profile', 'Help')",
+        "If non-functional or debugging element: Remove entirely from production build",
+        "If it's a user avatar: Make it more visually obvious with circular styling and proper image",
+        "Ensure any retained element meets 48x48px touch target minimum",
+        "Apply fix consistently across all pages where 'N' button appears (/, /projects, /settings, /brand-kits)"
+      ],
+      "relatedElements": [
+        "n-button-bottom-left"
+      ]
+    },
+    {
+      "title": "Implement Breadcrumb Navigation",
+      "description": "Add breadcrumb navigation showing 'Settings > Crawler' to help users understand their location in the deep settings hierarchy and provide quick navigation to parent sections. This is especially valuable on mobile where tab navigation may be hidden.",
+      "expectedImpact": "medium",
+      "effort": "moderate",
+      "recommendations": [
+        "Add breadcrumb component above page title: 'Settings > Crawler'",
+        "Make each segment clickable to navigate up hierarchy",
+        "Use subtle gray color (#64748B) with purple (#8B5CF6) for current page",
+        "Add chevron separators (>) between segments",
+        "On mobile, consider collapsing to '< Settings' back link to save space",
+        "Ensure touch targets meet 48x48px minimum on mobile",
+        "Implement across all deep pages: /settings/*, /brand-kits/*, /settings/knowledge-base/*",
+        "Add structured data markup for SEO benefits"
+      ],
+      "relatedElements": [
+        "page-header",
+        "navigation-breadcrumb"
+      ]
+    },
+    {
+      "title": "Add Keyboard Shortcut Support",
+      "description": "Implement keyboard shortcuts for common actions (Cmd/Ctrl+S for save, Esc to cancel) to improve efficiency for power users. Show shortcut hints in button tooltips.",
+      "expectedImpact": "low",
+      "effort": "moderate",
+      "recommendations": [
+        "Add Cmd/Ctrl+S keyboard shortcut to trigger Save Settings",
+        "Show visual feedback when shortcut is used (brief button highlight)",
+        "Add shortcut hint in Save button tooltip: 'Save Settings (⌘S)'",
+        "Implement Esc key to clear focus from inputs",
+        "Consider Tab key navigation optimization for form fields",
+        "Add keyboard shortcut reference modal accessible via '?' key or help menu",
+        "Ensure shortcuts don't conflict with browser defaults",
+        "Implement consistently across all settings pages"
+      ],
+      "relatedElements": [
+        "save-settings-button",
+        "form-inputs",
+        "keyboard-event-handlers"
+      ]
+    }
+  ],
+  "priorityScore": 78,
+  "quickWins": [
+    "Add purple underline (#8B5CF6) to active Crawler tab for immediate navigation clarity",
+    "Increase input field border contrast to #64748B (from current subtle gray) for better visibility",
+    "Add confirmation modal for 'Reset to Defaults' to prevent accidental data loss",
+    "Add label 'Settings last saved:' before timestamp and use relative time format ('2 minutes ago')",
+    "Remove or add tooltip to mysterious 'N' button to reduce confusion"
+  ],
+  "rawResponse": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":128454,\"duration_api_ms\":127334,\"num_turns\":1,\"result\":\"```json\\n{\\n  \\\"pageId\\\": \\\"settings-crawler-mobile\\\",\\n  \\\"url\\\": \\\"http://localhost:4000/settings/crawler\\\",\\n  \\\"breakpoint\\\": \\\"mobile\\\",\\n  \\\"timestamp\\\": \\\"2026-01-23T00:00:00.000Z\\\",\\n  \\\"purpose\\\": \\\"Configure crawler settings for the DesignForge design review tool, including URL discovery rules, depth limits, concurrency settings, and timeout configurations. This is a power-user configuration page for developers and technical users who need to customize how the crawler behaves when analyzing websites.\\\",\\n  \\\"targetAudience\\\": \\\"Technical users (developers, designers, QA engineers) who are configuring DesignForge to crawl and analyze their websites. These users need precise control over crawler behavior and understand technical concepts like concurrent requests, timeout values, and URL patterns.\\\",\\n  \\\"conversionGoals\\\": [\\n    \\\"Primary: Successfully save crawler configuration settings that enable optimal website analysis\\\",\\n    \\\"Secondary: Understand the constraints and implications of each setting through helper text\\\",\\n    \\\"Tertiary: Maintain confidence in settings through clear active tab indication and unsaved changes warnings\\\"\\n  ],\\n  \\\"strengths\\\": [\\n    {\\n      \\\"title\\\": \\\"Clear Form Field Labeling with Constraints\\\",\\n      \\\"description\\\": \\\"Each form field has a descriptive label and helper text that clearly explains the constraints (e.g., 'Maximum concurrent requests (1-50)', 'Maximum crawl depth (1-10)'). This reduces user errors and builds confidence in the configuration process.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Well-labeled form fields with helper text explaining constraints\\\",\\n        \\\"6 paragraphs of descriptive text across 85 words providing context\\\",\\n        \\\"Comfortable field spacing in form layout\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces support requests and configuration errors, improving user success rate and satisfaction. Users can self-serve complex configuration without documentation.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Professional Dark Theme with Excellent Readability\\\",\\n      \\\"description\\\": \\\"The page uses a consistent dark theme (#1F2937, #374151, #6B7280) with good contrast for primary text and headings. The purple accent (#8B5CF6) creates clear visual distinction for interactive elements like the Save Settings CTA.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Typography readability rated as 'excellent'\\\",\\n        \\\"Font sizes range from 48px (main heading) to 14px (body text)\\\",\\n        \\\"Good color contrast between text and backgrounds for primary content\\\",\\n        \\\"Consistent spacing with generous padding around sections\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Enhances user experience on mobile devices by ensuring text is readable without zooming. Reduces eye strain during extended configuration sessions, supporting the professional developer/designer audience.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Logical Visual Hierarchy for Settings Interface\\\",\\n      \\\"description\\\": \\\"The page follows a clear top-down hierarchy: header navigation, page title, tabbed navigation, and form content card. This structure helps users orient themselves within the deep settings architecture (Settings > Crawler).\\\",\\n      \\\"evidence\\\": [\\n        \\\"Clear visual hierarchy: header with logo and main nav at top, page title and description below, horizontal tab navigation, followed by form content card\\\",\\n        \\\"H1 'Settings' followed by H2 'Crawler Settings' providing clear context\\\",\\n        \\\"Single column layout optimized for mobile viewing\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Improves navigation success rate within the complex Settings section (8 categories, 3 levels deep). Users can quickly understand their current location and access related settings.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Consistent with Site-Wide Design System\\\",\\n      \\\"description\\\": \\\"The page adheres to the DesignForge brand with consistent card-based UI patterns, purple accent colors, and dark theme. The 92% brand consistency score across the site is maintained on this page.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Uses site-wide color palette: #8B5CF6 (purple accent), #1F2937, #374151, #6B7280 (dark theme grays)\\\",\\n        \\\"Card-based layout pattern consistent with other settings pages\\\",\\n        \\\"Sans-serif system font stack matching site typography\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reinforces brand recognition and creates a cohesive user experience across the application. Users develop muscle memory for interface patterns, improving efficiency.\\\"\\n    }\\n  ],\\n  \\\"weaknesses\\\": [\\n    {\\n      \\\"title\\\": \\\"No Visual Active State for Current Tab\\\",\\n      \\\"description\\\": \\\"The horizontal tab navigation for settings subsections (General, Workflow, Crawler, Capture, Analysis, Projects, Knowledge Base) does not show which tab is currently active. Users cannot visually confirm they are on the Crawler settings page.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review states: 'No visual indication of which tab is currently active in the settings navigation'\\\",\\n        \\\"Layout includes 'horizontal tab navigation' but no active state styling mentioned\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Increases cognitive load and navigation errors, especially on mobile where users may lose context after scrolling. Users may accidentally configure the wrong settings section, leading to frustration and wasted time.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is a site-wide issue affecting all /settings/* pages. The site context identifies 'Tab navigation styling inconsistent - some pages use icon-based tabs, others use text-based, some show active state with underline, others with background color' as a medium severity cross-page issue affecting /settings, /brand-kits/bootstrap, and /brand-kits/inspire.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Missing Form Validation and Error States\\\",\\n      \\\"description\\\": \\\"The form provides constraint information in helper text (e.g., '1-50', '1-10') but does not show inline validation feedback when users enter invalid values. No visible error states or success indicators are present.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review notes: 'Consider adding field validation feedback beyond the helper text constraints'\\\",\\n        \\\"Site context identifies: 'No visible validation feedback or error states shown for form inputs across the application' as high severity issue affecting /, /brand-kits/create, /settings/*\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Critical: Users may submit invalid configurations and only discover errors after form submission, creating frustration and reducing trust. On mobile, scrolling to error messages is particularly cumbersome. May increase support requests for 'broken' settings.\\\",\\n      \\\"siteContextRelevance\\\": \\\"This is a critical site-wide issue affecting all forms in the application. Impacts the entire 'Configure Settings' user journey, which already has friction points around empty initial states and navigation clarity.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"No Unsaved Changes Indicator\\\",\\n      \\\"description\\\": \\\"When users modify form values, there is no visual indication that changes are pending or unsaved. Users may navigate away and lose their configuration work without warning.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review opportunities: 'Include a confirmation dialog for Reset to Defaults to prevent accidental data loss'\\\",\\n        \\\"Site context identifies: 'No indication of unsaved changes when form values are modified across settings pages' as medium severity issue affecting /settings/*\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"High risk of data loss, especially on mobile where users may accidentally trigger navigation gestures. Creates anxiety about whether changes are saved, reducing user confidence. May lead to duplicate work and abandonment.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Site-wide issue across all settings pages (/settings/*). Part of the broader missing user feedback problem identified in the overall assessment.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Subtle Input Field Borders May Be Hard to Distinguish\\\",\\n      \\\"description\\\": \\\"Input fields have very subtle borders that may be difficult to see on some displays, especially in bright environments or for users with visual impairments. This affects form field discoverability and clickability on mobile.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review concern: 'Input fields have very subtle borders that may be hard to distinguish on some displays'\\\",\\n        \\\"4 form fields with potentially low border contrast\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces form completion rate on mobile by making it unclear which elements are interactive. Users may tap wrong areas or miss required fields entirely. Affects accessibility for users with low vision.\\\",\\n      \\\"siteContextRelevance\\\": \\\"While noted specifically on this page, this relates to the site-wide accessibility concern about low contrast elements. The site context identifies 'Low contrast text throughout the application - gray descriptive text (#64748B, #6B7280) on dark backgrounds may not meet WCAG AA standards' as a high severity issue.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Destructive Action Has Lower Visual Weight Than Primary CTA\\\",\\n      \\\"description\\\": \\\"The 'Reset to Defaults' button, which is a destructive action that will erase user's configuration work, has lower visual prominence than the 'Save Settings' button. This may not adequately communicate the risk of clicking it.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review concern: 'Reset to Defaults button has lower visual weight than Save Settings despite being a destructive action'\\\",\\n        \\\"No mention of confirmation dialog for destructive action\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Risk of accidental data loss if users click 'Reset to Defaults' without fully understanding the consequences. On mobile, accidental taps are more common due to smaller touch targets and one-handed use.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Relates to inconsistent button styling site-wide. Site context notes: 'Button styles vary - primary CTA buttons inconsistently styled with different shades of purple, sizes, and hover states' as medium severity issue affecting all pages.\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Mysterious 'N' Button Without Context\\\",\\n      \\\"description\\\": \\\"An unexplained 'N' button appears in the bottom left corner with no label, tooltip, or visible purpose. This creates confusion and clutters the mobile interface where screen space is limited.\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review concern: 'The 'N' button in the bottom left appears unexplained and could confuse users'\\\",\\n        \\\"Site context identifies this as appearing on /, /projects, /settings, /brand-kits with low severity\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces UI clarity and professionalism. Users may waste time trying to understand its purpose or accidentally tap it on mobile. Creates cognitive noise during configuration tasks.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Site-wide issue appearing on multiple pages. Site context recommends: 'Add tooltip or label explaining the purpose of this element, or remove if not functional.'\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Technical Timestamp Format Lacks User-Friendliness\\\",\\n      \\\"description\\\": \\\"The timestamp at the bottom of the page uses a technical format that may not be immediately understandable to users. It lacks context about what the timestamp represents (last saved? last modified? page load?)\\\",\\n      \\\"evidence\\\": [\\n        \\\"Page review concern: 'Timestamp at bottom uses a technical format that may not be user-friendly'\\\",\\n        \\\"Minimal footer with version info and tagline\\\"\\n      ],\\n      \\\"businessImpact\\\": \\\"Reduces transparency about settings state. Users cannot determine when settings were last modified, which is critical for configuration management and troubleshooting.\\\",\\n      \\\"siteContextRelevance\\\": \\\"Part of site-wide inconsistent date/time formatting issue. Site context notes: 'Date and time formatting inconsistent across the application - some use DD/MM/YYYY, others use relative time ('1d ago', '2m ago')' as low severity issue affecting all pages with timestamps.\\\"\\n    }\\n  ],\\n  \\\"optimizationOpportunities\\\": [\\n    {\\n      \\\"title\\\": \\\"Add Visual Active State to Settings Tabs\\\",\\n      \\\"description\\\": \\\"Implement a clear visual indicator (purple underline or background) for the currently active tab in the horizontal settings navigation. This should use the site's purple accent color (#8B5CF6) to maintain brand consistency.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add 2px purple underline (#8B5CF6) to active tab on mobile\\\",\\n        \\\"Increase font weight of active tab text from 400 to 600\\\",\\n        \\\"Add aria-current='page' attribute for accessibility\\\",\\n        \\\"Ensure touch target meets 48x48px minimum on mobile\\\",\\n        \\\"Test with site-wide tab component standardization to ensure consistency across /settings and /brand-kits pages\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"horizontal-tab-navigation\\\",\\n        \\\"crawler-tab-button\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Implement Inline Form Validation with Real-Time Feedback\\\",\\n      \\\"description\\\": \\\"Add real-time validation as users interact with form fields, showing success states (green checkmark) when values are valid and error states (red border + message) when invalid. Validation should check against the documented constraints (e.g., 1-50 for concurrent requests).\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add onBlur validation to each input field checking against min/max constraints\\\",\\n        \\\"Show green border (#10B981) and checkmark icon when value is valid\\\",\\n        \\\"Show red border (#EF4444) and inline error message when invalid (e.g., 'Value must be between 1 and 50')\\\",\\n        \\\"Position error messages directly below each field with 14px font size for mobile readability\\\",\\n        \\\"Disable Save Settings button and show count of errors when form has validation issues\\\",\\n        \\\"Use ARIA live regions to announce validation errors to screen readers\\\",\\n        \\\"Implement this pattern across all /settings/* forms for consistency\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"max-concurrent-requests-input\\\",\\n        \\\"max-crawl-depth-input\\\",\\n        \\\"timeout-input\\\",\\n        \\\"discovery-mode-select\\\",\\n        \\\"save-settings-button\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Unsaved Changes Detection and Warning\\\",\\n      \\\"description\\\": \\\"Track form state and show a visual indicator when changes are pending. Display a confirmation dialog if users attempt to navigate away with unsaved changes, preventing accidental data loss.\\\",\\n      \\\"expectedImpact\\\": \\\"high\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add orange indicator dot next to 'Crawler Settings' heading when form is dirty\\\",\\n        \\\"Show 'Unsaved changes' text in small font (#F59E0B color) near Save button\\\",\\n        \\\"Implement beforeunload browser event to warn when navigating away\\\",\\n        \\\"Show modal dialog: 'You have unsaved changes. Leave without saving?' with Cancel/Leave buttons\\\",\\n        \\\"Add Cmd/Ctrl+S keyboard shortcut to save (with visual hint in tooltip)\\\",\\n        \\\"Clear dirty state immediately after successful save with success toast\\\",\\n        \\\"Apply pattern to all settings pages for consistency\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"crawler-settings-form\\\",\\n        \\\"save-settings-button\\\",\\n        \\\"settings-page-heading\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Increase Input Field Border Contrast\\\",\\n      \\\"description\\\": \\\"Make input field borders more visible by increasing their contrast ratio to meet WCAG AA standards (3:1 for UI components). Use a lighter gray that stands out against the dark background while maintaining the dark theme aesthetic.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Change input border color from current subtle gray to #64748B in default state\\\",\\n        \\\"Use #94A3B8 for hover state to provide clear affordance\\\",\\n        \\\"Use #8B5CF6 (purple) for focus state with 2px border width\\\",\\n        \\\"Ensure minimum 3:1 contrast ratio against #1F2937 background\\\",\\n        \\\"Add subtle inner shadow for depth: inset 0 2px 4px rgba(0,0,0,0.1)\\\",\\n        \\\"Test on various devices and in bright lighting conditions\\\",\\n        \\\"Apply standardized input styling across all forms site-wide\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"form-input-fields\\\",\\n        \\\"text-inputs\\\",\\n        \\\"number-inputs\\\",\\n        \\\"select-dropdowns\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Confirmation Dialog for Reset to Defaults\\\",\\n      \\\"description\\\": \\\"Implement a modal confirmation dialog that appears when users click 'Reset to Defaults', clearly explaining that this action will erase their custom configuration. Make the destructive nature more visually apparent.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Show modal dialog with heading: 'Reset to default crawler settings?'\\\",\\n        \\\"Include warning message: 'This will replace your current settings with the default values. This action cannot be undone.'\\\",\\n        \\\"Use red button for 'Reset to Defaults' confirmation with #EF4444 background\\\",\\n        \\\"Add secondary 'Cancel' button in gray to encourage reconsideration\\\",\\n        \\\"Consider adding red/warning icon to Reset button in form to signal destructive action\\\",\\n        \\\"Optionally show preview of values that will change\\\",\\n        \\\"Apply confirmation pattern to all destructive actions site-wide\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"reset-to-defaults-button\\\",\\n        \\\"confirmation-modal\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Tooltips for Complex Settings\\\",\\n      \\\"description\\\": \\\"Implement tooltip components with info icons next to technical settings terms (e.g., 'Maximum concurrent requests', 'Crawl depth', 'Discovery mode') to provide additional context without cluttering the mobile interface.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add small info icon (ⓘ) next to each field label in #64748B color\\\",\\n        \\\"Show tooltip on tap (mobile) or hover (desktop) with detailed explanation\\\",\\n        \\\"Example tooltip for 'Maximum concurrent requests': 'Higher values speed up crawling but may overload the server or trigger rate limits. Recommended: 5-10 for most websites.'\\\",\\n        \\\"Position tooltips to avoid covering form fields on mobile (prefer top or left placement)\\\",\\n        \\\"Use 14px font size in tooltips for mobile readability\\\",\\n        \\\"Include close button (×) for mobile tooltips\\\",\\n        \\\"Ensure tooltips are accessible via keyboard navigation and screen readers\\\",\\n        \\\"Extend pattern to all technical terms across /settings pages and /brand-kits (Transformer AI, Diffusion AI, etc.)\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"form-field-labels\\\",\\n        \\\"info-icons\\\",\\n        \\\"tooltip-components\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Make Timestamp More User-Friendly\\\",\\n      \\\"description\\\": \\\"Replace the technical timestamp format with a human-readable format and add a label explaining what it represents (e.g., 'Last saved:', 'Last modified:'). Use relative time for recent changes.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add label: 'Settings last saved: ' before timestamp\\\",\\n        \\\"Use relative time for recent saves: 'just now', '2 minutes ago', '1 hour ago'\\\",\\n        \\\"Switch to absolute format for >24 hours: 'Jan 22, 2026 at 3:45 PM'\\\",\\n        \\\"Update timestamp in real-time after successful save with brief success animation\\\",\\n        \\\"Show 'Never' if settings have never been saved\\\",\\n        \\\"Standardize this pattern in footer across all settings pages\\\",\\n        \\\"Consider showing both last saved and last modified if different\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"footer-timestamp\\\",\\n        \\\"page-footer\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Remove or Add Tooltip to Mysterious 'N' Button\\\",\\n      \\\"description\\\": \\\"Either remove the unexplained 'N' button if it serves no functional purpose, or add a clear tooltip/label explaining its function. This declutters the mobile interface and reduces confusion.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"quick-win\\\",\\n      \\\"recommendations\\\": [\\n        \\\"If functional: Add tooltip on hover/tap explaining purpose (e.g., 'Notifications', 'User Profile', 'Help')\\\",\\n        \\\"If non-functional or debugging element: Remove entirely from production build\\\",\\n        \\\"If it's a user avatar: Make it more visually obvious with circular styling and proper image\\\",\\n        \\\"Ensure any retained element meets 48x48px touch target minimum\\\",\\n        \\\"Apply fix consistently across all pages where 'N' button appears (/, /projects, /settings, /brand-kits)\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"n-button-bottom-left\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Implement Breadcrumb Navigation\\\",\\n      \\\"description\\\": \\\"Add breadcrumb navigation showing 'Settings > Crawler' to help users understand their location in the deep settings hierarchy and provide quick navigation to parent sections. This is especially valuable on mobile where tab navigation may be hidden.\\\",\\n      \\\"expectedImpact\\\": \\\"medium\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add breadcrumb component above page title: 'Settings > Crawler'\\\",\\n        \\\"Make each segment clickable to navigate up hierarchy\\\",\\n        \\\"Use subtle gray color (#64748B) with purple (#8B5CF6) for current page\\\",\\n        \\\"Add chevron separators (>) between segments\\\",\\n        \\\"On mobile, consider collapsing to '< Settings' back link to save space\\\",\\n        \\\"Ensure touch targets meet 48x48px minimum on mobile\\\",\\n        \\\"Implement across all deep pages: /settings/*, /brand-kits/*, /settings/knowledge-base/*\\\",\\n        \\\"Add structured data markup for SEO benefits\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"page-header\\\",\\n        \\\"navigation-breadcrumb\\\"\\n      ]\\n    },\\n    {\\n      \\\"title\\\": \\\"Add Keyboard Shortcut Support\\\",\\n      \\\"description\\\": \\\"Implement keyboard shortcuts for common actions (Cmd/Ctrl+S for save, Esc to cancel) to improve efficiency for power users. Show shortcut hints in button tooltips.\\\",\\n      \\\"expectedImpact\\\": \\\"low\\\",\\n      \\\"effort\\\": \\\"moderate\\\",\\n      \\\"recommendations\\\": [\\n        \\\"Add Cmd/Ctrl+S keyboard shortcut to trigger Save Settings\\\",\\n        \\\"Show visual feedback when shortcut is used (brief button highlight)\\\",\\n        \\\"Add shortcut hint in Save button tooltip: 'Save Settings (⌘S)'\\\",\\n        \\\"Implement Esc key to clear focus from inputs\\\",\\n        \\\"Consider Tab key navigation optimization for form fields\\\",\\n        \\\"Add keyboard shortcut reference modal accessible via '?' key or help menu\\\",\\n        \\\"Ensure shortcuts don't conflict with browser defaults\\\",\\n        \\\"Implement consistently across all settings pages\\\"\\n      ],\\n      \\\"relatedElements\\\": [\\n        \\\"save-settings-button\\\",\\n        \\\"form-inputs\\\",\\n        \\\"keyboard-event-handlers\\\"\\n      ]\\n    }\\n  ],\\n  \\\"priorityScore\\\": 78,\\n  \\\"quickWins\\\": [\\n    \\\"Add purple underline (#8B5CF6) to active Crawler tab for immediate navigation clarity\\\",\\n    \\\"Increase input field border contrast to #64748B (from current subtle gray) for better visibility\\\",\\n    \\\"Add confirmation modal for 'Reset to Defaults' to prevent accidental data loss\\\",\\n    \\\"Add label 'Settings last saved:' before timestamp and use relative time format ('2 minutes ago')\\\",\\n    \\\"Remove or add tooltip to mysterious 'N' button to reduce confusion\\\"\\n  ]\\n}\\n```\",\"session_id\":\"db972f0a-e726-4574-bb6a-4e12a40adb95\",\"total_cost_usd\":0.1535616,\"usage\":{\"input_tokens\":3,\"cache_creation_input_tokens\":16134,\"cache_read_input_tokens\":30817,\"output_tokens\":5587,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":16134}},\"modelUsage\":{\"claude-sonnet-4-5-20250929\":{\"inputTokens\":3,\"outputTokens\":5587,\"cacheReadInputTokens\":30817,\"cacheCreationInputTokens\":16134,\"webSearchRequests\":0,\"costUSD\":0.1535616,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"uuid\":\"d68b00f7-4e5c-4e34-95bc-05825ef39357\"}"
+}
