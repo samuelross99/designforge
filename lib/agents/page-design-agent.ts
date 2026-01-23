@@ -12,6 +12,8 @@ import { readFile } from 'fs/promises';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { ClaudeRunner, type ClaudeRunnerConfig } from '../orchestration/claude-runner';
+import { SkillLoader, createSkillLoader } from '../orchestration/skill-loader';
+import type { SkillContext } from '../types/skills';
 import {
   PageDesignSpecSchema,
   type PageDesignSpec,
@@ -154,6 +156,7 @@ export class PageDesignAgent {
   private options: Required<PageDesignAgentOptions>;
   private runner: ClaudeRunner;
   private promptTemplate: string | null = null;
+  private skillLoader: SkillLoader;
 
   constructor(options: PageDesignAgentOptions = {}) {
     this.options = {
@@ -172,6 +175,8 @@ export class PageDesignAgent {
       maxRetries: this.options.maxRetries,
       verbose: this.options.verbose,
     });
+
+    this.skillLoader = createSkillLoader({ verbose: this.options.verbose });
   }
 
   /**
@@ -307,12 +312,27 @@ Messaging framework: ${JSON.stringify(input.copywritingProposal.messagingFramewo
   }
 
   /**
-   * Build the prompt with variable substitution.
+   * Build the prompt with variable substitution and skill injection.
    */
   private async buildPrompt(input: PageDesignInput): Promise<string> {
     const template = await this.loadPromptTemplate();
     const phaseContext = this.buildPhaseContext(input);
     const constraints = this.buildConstraints(input);
+
+    // Build skill context
+    const skillContext: SkillContext = {
+      pageType: input.sitemapPage.type,
+      hasVideo: this.detectVideoContent(input),
+      isMarketingPage: this.isMarketingPage(input.sitemapPage.type),
+    };
+
+    // Load skills for page-design-agent
+    const skillContent = await this.skillLoader.getSkillContextForAgent(
+      'page-design-agent',
+      skillContext
+    );
+
+    this.log('info', `Injected ${skillContent.length} chars of skill context`);
 
     // Simple variable substitution
     let prompt = template
@@ -323,7 +343,8 @@ Messaging framework: ${JSON.stringify(input.copywritingProposal.messagingFramewo
       .replace(/\{\{runId\}\}/g, input.runId)
       .replace(/\{\{phaseContext\}\}/g, phaseContext)
       .replace(/\{\{constraints\}\}/g, constraints)
-      .replace(/\{\{designDepth\}\}/g, this.options.designDepth);
+      .replace(/\{\{designDepth\}\}/g, this.options.designDepth)
+      .replace(/\{\{skillContext\}\}/g, skillContent);
 
     // Add explicit JSON output instruction
     prompt += `
@@ -331,6 +352,27 @@ Messaging framework: ${JSON.stringify(input.copywritingProposal.messagingFramewo
 IMPORTANT: Your response MUST be valid JSON matching the PageDesignSpec schema. Do not include any text before or after the JSON object. Start your response with { and end with }.`;
 
     return prompt;
+  }
+
+  /**
+   * Detect if input contains video/animation requirements.
+   */
+  private detectVideoContent(input: PageDesignInput): boolean {
+    const contentStr = JSON.stringify(input).toLowerCase();
+    return (
+      contentStr.includes('video') ||
+      contentStr.includes('animation') ||
+      contentStr.includes('remotion') ||
+      contentStr.includes('motion')
+    );
+  }
+
+  /**
+   * Check if page type is marketing-focused.
+   */
+  private isMarketingPage(pageType: string): boolean {
+    const marketingTypes = ['landing', 'home', 'pricing', 'features', 'product', 'campaign'];
+    return marketingTypes.some((t) => pageType.toLowerCase().includes(t));
   }
 
   /**

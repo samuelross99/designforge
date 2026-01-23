@@ -377,7 +377,7 @@ export default function BrandAssetsPage() {
               </h2>
               <p className="text-purple-100">
                 Generate brand assets using Nano Banana Pro for high-res images,
-                Veo 3.1 for cinematic animation, and Remotion for final composition.
+                Veo 3.1 for video animation, and Remotion for final composition.
               </p>
             </div>
             <div className="hidden md:flex items-center gap-4">

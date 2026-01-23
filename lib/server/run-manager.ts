@@ -334,6 +334,108 @@ class RunManager {
   }
 
   /**
+   * Pause a running run.
+   * Can only pause runs that are currently 'running'.
+   */
+  pauseRun(runId: string): boolean {
+    const run = this.runs.get(runId);
+    if (!run) return false;
+
+    if (run.metadata.status !== 'running') {
+      return false;
+    }
+
+    // Find the current running phase
+    const currentPhase = run.metadata.phases.find(p => p.status === 'running');
+
+    run.metadata.status = 'paused';
+    eventEmitter.emitRunPaused(runId, currentPhase?.id);
+    this.saveRunsToDisk();
+    return true;
+  }
+
+  /**
+   * Resume a paused run.
+   * Can only resume runs that are currently 'paused'.
+   */
+  resumeRun(runId: string): boolean {
+    const run = this.runs.get(runId);
+    if (!run) return false;
+
+    if (run.metadata.status !== 'paused') {
+      return false;
+    }
+
+    // Find the current phase (may be running or pending)
+    const currentPhase = run.metadata.phases.find(p => p.status === 'running');
+
+    run.metadata.status = 'running';
+    eventEmitter.emitRunResumed(runId, currentPhase?.id);
+    this.saveRunsToDisk();
+    return true;
+  }
+
+  /**
+   * Cancel a run.
+   * Can cancel runs that are 'pending', 'running', or 'paused'.
+   * @param runId - The run ID to cancel
+   * @param reason - Optional reason for cancellation
+   */
+  cancelRun(runId: string, reason?: string): boolean {
+    const run = this.runs.get(runId);
+    if (!run) return false;
+
+    // Can only cancel runs that are not already completed
+    if (run.metadata.status === 'success' ||
+        run.metadata.status === 'failed' ||
+        run.metadata.status === 'cancelled') {
+      return false;
+    }
+
+    // Find the current running phase
+    const currentPhase = run.metadata.phases.find(p => p.status === 'running');
+
+    // Mark all running phases as failed
+    for (const phase of run.metadata.phases) {
+      if (phase.status === 'running') {
+        phase.status = 'failed';
+        phase.endedAt = new Date().toISOString();
+        if (phase.startedAt) {
+          phase.durationMs = new Date(phase.endedAt).getTime() - new Date(phase.startedAt).getTime();
+        }
+      }
+    }
+
+    run.metadata.status = 'cancelled';
+    run.metadata.endedAt = new Date().toISOString();
+    run.metadata.durationMs =
+      new Date(run.metadata.endedAt).getTime() -
+      new Date(run.metadata.startedAt).getTime();
+    if (reason) {
+      run.metadata.error = reason;
+    }
+
+    eventEmitter.emitRunCancelled(runId, currentPhase?.id, reason);
+    this.saveRunsToDisk();
+    return true;
+  }
+
+  /**
+   * Check if a run can be deleted.
+   * Only completed runs (success, failed, cancelled) can be deleted.
+   */
+  canDeleteRun(runId: string): boolean {
+    const run = this.runs.get(runId);
+    if (!run) return false;
+
+    return (
+      run.metadata.status === 'success' ||
+      run.metadata.status === 'failed' ||
+      run.metadata.status === 'cancelled'
+    );
+  }
+
+  /**
    * Record an error.
    */
   recordError(runId: string, error: string, phase?: string): void {

@@ -114,3 +114,13 @@ export {
   type WorkflowOrchestratorResult,
   type WorkflowOrchestratorEvents,
 } from './workflow-orchestrator.js';
+
+// Skill loader for agent prompt injection
+export {
+  SkillLoader,
+  createSkillLoader,
+  defaultSkillLoader,
+  getSkillContext,
+  injectSkills,
+  DEFAULT_SKILL_LOADER_CONFIG,
+} from './skill-loader';

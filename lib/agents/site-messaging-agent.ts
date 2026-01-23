@@ -12,6 +12,8 @@ import { readFile } from 'fs/promises';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { ClaudeRunner, type ClaudeRunnerConfig } from '../orchestration/claude-runner';
+import { SkillLoader, createSkillLoader } from '../orchestration/skill-loader';
+import type { SkillContext } from '../types/skills';
 import {
   SiteMessagingSynthesisOutputSchema,
   type SiteMessagingSynthesisOutput,

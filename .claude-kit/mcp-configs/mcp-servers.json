@@ -1,0 +1,34 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-server-filesystem"],
+      "env": {
+        "MCP_FILESYSTEM_ROOT": "${PROJECT_ROOT}"
+      },
+      "description": "File system operations within project"
+    },
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-server-github"],
+      "env": {
+        "GITHUB_TOKEN": "${GITHUB_TOKEN}"
+      },
+      "description": "GitHub API operations (requires GITHUB_TOKEN)",
+      "optional": true
+    },
+    "memory": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-server-memory"],
+      "description": "Persistent memory across sessions",
+      "optional": true
+    }
+  },
+  "notes": {
+    "installation": "Copy this to ~/.claude/mcp-servers.json",
+    "variables": {
+      "PROJECT_ROOT": "Set to your project directory",
+      "GITHUB_TOKEN": "Your GitHub personal access token (optional)"
+    }
+  }
+}

@@ -10,19 +10,30 @@
 /**
  * Gemini model identifiers for asset generation.
  * Updated January 2026.
+ *
+ * Image Generation Models:
+ * - gemini-2.5-flash-image (Nano Banana): Fast, efficient image generation
+ * - gemini-3-pro-image-preview (Nano Banana Pro): Professional 4K images with advanced reasoning
+ *
+ * Video Generation Models:
+ * - veo-3.1-generate-preview (Veo 3.1): High-fidelity 720p/1080p/4K video with native audio
+ * - veo-3.1-fast-generate-preview (Veo 3.1 Fast): Speed-optimized video generation
+ *
+ * See: https://ai.google.dev/gemini-api/docs/image-generation
+ * See: https://ai.google.dev/gemini-api/docs/video
  */
 export const GEMINI_MODELS = {
   // Image Generation Models
   image: {
-    /** Nano Banana - Fast, efficient image generation */
+    /** Nano Banana - Gemini 2.5 Flash Image model, optimized for speed */
     nanoBanana: 'gemini-2.5-flash-image',
-    /** Nano Banana Pro - Professional 4K images, identity consistency */
+    /** Nano Banana Pro - Gemini 3 Pro Image Preview, professional quality with advanced reasoning */
     nanoBananaPro: 'gemini-3-pro-image-preview',
   },
 
   // Video Generation Models
   video: {
-    /** Veo 3.1 - High-quality video with native audio */
+    /** Veo 3.1 - High-fidelity video with native audio, up to 4K */
     veo31: 'veo-3.1-generate-preview',
     /** Veo 3.1 Fast - Speed-optimized video generation */
     veo31Fast: 'veo-3.1-fast-generate-preview',
@@ -71,12 +82,12 @@ export const MODEL_CAPABILITIES = {
     type: 'image' as const,
     maxResolution: { width: 4096, height: 4096 },
     supportedAspectRatios: ['1:1', '16:9', '9:16', '4:3', '3:4'] as const,
-    maxReferenceImages: 14,
+    maxReferenceImages: 14, // 6 objects + 5 humans for consistency
     supportsIdentityConsistency: true,
     maxIdentitySubjects: 5,
     supports4K: true,
-    supportsSearchGrounding: true,
-    supportsThinkingMode: true,
+    supportsSearchGrounding: true, // Google Search grounding for real-time data
+    supportsThinkingMode: true, // Advanced reasoning mode
     averageLatencySeconds: { '1k': 5, '2k': 10, '4k': 20 },
     pricing: { '1k': 0.10, '2k': 0.134, '4k': 0.24 },
   },
@@ -85,11 +96,11 @@ export const MODEL_CAPABILITIES = {
     name: 'Veo 3.1',
     type: 'video' as const,
     maxResolution: { width: 3840, height: 2160 }, // 4K
-    supportedResolutions: ['720p', '1080p', '4K'] as const,
+    supportedResolutions: ['720p', '1080p', '4k'] as const,
     supportedAspectRatios: ['16:9', '9:16'] as const,
     supportedDurations: [4, 6, 8] as const,
     maxReferenceImages: 3,
-    supportsNativeAudio: true,
+    supportsNativeAudio: true, // Native audio generation
     supportsFrameInterpolation: true,
     supportsVideoExtension: true,
     maxExtensions: 20,

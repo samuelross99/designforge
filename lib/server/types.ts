@@ -17,6 +17,7 @@ import type { RunCompetitorState } from '../types/competitor-analysis';
 export type RunStatus =
   | 'pending'
   | 'running'
+  | 'paused'
   | 'success'
   | 'failed'
   | 'cancelled';
@@ -229,6 +230,9 @@ export type EventType =
   | 'run:start'
   | 'run:progress'
   | 'run:complete'
+  | 'run:paused'
+  | 'run:resumed'
+  | 'run:cancelled'
   | 'run:error'
   | 'phase:start'
   | 'phase:progress'
@@ -297,6 +301,25 @@ export interface RunCompleteEvent extends BaseEvent {
   status: 'success' | 'failed';
   durationMs: number;
   issueCount: IssueCount;
+}
+
+export interface RunPausedEvent extends BaseEvent {
+  type: 'run:paused';
+  pausedAt: string;
+  currentPhase?: string;
+}
+
+export interface RunResumedEvent extends BaseEvent {
+  type: 'run:resumed';
+  resumedAt: string;
+  currentPhase?: string;
+}
+
+export interface RunCancelledEvent extends BaseEvent {
+  type: 'run:cancelled';
+  cancelledAt: string;
+  currentPhase?: string;
+  reason?: string;
 }
 
 export interface RunErrorEvent extends BaseEvent {
@@ -662,6 +685,9 @@ export type DesignForgeEvent =
   | RunStartEvent
   | RunProgressEvent
   | RunCompleteEvent
+  | RunPausedEvent
+  | RunResumedEvent
+  | RunCancelledEvent
   | RunErrorEvent
   | PhaseStartEvent
   | PhaseProgressEvent

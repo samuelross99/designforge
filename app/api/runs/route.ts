@@ -4,7 +4,7 @@ import type { RunConfig, PhaseDetail, DiscoveredLinkInfo, AppSettings, ProjectKn
 import { DEFAULT_APP_SETTINGS } from '../../../lib/server/types';
 import { runDesignReview, type DesignReviewOptions } from '../../../lib/commands';
 import type { PageConfig } from '../../../lib/types/config';
-import { LinkCrawler, type DiscoveredLink, type CrawlProgress } from '../../../lib/crawl';
+import { LinkCrawler, type DiscoveredLink, type CrawlProgress, crawlCodebase, type DiscoveredRoute } from '../../../lib/crawl';
 import { SmartInspirationOrchestrator, type SmartInspirationInput } from '../../../lib/agents/smart-inspiration-orchestrator';
 import type { InspirationSettings, PageScreenshotInput } from '../../../lib/types/inspiration-discovery';
 import * as fs from 'fs';
@@ -434,10 +434,95 @@ async function executeRealReview(runId: string, config: RunConfig, preloadedKnow
     // Crawl Phase - Discover pages on the site
     // ===========================================================================
     runManager.startPhase(runId, 'crawl');
-    runManager.updatePhaseProgress(runId, 'crawl', 5, 'Initializing link crawler...');
+    runManager.updatePhaseProgress(runId, 'crawl', 5, 'Initializing link discovery...');
 
     let discoveredPages: string[] = [];
+    let codebaseRoutes: DiscoveredRoute[] = [];
+    let codebaseCrawlSuccess = false;
 
+    // -------------------------------------------------------------------------
+    // Step 1: Codebase-Based Link Discovery (if codebasePath provided)
+    // -------------------------------------------------------------------------
+    if (config.codebasePath) {
+      try {
+        console.log(`[Review ${runId}] Starting codebase-based link discovery: ${config.codebasePath}`);
+        runManager.updatePhaseProgress(runId, 'crawl', 10, 'Scanning codebase for routes...');
+
+        const codebaseResult = await crawlCodebase({
+          projectRoot: config.codebasePath,
+        });
+
+        codebaseRoutes = codebaseResult.routes;
+        codebaseCrawlSuccess = true;
+
+        console.log(`[Review ${runId}] Codebase scan found ${codebaseResult.stats.totalUniqueRoutes} routes:`, {
+          fromFilesystem: codebaseResult.stats.routesFromFilesystem,
+          fromLinkComponents: codebaseResult.stats.routesFromLinkComponents,
+          anchorsFound: codebaseResult.stats.anchorsFound,
+          filesScanned: codebaseResult.stats.filesScanned,
+        });
+
+        // Convert codebase routes to DiscoveredLinkInfo and store them
+        for (const route of codebaseRoutes) {
+          const linkInfo: DiscoveredLinkInfo = {
+            url: `${config.targetUrl}${route.path}`,
+            path: route.path,
+            foundOn: route.source === 'filesystem' ? 'route-scanner' : (route.filePath || 'codebase'),
+            depth: 0,
+            linkText: route.name,
+            inferredType: route.path === '/' ? 'home' : 'internal',
+            isDynamic: route.isDynamic,
+            dynamicPattern: route.isDynamic ? route.path : undefined,
+            status: 'discovered',
+          };
+          runManager.addDiscoveredLink(runId, linkInfo);
+
+          // Also add hash fragment variants as separate links
+          for (const hash of route.hashFragments) {
+            const hashLinkInfo: DiscoveredLinkInfo = {
+              url: `${config.targetUrl}${route.path}${hash}`,
+              path: `${route.path}${hash}`,
+              foundOn: route.filePath || 'codebase',
+              depth: 0,
+              linkText: `${route.name} ${hash}`,
+              inferredType: 'anchor',
+              isDynamic: false,
+              status: 'discovered',
+            };
+            runManager.addDiscoveredLink(runId, hashLinkInfo);
+          }
+        }
+
+        runManager.updatePhaseProgress(runId, 'crawl', 30, `Codebase scan found ${codebaseRoutes.length} routes, ${codebaseResult.stats.anchorsFound} anchors...`);
+
+        // Use codebase routes as primary discovery source (filter out dynamic routes for now)
+        discoveredPages = codebaseRoutes
+          .filter(route => !route.isDynamic)
+          .map(route => route.path);
+
+        // Add hash fragment URLs as well
+        for (const route of codebaseRoutes) {
+          if (!route.isDynamic) {
+            for (const hash of route.hashFragments) {
+              discoveredPages.push(`${route.path}${hash}`);
+            }
+          }
+        }
+
+        // Log codebase errors if any
+        if (codebaseResult.errors.length > 0) {
+          console.warn(`[Review ${runId}] Codebase scan warnings:`, codebaseResult.errors);
+        }
+
+      } catch (codebaseError) {
+        console.error(`[Review ${runId}] Codebase crawl error:`, codebaseError);
+        // Continue with browser-based discovery as fallback
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // Step 2: Browser-Based Link Discovery (verify and supplement)
+    // -------------------------------------------------------------------------
     try {
       // Create a listener for crawl events to update the run manager
       const { eventEmitter } = await import('../../../lib/server/event-emitter');
@@ -509,7 +594,8 @@ async function executeRealReview(runId: string, config: RunConfig, preloadedKnow
 
       console.log(`[Review ${runId}] Crawler settings: maxDepth=${crawlerSettings.maxDepth}, maxPages=${crawlerSettings.maxPages}, concurrency=${crawlerSettings.concurrency}`);
 
-      runManager.updatePhaseProgress(runId, 'crawl', 10, 'Starting link discovery...');
+      const browserStartProgress = codebaseCrawlSuccess ? 40 : 10;
+      runManager.updatePhaseProgress(runId, 'crawl', browserStartProgress, 'Starting browser-based link verification...');
 
       const crawlResult = await crawler.crawl();
 
@@ -519,29 +605,66 @@ async function executeRealReview(runId: string, config: RunConfig, preloadedKnow
       // Save crawl results
       runManager.saveCrawlResults(runId);
 
-      // Extract unique paths for capture
-      discoveredPages = crawlResult.links
-        .filter(link => !link.isDynamic || !link.dynamicPattern) // Skip duplicated dynamic routes
-        .map(link => link.path)
-        .filter((path, index, arr) => arr.indexOf(path) === index) // Unique paths
-        .slice(0, 10); // Limit to first 10 pages for capture
+      // -------------------------------------------------------------------------
+      // Step 3: Reconcile Both Discovery Systems
+      // -------------------------------------------------------------------------
+      // Merge browser-discovered links with codebase-discovered links
+      const browserPaths = crawlResult.links
+        .filter(link => !link.isDynamic || !link.dynamicPattern)
+        .map(link => link.path);
 
-      const crawlDetails: PhaseDetail[] = [
-        { type: 'info', label: 'Pages Discovered', value: `${crawlResult.progress.discovered}`, status: 'pass' },
-        { type: 'info', label: 'Pages Crawled', value: `${crawlResult.progress.crawled}`, status: 'pass' },
+      // Combine both sources, keeping unique paths
+      const allDiscoveredPaths = new Set<string>(discoveredPages);
+      for (const browserPath of browserPaths) {
+        allDiscoveredPaths.add(browserPath);
+      }
+
+      // Convert to array and sort
+      discoveredPages = Array.from(allDiscoveredPaths)
+        .sort((a, b) => a.localeCompare(b))
+        .slice(0, 50); // Limit to first 50 pages for capture
+
+      // Build comprehensive crawl details
+      const crawlDetails: PhaseDetail[] = [];
+
+      // Add codebase discovery stats if used
+      if (codebaseCrawlSuccess) {
+        crawlDetails.push(
+          { type: 'info', label: 'Codebase Routes', value: `${codebaseRoutes.length}`, status: 'pass' },
+          { type: 'info', label: 'Discovery Source', value: 'Codebase + Browser', status: 'pass' }
+        );
+      }
+
+      // Add browser discovery stats
+      crawlDetails.push(
+        { type: 'info', label: 'Browser Discovered', value: `${crawlResult.progress.discovered}`, status: 'pass' },
+        { type: 'info', label: 'Browser Verified', value: `${crawlResult.progress.crawled}`, status: 'pass' },
+        { type: 'info', label: 'Total Unique Pages', value: `${discoveredPages.length}`, status: 'pass' },
         { type: 'info', label: 'Failed Pages', value: `${crawlResult.progress.failed}`, status: crawlResult.progress.failed > 0 ? 'warning' : 'pass' },
-        { type: 'info', label: 'Duration', value: `${Math.round(crawlResult.durationMs / 1000)}s`, status: 'pass' },
-      ];
+        { type: 'info', label: 'Duration', value: `${Math.round(crawlResult.durationMs / 1000)}s`, status: 'pass' }
+      );
 
       runManager.completePhase(runId, 'crawl', 'success', crawlDetails);
-      console.log(`[Review ${runId}] Crawl completed: ${crawlResult.progress.discovered} pages discovered`);
+      console.log(`[Review ${runId}] Link discovery completed: ${discoveredPages.length} unique pages (codebase: ${codebaseRoutes.length}, browser: ${crawlResult.progress.discovered})`);
 
     } catch (crawlError) {
-      console.error(`[Review ${runId}] Crawl error:`, crawlError);
-      // Complete crawl phase with error but continue with review
-      runManager.completePhase(runId, 'crawl', 'failed', [
-        { type: 'info', label: 'Error', value: crawlError instanceof Error ? crawlError.message : 'Crawl failed', status: 'fail' }
-      ]);
+      console.error(`[Review ${runId}] Browser crawl error:`, crawlError);
+
+      // If codebase discovery succeeded, we can still proceed with those routes
+      if (codebaseCrawlSuccess && codebaseRoutes.length > 0) {
+        console.log(`[Review ${runId}] Falling back to codebase-discovered routes (${codebaseRoutes.length} routes)`);
+        const crawlDetails: PhaseDetail[] = [
+          { type: 'info', label: 'Codebase Routes', value: `${codebaseRoutes.length}`, status: 'pass' },
+          { type: 'info', label: 'Discovery Source', value: 'Codebase Only (browser failed)', status: 'warning' },
+          { type: 'info', label: 'Browser Error', value: crawlError instanceof Error ? crawlError.message : 'Browser crawl failed', status: 'warning' },
+        ];
+        runManager.completePhase(runId, 'crawl', 'success', crawlDetails);
+      } else {
+        // Complete crawl phase with error but continue with review
+        runManager.completePhase(runId, 'crawl', 'failed', [
+          { type: 'info', label: 'Error', value: crawlError instanceof Error ? crawlError.message : 'Crawl failed', status: 'fail' }
+        ]);
+      }
     }
 
     // ===========================================================================
@@ -579,11 +702,11 @@ async function executeRealReview(runId: string, config: RunConfig, preloadedKnow
       copyAnalysis: reviewMode !== 'smoke',
       inspiration: reviewMode === 'audit',
 
-      // Use discovered pages for capture
+      // Use discovered pages for capture with all breakpoints
       pages: pagesToCapture.map(p => ({
         path: p,
         pageType: 'landing' as const,
-        breakpoints: ['desktop' as const],
+        breakpoints: ['mobile' as const, 'tablet' as const, 'desktop' as const, 'wide' as const],
         skip: false,
       })),
 

@@ -11,6 +11,8 @@ import type { Browser, BrowserContext, Page } from 'playwright';
 import { chromium } from 'playwright';
 import { StabilityController, DEFAULT_STABILITY_OPTIONS } from '../capture/stability';
 import { eventEmitter } from '../server/event-emitter';
+import { getResolver, type DynamicRouteResolver } from './dynamic-route-resolver';
+import { registerDefaultDataSources } from './data-sources';
 
 // =============================================================================
 // Types
@@ -37,6 +39,10 @@ export interface LinkCrawlerConfig {
   runId?: string;
   /** AbortController for cancellation */
   abortController?: AbortController;
+  /** Enable dynamic route resolution (default: true) */
+  resolveDynamicRoutes?: boolean;
+  /** Custom dynamic route resolver (uses singleton if not provided) */
+  resolver?: DynamicRouteResolver;
 }
 
 export interface DiscoveredLink {
@@ -62,6 +68,10 @@ export interface DiscoveredLink {
   linksFoundCount?: number;
   /** Error message if failed */
   error?: string;
+  /** Hash fragments found on this URL (e.g., ['#overview', '#features']) */
+  hashFragments?: string[];
+  /** Original href including hash if present */
+  originalHref?: string;
 }
 
 export interface CrawlProgress {
@@ -101,8 +111,9 @@ const DEFAULT_CONFIG: Required<Omit<LinkCrawlerConfig, 'baseUrl' | 'runId' | 'ab
     /^mailto:/,
     /^tel:/,
     /^javascript:/,
-    /^#/,
-    /#.+$/,  // Ignore hash fragments
+    /^#$/,  // Only exclude empty hash links (e.g., href="#")
+    // Note: Hash fragments like /settings#knowledge-base are now allowed
+    // and will be normalized to their base URL (/settings)
   ],
   includePatterns: [],
   timeout: 30000,
@@ -113,7 +124,11 @@ const DEFAULT_CONFIG: Required<Omit<LinkCrawlerConfig, 'baseUrl' | 'runId' | 'ab
 // =============================================================================
 
 export class LinkCrawler {
-  private config: Required<Omit<LinkCrawlerConfig, 'runId' | 'abortController'>> & { runId?: string; abortController?: AbortController };
+  private config: Required<Omit<LinkCrawlerConfig, 'runId' | 'abortController' | 'resolver'>> & {
+    runId?: string;
+    abortController?: AbortController;
+    resolveDynamicRoutes: boolean;
+  };
   private browser: Browser | null = null;
   private baseOrigin: string;
   private visited: Set<string> = new Set();
@@ -126,10 +141,24 @@ export class LinkCrawler {
     queued: 0,
     failed: 0,
   };
+  private resolver: DynamicRouteResolver | null = null;
 
   constructor(config: LinkCrawlerConfig) {
-    this.config = { ...DEFAULT_CONFIG, ...config };
+    this.config = {
+      ...DEFAULT_CONFIG,
+      ...config,
+      resolveDynamicRoutes: config.resolveDynamicRoutes ?? true,
+    };
     this.baseOrigin = new URL(config.baseUrl).origin;
+
+    // Setup dynamic route resolver if enabled
+    if (this.config.resolveDynamicRoutes) {
+      this.resolver = config.resolver || getResolver();
+      // Register default data sources if not already registered
+      if (this.resolver.getDataSourceCount() === 0) {
+        registerDefaultDataSources(this.resolver);
+      }
+    }
   }
 
   /**
@@ -240,18 +269,18 @@ export class LinkCrawler {
 
       page = await context.newPage();
 
-      // Navigate to page
+      // Navigate to page - use networkidle for SPAs to ensure React hydration completes
       await page.goto(url, {
-        waitUntil: 'domcontentloaded',
+        waitUntil: 'networkidle',
         timeout: this.config.timeout,
       });
 
-      // Apply stability controls (minimal - just wait for basic load)
+      // Apply stability controls - wait longer for SPAs to render all links
       const stabilityController = new StabilityController({
         ...DEFAULT_STABILITY_OPTIONS,
-        waitForNetworkIdle: false,
+        waitForNetworkIdle: true,
         waitForImages: false,
-        additionalWaitMs: 500, // Brief wait for SPAs
+        additionalWaitMs: 2000, // Wait for React/Next.js hydration and link rendering
       });
 
       try {
@@ -261,19 +290,61 @@ export class LinkCrawler {
         console.warn(`[LinkCrawler] Stability warning for ${url}:`, stabilityError instanceof Error ? stabilityError.message : String(stabilityError));
       }
 
-      // Extract all links from the page
+      // Extract all links from the page - comprehensive extraction for SPAs
       const links = await page.evaluate(() => {
+        const results: Array<{ href: string; text: string }> = [];
+        const seen = new Set<string>();
+
+        // 1. Standard anchor tags with href
         const anchors = Array.from(document.querySelectorAll('a[href]'));
-        return anchors.map((a) => ({
-          href: a.getAttribute('href') || '',
-          text: a.textContent?.trim().slice(0, 100) || '',
-        }));
+        for (const a of anchors) {
+          const href = a.getAttribute('href') || '';
+          if (href && !seen.has(href)) {
+            seen.add(href);
+            results.push({
+              href,
+              text: a.textContent?.trim().slice(0, 100) || '',
+            });
+          }
+        }
+
+        // 2. Links with data-href attribute (common in SPAs)
+        const dataHrefLinks = Array.from(document.querySelectorAll('[data-href]'));
+        for (const el of dataHrefLinks) {
+          const href = el.getAttribute('data-href') || '';
+          if (href && !seen.has(href)) {
+            seen.add(href);
+            results.push({
+              href,
+              text: el.textContent?.trim().slice(0, 100) || '',
+            });
+          }
+        }
+
+        // 3. Next.js Link components often have onClick handlers
+        // Look for elements with role="link" or typical nav patterns
+        const navLinks = Array.from(document.querySelectorAll('nav a, header a, [role="navigation"] a'));
+        for (const el of navLinks) {
+          const href = el.getAttribute('href') || '';
+          if (href && !seen.has(href)) {
+            seen.add(href);
+            results.push({
+              href,
+              text: el.textContent?.trim().slice(0, 100) || '',
+            });
+          }
+        }
+
+        // Log found links for debugging
+        console.log(`[LinkCrawler] Found ${results.length} unique links on page`);
+
+        return results;
       });
 
       // Process extracted links
       let linksFoundCount = 0;
       for (const link of links) {
-        if (this.processLink(link.href, link.text, url, depth + 1)) {
+        if (await this.processLink(link.href, link.text, url, depth + 1)) {
           linksFoundCount++;
         }
       }
@@ -323,10 +394,17 @@ export class LinkCrawler {
   }
 
   /**
+   * Check if a URL path contains bracket notation.
+   */
+  private hasBracketNotation(path: string): boolean {
+    return /\[([^\]]+)\]/.test(path);
+  }
+
+  /**
    * Process a discovered link.
    * Returns true if this is a new link that was added.
    */
-  private processLink(href: string, linkText: string, foundOn: string, depth: number): boolean {
+  private async processLink(href: string, linkText: string, foundOn: string, depth: number): Promise<boolean> {
     // Skip empty hrefs
     if (!href) return false;
 
@@ -335,6 +413,7 @@ export class LinkCrawler {
     try {
       absoluteUrl = new URL(href, foundOn);
     } catch {
+      console.log(`[LinkCrawler] Invalid URL: ${href}`);
       return false; // Invalid URL
     }
 
@@ -343,12 +422,42 @@ export class LinkCrawler {
       return false;
     }
 
+    // Check for bracket notation and resolve if needed
+    if (this.hasBracketNotation(absoluteUrl.pathname)) {
+      if (this.resolver) {
+        console.log(`[LinkCrawler] Detected bracket notation: ${absoluteUrl.pathname}`);
+        try {
+          const resolved = await this.resolver.resolveUrl(absoluteUrl.pathname);
+          if (resolved && resolved.resolvedUrl !== absoluteUrl.pathname) {
+            // Update the URL with resolved path
+            absoluteUrl = new URL(resolved.resolvedUrl, absoluteUrl.origin);
+            console.log(`[LinkCrawler] Resolved to: ${absoluteUrl.pathname}`);
+          } else if (!resolved) {
+            // Could not resolve - skip this URL
+            console.log(`[LinkCrawler] Could not resolve bracket notation, skipping: ${href}`);
+            return false;
+          }
+        } catch (resolveError) {
+          console.warn(`[LinkCrawler] Resolution error for ${href}:`,
+            resolveError instanceof Error ? resolveError.message : String(resolveError));
+          return false;
+        }
+      } else {
+        // No resolver available - skip bracket notation URLs
+        console.log(`[LinkCrawler] Skipping unresolved bracket notation (no resolver): ${href}`);
+        return false;
+      }
+    }
+
+    // Extract hash fragment if present
+    const hashFragment = absoluteUrl.hash || undefined;
+
     // Get normalized URL (without hash)
     const normalizedUrl = `${absoluteUrl.origin}${absoluteUrl.pathname}${absoluteUrl.search}`;
 
-    // Check exclude patterns
+    // Check exclude patterns against normalized URL (not including hash)
     for (const pattern of this.config.excludePatterns) {
-      if (pattern.test(normalizedUrl) || pattern.test(href)) {
+      if (pattern.test(normalizedUrl)) {
         return false;
       }
     }
@@ -402,6 +511,22 @@ export class LinkCrawler {
     // Infer route type
     const inferredType = this.inferRouteType(absoluteUrl.pathname, linkText);
 
+    // Check if this URL was already discovered (to add hash fragments)
+    const existingDiscoveredLink = this.discovered.get(normalizedUrl);
+    if (existingDiscoveredLink) {
+      // URL already discovered - just track the hash fragment if present
+      if (hashFragment && hashFragment !== '#') {
+        if (!existingDiscoveredLink.hashFragments) {
+          existingDiscoveredLink.hashFragments = [];
+        }
+        if (!existingDiscoveredLink.hashFragments.includes(hashFragment)) {
+          existingDiscoveredLink.hashFragments.push(hashFragment);
+          console.log(`[LinkCrawler] Added hash fragment ${hashFragment} to ${absoluteUrl.pathname}`);
+        }
+      }
+      return false; // Not a new link
+    }
+
     // Create discovered link
     const discoveredLink: DiscoveredLink = {
       url: normalizedUrl,
@@ -413,7 +538,12 @@ export class LinkCrawler {
       isDynamic,
       dynamicPattern: pattern,
       status: depth <= this.config.maxDepth ? 'queued' : 'discovered',
+      originalHref: href,
+      hashFragments: hashFragment && hashFragment !== '#' ? [hashFragment] : undefined,
     };
+
+    // Log new link discovery
+    console.log(`[LinkCrawler] Discovered: ${absoluteUrl.pathname} (${inferredType}, depth: ${depth})`);
 
     // Add to discovered map
     this.discovered.set(normalizedUrl, discoveredLink);

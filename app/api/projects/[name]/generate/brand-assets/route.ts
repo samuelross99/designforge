@@ -217,6 +217,13 @@ export async function POST(
     const brandContext = buildBrandContext(kb.brand, companyKB || undefined);
 
     // Build pipeline input
+    // Note: Video generation requires Vertex AI. Skip video stage by default
+    // when using standard Gemini API (no GOOGLE_CLOUD_PROJECT configured).
+    const useVertexAI = !!process.env.GOOGLE_CLOUD_PROJECT;
+    const defaultStages: PipelineInput['stages'] = useVertexAI
+      ? ['image-generation', 'video-animation', 'remotion-composition']
+      : ['image-generation', 'remotion-composition']; // Skip video for standard Gemini API
+
     const pipelineInput: PipelineInput = {
       assetType,
       brandContext,
@@ -228,7 +235,7 @@ export async function POST(
         includeAudio: output?.includeAudio ?? true,
         seamlessLoop: output?.seamlessLoop ?? (assetType === 'testimonial-bg'),
       },
-      stages,
+      stages: stages || defaultStages,
       useFastMode,
     };
 

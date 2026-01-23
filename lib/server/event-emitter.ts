@@ -160,6 +160,37 @@ class DesignForgeEventEmitter {
     });
   }
 
+  emitRunPaused(runId: string, currentPhase?: string): void {
+    this.emit({
+      type: 'run:paused',
+      runId,
+      timestamp: new Date().toISOString(),
+      pausedAt: new Date().toISOString(),
+      currentPhase,
+    });
+  }
+
+  emitRunResumed(runId: string, currentPhase?: string): void {
+    this.emit({
+      type: 'run:resumed',
+      runId,
+      timestamp: new Date().toISOString(),
+      resumedAt: new Date().toISOString(),
+      currentPhase,
+    });
+  }
+
+  emitRunCancelled(runId: string, currentPhase?: string, reason?: string): void {
+    this.emit({
+      type: 'run:cancelled',
+      runId,
+      timestamp: new Date().toISOString(),
+      cancelledAt: new Date().toISOString(),
+      currentPhase,
+      reason,
+    });
+  }
+
   emitPhaseStart(runId: string, phaseId: string, phaseName: string): void {
     this.emit({
       type: 'phase:start',

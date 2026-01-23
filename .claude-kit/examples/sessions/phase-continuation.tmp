@@ -1,0 +1,62 @@
+# Phase Continuation Session Template
+
+Use this template for multi-phase workflows.
+
+## Session Context
+
+```
+Project: [project-name]
+Phase: [current-phase]
+Task List ID: [task-list-id]
+Started: [timestamp]
+```
+
+## Previous Phase Summary
+
+### Completed
+- [x] Task 1
+- [x] Task 2
+
+### Key Decisions
+- Decision 1: [rationale]
+- Decision 2: [rationale]
+
+### Artifacts Created
+- File 1: [purpose]
+- File 2: [purpose]
+
+## Current Phase
+
+### Objective
+[What this phase accomplishes]
+
+### Tasks
+- [ ] Task 1
+- [ ] Task 2
+- [ ] Task 3
+
+### Dependencies
+- Requires: [previous phase outputs]
+- Blocks: [next phase]
+
+## Next Phase Preview
+
+### Expected Inputs
+- [input 1]
+- [input 2]
+
+### Preparation Needed
+- [prep item 1]
+- [prep item 2]
+
+---
+
+## Usage
+
+```bash
+# Start session with shared task list
+CLAUDE_CODE_TASK_LIST_ID=[task-list-id] claude
+
+# In session, reference this template
+cat .claude-kit/examples/sessions/phase-continuation.tmp
+```

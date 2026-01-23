@@ -1,0 +1,96 @@
+# Multi-Agent Workflow Template
+
+Coordinate multiple Claude Code sessions working in parallel.
+
+## Workflow Setup
+
+```bash
+# Generate shared task list ID
+TASK_ID="workflow-$(date +%s)"
+export CLAUDE_CODE_TASK_LIST_ID=$TASK_ID
+echo "Task List ID: $TASK_ID"
+```
+
+## Agent Assignments
+
+### Agent 1: Quality
+```bash
+# Terminal 1
+CLAUDE_CODE_TASK_LIST_ID=$TASK_ID claude -p "Execute Phase 2: Quality checks"
+```
+
+Tasks:
+- Run Lighthouse audits
+- Check accessibility
+- Validate performance
+
+### Agent 2: Analysis
+```bash
+# Terminal 2
+CLAUDE_CODE_TASK_LIST_ID=$TASK_ID claude -p "Execute Phase 3: Analysis"
+```
+
+Tasks:
+- Analyze design patterns
+- Extract components
+- Map data flow
+
+### Agent 3: Research
+```bash
+# Terminal 3
+CLAUDE_CODE_TASK_LIST_ID=$TASK_ID claude -p "Execute Phase 5: Research"
+```
+
+Tasks:
+- Competitor analysis
+- Market research
+- Best practices
+
+## Coordination
+
+### Task Dependencies
+
+```
+Phase 2 (Quality) ──┬──> Phase 4 (Recommendations)
+Phase 3 (Analysis) ─┘
+                         │
+Phase 5 (Research) ──────┴──> Phase 6 (Enhanced)
+```
+
+### Sync Points
+
+1. **After parallel phases complete**
+   - Verify all tasks marked complete
+   - Review outputs for conflicts
+   - Merge findings
+
+2. **At gates**
+   - Wait for approval
+   - Update task status
+   - Proceed to next phase
+
+## Monitoring
+
+```bash
+# Check task status (in any terminal)
+CLAUDE_CODE_TASK_LIST_ID=$TASK_ID claude -p "Show task list status"
+
+# Or use Claude Code UI
+# /tasks command
+```
+
+## Completion
+
+```bash
+# Wrap up workflow
+CLAUDE_CODE_TASK_LIST_ID=$TASK_ID claude -p "Execute Phase 8: Wrap-up"
+```
+
+---
+
+## Notes
+
+- Each agent has full context of the task list
+- Tasks automatically update across sessions
+- Use gates for human approval points
+- Monitor for conflicts in shared outputs

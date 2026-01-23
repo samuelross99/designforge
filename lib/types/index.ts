@@ -60,3 +60,9 @@ export * from './competitor-analysis';
 
 // Brand kit types (BrandKit, BrandKitColor, HuemintRequest, etc.)
 export * from './brand-kit';
+
+// Skill types (SkillReference, AgentSkillMapping, SkillLoader config)
+export * from './skills';
+
+// Dashboard and run types (Run, CodebaseInfo, ReviewDefaults, etc.)
+export * from './dashboard';

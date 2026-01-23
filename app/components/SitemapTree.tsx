@@ -8,6 +8,7 @@ import { useState, useEffect, useCallback } from 'react';
 
 type NodeStatus = 'discovered' | 'crawling' | 'crawled' | 'queued' | 'captured' | 'failed';
 type RouteType = 'landing' | 'content' | 'listing' | 'detail' | 'form' | 'utility' | 'unknown';
+type Breakpoint = 'mobile' | 'tablet' | 'desktop' | 'wide';
 
 interface SitemapTreeNode {
   segment: string;
@@ -41,9 +42,167 @@ interface SitemapTreeData {
   totalPaths: number;
 }
 
+interface PageScreenshots {
+  pagePath: string;
+  pageName: string;
+  breakpoints: {
+    mobile?: string;
+    tablet?: string;
+    desktop?: string;
+    wide?: string;
+  };
+}
+
 interface SitemapTreeProps {
   runId: string;
   isRunning?: boolean;
+  targetUrl?: string;
+}
+
+// =============================================================================
+// Modal Components
+// =============================================================================
+
+interface ScreenshotModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  screenshotUrl: string;
+  pagePath: string;
+  breakpoint: string;
+}
+
+function ScreenshotModal({ isOpen, onClose, screenshotUrl, pagePath, breakpoint }: ScreenshotModalProps) {
+  if (!isOpen) return null;
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm"
+      onClick={onClose}
+    >
+      <div
+        className="relative max-w-[90vw] max-h-[90vh] bg-[#1a1d29] rounded-lg border border-gray-700 overflow-hidden"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Header */}
+        <div className="flex items-center justify-between px-4 py-3 border-b border-gray-700">
+          <div>
+            <h3 className="text-white font-semibold">{pagePath}</h3>
+            <p className="text-sm text-gray-400 capitalize">{breakpoint} viewport</p>
+          </div>
+          <button
+            onClick={onClose}
+            className="p-2 text-gray-400 hover:text-white hover:bg-gray-700 rounded-lg transition-colors"
+          >
+            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        {/* Screenshot */}
+        <div className="overflow-auto max-h-[calc(90vh-80px)]">
+          <img
+            src={screenshotUrl}
+            alt={`Screenshot of ${pagePath} at ${breakpoint}`}
+            className="max-w-full h-auto"
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+interface PagePreviewModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  pageUrl: string;
+  pagePath: string;
+}
+
+function PagePreviewModal({ isOpen, onClose, pageUrl, pagePath }: PagePreviewModalProps) {
+  if (!isOpen) return null;
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm"
+      onClick={onClose}
+    >
+      <div
+        className="relative w-[90vw] h-[90vh] bg-[#1a1d29] rounded-lg border border-gray-700 overflow-hidden flex flex-col"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Header */}
+        <div className="flex items-center justify-between px-4 py-3 border-b border-gray-700 flex-shrink-0">
+          <div>
+            <h3 className="text-white font-semibold">{pagePath}</h3>
+            <a
+              href={pageUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm text-violet-400 hover:text-violet-300"
+            >
+              {pageUrl} <span className="text-xs">&#8599;</span>
+            </a>
+          </div>
+          <button
+            onClick={onClose}
+            className="p-2 text-gray-400 hover:text-white hover:bg-gray-700 rounded-lg transition-colors"
+          >
+            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        {/* Iframe */}
+        <div className="flex-1 bg-white">
+          <iframe
+            src={pageUrl}
+            className="w-full h-full border-0"
+            title={`Preview of ${pagePath}`}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// =============================================================================
+// Screenshot Icon Component
+// =============================================================================
+
+interface ScreenshotIconProps {
+  url?: string;
+  breakpoint: Breakpoint;
+  pagePath: string;
+  onClick: () => void;
+}
+
+function ScreenshotIcon({ url, breakpoint, pagePath, onClick }: ScreenshotIconProps) {
+  if (!url) {
+    return (
+      <span className="w-6 h-6 flex items-center justify-center text-gray-600" title={`No ${breakpoint} screenshot`}>
+        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 12H4" />
+        </svg>
+      </span>
+    );
+  }
+
+  return (
+    <button
+      onClick={(e) => {
+        e.stopPropagation();
+        onClick();
+      }}
+      className="w-6 h-6 flex items-center justify-center text-blue-400 hover:text-blue-300 hover:bg-blue-500/20 rounded transition-colors"
+      title={`View ${breakpoint} screenshot for ${pagePath}`}
+    >
+      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+      </svg>
+    </button>
+  );
 }
 
 // =============================================================================
@@ -103,99 +262,167 @@ function getRouteTypeLabel(routeType?: RouteType): string {
 }
 
 // =============================================================================
-// Tree Node Component
+// Collect All Paths from Tree
 // =============================================================================
 
-interface TreeNodeProps {
+function collectPaths(node: SitemapTreeNode, paths: string[] = []): string[] {
+  paths.push(node.path);
+  for (const child of node.children) {
+    collectPaths(child, paths);
+  }
+  return paths;
+}
+
+// =============================================================================
+// Tree Row Component (Table-based)
+// =============================================================================
+
+interface TreeRowProps {
   node: SitemapTreeNode;
-  isLast: boolean;
-  prefix: string;
+  depth: number;
+  screenshots: Record<string, PageScreenshots>;
+  targetUrl: string;
+  onScreenshotClick: (url: string, pagePath: string, breakpoint: string) => void;
+  onPageClick: (pageUrl: string, pagePath: string) => void;
+  expandedPaths: Set<string>;
   onToggle: (path: string) => void;
 }
 
-function TreeNode({ node, isLast, prefix, onToggle }: TreeNodeProps) {
+function TreeRow({
+  node,
+  depth,
+  screenshots,
+  targetUrl,
+  onScreenshotClick,
+  onPageClick,
+  expandedPaths,
+  onToggle,
+}: TreeRowProps) {
   const hasChildren = node.children.length > 0;
-  const isExpanded = node.expanded !== false;
-
-  const lineChar = isLast ? '\u2514' : '\u251c';
-  const connector = `${prefix}${lineChar}\u2500\u2500 `;
-  const childPrefix = `${prefix}${isLast ? '    ' : '\u2502   '}`;
+  const isExpanded = expandedPaths.has(node.path);
+  const pageScreenshots = screenshots[node.path]?.breakpoints || {};
 
   const displayName = node.segment || '/ (home)';
   const statusIcon = getStatusIcon(node.status);
   const statusColor = getStatusColor(node.status);
   const routeLabel = getRouteTypeLabel(node.routeType);
 
+  // Build full URL
+  const fullUrl = node.url || `${targetUrl}${node.path}`;
+
   return (
-    <div>
-      <div
-        className="flex items-center py-0.5 hover:bg-[#2a2f3f] rounded cursor-pointer group"
-        onClick={() => hasChildren && onToggle(node.path)}
-      >
-        {/* Tree structure */}
-        <span className="text-gray-500 font-mono text-sm whitespace-pre">
-          {node.depth === 0 ? '' : connector}
-        </span>
+    <>
+      <tr className="hover:bg-[#2a2f3f] transition-colors group">
+        {/* Page Path Column */}
+        <td className="px-3 py-2">
+          <div className="flex items-center">
+            {/* Indentation */}
+            <span style={{ width: depth * 20 }} className="inline-block" />
 
-        {/* Expand/collapse indicator */}
-        {hasChildren && (
-          <span className="text-gray-400 mr-1 w-4 text-center">
-            {isExpanded ? '\u25BC' : '\u25B6'}
+            {/* Expand/collapse */}
+            {hasChildren ? (
+              <button
+                onClick={() => onToggle(node.path)}
+                className="w-5 h-5 flex items-center justify-center text-gray-400 hover:text-white mr-1"
+              >
+                {isExpanded ? '\u25BC' : '\u25B6'}
+              </button>
+            ) : (
+              <span className="w-5 h-5 mr-1" />
+            )}
+
+            {/* Clickable page path */}
+            <button
+              onClick={() => onPageClick(fullUrl, node.path)}
+              className="text-gray-200 font-mono text-sm hover:text-violet-400 hover:underline text-left"
+              title={`Preview ${node.path}`}
+            >
+              {displayName}
+            </button>
+
+            {/* Dynamic route badge */}
+            {node.isDynamic && node.instanceCount && node.instanceCount > 1 && (
+              <span className="ml-2 px-1.5 py-0.5 text-xs bg-purple-900/50 text-purple-300 rounded">
+                {node.instanceCount} pages
+              </span>
+            )}
+
+            {/* Route type badge */}
+            {routeLabel && (
+              <span className="ml-2 px-1.5 py-0.5 text-xs bg-gray-700 text-gray-300 rounded">
+                {routeLabel}
+              </span>
+            )}
+          </div>
+        </td>
+
+        {/* Status Column */}
+        <td className="px-3 py-2 text-center">
+          <span
+            className="text-sm"
+            style={{ color: statusColor }}
+            title={node.status}
+          >
+            {statusIcon}
           </span>
-        )}
-        {!hasChildren && <span className="w-4 mr-1" />}
+        </td>
 
-        {/* Page path */}
-        <span className="text-gray-200 font-mono text-sm">
-          {displayName}
-        </span>
+        {/* Mobile Screenshot */}
+        <td className="px-2 py-2 text-center">
+          <ScreenshotIcon
+            url={pageScreenshots.mobile}
+            breakpoint="mobile"
+            pagePath={node.path}
+            onClick={() => pageScreenshots.mobile && onScreenshotClick(pageScreenshots.mobile, node.path, 'mobile')}
+          />
+        </td>
 
-        {/* Dynamic route badge */}
-        {node.isDynamic && node.instanceCount && node.instanceCount > 1 && (
-          <span className="ml-2 px-1.5 py-0.5 text-xs bg-purple-900/50 text-purple-300 rounded">
-            {node.instanceCount} pages
-          </span>
-        )}
+        {/* Tablet Screenshot */}
+        <td className="px-2 py-2 text-center">
+          <ScreenshotIcon
+            url={pageScreenshots.tablet}
+            breakpoint="tablet"
+            pagePath={node.path}
+            onClick={() => pageScreenshots.tablet && onScreenshotClick(pageScreenshots.tablet, node.path, 'tablet')}
+          />
+        </td>
 
-        {/* Route type badge */}
-        {routeLabel && (
-          <span className="ml-2 px-1.5 py-0.5 text-xs bg-gray-700 text-gray-300 rounded">
-            {routeLabel}
-          </span>
-        )}
+        {/* Desktop Screenshot */}
+        <td className="px-2 py-2 text-center">
+          <ScreenshotIcon
+            url={pageScreenshots.desktop}
+            breakpoint="desktop"
+            pagePath={node.path}
+            onClick={() => pageScreenshots.desktop && onScreenshotClick(pageScreenshots.desktop, node.path, 'desktop')}
+          />
+        </td>
 
-        {/* Status indicator */}
-        <span
-          className="ml-auto mr-2 text-sm"
-          style={{ color: statusColor }}
-          title={node.status}
-        >
-          {statusIcon} {node.status}
-        </span>
-
-        {/* Links found count */}
-        {typeof node.linksFoundCount === 'number' && (
-          <span className="text-xs text-gray-500 mr-2">
-            {node.linksFoundCount} links
-          </span>
-        )}
-      </div>
+        {/* Wide Screenshot */}
+        <td className="px-2 py-2 text-center">
+          <ScreenshotIcon
+            url={pageScreenshots.wide}
+            breakpoint="wide"
+            pagePath={node.path}
+            onClick={() => pageScreenshots.wide && onScreenshotClick(pageScreenshots.wide, node.path, 'wide')}
+          />
+        </td>
+      </tr>
 
       {/* Children */}
-      {hasChildren && isExpanded && (
-        <div>
-          {node.children.map((child, index) => (
-            <TreeNode
-              key={child.path}
-              node={child}
-              isLast={index === node.children.length - 1}
-              prefix={node.depth === 0 ? '' : childPrefix}
-              onToggle={onToggle}
-            />
-          ))}
-        </div>
-      )}
-    </div>
+      {hasChildren && isExpanded && node.children.map((child) => (
+        <TreeRow
+          key={child.path}
+          node={child}
+          depth={depth + 1}
+          screenshots={screenshots}
+          targetUrl={targetUrl}
+          onScreenshotClick={onScreenshotClick}
+          onPageClick={onPageClick}
+          expandedPaths={expandedPaths}
+          onToggle={onToggle}
+        />
+      ))}
+    </>
   );
 }
 
@@ -260,11 +487,26 @@ function ProgressBar({ progress }: ProgressBarProps) {
 // Main Component
 // =============================================================================
 
-export function SitemapTree({ runId, isRunning = false }: SitemapTreeProps) {
+export function SitemapTree({ runId, isRunning = false, targetUrl = '' }: SitemapTreeProps) {
   const [treeData, setTreeData] = useState<SitemapTreeData | null>(null);
+  const [screenshots, setScreenshots] = useState<Record<string, PageScreenshots>>({});
   const [expandedPaths, setExpandedPaths] = useState<Set<string>>(new Set(['/']));
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  // Modal state
+  const [screenshotModal, setScreenshotModal] = useState<{
+    isOpen: boolean;
+    url: string;
+    pagePath: string;
+    breakpoint: string;
+  }>({ isOpen: false, url: '', pagePath: '', breakpoint: '' });
+
+  const [pageModal, setPageModal] = useState<{
+    isOpen: boolean;
+    url: string;
+    pagePath: string;
+  }>({ isOpen: false, url: '', pagePath: '' });
 
   // Fetch sitemap data
   const fetchSitemap = useCallback(async () => {
@@ -280,37 +522,46 @@ export function SitemapTree({ runId, isRunning = false }: SitemapTreeProps) {
 
       const data = await response.json();
       if (data.success && data.tree) {
-        // Apply expanded state from our local state
-        const applyExpanded = (node: SitemapTreeNode): SitemapTreeNode => ({
-          ...node,
-          expanded: expandedPaths.has(node.path),
-          children: node.children.map(applyExpanded),
-        });
-
-        setTreeData({
-          ...data.tree,
-          root: applyExpanded(data.tree.root),
-        });
+        setTreeData(data.tree);
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load sitemap');
     } finally {
       setLoading(false);
     }
-  }, [runId, expandedPaths]);
+  }, [runId]);
+
+  // Fetch screenshots
+  const fetchScreenshots = useCallback(async () => {
+    try {
+      const response = await fetch(`/api/runs/${runId}/screenshots`);
+      if (response.ok) {
+        const data = await response.json();
+        if (data.success && data.screenshots) {
+          setScreenshots(data.screenshots);
+        }
+      }
+    } catch (err) {
+      console.error('Failed to fetch screenshots:', err);
+    }
+  }, [runId]);
 
   // Initial fetch
   useEffect(() => {
     fetchSitemap();
-  }, [fetchSitemap]);
+    fetchScreenshots();
+  }, [fetchSitemap, fetchScreenshots]);
 
   // Poll for updates when running
   useEffect(() => {
     if (!isRunning) return;
 
-    const interval = setInterval(fetchSitemap, 1000);
+    const interval = setInterval(() => {
+      fetchSitemap();
+      fetchScreenshots();
+    }, 2000);
     return () => clearInterval(interval);
-  }, [isRunning, fetchSitemap]);
+  }, [isRunning, fetchSitemap, fetchScreenshots]);
 
   // Toggle node expansion
   const handleToggle = (path: string) => {
@@ -323,6 +574,28 @@ export function SitemapTree({ runId, isRunning = false }: SitemapTreeProps) {
       }
       return next;
     });
+  };
+
+  // Expand all paths
+  const expandAll = () => {
+    if (!treeData) return;
+    const allPaths = collectPaths(treeData.root);
+    setExpandedPaths(new Set(allPaths));
+  };
+
+  // Collapse all paths
+  const collapseAll = () => {
+    setExpandedPaths(new Set(['/']));
+  };
+
+  // Handle screenshot click
+  const handleScreenshotClick = (url: string, pagePath: string, breakpoint: string) => {
+    setScreenshotModal({ isOpen: true, url, pagePath, breakpoint });
+  };
+
+  // Handle page click
+  const handlePageClick = (url: string, pagePath: string) => {
+    setPageModal({ isOpen: true, url, pagePath });
   };
 
   if (loading) {
@@ -350,14 +623,34 @@ export function SitemapTree({ runId, isRunning = false }: SitemapTreeProps) {
     );
   }
 
+  const screenshotCount = Object.values(screenshots).reduce(
+    (sum, page) => sum + Object.keys(page.breakpoints).length, 0
+  );
+
   return (
     <div className="bg-[#1a1d29] rounded-lg border border-gray-700">
       {/* Header */}
-      <div className="px-4 py-3 border-b border-gray-700">
-        <h3 className="text-lg font-semibold text-white">Site Structure</h3>
-        <p className="text-sm text-gray-400">
-          {treeData.totalPaths} pages discovered
-        </p>
+      <div className="px-4 py-3 border-b border-gray-700 flex items-center justify-between">
+        <div>
+          <h3 className="text-lg font-semibold text-white">Site Structure</h3>
+          <p className="text-sm text-gray-400">
+            {treeData.totalPaths} pages discovered{screenshotCount > 0 && ` \u2022 ${screenshotCount} screenshots`}
+          </p>
+        </div>
+        <div className="flex gap-2">
+          <button
+            onClick={expandAll}
+            className="px-3 py-1 text-xs text-gray-400 hover:text-white hover:bg-gray-700 rounded transition-colors"
+          >
+            Expand All
+          </button>
+          <button
+            onClick={collapseAll}
+            className="px-3 py-1 text-xs text-gray-400 hover:text-white hover:bg-gray-700 rounded transition-colors"
+          >
+            Collapse All
+          </button>
+        </div>
       </div>
 
       {/* Progress */}
@@ -365,15 +658,62 @@ export function SitemapTree({ runId, isRunning = false }: SitemapTreeProps) {
         <ProgressBar progress={treeData.progress} />
       </div>
 
-      {/* Tree */}
-      <div className="px-4 pb-4 max-h-[500px] overflow-y-auto">
-        <TreeNode
-          node={treeData.root}
-          isLast={true}
-          prefix=""
-          onToggle={handleToggle}
-        />
+      {/* Table */}
+      <div className="px-4 pb-4 max-h-[500px] overflow-auto">
+        <table className="w-full">
+          <thead className="text-left text-xs text-gray-400 border-b border-gray-700 sticky top-0 bg-[#1a1d29]">
+            <tr>
+              <th className="px-3 py-2 font-medium">Page</th>
+              <th className="px-3 py-2 font-medium text-center w-16">Status</th>
+              <th className="px-2 py-2 font-medium text-center w-12" title="Mobile (375px)">
+                <span className="hidden sm:inline">Mobile</span>
+                <span className="sm:hidden">M</span>
+              </th>
+              <th className="px-2 py-2 font-medium text-center w-12" title="Tablet (768px)">
+                <span className="hidden sm:inline">Tablet</span>
+                <span className="sm:hidden">T</span>
+              </th>
+              <th className="px-2 py-2 font-medium text-center w-12" title="Desktop (1280px)">
+                <span className="hidden sm:inline">Desktop</span>
+                <span className="sm:hidden">D</span>
+              </th>
+              <th className="px-2 py-2 font-medium text-center w-12" title="Wide (1920px)">
+                <span className="hidden sm:inline">Wide</span>
+                <span className="sm:hidden">W</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody className="text-sm">
+            <TreeRow
+              node={treeData.root}
+              depth={0}
+              screenshots={screenshots}
+              targetUrl={targetUrl}
+              onScreenshotClick={handleScreenshotClick}
+              onPageClick={handlePageClick}
+              expandedPaths={expandedPaths}
+              onToggle={handleToggle}
+            />
+          </tbody>
+        </table>
       </div>
+
+      {/* Screenshot Modal */}
+      <ScreenshotModal
+        isOpen={screenshotModal.isOpen}
+        onClose={() => setScreenshotModal({ ...screenshotModal, isOpen: false })}
+        screenshotUrl={screenshotModal.url}
+        pagePath={screenshotModal.pagePath}
+        breakpoint={screenshotModal.breakpoint}
+      />
+
+      {/* Page Preview Modal */}
+      <PagePreviewModal
+        isOpen={pageModal.isOpen}
+        onClose={() => setPageModal({ ...pageModal, isOpen: false })}
+        pageUrl={pageModal.url}
+        pagePath={pageModal.pagePath}
+      />
     </div>
   );
 }

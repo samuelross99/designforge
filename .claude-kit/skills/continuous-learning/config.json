@@ -1,0 +1,26 @@
+{
+  "name": "continuous-learning",
+  "description": "Post-session learning extraction and persistence",
+  "version": "1.0.0",
+  "triggers": {
+    "sessionEnd": true,
+    "manualInvoke": true
+  },
+  "settings": {
+    "extractPatterns": true,
+    "extractMistakes": true,
+    "extractPreferences": true,
+    "maxLearningsPerSession": 5,
+    "learningCategories": [
+      "codebase-patterns",
+      "user-preferences",
+      "common-mistakes",
+      "workflow-improvements",
+      "tool-usage"
+    ]
+  },
+  "outputs": {
+    "learningsFile": ".claude/learnings.jsonl",
+    "summaryFile": ".claude/learning-summary.md"
+  }
+}

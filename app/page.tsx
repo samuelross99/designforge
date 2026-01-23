@@ -2,64 +2,15 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-
-interface Run {
-  id: string;
-  status: 'pending' | 'running' | 'success' | 'failed';
-  mode: string;
-  targetUrl: string;
-  codebasePath?: string;
-  projectName?: string;
-  startedAt: string;
-  endedAt?: string;
-  durationMs?: number;
-  issueCount: {
-    total: number;
-    critical: number;
-    high: number;
-    medium: number;
-    low: number;
-  };
-}
-
-interface CodebaseInfo {
-  path: string;
-  exists: boolean;
-  isGitRepo: boolean;
-  packageJson?: {
-    name: string;
-    version: string;
-  };
-  framework?: string;
-  fileCount?: number;
-  directories?: string[];
-}
-
-interface ReviewDefaults {
-  targetUrl: string;
-  mode: 'smoke' | 'review' | 'audit';
-  codebasePath: string;
-  projectName: string;
-  codeAwareness: boolean;
-  environment: 'local' | 'staging' | 'production';
-}
-
-interface AppSettings {
-  defaults: ReviewDefaults;
-  // Other settings exist but we only need defaults here
-}
-
-interface ProjectKnowledgeBase {
-  id: string;
-  projectName: string;
-  brand?: {
-    name: string;
-    colors: unknown[];
-    typography: unknown[];
-    constraints: string[];
-  };
-  inspirations: unknown[];
-}
+import type {
+  Run,
+  CodebaseInfo,
+  ReviewDefaults,
+  ReviewMode,
+  Environment,
+  ProjectKnowledgeBase,
+  ResearchMode,
+} from '../lib/types/dashboard';
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -71,8 +22,8 @@ export default function DashboardPage() {
   const [projectName, setProjectName] = useState('');
   const [codebaseInfo, setCodebaseInfo] = useState<CodebaseInfo | null>(null);
   const [validatingPath, setValidatingPath] = useState(false);
-  const [mode, setMode] = useState<'smoke' | 'review' | 'audit'>('smoke');
-  const [environment, setEnvironment] = useState<'local' | 'staging' | 'production'>('local');
+  const [mode, setMode] = useState<ReviewMode>('smoke');
+  const [environment, setEnvironment] = useState<Environment>('local');
   const [codeAwareness, setCodeAwareness] = useState(false);
   const [starting, setStarting] = useState(false);
   const [showAdvanced, setShowAdvanced] = useState(false);
@@ -84,8 +35,8 @@ export default function DashboardPage() {
   const [useKnowledgeBase, setUseKnowledgeBase] = useState(true);
 
   // Research phase modes
-  const [inspirationMode, setInspirationMode] = useState<'automatic' | 'manual' | 'none'>('automatic');
-  const [competitorMode, setCompetitorMode] = useState<'automatic' | 'manual' | 'none'>('automatic');
+  const [inspirationMode, setInspirationMode] = useState<ResearchMode>('automatic');
+  const [competitorMode, setCompetitorMode] = useState<ResearchMode>('automatic');
 
   // Load settings on mount to get defaults
   useEffect(() => {

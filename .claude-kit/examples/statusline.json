@@ -1,0 +1,24 @@
+{
+  "statusline": {
+    "enabled": true,
+    "format": "[{mode}] {project} | {branch} | {task}",
+    "components": {
+      "mode": {
+        "dev": "DEV",
+        "review": "REV",
+        "research": "RES",
+        "plan": "PLAN"
+      },
+      "project": "${PROJECT_NAME}",
+      "branch": "${GIT_BRANCH}",
+      "task": "${CURRENT_TASK}"
+    },
+    "colors": {
+      "dev": "green",
+      "review": "yellow",
+      "research": "blue",
+      "plan": "magenta"
+    }
+  },
+  "notes": "Copy to ~/.claude/statusline.json and customize"
+}

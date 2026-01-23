@@ -1,0 +1,28 @@
+{
+  "installation": {
+    "version": "1.0.0",
+    "timestamp": null,
+    "backup_created": null
+  },
+  "symlinks": {
+    "agents": "~/.claude/agents",
+    "commands": "~/.claude/commands",
+    "rules": "~/.claude/rules",
+    "skills": "~/.claude/skills",
+    "hooks": "~/.claude/hooks",
+    "contexts": "~/.claude/contexts"
+  },
+  "options": {
+    "backup_existing": true,
+    "force_overwrite": false,
+    "dry_run": false
+  },
+  "exclude": [
+    "install/",
+    "examples/",
+    "README.md"
+  ],
+  "post_install": {
+    "message": "Installation complete. See docs/claude/01-installation.md for next steps."
+  }
+}

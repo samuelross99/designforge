@@ -10,11 +10,13 @@
  * - Vertex AI (Google Cloud)
  *
  * Model Support (January 2026):
- * - gemini-2.5-flash-image (Nano Banana)
- * - gemini-3-pro-image-preview (Nano Banana Pro)
- * - veo-3.1-generate-preview (Veo 3.1)
- * - veo-3.1-fast-generate-preview (Veo 3.1 Fast)
+ * - gemini-2.5-flash-image (Nano Banana - fast, efficient image generation)
+ * - gemini-3-pro-image-preview (Nano Banana Pro - professional 4K with advanced reasoning)
+ * - veo-3.1-generate-preview (Veo 3.1 - high-fidelity video with native audio)
+ * - veo-3.1-fast-generate-preview (Veo 3.1 Fast - speed-optimized video)
  *
+ * @see https://ai.google.dev/gemini-api/docs/image-generation
+ * @see https://ai.google.dev/gemini-api/docs/video
  * @module designforge/lib/asset-generation/gemini-client
  */
 
@@ -151,7 +153,7 @@ export class GeminiAssetClient {
 
   constructor(config: GeminiClientConfig = {}) {
     this.config = {
-      apiKey: config.apiKey || process.env.GOOGLE_API_KEY || '',
+      apiKey: config.apiKey || process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || '',
       projectId: config.projectId || process.env.GOOGLE_CLOUD_PROJECT || '',
       location: config.location || 'us-central1',
       useVertexAI: config.useVertexAI ?? false,
@@ -183,7 +185,7 @@ export class GeminiAssetClient {
     try {
       // Validate API key
       if (!this.config.apiKey) {
-        throw new Error('API key not configured. Set GOOGLE_API_KEY environment variable or pass apiKey in config.');
+        throw new Error('API key not configured. Set GEMINI_API_KEY environment variable or pass apiKey in config.');
       }
 
       // Build request
@@ -283,7 +285,7 @@ export class GeminiAssetClient {
     try {
       // Validate API key
       if (!this.config.apiKey) {
-        throw new Error('API key not configured. Set GOOGLE_API_KEY environment variable or pass apiKey in config.');
+        throw new Error('API key not configured. Set GEMINI_API_KEY environment variable or pass apiKey in config.');
       }
 
       // Veo requires Vertex AI for full features
@@ -309,19 +311,18 @@ export class GeminiAssetClient {
 
       const result = await response.json();
 
-      // Video generation returns a long-running operation
-      if (result.name && result.name.includes('operations')) {
-        const videoData = await this.pollOperation(result.name);
+      // Calculate dimensions
+      const dimensions = this.getVideoDimensions(options);
 
-        // Calculate dimensions
-        const dimensions = this.getVideoDimensions(options);
+      // Estimate cost
+      const capabilities = getModelCapabilities(modelId);
+      const pricing = capabilities?.pricing as Record<string, number> | undefined;
+      const resolutionKey = options.resolution || '1080p';
+      const estimatedCost = pricing?.[resolutionKey];
 
-        // Estimate cost
-        const capabilities = getModelCapabilities(modelId);
-        const pricing = capabilities?.pricing as Record<string, number> | undefined;
-        const resolutionKey = options.resolution || '1080p';
-        const estimatedCost = pricing?.[resolutionKey];
-
+      // Try to extract video data from Gemini API response (candidates format)
+      const videoData = this.extractVideoData(result);
+      if (videoData) {
         return {
           success: true,
           asset: {
@@ -341,7 +342,30 @@ export class GeminiAssetClient {
         };
       }
 
-      throw new Error('Unexpected response format from Veo API');
+      // Fall back to long-running operation format (Vertex AI)
+      if (result.name && result.name.includes('operations')) {
+        const operationVideoData = await this.pollOperation(result.name);
+
+        return {
+          success: true,
+          asset: {
+            id: `vid-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+            type: 'video',
+            data: Buffer.from(operationVideoData, 'base64'),
+            mimeType: 'video/mp4',
+            dimensions,
+            generatedAt: new Date().toISOString(),
+            promptUsed: prompt,
+            modelUsed: modelId,
+            generationDurationMs: Date.now() - startTime,
+            estimatedCost,
+          },
+          durationMs: Date.now() - startTime,
+          retryAttempts,
+        };
+      }
+
+      throw new Error('Unexpected response format from Veo API: ' + JSON.stringify(result).slice(0, 500));
     } catch (error) {
       return {
         success: false,
@@ -412,16 +436,18 @@ export class GeminiAssetClient {
 
   private buildImageEndpoint(modelId: string): string {
     if (this.config.useVertexAI) {
-      return `${this.baseUrl}/projects/${this.config.projectId}/locations/${this.config.location}/publishers/google/models/${modelId}:predict`;
+      return `${this.baseUrl}/projects/${this.config.projectId}/locations/${this.config.location}/publishers/google/models/${modelId}:generateContent`;
     }
-    return `${this.baseUrl}/models/${modelId}:generateContent`;
+    // Nano Banana/Nano Banana Pro use generateContent endpoint
+    return `${this.baseUrl}/models/${modelId}:generateContent?key=${this.config.apiKey}`;
   }
 
   private buildVideoEndpoint(modelId: string): string {
     if (this.config.useVertexAI) {
-      return `${this.baseUrl}/projects/${this.config.projectId}/locations/${this.config.location}/publishers/google/models/${modelId}:predict`;
+      return `${this.baseUrl}/projects/${this.config.projectId}/locations/${this.config.location}/publishers/google/models/${modelId}:generateContent`;
     }
-    return `${this.baseUrl}/models/${modelId}:generateVideos`;
+    // Veo 3.1 uses generateContent endpoint for video generation via Gemini API
+    return `${this.baseUrl}/models/${modelId}:generateContent?key=${this.config.apiKey}`;
   }
 
   private buildHeaders(): Record<string, string> {
@@ -442,38 +468,37 @@ export class GeminiAssetClient {
     prompt: string,
     options: ImageGenerationOptions
   ): Record<string, unknown> {
+    // Gemini image models use contents/generationConfig format
+    // Include aspect ratio in the prompt itself since generationConfig doesn't support it
+    let enhancedPrompt = prompt;
+    if (options.aspectRatio) {
+      const aspectDesc = options.aspectRatio === '16:9' ? 'widescreen landscape' :
+                        options.aspectRatio === '9:16' ? 'vertical portrait' :
+                        options.aspectRatio === '1:1' ? 'square' :
+                        options.aspectRatio === '4:3' ? 'classic landscape' :
+                        'standard';
+      enhancedPrompt = `${prompt}. Create this as a ${aspectDesc} format image.`;
+    }
+
+    // Add negative prompt as additional context if provided
+    if (options.negativePrompt) {
+      enhancedPrompt = `${enhancedPrompt} Avoid: ${options.negativePrompt}`;
+    }
+
     const body: Record<string, unknown> = {
       contents: [
         {
-          parts: [{ text: prompt }],
+          parts: [
+            {
+              text: enhancedPrompt,
+            },
+          ],
         },
       ],
       generationConfig: {
-        responseModalities: ['image'],
-        candidateCount: options.numberOfImages || 1,
+        responseModalities: ['image', 'text'],
       },
     };
-
-    // Add safety settings
-    body.safetySettings = [
-      { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
-      { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
-      { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
-      { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
-    ];
-
-    // Add reference images if provided
-    if (options.referenceImages?.length) {
-      const parts = (body.contents as { parts: unknown[] }[])[0].parts as unknown[];
-      options.referenceImages.forEach((img) => {
-        parts.push({
-          inlineData: {
-            mimeType: 'image/png',
-            data: img.toString('base64'),
-          },
-        });
-      });
-    }
 
     return body;
   }
@@ -482,55 +507,79 @@ export class GeminiAssetClient {
     prompt: string,
     options: VideoGenerationOptions
   ): Record<string, unknown> {
+    // Veo 3.1 uses the Gemini API format with contents
+    // Build enhanced prompt with video parameters
+    let enhancedPrompt = prompt;
+
+    // Add duration hint to prompt
+    const duration = options.durationSeconds || 8;
+    enhancedPrompt = `Create a ${duration}-second video: ${enhancedPrompt}`;
+
+    // Add aspect ratio hint
+    if (options.aspectRatio === '9:16') {
+      enhancedPrompt = `${enhancedPrompt} Format: vertical portrait video.`;
+    } else {
+      enhancedPrompt = `${enhancedPrompt} Format: widescreen landscape video.`;
+    }
+
+    // Add negative prompt
+    if (options.negativePrompt) {
+      enhancedPrompt = `${enhancedPrompt} Avoid: ${options.negativePrompt}`;
+    }
+
     const body: Record<string, unknown> = {
-      instances: [
+      contents: [
         {
-          prompt,
-          ...(options.negativePrompt && { negativePrompt: options.negativePrompt }),
+          parts: [
+            {
+              text: enhancedPrompt,
+            },
+          ],
         },
       ],
-      parameters: {
-        durationSeconds: options.durationSeconds || 8,
-        aspectRatio: options.aspectRatio || '16:9',
-        resolution: options.resolution || '1080p',
-        sampleCount: 1,
+      generationConfig: {
+        responseModalities: ['video'],
       },
     };
 
-    // Add reference images
-    if (options.referenceImages?.length) {
-      (body.instances as { referenceImages?: unknown[] }[])[0].referenceImages =
-        options.referenceImages.map((img) => ({
-          bytesBase64Encoded: img.toString('base64'),
-        }));
-    }
-
-    // Add first/last frame
-    if (options.firstFrame) {
-      (body.instances as { firstFrame?: unknown }[])[0].firstFrame = {
-        bytesBase64Encoded: options.firstFrame.toString('base64'),
-      };
-    }
-    if (options.lastFrame) {
-      (body.instances as { lastFrame?: unknown }[])[0].lastFrame = {
-        bytesBase64Encoded: options.lastFrame.toString('base64'),
-      };
-    }
+    // Note: Reference images, first/last frame are not supported via
+    // the standard Gemini API for Veo 3.1. Use Vertex AI for these features.
 
     return body;
   }
 
   private extractImageData(result: Record<string, unknown>): string {
-    // Handle different response formats
+    // Handle Gemini format (candidates with inlineData)
     if (result.candidates) {
-      const candidates = result.candidates as { content?: { parts?: { inlineData?: { data?: string } }[] } }[];
-      return candidates[0]?.content?.parts?.[0]?.inlineData?.data || '';
+      const candidates = result.candidates as { content?: { parts?: { inlineData?: { data?: string; mimeType?: string } }[] } }[];
+      for (const candidate of candidates) {
+        const parts = candidate?.content?.parts || [];
+        for (const part of parts) {
+          if (part.inlineData?.data) {
+            return part.inlineData.data;
+          }
+        }
+      }
     }
-    if (result.predictions) {
-      const predictions = result.predictions as { bytesBase64Encoded?: string }[];
-      return predictions[0]?.bytesBase64Encoded || '';
+    throw new Error('Unable to extract image data from response: ' + JSON.stringify(result).slice(0, 500));
+  }
+
+  private extractVideoData(result: Record<string, unknown>): string | null {
+    // Handle Gemini format (candidates with inlineData for video)
+    if (result.candidates) {
+      const candidates = result.candidates as { content?: { parts?: { inlineData?: { data?: string; mimeType?: string } }[] } }[];
+      for (const candidate of candidates) {
+        const parts = candidate?.content?.parts || [];
+        for (const part of parts) {
+          // Check for video MIME types
+          if (part.inlineData?.data && part.inlineData?.mimeType?.startsWith('video/')) {
+            return part.inlineData.data;
+          }
+        }
+      }
     }
-    throw new Error('Unable to extract image data from response');
+    // Return null if no video data found (caller should check for operations format)
+    return null;
   }
 
   private async pollOperation(

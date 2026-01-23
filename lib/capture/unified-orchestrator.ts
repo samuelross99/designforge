@@ -41,6 +41,8 @@ import type { CaptureCheckResult } from '../types/checkers';
 import { runAllCheckers, type RunAllCheckersOptions, type CheckerType } from '../checkers';
 import { eventEmitter } from '../server/event-emitter';
 import type { CrawlProgress, DiscoveredLinkInfo } from '../server/types';
+import { getResolver, type DynamicRouteResolver } from '../crawl/dynamic-route-resolver';
+import { registerDefaultDataSources } from '../crawl/data-sources';
 
 // =============================================================================
 // Types
@@ -161,6 +163,12 @@ export interface UnifiedCaptureOptions {
   // Control
   /** AbortController for cancellation */
   abortController?: AbortController;
+
+  // Dynamic route resolution
+  /** Enable dynamic route resolution (default: true) */
+  resolveDynamicRoutes?: boolean;
+  /** Custom dynamic route resolver (uses singleton if not provided) */
+  resolver?: DynamicRouteResolver;
 }
 
 /**
@@ -297,6 +305,7 @@ export class UnifiedCaptureOrchestrator {
     colorScheme: 'dark' | 'light' | 'no-preference';
     enableLiveCheckers: boolean;
     enabledCheckers: CheckerType[];
+    resolveDynamicRoutes: boolean;
   };
 
   private baseOrigin: string;
@@ -311,6 +320,7 @@ export class UnifiedCaptureOrchestrator {
     failed: 0,
     phase: 'initializing',
   };
+  private resolver: DynamicRouteResolver | null = null;
 
   constructor(options: UnifiedCaptureOptions) {
     // Apply defaults
@@ -320,7 +330,7 @@ export class UnifiedCaptureOrchestrator {
       enableCodeAware: options.enableCodeAware ?? false,
       maxCrawlDepth: options.maxCrawlDepth ?? 3,
       maxPages: options.maxPages ?? 50,
-      defaultBreakpoints: options.defaultBreakpoints ?? ['desktop'],
+      defaultBreakpoints: options.defaultBreakpoints ?? ['mobile', 'tablet', 'desktop', 'wide'],
       screenshotFormat: (options.screenshotFormat === 'webp' ? 'png' : options.screenshotFormat) ?? 'png',
       fullPage: options.fullPage ?? true,
       timeout: options.timeout ?? 30000,
@@ -329,9 +339,19 @@ export class UnifiedCaptureOrchestrator {
       colorScheme: options.colorScheme ?? 'dark',
       enableLiveCheckers: options.enableLiveCheckers ?? true,
       enabledCheckers: options.enabledCheckers ?? ['axe', 'contrast', 'touch-target', 'heading', 'seo', 'console'],
+      resolveDynamicRoutes: options.resolveDynamicRoutes ?? true,
     };
 
     this.baseOrigin = new URL(options.baseUrl).origin;
+
+    // Setup dynamic route resolver if enabled
+    if (this.options.resolveDynamicRoutes) {
+      this.resolver = options.resolver || getResolver();
+      // Register default data sources if not already registered
+      if (this.resolver.getDataSourceCount() === 0) {
+        registerDefaultDataSources(this.resolver);
+      }
+    }
   }
 
   /**
@@ -458,18 +478,44 @@ export class UnifiedCaptureOrchestrator {
         });
 
         for (const route of scanResult.routes) {
-          // Skip API routes and dynamic routes (we'll discover concrete URLs via crawling)
-          if (route.path.startsWith('/api/') || route.isDynamic) continue;
+          // Skip API routes
+          if (route.path.startsWith('/api/')) continue;
 
-          const url = this.resolveUrl(route.path);
+          let routePath = route.path;
+          let wasDynamic = false;
+
+          // Try to resolve dynamic routes using the resolver
+          if (route.isDynamic && this.resolver) {
+            try {
+              const resolved = await this.resolver.resolveUrl(route.path);
+              if (resolved && resolved.resolvedUrl !== route.path) {
+                routePath = resolved.resolvedUrl;
+                wasDynamic = true;
+                console.log('[UnifiedOrchestrator] Resolved route:', route.path, '->', routePath);
+              } else if (!resolved) {
+                // Could not resolve - skip this route
+                console.log('[UnifiedOrchestrator] Could not resolve dynamic route, skipping:', route.path);
+                continue;
+              }
+            } catch (resolveError) {
+              console.warn('[UnifiedOrchestrator] Resolution error for', route.path, ':',
+                resolveError instanceof Error ? resolveError.message : String(resolveError));
+              continue;
+            }
+          } else if (route.isDynamic) {
+            // No resolver available - skip dynamic routes (we'll discover via crawling)
+            continue;
+          }
+
+          const url = this.resolveUrl(routePath);
           if (this.discovered.has(url)) continue;
 
           const page: DiscoveredPage = {
-            path: route.path,
+            path: routePath,
             url,
             source: 'code-aware',
             pageType: route.type as PageType,
-            isDynamic: route.isDynamic,
+            isDynamic: wasDynamic || route.isDynamic,
             breakpoints: this.options.defaultBreakpoints,
             depth: 0,
           };
@@ -753,7 +799,7 @@ export class UnifiedCaptureOrchestrator {
       });
 
       for (const link of links) {
-        const processedLink = this.processLink(link.href, link.text, currentPage);
+        const processedLink = await this.processLink(link.href, link.text, currentPage);
         if (processedLink) {
           newPages.push(processedLink);
         }
@@ -766,9 +812,16 @@ export class UnifiedCaptureOrchestrator {
   }
 
   /**
+   * Check if a URL path contains bracket notation.
+   */
+  private hasBracketNotation(path: string): boolean {
+    return /\[([^\]]+)\]/.test(path);
+  }
+
+  /**
    * Process a discovered link and determine if it should be added.
    */
-  private processLink(href: string, linkText: string, foundOn: DiscoveredPage): DiscoveredPage | null {
+  private async processLink(href: string, linkText: string, foundOn: DiscoveredPage): Promise<DiscoveredPage | null> {
     if (!href) return null;
 
     // Resolve URL
@@ -781,6 +834,33 @@ export class UnifiedCaptureOrchestrator {
 
     // Same-origin only
     if (absoluteUrl.origin !== this.baseOrigin) return null;
+
+    // Check for bracket notation and resolve if needed
+    if (this.hasBracketNotation(absoluteUrl.pathname)) {
+      if (this.resolver) {
+        console.log(`[UnifiedOrchestrator] Detected bracket notation in link: ${absoluteUrl.pathname}`);
+        try {
+          const resolved = await this.resolver.resolveUrl(absoluteUrl.pathname);
+          if (resolved && resolved.resolvedUrl !== absoluteUrl.pathname) {
+            // Update the URL with resolved path
+            absoluteUrl = new URL(resolved.resolvedUrl, absoluteUrl.origin);
+            console.log(`[UnifiedOrchestrator] Resolved link to: ${absoluteUrl.pathname}`);
+          } else if (!resolved) {
+            // Could not resolve - skip this URL
+            console.log(`[UnifiedOrchestrator] Could not resolve bracket notation, skipping: ${href}`);
+            return null;
+          }
+        } catch (resolveError) {
+          console.warn(`[UnifiedOrchestrator] Resolution error for ${href}:`,
+            resolveError instanceof Error ? resolveError.message : String(resolveError));
+          return null;
+        }
+      } else {
+        // No resolver available - skip bracket notation URLs
+        console.log(`[UnifiedOrchestrator] Skipping unresolved bracket notation (no resolver): ${href}`);
+        return null;
+      }
+    }
 
     // Skip excluded patterns
     const excludePatterns = [

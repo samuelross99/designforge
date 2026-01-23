@@ -24,6 +24,8 @@ import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { z } from 'zod';
 import { ClaudeRunner, type ClaudeRunnerConfig } from '../orchestration/claude-runner';
+import { SkillLoader, createSkillLoader } from '../orchestration/skill-loader';
+import type { SkillContext } from '../types/skills';
 
 // =============================================================================
 // Output Schema
@@ -575,6 +577,7 @@ export class DeveloperHandoffAgent {
   private options: Required<DeveloperHandoffAgentOptions>;
   private runner: ClaudeRunner;
   private promptTemplate: string | null = null;
+  private skillLoader: SkillLoader;
 
   constructor(options: DeveloperHandoffAgentOptions = {}) {
     this.options = {
@@ -594,6 +597,8 @@ export class DeveloperHandoffAgent {
       maxRetries: this.options.maxRetries,
       verbose: this.options.verbose,
     });
+
+    this.skillLoader = createSkillLoader({ verbose: this.options.verbose });
   }
 
   /**
@@ -624,10 +629,25 @@ export class DeveloperHandoffAgent {
   }
 
   /**
-   * Build the generation prompt.
+   * Build the generation prompt with skill injection.
    */
   private async buildPrompt(input: DeveloperHandoffInput): Promise<string> {
     const template = await this.loadPromptTemplate();
+
+    // Build skill context for this agent
+    const skillContext: SkillContext = {
+      framework: input.framework,
+      hasVideo: this.detectVideoContent(input),
+      pageType: input.pageDesigns[0]?.pageType,
+    };
+
+    // Load and inject skills for developer-handoff-agent
+    const skillContent = await this.skillLoader.getSkillContextForAgent(
+      'developer-handoff-agent',
+      skillContext
+    );
+
+    this.log('info', `Injected ${skillContent.length} chars of skill context`);
 
     const pageList = input.pageDesigns
       .map((p) => `- ${p.route} (${p.pageType})`)
@@ -645,6 +665,7 @@ export class DeveloperHandoffAgent {
       '{{EXISTING_CODEBASE}}': input.existingCodebase ? JSON.stringify(input.existingCodebase, null, 2) : 'New project',
       '{{DETAIL_LEVEL}}': this.options.detailLevel,
       '{{INCLUDE_CODE}}': String(this.options.includeCodeSnippets),
+      '{{SKILL_CONTEXT}}': skillContent,
     };
 
     let prompt = template;
@@ -653,6 +674,19 @@ export class DeveloperHandoffAgent {
     }
 
     return prompt;
+  }
+
+  /**
+   * Detect if input contains video/animation content.
+   */
+  private detectVideoContent(input: DeveloperHandoffInput): boolean {
+    const designStr = JSON.stringify(input.pageDesigns).toLowerCase();
+    return (
+      designStr.includes('video') ||
+      designStr.includes('animation') ||
+      designStr.includes('remotion') ||
+      designStr.includes('motion')
+    );
   }
 
   /**
@@ -735,6 +769,12 @@ You are an expert frontend developer creating comprehensive handoff specificatio
 - Number of Pages: {{PAGE_COUNT}}
 - Detail Level: {{DETAIL_LEVEL}}
 - Include Code Snippets: {{INCLUDE_CODE}}
+
+## Best Practices Reference
+
+{{SKILL_CONTEXT}}
+
+IMPORTANT: Follow all best practices from the reference above when generating component specifications, code patterns, and implementation guidance.
 
 ## Pages
 {{PAGE_LIST}}

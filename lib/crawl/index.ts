@@ -31,3 +31,33 @@ export {
   type SitemapTreeNode,
   type NodeStatus,
 } from './sitemap-tree';
+
+// Codebase Crawler
+export {
+  crawlCodebase,
+  type DiscoveredRoute,
+  type CodebaseCrawlConfig,
+  type CodebaseCrawlResult,
+} from './codebase-crawler';
+
+// Dynamic Route Resolver
+export {
+  DynamicRouteResolver,
+  getResolver,
+  createResolver,
+  type DynamicRouteDataSource,
+  type ResolvedRoute,
+} from './dynamic-route-resolver';
+
+// Data Sources
+export {
+  createRunsDataSource,
+  createRunPageDataSource,
+  createProjectsDataSource,
+  createSettingsProjectDataSource,
+  getProjectNames,
+  createDefaultDataSources,
+  registerDefaultDataSources,
+  createConfiguredResolver,
+  type RegisterDataSourcesOptions,
+} from './data-sources';

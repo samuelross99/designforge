@@ -1,0 +1,22 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "description": "Load persistent learnings at session start",
+        "command": "bash ${HOOK_DIR}/memory-persistence/session-start.sh"
+      }
+    ],
+    "PreCompact": [
+      {
+        "description": "Extract learnings before context compaction",
+        "command": "bash ${HOOK_DIR}/memory-persistence/pre-compact.sh"
+      }
+    ],
+    "SessionEnd": [
+      {
+        "description": "Persist session learnings",
+        "command": "bash ${HOOK_DIR}/memory-persistence/session-end.sh"
+      }
+    ]
+  }
+}

@@ -48,11 +48,11 @@ export async function POST(
     } = body;
 
     // Check if API key is configured
-    if (!process.env.GOOGLE_API_KEY) {
+    if (!process.env.GEMINI_API_KEY && !process.env.GOOGLE_API_KEY) {
       return NextResponse.json(
         {
-          error: 'Asset generation requires GOOGLE_API_KEY environment variable',
-          hint: 'Set GOOGLE_API_KEY in your .env.local file',
+          error: 'Asset generation requires GEMINI_API_KEY environment variable',
+          hint: 'Set GEMINI_API_KEY in your .env.local file',
         },
         { status: 400 }
       );
