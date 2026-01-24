@@ -165,9 +165,25 @@ export class NavigationExtractor extends BaseExtractor<NavigationExtractionResul
         }
       }
 
-      // Extract navigation items
-      const navEl = headerEl.querySelector('nav') || headerEl;
+      // Extract navigation items - try mobile menu first as it often has complete nested structure
+      // WordPress Responsive Menu Pro and similar plugins store full menu in separate containers
+      const mobileMenuContainerSelectors = [
+        '#rmp_menu_wrap',              // WordPress Responsive Menu Pro
+        '#rmp-container',              // Responsive Menu Pro alt
+        '.mobile-menu-container',
+        '.off-canvas-menu',
+        '.slide-menu',
+        '[class*="responsive-menu"]',
+        '#mobile-nav',
+        '.nav-mobile',
+      ];
+
+      // Standard nav selectors
       const navSelectors = [
+        // Mobile menu selectors (check first)
+        ':scope ul.rmp-menu > li',
+        ':scope .rmp-menu > li',
+        // Standard selectors
         ':scope > ul > li',
         ':scope nav > ul > li',
         ':scope .nav > li',
@@ -177,18 +193,41 @@ export class NavigationExtractor extends BaseExtractor<NavigationExtractionResul
         ':scope ul.menu > li',
       ];
 
-      let navItems: NodeListOf<Element> | null = null;
-      for (const selector of navSelectors) {
-        navItems = navEl.querySelectorAll(selector);
-        if (navItems.length > 0) break;
+      // Helper to find nav items in an element
+      function findNavItems(el: Element): NodeListOf<Element> | null {
+        for (const selector of navSelectors) {
+          const items = el.querySelectorAll(selector);
+          if (items.length > 0) return items;
+        }
+        // Fallback: find any ul inside
+        const ul = el.querySelector('ul');
+        if (ul) {
+          return ul.querySelectorAll(':scope > li');
+        }
+        return null;
       }
 
-      // Fallback: find any ul inside nav
-      if (!navItems || navItems.length === 0) {
-        const navUl = navEl.querySelector('ul');
-        if (navUl) {
-          navItems = navUl.querySelectorAll(':scope > li');
+      // Try mobile menu first
+      let mobileMenuEl: Element | null = null;
+      let navItems: NodeListOf<Element> | null = null;
+
+      for (const selector of mobileMenuContainerSelectors) {
+        const el = document.querySelector(selector);
+        if (el) {
+          const items = findNavItems(el);
+          if (items && items.length > 0) {
+            mobileMenuEl = el;
+            navItems = items;
+            result.source = 'mobile-menu';
+            break;
+          }
         }
+      }
+
+      // If no mobile menu found or no items, fall back to header nav
+      if (!navItems || navItems.length === 0) {
+        const navEl = headerEl.querySelector('nav') || headerEl;
+        navItems = findNavItems(navEl);
       }
 
       // Parse navigation items recursively
@@ -204,13 +243,31 @@ export class NavigationExtractor extends BaseExtractor<NavigationExtractionResul
 
         // Check if this looks like a CTA button
         const linkClasses = link.className.toLowerCase();
-        const isCTA = linkClasses.includes('btn') ||
-                      linkClasses.includes('button') ||
-                      linkClasses.includes('cta') ||
-                      link.classList.contains('btn') ||
-                      link.classList.contains('button');
+        const labelLower = label.toLowerCase();
 
-        // Look for nested submenu
+        // CTA detection: check classes AND common CTA text patterns
+        // Normalize apostrophes (curly ' to straight ')
+        const normalizedLabel = labelLower.replace(/[\u2018\u2019\u201B\u0060\u00B4]/g, "'");
+        const ctaTextPatterns = [
+          "let's talk", "lets talk", "get started", "contact us", "contact",
+          "book a call", "schedule", "free trial", "sign up", "get in touch",
+          "request", "demo", "try free", "start now", "join", "subscribe"
+        ];
+        const hasCtaText = ctaTextPatterns.some(pattern => normalizedLabel.includes(pattern));
+        const hasCtaClass = linkClasses.includes('btn') ||
+                           linkClasses.includes('button') ||
+                           linkClasses.includes('cta') ||
+                           link.classList.contains('btn') ||
+                           link.classList.contains('button');
+        const isCTA = hasCtaClass || hasCtaText;
+
+        // Check for submenu indicator class (WordPress pattern)
+        const hasChildrenIndicator = classes.includes('menu-item-has-children') ||
+                                     classes.includes('has-children') ||
+                                     classes.includes('has-dropdown') ||
+                                     classes.includes('dropdown');
+
+        // Look for nested submenu with expanded selectors
         const submenuSelectors = [
           ':scope > ul',
           ':scope > .submenu',
@@ -218,6 +275,15 @@ export class NavigationExtractor extends BaseExtractor<NavigationExtractionResul
           ':scope > .dropdown',
           ':scope > div > ul',
           ':scope > .sub-menu',
+          // WordPress Responsive Menu Pro patterns
+          ':scope > .rmp-submenu',
+          ':scope > ul.rmp-submenu',
+          ':scope > nav > ul',
+          // Additional common patterns
+          ':scope > .menu-dropdown',
+          ':scope > .nav-dropdown',
+          ':scope > [class*="submenu"]',
+          ':scope > [class*="dropdown"]',
         ];
 
         let submenu: Element | null = null;
@@ -226,11 +292,20 @@ export class NavigationExtractor extends BaseExtractor<NavigationExtractionResul
           if (submenu) break;
         }
 
+        // If no submenu found but has indicator class, try broader search
+        if (!submenu && hasChildrenIndicator) {
+          // Look for any nested ul that contains li elements
+          const anyUl = li.querySelector('ul');
+          if (anyUl && anyUl.querySelector('li')) {
+            submenu = anyUl;
+          }
+        }
+
         const item: RawNavItem = {
           label,
           href,
           classes,
-          hasChildren: !!submenu,
+          hasChildren: !!submenu || hasChildrenIndicator,
           children: [],
           isCTA,
         };
@@ -288,7 +363,7 @@ export class NavigationExtractor extends BaseExtractor<NavigationExtractionResul
       }
 
       // Try to extract mobile menu colors
-      const mobileMenuSelectors = [
+      const mobileMenuColorSelectors = [
         '.mobile-menu',
         '.mobile-nav',
         '.off-canvas',
@@ -297,7 +372,7 @@ export class NavigationExtractor extends BaseExtractor<NavigationExtractionResul
         '[class*="mobile-nav"]',
       ];
 
-      for (const selector of mobileMenuSelectors) {
+      for (const selector of mobileMenuColorSelectors) {
         const mobileMenu = document.querySelector(selector);
         if (mobileMenu) {
           const style = window.getComputedStyle(mobileMenu);

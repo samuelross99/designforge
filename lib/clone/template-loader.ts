@@ -124,6 +124,9 @@ export interface TemplateVariables {
   CTA_HREF: string;
   MOBILE_BG: string;
   IS_STICKY: string;
+  LOGO_CONFIG: string;
+  CTA_CONFIG: string;
+  MOBILE_CONFIG: string;
 }
 
 export interface TemplateLoaderResult {
@@ -507,6 +510,9 @@ export class TemplateLoader {
       CTA_HREF: this.getCTAHref(),
       MOBILE_BG: this.getMobileBg(),
       IS_STICKY: String(this.getIsSticky()),
+      LOGO_CONFIG: this.buildLogoConfig(),
+      CTA_CONFIG: this.buildCTAConfig(),
+      MOBILE_CONFIG: this.buildMobileConfig(),
     };
   }
 
@@ -551,6 +557,61 @@ export class TemplateLoader {
   private getIsSticky(): boolean {
     const navigation = this.config.siteExtraction.navigation;
     return navigation?.isSticky ?? true;
+  }
+
+  /**
+   * Build logo config JSON for site-config.
+   */
+  private buildLogoConfig(): string {
+    const navigation = this.config.siteExtraction.navigation;
+    const logo = navigation?.logo;
+
+    if (!logo) {
+      // Use site name as fallback
+      const siteName = this.config.siteExtraction.siteName || this.config.projectName;
+      return JSON.stringify({ text: siteName, href: '/' }, null, 2);
+    }
+
+    return JSON.stringify({
+      src: logo.src,
+      alt: logo.alt,
+      text: logo.text,
+      href: logo.href || '/',
+    }, null, 2);
+  }
+
+  /**
+   * Build CTA config JSON for site-config.
+   */
+  private buildCTAConfig(): string {
+    const navigation = this.config.siteExtraction.navigation;
+    const cta = navigation?.ctaButtons?.[0];
+
+    if (!cta) {
+      return 'undefined';
+    }
+
+    return JSON.stringify({
+      text: cta.label,
+      href: cta.href,
+    }, null, 2);
+  }
+
+  /**
+   * Build mobile config JSON for site-config.
+   */
+  private buildMobileConfig(): string {
+    const navigation = this.config.siteExtraction.navigation;
+    const mobileConfig = navigation?.mobileConfig;
+
+    if (!mobileConfig || (!mobileConfig.backgroundColor && !mobileConfig.textColor)) {
+      return 'undefined';
+    }
+
+    return JSON.stringify({
+      backgroundColor: mobileConfig.backgroundColor,
+      textColor: mobileConfig.textColor,
+    }, null, 2);
   }
 
   /**
