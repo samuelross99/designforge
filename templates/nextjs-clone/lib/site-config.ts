@@ -10,7 +10,27 @@ export interface NavItem {
   label: string;
   href: string;
   isCTA?: boolean;
+  originalClasses?: string;
   children?: NavItem[];
+}
+
+export interface FooterLink {
+  label: string;
+  href: string;
+}
+
+export interface FooterSection {
+  title: string;
+  links: FooterLink[];
+}
+
+export interface FooterConfig {
+  sections?: FooterSection[];
+  socialLinks?: Array<{
+    platform: string;
+    href: string;
+  }>;
+  copyright?: string;
 }
 
 export interface SiteConfig {
@@ -33,6 +53,7 @@ export interface SiteConfig {
     backgroundColor?: string;
     textColor?: string;
   };
+  footer?: FooterConfig;
 }
 
 export const siteConfig: SiteConfig = {
@@ -44,4 +65,5 @@ export const siteConfig: SiteConfig = {
   cta: {{CTA_CONFIG}},
   isSticky: {{IS_STICKY}},
   mobileConfig: {{MOBILE_CONFIG}},
+  footer: {{FOOTER_CONFIG}},
 };

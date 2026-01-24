@@ -42,7 +42,13 @@ import {
   type NavigationExtractionResult,
   type NavigationExtractorOptions,
 } from './navigation-extractor';
+import {
+  SectionContentExtractor,
+  type SectionContentOptions,
+  type PageContent,
+} from './section-content-extractor';
 import type { ExtractedNavigation } from '../../types/clone';
+import type { SectionExtractionResult } from '../../types/section-content';
 
 // =============================================================================
 // Types
@@ -63,6 +69,8 @@ export interface PageExtractionResult {
   css?: ExtractionResult<CSSExtractionResult>;
   /** Metadata extraction result */
   metadata?: ExtractionResult<MetadataExtractionResult>;
+  /** Structured section content extraction result */
+  sectionContent?: ExtractionResult<PageContent>;
   /** Error if failed */
   error?: string;
   /** Total extraction time in ms */
@@ -118,6 +126,8 @@ export interface ExtractionOrchestratorConfig {
   metadataOptions?: MetadataExtractorOptions;
   /** Navigation extractor options */
   navigationOptions?: NavigationExtractorOptions;
+  /** Section content extractor options */
+  sectionContentOptions?: SectionContentOptions;
   /** Max retry attempts for failed pages (default: 3) */
   maxRetries?: number;
   /** Initial retry delay in ms (default: 1000) */
@@ -167,6 +177,7 @@ export class ExtractionOrchestrator {
   private brandExtractor: BrandExtractor;
   private metadataExtractor: MetadataExtractor;
   private navigationExtractor: NavigationExtractor;
+  private sectionContentExtractor: SectionContentExtractor;
 
   private eventHandlers: ExtractionEventHandler[] = [];
   private discoveredUrls: Set<string> = new Set();
@@ -195,6 +206,9 @@ export class ExtractionOrchestrator {
     });
     this.navigationExtractor = new NavigationExtractor({
       extractOptions: config.navigationOptions,
+    });
+    this.sectionContentExtractor = new SectionContentExtractor({
+      extractOptions: config.sectionContentOptions,
     });
   }
 
@@ -283,7 +297,7 @@ export class ExtractionOrchestrator {
       };
 
       // Run extractors
-      const [htmlContent, css, metadata] = await Promise.all([
+      const [htmlContent, css, metadata, sectionContent] = await Promise.all([
         this.cloneConfig.extractCopy
           ? this.htmlExtractor.extract(context)
           : Promise.resolve(undefined),
@@ -293,6 +307,8 @@ export class ExtractionOrchestrator {
         this.cloneConfig.extractMetadata
           ? this.metadataExtractor.extract(context)
           : Promise.resolve(undefined),
+        // Always extract section content for page generation
+        this.sectionContentExtractor.extract(context),
       ]);
 
       // Collect discovered URLs from page
@@ -313,6 +329,7 @@ export class ExtractionOrchestrator {
         htmlContent,
         css,
         metadata,
+        sectionContent,
         durationMs: Date.now() - startTime,
       };
 
@@ -623,6 +640,13 @@ export class ExtractionOrchestrator {
       await writeFile(
         join(pageDir, 'metadata.json'),
         JSON.stringify(result.metadata.data, null, 2)
+      );
+    }
+
+    if (result.sectionContent?.data) {
+      await writeFile(
+        join(pageDir, 'section-content.json'),
+        JSON.stringify(result.sectionContent.data, null, 2)
       );
     }
   }

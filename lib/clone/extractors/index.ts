@@ -113,6 +113,20 @@ export type {
 } from './navigation-extractor';
 
 // =============================================================================
+// Section Content Extractor
+// =============================================================================
+
+export {
+  SectionContentExtractor,
+  createSectionContentExtractor,
+} from './section-content-extractor';
+
+export type {
+  SectionContentOptions,
+  PageContent,
+} from './section-content-extractor';
+
+// =============================================================================
 // Extraction Orchestrator
 // =============================================================================
 

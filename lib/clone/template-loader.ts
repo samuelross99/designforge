@@ -21,6 +21,9 @@ import type {
 import { SiteTypeAnalyzer, createSiteTypeAnalyzer } from './site-type-analyzer';
 import { TemplateSelector, createTemplateSelector } from './template-selector';
 import { FeatureComposer, createFeatureComposer } from './generators/feature-composer';
+import { PageContentBuilder } from './generators/page-content-builder';
+import { AssetPathResolver } from './generators/asset-path-resolver';
+import type { PageContent, FooterSection } from '../types/section-content';
 
 // =============================================================================
 // Types
@@ -127,6 +130,7 @@ export interface TemplateVariables {
   LOGO_CONFIG: string;
   CTA_CONFIG: string;
   MOBILE_CONFIG: string;
+  FOOTER_CONFIG: string;
 }
 
 export interface TemplateLoaderResult {
@@ -501,7 +505,7 @@ export class TemplateLoader {
       FONT_LINKS: fontLinks.join('\n        '),
       BRAND_SECTION: brandSection,
       PAGE_IMPORTS: '',
-      PAGE_CONTENT: '      <p>Page content will be generated from extraction</p>',
+      PAGE_CONTENT: this.buildPageContent(),
       ADDITIONAL_EXPORTS: '',
 
       // Navigation
@@ -513,6 +517,7 @@ export class TemplateLoader {
       LOGO_CONFIG: this.buildLogoConfig(),
       CTA_CONFIG: this.buildCTAConfig(),
       MOBILE_CONFIG: this.buildMobileConfig(),
+      FOOTER_CONFIG: this.buildFooterConfig(),
     };
   }
 
@@ -641,6 +646,82 @@ export class TemplateLoader {
     }
 
     return sections.join('\n') || 'No brand data extracted.';
+  }
+
+  /**
+   * Build page content JSX from extracted section content.
+   */
+  private buildPageContent(): string {
+    // Get section content from the first page (homepage)
+    const homePage = this.config.siteExtraction.pages?.[0];
+    const sectionContent = homePage?.sectionContent;
+
+    if (!sectionContent?.success || !sectionContent.data) {
+      this.log('No section content available for page generation');
+      return '      <p>Page content</p>';
+    }
+
+    const pageContent = sectionContent.data as PageContent;
+
+    // Create asset resolver from manifest
+    const assetResolver = new AssetPathResolver(this.config.assetManifest);
+
+    // Create page content builder
+    const builder = new PageContentBuilder(assetResolver, {
+      indent: '      ',
+      useTailwind: true,
+      includeComments: true,
+    });
+
+    // Build JSX content
+    const jsx = builder.buildPageContent(pageContent);
+
+    this.log(`Built page content with ${pageContent.sections.length} sections`);
+
+    return jsx;
+  }
+
+  /**
+   * Build footer configuration from extracted footer section.
+   */
+  private buildFooterConfig(): string {
+    // Get footer from first page's section content
+    const homePage = this.config.siteExtraction.pages?.[0];
+    const sectionContent = homePage?.sectionContent;
+
+    if (!sectionContent?.success || !sectionContent.data) {
+      return 'undefined';
+    }
+
+    const pageContent = sectionContent.data as PageContent;
+    const footer = pageContent.footer;
+
+    if (!footer) {
+      return 'undefined';
+    }
+
+    // Build footer config object
+    const config: Record<string, unknown> = {};
+
+    if (footer.columns && footer.columns.length > 0) {
+      config.sections = footer.columns.map(col => ({
+        title: col.title,
+        links: col.links,
+      }));
+    }
+
+    if (footer.social && footer.social.length > 0) {
+      config.socialLinks = footer.social.map(s => ({
+        platform: s.platform,
+        href: s.href,
+      }));
+    }
+
+    if (footer.copyright) {
+      config.copyright = footer.copyright;
+    }
+
+    return JSON.stringify(config, null, 2);
   }
 
   /**

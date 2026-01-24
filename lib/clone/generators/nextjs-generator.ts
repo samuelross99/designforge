@@ -144,6 +144,7 @@ export class NextJSGenerator {
       typescript: config.cloneConfig.typescript,
       appRouter: true,
       includeMetadata: true,
+      assetManifest: config.assetManifest,
     });
   }
 
@@ -519,12 +520,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     const result = this.componentExtractor.extract(this.config.siteExtraction.pages);
     this.componentPatterns = result.patterns;
 
-    // Update page generator with patterns
+    // Update page generator with patterns and asset manifest
     this.pageGenerator = new PageGenerator({
       typescript: this.config.cloneConfig.typescript,
       appRouter: true,
       includeMetadata: true,
       componentPatterns: this.componentPatterns,
+      assetManifest: this.config.assetManifest,
     });
   }
 

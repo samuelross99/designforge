@@ -32,7 +32,12 @@ export default function RootLayout({
         <div className="flex-1">
           {children}
         </div>
-        <Footer />
+        <Footer
+          logo={siteConfig.logo}
+          sections={siteConfig.footer?.sections}
+          socialLinks={siteConfig.footer?.socialLinks}
+          copyright={siteConfig.footer?.copyright}
+        />
       </body>
     </html>
   );
