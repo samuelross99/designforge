@@ -23,9 +23,9 @@ export const UrlSourceSchema = z.object({
 export type UrlSource = z.infer<typeof UrlSourceSchema>;
 
 /**
- * Repository-based clone source.
+ * Repository-based clone source (base schema for discriminatedUnion).
  */
-export const RepoSourceSchema = z.object({
+export const RepoSourceBaseSchema = z.object({
   type: z.literal('repo'),
   /** Local path to repository */
   localPath: z.string().optional(),
@@ -35,9 +35,15 @@ export const RepoSourceSchema = z.object({
   branch: z.string().default('main'),
   /** Subdirectory within repo containing the Next.js app */
   appDirectory: z.string().default('.'),
-}).refine(data => data.localPath || data.gitUrl, {
-  message: 'Either localPath or gitUrl must be provided',
 });
+
+/**
+ * Repository-based clone source with validation.
+ */
+export const RepoSourceSchema = RepoSourceBaseSchema.refine(
+  data => data.localPath || data.gitUrl,
+  { message: 'Either localPath or gitUrl must be provided' }
+);
 export type RepoSource = z.infer<typeof RepoSourceSchema>;
 
 /**
@@ -45,7 +51,7 @@ export type RepoSource = z.infer<typeof RepoSourceSchema>;
  */
 export const CloneSourceSchema = z.discriminatedUnion('type', [
   UrlSourceSchema,
-  RepoSourceSchema,
+  RepoSourceBaseSchema,
 ]);
 export type CloneSource = z.infer<typeof CloneSourceSchema>;
 

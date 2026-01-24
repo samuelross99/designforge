@@ -7,7 +7,7 @@
  * @module designforge/lib/clone/generators/nextjs-generator
  */
 
-import { join } from 'path';
+import { join, dirname } from 'path';
 import { mkdir, writeFile, copyFile } from 'fs/promises';
 import { existsSync } from 'fs';
 import type {
@@ -593,7 +593,8 @@ export function ${pattern.name}({ children }: ${pattern.name}Props) {
       const generatedPage = this.pageGenerator.generate(pageResult);
 
       // Ensure directory exists
-      const pageDir = join(this.projectDir, 'app', generatedPage.filePath.replace(/\/[^/]+$/, ''));
+      const pagePath = join(this.projectDir, 'app', generatedPage.filePath);
+      const pageDir = dirname(pagePath);
       await mkdir(pageDir, { recursive: true });
 
       await this.writeFile(

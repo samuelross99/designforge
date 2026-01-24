@@ -474,6 +474,14 @@ export class ExtractionOrchestrator {
 
       const result = await this.navigationExtractor.extract(context);
 
+      console.log('[ExtractionOrchestrator] Navigation extraction result:', {
+        success: result.success,
+        hasData: !!result.data,
+        error: result.error,
+        warnings: result.warnings,
+        mainNavCount: result.data?.mainNav?.length,
+      });
+
       if (result.success && result.data) {
         // Save navigation extraction
         const navPath = join(this.outputDir, 'navigation.json');
@@ -482,6 +490,7 @@ export class ExtractionOrchestrator {
         return result.data;
       }
 
+      console.log('[ExtractionOrchestrator] Navigation extraction failed or empty');
       return undefined;
     } catch (error) {
       console.error('[ExtractionOrchestrator] Navigation extraction failed:', error);
