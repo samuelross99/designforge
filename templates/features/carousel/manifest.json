@@ -1,0 +1,40 @@
+{
+  "feature": "carousel",
+  "name": "Carousel/Slider",
+  "description": "Auto-rotating carousel component for testimonials, images, and featured content",
+  "version": "1.0.0",
+  "files": [
+    {
+      "source": "components/Carousel.tsx",
+      "destination": "components/carousel/Carousel.tsx",
+      "type": "component"
+    },
+    {
+      "source": "components/CarouselSlide.tsx",
+      "destination": "components/carousel/CarouselSlide.tsx",
+      "type": "component"
+    },
+    {
+      "source": "components/TestimonialCarousel.tsx",
+      "destination": "components/carousel/TestimonialCarousel.tsx",
+      "type": "component"
+    },
+    {
+      "source": "components/index.ts",
+      "destination": "components/carousel/index.ts",
+      "type": "component"
+    },
+    {
+      "source": "lib/use-carousel.ts",
+      "destination": "lib/use-carousel.ts",
+      "type": "lib"
+    }
+  ],
+  "dependencies": {},
+  "devDependencies": {},
+  "tailwindPlugins": [],
+  "cssVariables": {
+    "--carousel-transition-duration": "300ms",
+    "--carousel-autoplay-interval": "5000ms"
+  }
+}

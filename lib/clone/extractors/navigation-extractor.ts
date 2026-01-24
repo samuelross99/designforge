@@ -1,0 +1,404 @@
+/**
+ * DesignForge Navigation Extractor
+ *
+ * Extracts nested navigation structures including dropdown menus,
+ * CTA buttons, and mobile menu configuration.
+ *
+ * @module designforge/lib/clone/extractors/navigation-extractor
+ */
+
+import {
+  BaseExtractor,
+  type ExtractionContext,
+  type ExtractorConfig,
+  resolveUrl,
+} from './base-extractor';
+import type { NavigationItem, ExtractedNavigation } from '../../types/clone';
+
+// =============================================================================
+// Types
+// =============================================================================
+
+export interface NavigationExtractionResult extends ExtractedNavigation {
+  /** Raw nav items before processing */
+  rawItems?: number;
+  /** Extraction source (header, nav, etc) */
+  source?: string;
+}
+
+export interface NavigationExtractorOptions {
+  /** Maximum depth for nested menus */
+  maxDepth?: number;
+  /** Extract mobile menu colors */
+  extractMobileColors?: boolean;
+  /** Detect CTA buttons */
+  detectCTA?: boolean;
+}
+
+interface RawNavItem {
+  label: string;
+  href: string;
+  classes: string;
+  hasChildren: boolean;
+  children: RawNavItem[];
+  isCTA: boolean;
+}
+
+interface RawNavData {
+  logo: {
+    src: string | null;
+    alt: string | null;
+    text: string | null;
+    href: string;
+  } | null;
+  items: RawNavItem[];
+  isSticky: boolean;
+  mobileMenuBg: string | null;
+  mobileMenuText: string | null;
+  source: string;
+}
+
+// =============================================================================
+// Navigation Extractor
+// =============================================================================
+
+export class NavigationExtractor extends BaseExtractor<NavigationExtractionResult> {
+  private extractOptions: Required<NavigationExtractorOptions>;
+
+  constructor(config?: Partial<ExtractorConfig & { extractOptions?: NavigationExtractorOptions }>) {
+    super({
+      name: 'navigation',
+      enabled: true,
+      ...config,
+    });
+    this.extractOptions = {
+      maxDepth: config?.extractOptions?.maxDepth ?? 3,
+      extractMobileColors: config?.extractOptions?.extractMobileColors ?? true,
+      detectCTA: config?.extractOptions?.detectCTA ?? true,
+    };
+  }
+
+  protected async doExtract(
+    context: ExtractionContext,
+    warnings: string[]
+  ): Promise<NavigationExtractionResult> {
+    const { client, baseUrl } = context;
+
+    // Extract navigation data in one evaluate call
+    const rawData = await client.evaluate((): RawNavData => {
+      const result: RawNavData = {
+        logo: null,
+        items: [],
+        isSticky: false,
+        mobileMenuBg: null,
+        mobileMenuText: null,
+        source: 'unknown',
+      };
+
+      // Find the main navigation container
+      const headerEl = document.querySelector('header') ||
+                       document.querySelector('[role="banner"]') ||
+                       document.querySelector('nav') ||
+                       document.querySelector('.navbar, .nav-container, .header');
+
+      if (!headerEl) {
+        return result;
+      }
+
+      result.source = headerEl.tagName.toLowerCase();
+
+      // Check if header is sticky/fixed
+      const headerStyle = window.getComputedStyle(headerEl);
+      result.isSticky = headerStyle.position === 'fixed' ||
+                        headerStyle.position === 'sticky' ||
+                        headerEl.classList.contains('sticky') ||
+                        headerEl.classList.contains('fixed');
+
+      // Extract logo
+      const logoSelectors = [
+        'a[href="/"] img',
+        'a[href="./"] img',
+        '.logo img',
+        '.brand img',
+        '.navbar-brand img',
+        'header > a img',
+        'a.logo img',
+        '[class*="logo"] img',
+      ];
+
+      for (const selector of logoSelectors) {
+        const logoImg = headerEl.querySelector(selector) as HTMLImageElement;
+        if (logoImg) {
+          const logoLink = logoImg.closest('a');
+          result.logo = {
+            src: logoImg.src,
+            alt: logoImg.alt || null,
+            text: null,
+            href: logoLink?.getAttribute('href') || '/',
+          };
+          break;
+        }
+      }
+
+      // If no image logo, look for text logo
+      if (!result.logo) {
+        const textLogoSelectors = [
+          '.logo',
+          '.brand',
+          '.navbar-brand',
+          '[class*="logo"]',
+          'a[href="/"]',
+        ];
+
+        for (const selector of textLogoSelectors) {
+          const textLogo = headerEl.querySelector(selector);
+          if (textLogo && textLogo.textContent?.trim()) {
+            const logoLink = textLogo.closest('a') || textLogo.querySelector('a');
+            result.logo = {
+              src: null,
+              alt: null,
+              text: textLogo.textContent.trim(),
+              href: logoLink?.getAttribute('href') || (textLogo as HTMLAnchorElement).href || '/',
+            };
+            break;
+          }
+        }
+      }
+
+      // Extract navigation items
+      const navEl = headerEl.querySelector('nav') || headerEl;
+      const navSelectors = [
+        ':scope > ul > li',
+        ':scope nav > ul > li',
+        ':scope .nav > li',
+        ':scope .menu > li',
+        ':scope .navigation > li',
+        ':scope ul.nav > li',
+        ':scope ul.menu > li',
+      ];
+
+      let navItems: NodeListOf<Element> | null = null;
+      for (const selector of navSelectors) {
+        navItems = navEl.querySelectorAll(selector);
+        if (navItems.length > 0) break;
+      }
+
+      // Fallback: find any ul inside nav
+      if (!navItems || navItems.length === 0) {
+        const navUl = navEl.querySelector('ul');
+        if (navUl) {
+          navItems = navUl.querySelectorAll(':scope > li');
+        }
+      }
+
+      // Parse navigation items recursively
+      function parseNavItem(li: Element, depth: number = 0): RawNavItem | null {
+        if (depth > 3) return null;
+
+        const link = li.querySelector(':scope > a') || li.querySelector('a');
+        if (!link) return null;
+
+        const label = link.textContent?.trim() || '';
+        const href = (link as HTMLAnchorElement).getAttribute('href') || '#';
+        const classes = li.className;
+
+        // Check if this looks like a CTA button
+        const linkClasses = link.className.toLowerCase();
+        const isCTA = linkClasses.includes('btn') ||
+                      linkClasses.includes('button') ||
+                      linkClasses.includes('cta') ||
+                      link.classList.contains('btn') ||
+                      link.classList.contains('button');
+
+        // Look for nested submenu
+        const submenuSelectors = [
+          ':scope > ul',
+          ':scope > .submenu',
+          ':scope > .dropdown-menu',
+          ':scope > .dropdown',
+          ':scope > div > ul',
+          ':scope > .sub-menu',
+        ];
+
+        let submenu: Element | null = null;
+        for (const selector of submenuSelectors) {
+          submenu = li.querySelector(selector);
+          if (submenu) break;
+        }
+
+        const item: RawNavItem = {
+          label,
+          href,
+          classes,
+          hasChildren: !!submenu,
+          children: [],
+          isCTA,
+        };
+
+        if (submenu && depth < 3) {
+          const subItems = submenu.querySelectorAll(':scope > li');
+          subItems.forEach((subLi) => {
+            const child = parseNavItem(subLi, depth + 1);
+            if (child) {
+              item.children.push(child);
+            }
+          });
+        }
+
+        return item;
+      }
+
+      if (navItems) {
+        navItems.forEach((li) => {
+          const item = parseNavItem(li);
+          if (item) {
+            result.items.push(item);
+          }
+        });
+      }
+
+      // Also look for standalone CTA buttons
+      const ctaSelectors = [
+        '.btn-primary',
+        '.btn-cta',
+        '.cta-button',
+        'a.button',
+        '[class*="cta"]',
+        'a.btn',
+      ];
+
+      for (const selector of ctaSelectors) {
+        const ctas = headerEl.querySelectorAll(selector);
+        ctas.forEach((cta) => {
+          const href = (cta as HTMLAnchorElement).getAttribute('href') || '#';
+          const label = cta.textContent?.trim() || '';
+
+          // Don't add duplicates
+          if (label && !result.items.some(item => item.label === label)) {
+            result.items.push({
+              label,
+              href,
+              classes: cta.className,
+              hasChildren: false,
+              children: [],
+              isCTA: true,
+            });
+          }
+        });
+      }
+
+      // Try to extract mobile menu colors
+      const mobileMenuSelectors = [
+        '.mobile-menu',
+        '.mobile-nav',
+        '.off-canvas',
+        '.slide-menu',
+        '[class*="mobile-menu"]',
+        '[class*="mobile-nav"]',
+      ];
+
+      for (const selector of mobileMenuSelectors) {
+        const mobileMenu = document.querySelector(selector);
+        if (mobileMenu) {
+          const style = window.getComputedStyle(mobileMenu);
+          result.mobileMenuBg = style.backgroundColor;
+          result.mobileMenuText = style.color;
+          break;
+        }
+      }
+
+      // If no mobile menu found, try to get from header or common theme colors
+      if (!result.mobileMenuBg) {
+        // Look for brand/accent color in CSS variables
+        const rootStyle = window.getComputedStyle(document.documentElement);
+        const primaryColor = rootStyle.getPropertyValue('--primary-color') ||
+                            rootStyle.getPropertyValue('--brand-color') ||
+                            rootStyle.getPropertyValue('--accent-color');
+        if (primaryColor) {
+          result.mobileMenuBg = primaryColor.trim();
+        }
+      }
+
+      return result;
+    });
+
+    // Process raw data into structured navigation
+    const mainNav: NavigationItem[] = [];
+    const ctaButtons: NavigationItem[] = [];
+
+    let idCounter = 0;
+    const generateId = () => `nav-${++idCounter}`;
+
+    const processItem = (raw: RawNavItem): NavigationItem => {
+      const item: NavigationItem = {
+        id: generateId(),
+        label: raw.label,
+        href: resolveUrl(raw.href, baseUrl),
+        isCTA: raw.isCTA,
+        originalClasses: raw.classes,
+      };
+
+      if (raw.children.length > 0) {
+        item.children = raw.children.map(processItem);
+      }
+
+      return item;
+    };
+
+    for (const raw of rawData.items) {
+      const item = processItem(raw);
+
+      if (raw.isCTA && this.extractOptions.detectCTA) {
+        ctaButtons.push(item);
+      } else {
+        mainNav.push(item);
+      }
+    }
+
+    // Build result
+    const result: NavigationExtractionResult = {
+      mainNav,
+      isSticky: rawData.isSticky,
+      rawItems: rawData.items.length,
+      source: rawData.source,
+    };
+
+    if (rawData.logo) {
+      result.logo = {
+        src: rawData.logo.src ? resolveUrl(rawData.logo.src, baseUrl) : undefined,
+        alt: rawData.logo.alt || undefined,
+        text: rawData.logo.text || undefined,
+        href: resolveUrl(rawData.logo.href, baseUrl),
+      };
+    }
+
+    if (ctaButtons.length > 0) {
+      result.ctaButtons = ctaButtons;
+    }
+
+    if (this.extractOptions.extractMobileColors && (rawData.mobileMenuBg || rawData.mobileMenuText)) {
+      result.mobileConfig = {
+        backgroundColor: rawData.mobileMenuBg || undefined,
+        textColor: rawData.mobileMenuText || undefined,
+      };
+    }
+
+    // Add warnings for empty navigation
+    if (mainNav.length === 0) {
+      warnings.push('No navigation items found');
+    }
+
+    return result;
+  }
+}
+
+/**
+ * Create a navigation extractor with default options.
+ */
+export function createNavigationExtractor(
+  options?: NavigationExtractorOptions
+): NavigationExtractor {
+  return new NavigationExtractor({
+    extractOptions: options,
+  });
+}

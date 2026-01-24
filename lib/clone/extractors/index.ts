@@ -99,6 +99,20 @@ export type {
 } from './metadata-extractor';
 
 // =============================================================================
+// Navigation Extractor
+// =============================================================================
+
+export {
+  NavigationExtractor,
+  createNavigationExtractor,
+} from './navigation-extractor';
+
+export type {
+  NavigationExtractionResult,
+  NavigationExtractorOptions,
+} from './navigation-extractor';
+
+// =============================================================================
 // Extraction Orchestrator
 // =============================================================================
 

@@ -9,6 +9,47 @@
 import { z } from 'zod';
 
 // =============================================================================
+// Clone Source Types
+// =============================================================================
+
+/**
+ * URL-based clone source (existing behavior).
+ */
+export const UrlSourceSchema = z.object({
+  type: z.literal('url'),
+  /** URL to clone */
+  url: z.string().url(),
+});
+export type UrlSource = z.infer<typeof UrlSourceSchema>;
+
+/**
+ * Repository-based clone source.
+ */
+export const RepoSourceSchema = z.object({
+  type: z.literal('repo'),
+  /** Local path to repository */
+  localPath: z.string().optional(),
+  /** Git repository URL to clone */
+  gitUrl: z.string().url().optional(),
+  /** Branch to checkout (default: main) */
+  branch: z.string().default('main'),
+  /** Subdirectory within repo containing the Next.js app */
+  appDirectory: z.string().default('.'),
+}).refine(data => data.localPath || data.gitUrl, {
+  message: 'Either localPath or gitUrl must be provided',
+});
+export type RepoSource = z.infer<typeof RepoSourceSchema>;
+
+/**
+ * Combined clone source - URL or repository.
+ */
+export const CloneSourceSchema = z.discriminatedUnion('type', [
+  UrlSourceSchema,
+  RepoSourceSchema,
+]);
+export type CloneSource = z.infer<typeof CloneSourceSchema>;
+
+// =============================================================================
 // Clone Status
 // =============================================================================
 
@@ -25,12 +66,38 @@ export const CloneStatusSchema = z.enum([
 export type CloneStatus = z.infer<typeof CloneStatusSchema>;
 
 // =============================================================================
+// Content Processing Limits
+// =============================================================================
+
+export const ContentProcessingLimitsSchema = z.object({
+  /** Max pages in analysis prompt (default: 20) */
+  maxPagesInPrompt: z.number().int().min(1).max(100).default(20),
+  /** Max sections in analysis (default: 15) */
+  maxSectionsInPrompt: z.number().int().min(1).max(50).default(15),
+  /** Max forms in analysis (default: 10) */
+  maxFormsInPrompt: z.number().int().min(1).max(30).default(10),
+  /** Max content length per section (default: 500) */
+  maxSectionContentLength: z.number().int().min(100).max(2000).default(500),
+  /** Max features per section (default: 6) */
+  maxFeaturesPerSection: z.number().int().min(1).max(20).default(6),
+  /** Max images per component (default: 3) */
+  maxImagesPerComponent: z.number().int().min(1).max(10).default(3),
+  /** Max copy blocks per page (default: 10) */
+  maxCopyBlocksPerPage: z.number().int().min(1).max(50).default(10),
+});
+export type ContentProcessingLimits = z.infer<typeof ContentProcessingLimitsSchema>;
+
+// =============================================================================
 // Clone Configuration
 // =============================================================================
 
 export const CloneConfigSchema = z.object({
-  /** Source URL to clone */
-  sourceUrl: z.string().url(),
+  /** Clone source configuration (URL or repo) */
+  source: CloneSourceSchema.optional(),
+  /** @deprecated Use source.url instead. Still accepted for backward compatibility */
+  sourceUrl: z.string().url().optional(),
+  /** Optional verification URL for repo sources (to compare generated output) */
+  verificationUrl: z.string().url().optional(),
   /** Maximum pages to crawl (default: 50) */
   maxPages: z.number().int().min(1).max(500).default(50),
   /** Maximum crawl depth (default: 3) */
@@ -45,6 +112,8 @@ export const CloneConfigSchema = z.object({
   maxAssetSize: z.number().int().positive().default(10 * 1024 * 1024),
   /** Optimize downloaded images */
   optimizeImages: z.boolean().default(true),
+  /** Asset download concurrency (default: 10) */
+  assetDownloadConcurrency: z.number().int().min(1).max(50).default(10),
 
   // Content extraction
   /** Extract copy/text content */
@@ -69,8 +138,45 @@ export const CloneConfigSchema = z.object({
   verificationThreshold: z.number().min(0).max(100).default(85),
   /** Enable visual verification */
   enableVerification: z.boolean().default(true),
+
+  // Content processing
+  /** Content processing limits */
+  contentLimits: ContentProcessingLimitsSchema.optional(),
+}).refine(data => data.source || data.sourceUrl, {
+  message: 'Either source or sourceUrl must be provided',
 });
 export type CloneConfig = z.infer<typeof CloneConfigSchema>;
+
+/**
+ * Helper to get the effective source URL from a CloneConfig.
+ * Handles backward compatibility with sourceUrl field.
+ */
+export function getEffectiveSourceUrl(config: CloneConfig): string | undefined {
+  if (config.source?.type === 'url') {
+    return config.source.url;
+  }
+  return config.sourceUrl;
+}
+
+/**
+ * Helper to check if config uses repo source.
+ */
+export function isRepoSource(config: CloneConfig): config is CloneConfig & { source: RepoSource } {
+  return config.source?.type === 'repo';
+}
+
+/**
+ * Helper to normalize config to always have a source field.
+ */
+export function normalizeCloneSource(config: CloneConfig): CloneSource {
+  if (config.source) {
+    return config.source;
+  }
+  if (config.sourceUrl) {
+    return { type: 'url', url: config.sourceUrl };
+  }
+  throw new Error('No source configured');
+}
 
 // =============================================================================
 // Clone Progress
@@ -395,6 +501,22 @@ export const GeneratedProjectSchema = z.object({
   // Timestamps
   /** Generated at */
   generatedAt: z.string().datetime(),
+
+  // Smart Template Selection (optional)
+  /** Site analysis result */
+  siteAnalysis: z.object({
+    siteType: z.string(),
+    confidence: z.number(),
+    detectedFeatures: z.array(z.string()),
+  }).optional(),
+  /** Composed features */
+  composedFeatures: z.array(z.string()).optional(),
+  /** Feature composition details */
+  featureComposition: z.object({
+    composedFeatures: z.array(z.string()),
+    filesCreated: z.number().int().nonnegative(),
+    warnings: z.array(z.string()).optional(),
+  }).optional(),
 });
 export type GeneratedProject = z.infer<typeof GeneratedProjectSchema>;
 
@@ -423,6 +545,8 @@ export interface CloneState {
       similarity: number;
       passed: boolean;
     }>;
+    /** Error message if verification failed */
+    error?: string;
   };
 }
 
@@ -449,4 +573,109 @@ export interface CloneEvent {
   cloneId: string;
   timestamp: string;
   data?: unknown;
+}
+
+// =============================================================================
+// Capture Extraction Types (for CloneCaptureOrchestrator)
+// =============================================================================
+
+/**
+ * Statistics from the capture+extraction process.
+ */
+export interface CaptureExtractionStats {
+  /** Number of pages discovered during crawling */
+  pagesDiscovered: number;
+  /** Number of pages successfully extracted */
+  pagesExtracted: number;
+  /** Number of pages that failed extraction */
+  pagesFailed: number;
+  /** Number of screenshots captured */
+  screenshotsCaptured: number;
+  /** Total duration in milliseconds */
+  totalDurationMs: number;
+}
+
+/**
+ * Event types emitted by CloneCaptureOrchestrator.
+ */
+export type CloneCaptureEventType =
+  | 'capture:started'
+  | 'capture:discovery-started'
+  | 'capture:discovery-completed'
+  | 'capture:page-started'
+  | 'capture:page-completed'
+  | 'capture:page-failed'
+  | 'capture:brand-extracted'
+  | 'capture:completed'
+  | 'capture:error';
+
+/**
+ * Event emitted by CloneCaptureOrchestrator.
+ */
+export interface CloneCaptureEvent {
+  type: CloneCaptureEventType;
+  cloneId: string;
+  timestamp: string;
+  data?: {
+    url?: string;
+    pageId?: string;
+    progress?: number;
+    pagesDiscovered?: number;
+    pagesProcessed?: number;
+    error?: string;
+  };
+}
+
+export type CloneCaptureEventHandler = (event: CloneCaptureEvent) => void;
+
+// =============================================================================
+// Navigation Types (for responsive header extraction)
+// =============================================================================
+
+/**
+ * A single navigation item with optional nested children.
+ */
+export interface NavigationItem {
+  /** Unique ID for the nav item */
+  id: string;
+  /** Display label */
+  label: string;
+  /** Link href */
+  href: string;
+  /** Whether this is a CTA button */
+  isCTA?: boolean;
+  /** Original CSS classes for styling hints */
+  originalClasses?: string;
+  /** Nested children for dropdown menus */
+  children?: NavigationItem[];
+}
+
+/**
+ * Extracted navigation structure from a website.
+ */
+export interface ExtractedNavigation {
+  /** Logo information */
+  logo?: {
+    /** Logo image source */
+    src?: string;
+    /** Logo alt text */
+    alt?: string;
+    /** Text fallback if no image */
+    text?: string;
+    /** Link href (usually home) */
+    href: string;
+  };
+  /** Main navigation items */
+  mainNav: NavigationItem[];
+  /** CTA buttons (extracted separately for styling) */
+  ctaButtons?: NavigationItem[];
+  /** Mobile menu configuration */
+  mobileConfig?: {
+    /** Mobile menu background color */
+    backgroundColor?: string;
+    /** Mobile menu text color */
+    textColor?: string;
+  };
+  /** Whether header is sticky/fixed */
+  isSticky: boolean;
 }

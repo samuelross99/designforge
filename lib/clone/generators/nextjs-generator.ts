@@ -2,12 +2,13 @@
  * DesignForge Next.js Generator
  *
  * Generates a complete Next.js project from extracted website data.
+ * Uses a template-based approach for faster, more consistent output.
  *
  * @module designforge/lib/clone/generators/nextjs-generator
  */
 
 import { join } from 'path';
-import { mkdir, writeFile, copyFile, readdir } from 'fs/promises';
+import { mkdir, writeFile, copyFile } from 'fs/promises';
 import { existsSync } from 'fs';
 import type {
   CloneConfig,
@@ -15,10 +16,15 @@ import type {
   GeneratedProject,
   AssetManifest,
 } from '../../types/clone';
-import type { SiteExtractionResult, PageExtractionResult } from '../extractors';
+import type { SiteExtractionResult } from '../extractors';
+import type {
+  SiteAnalysis,
+  TemplateFeature,
+  TemplateSelectionResult,
+  FeatureCompositionResult,
+} from '../../types/template';
 import {
   TailwindGenerator,
-  type TailwindGeneratorOptions,
 } from './tailwind-generator';
 import {
   ComponentExtractor,
@@ -26,9 +32,13 @@ import {
 } from './component-extractor';
 import {
   PageGenerator,
-  type GeneratedPage,
-  type PageGeneratorOptions,
 } from './page-generator';
+import {
+  loadTemplate,
+  loadTemplateWithSmartSelection,
+  type TemplateConfig,
+  type TemplateLoaderResult,
+} from '../template-loader';
 
 // =============================================================================
 // Types
@@ -49,6 +59,18 @@ export interface NextJSGeneratorConfig {
   brand?: ExtractedBrand;
   /** Project name */
   projectName?: string;
+  /** Enable smart template selection based on site analysis */
+  enableSmartSelection?: boolean;
+  /** Features to explicitly include */
+  includeFeatures?: TemplateFeature[];
+  /** Features to explicitly exclude */
+  excludeFeatures?: TemplateFeature[];
+  /** Only include required features */
+  requiredFeaturesOnly?: boolean;
+  /** Pre-computed site analysis */
+  siteAnalysis?: SiteAnalysis;
+  /** Enable verbose logging */
+  verbose?: boolean;
 }
 
 export interface GenerationProgress {
@@ -82,119 +104,14 @@ export interface GenerationEvent {
 export type GenerationEventHandler = (event: GenerationEvent) => void;
 
 // =============================================================================
-// File Templates
+// Template Mode Configuration
 // =============================================================================
 
-const PACKAGE_JSON_TEMPLATE = `{
-  "name": "{{projectName}}",
-  "version": "0.1.0",
-  "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
-  },
-  "dependencies": {
-    "next": "^14.2.0",
-    "react": "^18.3.0",
-    "react-dom": "^18.3.0"
-  },
-  "devDependencies": {
-    "@types/node": "^20.0.0",
-    "@types/react": "^18.3.0",
-    "@types/react-dom": "^18.3.0",
-    "autoprefixer": "^10.4.0",
-    "postcss": "^8.4.0",
-    "tailwindcss": "^3.4.0",
-    "typescript": "^5.0.0"
-  }
-}`;
-
-const NEXT_CONFIG_TEMPLATE = `/** @type {import('next').NextConfig} */
-const nextConfig = {
-  output: 'standalone',
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: '**',
-      },
-    ],
-  },
-};
-
-module.exports = nextConfig;
-`;
-
-const TSCONFIG_TEMPLATE = `{
-  "compilerOptions": {
-    "lib": ["dom", "dom.iterable", "esnext"],
-    "allowJs": true,
-    "skipLibCheck": true,
-    "strict": true,
-    "noEmit": true,
-    "esModuleInterop": true,
-    "module": "esnext",
-    "moduleResolution": "bundler",
-    "resolveJsonModule": true,
-    "isolatedModules": true,
-    "jsx": "preserve",
-    "incremental": true,
-    "plugins": [{ "name": "next" }],
-    "paths": {
-      "@/*": ["./*"]
-    }
-  },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
-  "exclude": ["node_modules"]
-}`;
-
-const POSTCSS_CONFIG_TEMPLATE = `module.exports = {
-  plugins: {
-    tailwindcss: {},
-    autoprefixer: {},
-  },
-};
-`;
-
-const GLOBALS_CSS_TEMPLATE = `@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-{{cssVariables}}
-
-body {
-  font-family: var(--font-body, system-ui, sans-serif);
-}
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-heading, system-ui, sans-serif);
-}
-`;
-
-const ROOT_LAYOUT_TEMPLATE = `import type { Metadata } from 'next';
-import './globals.css';
-
-export const metadata: Metadata = {
-  title: '{{siteName}}',
-  description: '{{siteDescription}}',
-};
-
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <html lang="en">
-      <body className="min-h-screen bg-background text-foreground">
-        {children}
-      </body>
-    </html>
-  );
-}
-`;
+/**
+ * Whether to use template-based generation (faster, more consistent)
+ * or the legacy string-based generation.
+ */
+const USE_TEMPLATE_MODE = true;
 
 // =============================================================================
 // Next.js Generator
@@ -209,8 +126,13 @@ export class NextJSGenerator {
   private componentExtractor: ComponentExtractor;
   private pageGenerator: PageGenerator;
 
-  private generatedFiles: Array<{ path: string; type: string; sizeBytes: number }> = [];
+  private generatedFiles: Array<{ path: string; type: 'page' | 'component' | 'layout' | 'style' | 'config' | 'asset' | 'other'; sizeBytes: number }> = [];
   private componentPatterns: ComponentPattern[] = [];
+
+  // Smart selection results
+  private siteAnalysis?: SiteAnalysis;
+  private templateSelection?: TemplateSelectionResult;
+  private featureComposition?: FeatureCompositionResult;
 
   constructor(config: NextJSGeneratorConfig) {
     this.config = config;
@@ -223,6 +145,15 @@ export class NextJSGenerator {
       appRouter: true,
       includeMetadata: true,
     });
+  }
+
+  /**
+   * Log a message if verbose mode is enabled.
+   */
+  private log(message: string): void {
+    if (this.config.verbose) {
+      console.log(`[NextJSGenerator] ${message}`);
+    }
   }
 
   /**
@@ -266,42 +197,179 @@ export class NextJSGenerator {
     this.generatedFiles = [];
 
     try {
-      // Phase 1: Create directory structure
-      this.emit('generation:progress', { phase: 'Creating directories', progress: 10 });
-      await this.createDirectoryStructure();
-
-      // Phase 2: Generate config files
-      this.emit('generation:progress', { phase: 'Generating config files', progress: 20 });
-      await this.generateConfigFiles();
-
-      // Phase 3: Extract components
-      this.emit('generation:progress', { phase: 'Extracting components', progress: 30 });
-      await this.extractComponents();
-
-      // Phase 4: Generate components
-      this.emit('generation:progress', { phase: 'Generating components', progress: 40 });
-      await this.generateComponents();
-
-      // Phase 5: Generate pages
-      this.emit('generation:progress', { phase: 'Generating pages', progress: 60 });
-      await this.generatePages();
-
-      // Phase 6: Copy assets
-      this.emit('generation:progress', { phase: 'Copying assets', progress: 80 });
-      await this.copyAssets();
-
-      // Phase 7: Generate manifest
-      this.emit('generation:progress', { phase: 'Finalizing', progress: 95 });
-      const project = await this.generateManifest();
-
-      this.emit('generation:completed');
-
-      return project;
+      if (USE_TEMPLATE_MODE) {
+        return await this.generateFromTemplate();
+      } else {
+        return await this.generateFromScratch();
+      }
     } catch (error) {
       this.emit('generation:error', {
         error: error instanceof Error ? error.message : String(error),
       });
       throw error;
+    }
+  }
+
+  /**
+   * Generate project using template-based approach (faster).
+   */
+  private async generateFromTemplate(): Promise<GeneratedProject> {
+    const projectName = this.config.projectName ||
+      this.config.siteExtraction.sourceDomain.replace(/\./g, '-');
+
+    // Phase 1: Load and copy template with brand injection
+    this.emit('generation:progress', { phase: 'Loading template', progress: 10 });
+
+    const templateConfig: TemplateConfig = {
+      projectName,
+      outputDir: this.projectDir,
+      siteExtraction: this.config.siteExtraction,
+      brand: this.config.brand,
+      assetManifest: this.config.assetManifest,
+      sourceUrl: this.config.siteExtraction.pages[0]?.url || '',
+      // Smart selection options
+      enableSmartSelection: this.config.enableSmartSelection,
+      includeFeatures: this.config.includeFeatures,
+      excludeFeatures: this.config.excludeFeatures,
+      requiredFeaturesOnly: this.config.requiredFeaturesOnly,
+      siteAnalysis: this.config.siteAnalysis,
+      verbose: this.config.verbose,
+    };
+
+    let templateResult: TemplateLoaderResult;
+
+    if (this.config.enableSmartSelection) {
+      // Use smart selection to analyze site and compose features
+      this.emit('generation:progress', { phase: 'Analyzing site structure', progress: 15 });
+      this.log('Smart template selection enabled');
+
+      templateResult = await loadTemplateWithSmartSelection(templateConfig);
+
+      // Store results for manifest
+      this.siteAnalysis = templateResult.siteAnalysis;
+      this.templateSelection = templateResult.templateSelection;
+      this.featureComposition = templateResult.featureComposition;
+
+      if (this.siteAnalysis) {
+        this.log(`Site classified as: ${this.siteAnalysis.siteType}`);
+      }
+      if (this.templateSelection) {
+        this.log(`Selected features: ${this.templateSelection.features.join(', ') || 'none'}`);
+      }
+      if (this.featureComposition) {
+        this.log(`Composed ${this.featureComposition.composedFeatures.length} features`);
+      }
+
+      // Log navigation info
+      const navigation = this.config.siteExtraction.navigation;
+      if (navigation) {
+        this.log(`Navigation extracted: ${navigation.mainNav.length} items, sticky=${navigation.isSticky}`);
+        if (navigation.ctaButtons?.length) {
+          this.log(`CTA buttons: ${navigation.ctaButtons.map(b => b.label).join(', ')}`);
+        }
+      }
+    } else {
+      templateResult = await loadTemplate(templateConfig);
+    }
+
+    this.generatedFiles = []; // Template loader tracks its own files
+
+    // Phase 2: Extract component patterns
+    this.emit('generation:progress', { phase: 'Analyzing components', progress: 40 });
+    await this.extractComponents();
+
+    // Phase 3: Generate extracted components (add to template base)
+    this.emit('generation:progress', { phase: 'Generating components', progress: 50 });
+    await this.generateExtractedComponents();
+
+    // Phase 4: Generate pages from extraction
+    this.emit('generation:progress', { phase: 'Generating pages', progress: 70 });
+    await this.generatePages();
+
+    // Phase 5: Generate manifest
+    this.emit('generation:progress', { phase: 'Finalizing', progress: 95 });
+    const project = await this.generateManifest();
+
+    this.emit('generation:completed');
+
+    return project;
+  }
+
+  /**
+   * Legacy: Generate project from scratch (string templates).
+   */
+  private async generateFromScratch(): Promise<GeneratedProject> {
+    // Phase 1: Create directory structure
+    this.emit('generation:progress', { phase: 'Creating directories', progress: 10 });
+    await this.createDirectoryStructure();
+
+    // Phase 2: Generate config files
+    this.emit('generation:progress', { phase: 'Generating config files', progress: 20 });
+    await this.generateConfigFilesLegacy();
+
+    // Phase 3: Extract components
+    this.emit('generation:progress', { phase: 'Extracting components', progress: 30 });
+    await this.extractComponents();
+
+    // Phase 4: Generate components
+    this.emit('generation:progress', { phase: 'Generating components', progress: 40 });
+    await this.generateComponents();
+
+    // Phase 5: Generate pages
+    this.emit('generation:progress', { phase: 'Generating pages', progress: 60 });
+    await this.generatePages();
+
+    // Phase 6: Copy assets
+    this.emit('generation:progress', { phase: 'Copying assets', progress: 80 });
+    await this.copyAssets();
+
+    // Phase 7: Generate manifest
+    this.emit('generation:progress', { phase: 'Finalizing', progress: 95 });
+    const project = await this.generateManifest();
+
+    this.emit('generation:completed');
+
+    return project;
+  }
+
+  /**
+   * Generate components extracted from the source site.
+   * Adds to the template's base components.
+   */
+  private async generateExtractedComponents(): Promise<void> {
+    // Only generate components that aren't already in the template
+    const templateComponents = ['Header', 'Footer', 'Hero', 'Features', 'CTA', 'Testimonials', 'Section'];
+
+    for (const pattern of this.componentPatterns) {
+      // Skip if template already has this component type
+      if (templateComponents.includes(pattern.name)) continue;
+
+      const code = pattern.code || this.generateDefaultComponent(pattern);
+      await this.writeFile(
+        `components/${pattern.name}.tsx`,
+        code,
+        'component'
+      );
+    }
+
+    // Update components/index.ts to include extracted components
+    const additionalExports = this.componentPatterns
+      .filter(p => !templateComponents.includes(p.name))
+      .map(p => `export { ${p.name} } from './${p.name}';`)
+      .join('\n');
+
+    if (additionalExports) {
+      // Read existing index, append new exports
+      const indexPath = join(this.projectDir, 'components', 'index.ts');
+      try {
+        const { readFile } = await import('fs/promises');
+        let existingContent = await readFile(indexPath, 'utf-8');
+        existingContent = existingContent.replace('// {{ADDITIONAL_EXPORTS}}', additionalExports);
+        await writeFile(indexPath, existingContent, 'utf-8');
+      } catch {
+        // If file doesn't exist, create it
+        await this.writeFile('components/index.ts', additionalExports, 'component');
+      }
     }
   }
 
@@ -327,27 +395,79 @@ export class NextJSGenerator {
   }
 
   /**
-   * Generate config files.
+   * Generate config files (legacy mode with inline templates).
    */
-  private async generateConfigFiles(): Promise<void> {
+  private async generateConfigFilesLegacy(): Promise<void> {
     const projectName = this.config.projectName ||
       this.config.siteExtraction.sourceDomain.replace(/\./g, '-');
 
-    // package.json
-    await this.writeFile(
-      'package.json',
-      PACKAGE_JSON_TEMPLATE.replace('{{projectName}}', projectName),
-      'config'
-    );
+    // Inline templates for legacy mode
+    const packageJson = `{
+  "name": "${projectName}",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "next": "^14.2.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "autoprefixer": "^10.4.0",
+    "postcss": "^8.4.0",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5.0.0"
+  }
+}`;
+
+    await this.writeFile('package.json', packageJson, 'config');
 
     // next.config.js
-    await this.writeFile('next.config.js', NEXT_CONFIG_TEMPLATE, 'config');
+    await this.writeFile('next.config.js', `/** @type {import('next').NextConfig} */
+const nextConfig = {
+  output: 'standalone',
+  images: {
+    remotePatterns: [{ protocol: 'https', hostname: '**' }],
+  },
+};
+module.exports = nextConfig;
+`, 'config');
 
     // tsconfig.json
-    await this.writeFile('tsconfig.json', TSCONFIG_TEMPLATE, 'config');
+    await this.writeFile('tsconfig.json', `{
+  "compilerOptions": {
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "plugins": [{ "name": "next" }],
+    "paths": { "@/*": ["./*"] }
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "exclude": ["node_modules"]
+}`, 'config');
 
     // postcss.config.js
-    await this.writeFile('postcss.config.js', POSTCSS_CONFIG_TEMPLATE, 'config');
+    await this.writeFile('postcss.config.js', `module.exports = {
+  plugins: { tailwindcss: {}, autoprefixer: {} },
+};
+`, 'config');
 
     // tailwind.config.ts
     const tailwindConfig = this.tailwindGenerator.generateConfigFile(
@@ -361,16 +481,35 @@ export class NextJSGenerator {
       this.config.siteExtraction.combinedCSS,
       this.config.brand
     );
-    const globalsCss = GLOBALS_CSS_TEMPLATE.replace('{{cssVariables}}', cssVariables);
-    await this.writeFile('app/globals.css', globalsCss, 'style');
+    await this.writeFile('app/globals.css', `@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+${cssVariables}
+
+body { font-family: var(--font-body, system-ui, sans-serif); }
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, system-ui, sans-serif); }
+`, 'style');
 
     // Root layout
     const siteName = this.config.siteExtraction.siteName || projectName;
     const siteDescription = this.config.siteExtraction.pages[0]?.metadata?.data?.seo?.description || '';
-    const rootLayout = ROOT_LAYOUT_TEMPLATE
-      .replace('{{siteName}}', siteName)
-      .replace('{{siteDescription}}', siteDescription);
-    await this.writeFile('app/layout.tsx', rootLayout, 'layout');
+    await this.writeFile('app/layout.tsx', `import type { Metadata } from 'next';
+import './globals.css';
+
+export const metadata: Metadata = {
+  title: '${siteName}',
+  description: '${siteDescription}',
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body className="min-h-screen bg-background text-foreground">{children}</body>
+    </html>
+  );
+}
+`, 'layout');
   }
 
   /**
@@ -513,6 +652,18 @@ export function ${pattern.name}({ children }: ${pattern.name}Props) {
       pagesGenerated: this.config.siteExtraction.pages.filter(p => p.success).length,
       componentsExtracted: this.componentPatterns.length,
       generatedAt: new Date().toISOString(),
+      // Smart selection results
+      siteAnalysis: this.siteAnalysis ? {
+        siteType: this.siteAnalysis.siteType,
+        confidence: this.siteAnalysis.confidence,
+        detectedFeatures: this.siteAnalysis.detectedFeatures,
+      } : undefined,
+      composedFeatures: this.templateSelection?.features,
+      featureComposition: this.featureComposition ? {
+        composedFeatures: this.featureComposition.composedFeatures,
+        filesCreated: this.featureComposition.filesCreated,
+        warnings: this.featureComposition.warnings,
+      } : undefined,
     };
 
     // Save manifest

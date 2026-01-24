@@ -1,0 +1,38 @@
+{
+  "feature": "project-filter",
+  "name": "Project Filter",
+  "description": "Filterable project grid with dropdown filters for categories like Service and Location",
+  "version": "1.0.0",
+  "files": [
+    {
+      "source": "components/FilterDropdown.tsx",
+      "destination": "components/filter/FilterDropdown.tsx",
+      "type": "component"
+    },
+    {
+      "source": "components/ProjectFilterBar.tsx",
+      "destination": "components/filter/ProjectFilterBar.tsx",
+      "type": "component"
+    },
+    {
+      "source": "components/FilterableProjectGrid.tsx",
+      "destination": "components/filter/FilterableProjectGrid.tsx",
+      "type": "component"
+    },
+    {
+      "source": "components/index.ts",
+      "destination": "components/filter/index.ts",
+      "type": "component"
+    },
+    {
+      "source": "lib/use-filter.ts",
+      "destination": "lib/use-filter.ts",
+      "type": "lib"
+    }
+  ],
+  "dependencies": {},
+  "devDependencies": {},
+  "requiresFeatures": ["portfolio"],
+  "tailwindPlugins": [],
+  "cssVariables": {}
+}
