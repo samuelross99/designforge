@@ -297,7 +297,11 @@ export class ExtractionOrchestrator {
       };
 
       // Run extractors
-      const [htmlContent, css, metadata, sectionContent] = await Promise.all([
+      // Extract section content separately to ensure it's not lost in Promise.all
+      const sectionContent = await this.sectionContentExtractor.extract(context);
+
+      // Run other extractors in parallel
+      const [htmlContent, css, metadata] = await Promise.all([
         this.cloneConfig.extractCopy
           ? this.htmlExtractor.extract(context)
           : Promise.resolve(undefined),
@@ -307,8 +311,6 @@ export class ExtractionOrchestrator {
         this.cloneConfig.extractMetadata
           ? this.metadataExtractor.extract(context)
           : Promise.resolve(undefined),
-        // Always extract section content for page generation
-        this.sectionContentExtractor.extract(context),
       ]);
 
       // Collect discovered URLs from page

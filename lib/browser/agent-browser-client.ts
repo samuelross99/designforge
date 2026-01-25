@@ -2,17 +2,13 @@
  * DesignForge Agent-Browser Client
  *
  * Wrapper for the agent-browser CLI tool that provides a typed interface
- * for browser automation. Uses Playwright under the hood but provides
- * a simpler, AI-friendly interface.
- *
- * For the website cloning feature, we use Playwright directly but structure
- * the API similar to agent-browser for future migration potential.
+ * for browser automation. Uses agent-browser's BrowserManager with
+ * Playwright fallback for unsupported operations.
  *
  * @module designforge/lib/browser/agent-browser-client
  */
 
-import type { Browser, BrowserContext, Page } from 'playwright';
-import { chromium } from 'playwright';
+import type { Page } from 'playwright';
 import type {
   BrowserClientConfig,
   BrowserEvent,
@@ -29,11 +25,11 @@ import type {
   ExtractedStyles,
   ExtractedMetadata,
   Breakpoint,
-  BREAKPOINT_CONFIGS,
 } from './types';
-import { writeFile, stat } from 'fs/promises';
+import { BREAKPOINT_CONFIGS } from './types';
+import { AgentBrowserManager } from './agent-browser-manager';
+import { stat, mkdir } from 'fs/promises';
 import { dirname } from 'path';
-import { mkdir } from 'fs/promises';
 import * as crypto from 'crypto';
 
 // =============================================================================
@@ -57,16 +53,13 @@ const DEFAULT_CONFIG: Required<BrowserClientConfig> = {
 
 /**
  * Browser client that provides a high-level API for browser automation.
- * Designed to be compatible with agent-browser's interface while using
- * Playwright for actual browser control.
+ * Uses agent-browser's BrowserManager with Playwright fallback.
  */
 export class AgentBrowserClient {
   private config: Required<BrowserClientConfig>;
-  private browser: Browser | null = null;
-  private context: BrowserContext | null = null;
-  private page: Page | null = null;
+  private manager: AgentBrowserManager | null = null;
   private eventHandlers: BrowserEventHandler[] = [];
-  private currentUrl: string = '';
+  private currentUrl = '';
 
   constructor(config: BrowserClientConfig = {}) {
     this.config = { ...DEFAULT_CONFIG, ...config };
@@ -76,28 +69,33 @@ export class AgentBrowserClient {
    * Initialize the browser.
    */
   async launch(): Promise<void> {
-    if (this.browser) {
+    if (this.manager) {
       return; // Already launched
     }
 
-    this.browser = await chromium.launch({
+    this.manager = new AgentBrowserManager({
       headless: this.config.headless,
-      args: ['--no-sandbox', '--disable-setuid-sandbox'],
-    });
-
-    this.context = await this.browser.newContext({
+      timeout: this.config.timeout,
+      fallbackToPlaywright: true,
       colorScheme: this.config.colorScheme,
       userAgent: this.config.userAgent || undefined,
-      extraHTTPHeaders: Object.keys(this.config.extraHeaders).length > 0
-        ? this.config.extraHeaders
-        : undefined,
-      javaScriptEnabled: this.config.javascript,
+      profile: this.config.profile,
     });
 
-    this.page = await this.context.newPage();
+    await this.manager.launch();
 
-    // Setup event listeners
-    this.page.on('console', (msg) => {
+    // Set up event tracking if we have a Playwright page
+    const page = this.manager.getPlaywrightPage();
+    if (page) {
+      this.setupEventListeners(page);
+    }
+  }
+
+  /**
+   * Set up event listeners on the Playwright page.
+   */
+  private setupEventListeners(page: Page): void {
+    page.on('console', (msg) => {
       this.emit({
         type: 'console',
         timestamp: new Date().toISOString(),
@@ -109,7 +107,7 @@ export class AgentBrowserClient {
       });
     });
 
-    this.page.on('pageerror', (error) => {
+    page.on('pageerror', (error) => {
       this.emit({
         type: 'error',
         timestamp: new Date().toISOString(),
@@ -123,17 +121,9 @@ export class AgentBrowserClient {
    * Close the browser.
    */
   async close(): Promise<void> {
-    if (this.page) {
-      await this.page.close();
-      this.page = null;
-    }
-    if (this.context) {
-      await this.context.close();
-      this.context = null;
-    }
-    if (this.browser) {
-      await this.browser.close();
-      this.browser = null;
+    if (this.manager) {
+      await this.manager.close();
+      this.manager = null;
     }
   }
 
@@ -141,29 +131,27 @@ export class AgentBrowserClient {
    * Navigate to a URL.
    */
   async navigate(url: string, options: NavigateOptions = {}): Promise<NavigateResult> {
-    await this.ensurePage();
+    await this.ensureManager();
 
     const startTime = Date.now();
-    const timeout = options.timeout ?? this.config.timeout;
 
-    const response = await this.page!.goto(url, {
-      timeout,
+    const result = await this.manager!.navigate(url, {
       waitUntil: options.waitUntil ?? 'domcontentloaded',
     });
 
-    this.currentUrl = this.page!.url();
+    this.currentUrl = result.url;
     const durationMs = Date.now() - startTime;
 
     this.emit({
       type: 'navigate',
       timestamp: new Date().toISOString(),
       url: this.currentUrl,
-      data: { status: response?.status() ?? 0, durationMs },
+      data: { status: 200, durationMs },
     });
 
     return {
       url: this.currentUrl,
-      status: response?.status() ?? 0,
+      status: 200, // agent-browser doesn't return status codes directly
       durationMs,
     };
   }
@@ -172,15 +160,15 @@ export class AgentBrowserClient {
    * Set viewport size.
    */
   async setViewport(width: number, height: number): Promise<void> {
-    await this.ensurePage();
-    await this.page!.setViewportSize({ width, height });
+    await this.ensureManager();
+    await this.manager!.setViewport(width, height);
   }
 
   /**
    * Set viewport for a specific breakpoint.
    */
   async setBreakpoint(breakpoint: Breakpoint): Promise<void> {
-    const config = (await import('./types')).BREAKPOINT_CONFIGS[breakpoint];
+    const config = BREAKPOINT_CONFIGS[breakpoint];
     await this.setViewport(config.width, config.height);
   }
 
@@ -188,40 +176,33 @@ export class AgentBrowserClient {
    * Take a screenshot.
    */
   async screenshot(options: ScreenshotOptions): Promise<ScreenshotResult> {
-    await this.ensurePage();
+    await this.ensureManager();
 
     const startTime = Date.now();
 
     // Ensure output directory exists
     await mkdir(dirname(options.path), { recursive: true });
 
-    const screenshotOptions: Parameters<Page['screenshot']>[0] = {
+    const result = await this.manager!.screenshot({
       path: options.path,
       fullPage: options.fullPage ?? true,
-      type: options.type ?? 'png',
-    };
-
-    if (options.quality && options.type === 'jpeg') {
-      screenshotOptions.quality = options.quality;
-    }
-
-    if (options.clip) {
-      screenshotOptions.clip = options.clip;
-      screenshotOptions.fullPage = false;
-    }
-
-    await this.page!.screenshot(screenshotOptions);
+      format: options.type ?? 'png',
+      quality: options.quality,
+      selector: options.element,
+    });
 
     const durationMs = Date.now() - startTime;
 
     // Get file stats
     const stats = await stat(options.path);
 
-    // Get image dimensions (approximate from viewport if fullPage)
-    const viewport = this.page!.viewportSize();
+    // Get dimensions from page
+    const page = this.manager!.getPlaywrightPage();
+    const viewport = page?.viewportSize();
     const width = options.clip?.width ?? viewport?.width ?? 1280;
     const height = options.fullPage
-      ? await this.page!.evaluate(() => document.documentElement.scrollHeight)
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      ? (await this.manager!.evaluate(() => (globalThis as any).document.documentElement.scrollHeight))
       : (options.clip?.height ?? viewport?.height ?? 720);
 
     this.emit({
@@ -244,20 +225,38 @@ export class AgentBrowserClient {
    * Get page accessibility snapshot (AI-friendly structure).
    */
   async snapshot(): Promise<PageSnapshot> {
-    await this.ensurePage();
+    await this.ensureManager();
 
     const startTime = Date.now();
 
-    // Get accessibility tree
-    const accessibilityTree = await this.page!.accessibility.snapshot({
-      interestingOnly: false,
-    });
+    // Use the underlying Playwright page for accessibility snapshot
+    const page = this.manager!.getPlaywrightPage();
+    if (!page) {
+      throw new Error('No page available for snapshot');
+    }
 
-    const viewport = this.page!.viewportSize();
+    // Try to get accessibility tree, but handle gracefully if not available
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    let accessibilityTree: any = null;
+    try {
+      // Check if accessibility API is available (it may be deprecated in newer Playwright)
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      if ((page as any).accessibility && typeof (page as any).accessibility.snapshot === 'function') {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        accessibilityTree = await (page as any).accessibility.snapshot({
+          interestingOnly: false,
+        });
+      }
+    } catch (error) {
+      // Accessibility API may not be available, continue without it
+      console.warn('[AgentBrowserClient] Accessibility snapshot not available:', error);
+    }
+
+    const viewport = page.viewportSize();
 
     const snapshot: PageSnapshot = {
       url: this.currentUrl,
-      title: await this.page!.title(),
+      title: await this.manager!.title(),
       tree: this.convertAccessibilityNode(accessibilityTree),
       timestamp: new Date().toISOString(),
       viewport: {
@@ -280,13 +279,13 @@ export class AgentBrowserClient {
    * Extract all content from the current page.
    */
   async extract(): Promise<ExtractedContent> {
-    await this.ensurePage();
+    await this.ensureManager();
 
     const startTime = Date.now();
 
     // Get HTML and text
-    const html = await this.page!.content();
-    const text = await this.page!.evaluate(() => document.body.innerText);
+    const html = await this.html();
+    const text = await this.text();
 
     // Get snapshot
     const snapshot = await this.snapshot();
@@ -334,24 +333,25 @@ export class AgentBrowserClient {
    * Get page HTML.
    */
   async html(): Promise<string> {
-    await this.ensurePage();
-    return this.page!.content();
+    await this.ensureManager();
+    return this.manager!.content();
   }
 
   /**
    * Get page text content.
    */
   async text(): Promise<string> {
-    await this.ensurePage();
-    return this.page!.evaluate(() => document.body.innerText);
+    await this.ensureManager();
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    return this.manager!.evaluate(() => (globalThis as any).document.body.innerText);
   }
 
   /**
    * Execute JavaScript in the page context.
    */
   async evaluate<T>(fn: () => T | Promise<T>): Promise<T> {
-    await this.ensurePage();
-    return this.page!.evaluate(fn);
+    await this.ensureManager();
+    return this.manager!.evaluate(fn);
   }
 
   /**
@@ -363,21 +363,26 @@ export class AgentBrowserClient {
     timeout?: number;
     state?: 'visible' | 'hidden' | 'attached' | 'detached';
   }): Promise<void> {
-    await this.ensurePage();
+    await this.ensureManager();
 
     const timeout = options.timeout ?? this.config.timeout;
 
     if (options.selector) {
-      await this.page!.waitForSelector(options.selector, {
+      await this.manager!.waitForSelector(options.selector, {
         timeout,
         state: options.state ?? 'visible',
       });
     } else if (options.text) {
-      await this.page!.waitForFunction(
-        (text) => document.body.innerText.includes(text),
-        options.text,
-        { timeout }
-      );
+      // Use Playwright page directly for text-based waiting
+      const page = this.manager!.getPlaywrightPage();
+      if (page) {
+        await page.waitForFunction(
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          (text: string) => (globalThis as any).document.body.innerText.includes(text),
+          options.text,
+          { timeout }
+        );
+      }
     }
   }
 
@@ -385,8 +390,8 @@ export class AgentBrowserClient {
    * Wait for network to be idle.
    */
   async waitForNetworkIdle(options?: { timeout?: number }): Promise<void> {
-    await this.ensurePage();
-    await this.page!.waitForLoadState('networkidle', {
+    await this.ensureManager();
+    await this.manager!.waitForNetworkIdle({
       timeout: options?.timeout ?? this.config.timeout,
     });
   }
@@ -395,31 +400,24 @@ export class AgentBrowserClient {
    * Click on an element.
    */
   async click(selector: string): Promise<void> {
-    await this.ensurePage();
-    await this.page!.click(selector);
+    await this.ensureManager();
+    await this.manager!.click(selector);
   }
 
   /**
    * Type text into an element.
    */
   async type(selector: string, text: string): Promise<void> {
-    await this.ensurePage();
-    await this.page!.fill(selector, text);
+    await this.ensureManager();
+    await this.manager!.fill(selector, text);
   }
 
   /**
    * Scroll to position or element.
    */
   async scroll(options: { x?: number; y?: number; selector?: string }): Promise<void> {
-    await this.ensurePage();
-
-    if (options.selector) {
-      await this.page!.locator(options.selector).scrollIntoViewIfNeeded();
-    } else {
-      await this.page!.evaluate(({ x, y }) => {
-        window.scrollTo(x ?? 0, y ?? 0);
-      }, { x: options.x, y: options.y });
-    }
+    await this.ensureManager();
+    await this.manager!.scroll(options);
   }
 
   /**
@@ -433,7 +431,7 @@ export class AgentBrowserClient {
    * Get underlying Playwright page (for advanced use cases).
    */
   getPage(): Page | null {
-    return this.page;
+    return this.manager?.getPlaywrightPage() ?? null;
   }
 
   /**
@@ -454,8 +452,8 @@ export class AgentBrowserClient {
   // Private methods
   // ===========================================================================
 
-  private async ensurePage(): Promise<void> {
-    if (!this.page) {
+  private async ensureManager(): Promise<void> {
+    if (!this.manager) {
       await this.launch();
     }
   }
@@ -496,12 +494,16 @@ export class AgentBrowserClient {
   }
 
   private async extractLinks(): Promise<ExtractedLink[]> {
-    return this.page!.evaluate(() => {
-      const baseOrigin = window.location.origin;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    return this.manager!.evaluate(() => {
+      const g = globalThis as any;
+      const w = g.window;
+      const d = g.document;
+      const baseOrigin = w.location.origin;
       const links: Array<{ href: string; text: string; internal: boolean }> = [];
       const seen = new Set<string>();
 
-      document.querySelectorAll('a[href]').forEach((a) => {
+      d.querySelectorAll('a[href]').forEach((a: any) => {
         const href = a.getAttribute('href') || '';
         if (!href || seen.has(href)) return;
         seen.add(href);
@@ -510,7 +512,7 @@ export class AgentBrowserClient {
         let internal = false;
 
         try {
-          const url = new URL(href, window.location.href);
+          const url = new URL(href, w.location.href);
           absoluteUrl = url.href;
           internal = url.origin === baseOrigin;
         } catch {
@@ -529,7 +531,9 @@ export class AgentBrowserClient {
   }
 
   private async extractImages(): Promise<ExtractedImage[]> {
-    return this.page!.evaluate(() => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    return this.manager!.evaluate(() => {
+      const d = (globalThis as any).document;
       const images: Array<{
         src: string;
         alt?: string;
@@ -538,7 +542,7 @@ export class AgentBrowserClient {
         lazy?: boolean;
       }> = [];
 
-      document.querySelectorAll('img').forEach((img) => {
+      d.querySelectorAll('img').forEach((img: any) => {
         const src = img.src || img.dataset.src;
         if (!src) return;
 
@@ -552,8 +556,8 @@ export class AgentBrowserClient {
       });
 
       // Also check for background images in inline styles
-      document.querySelectorAll('[style*="background-image"]').forEach((el) => {
-        const style = (el as HTMLElement).style.backgroundImage;
+      d.querySelectorAll('[style*="background-image"]').forEach((el: any) => {
+        const style = el.style.backgroundImage;
         const match = style.match(/url\(['"]?([^'"]+)['"]?\)/);
         if (match && match[1]) {
           images.push({ src: match[1] });
@@ -565,7 +569,9 @@ export class AgentBrowserClient {
   }
 
   private async extractForms(): Promise<ExtractedForm[]> {
-    return this.page!.evaluate(() => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    return this.manager!.evaluate(() => {
+      const d = (globalThis as any).document;
       const forms: Array<{
         action: string;
         method: string;
@@ -579,17 +585,17 @@ export class AgentBrowserClient {
         }>;
       }> = [];
 
-      document.querySelectorAll('form').forEach((form) => {
+      d.querySelectorAll('form').forEach((form: any) => {
         const fields: typeof forms[0]['fields'] = [];
 
-        form.querySelectorAll('input, select, textarea').forEach((field) => {
-          const input = field as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+        form.querySelectorAll('input, select, textarea').forEach((field: any) => {
+          const input = field;
           const name = input.name || input.id || '';
           if (!name) return;
 
           // Find associated label
           let label: string | undefined;
-          const labelEl = document.querySelector(`label[for="${input.id}"]`);
+          const labelEl = d.querySelector(`label[for="${input.id}"]`);
           if (labelEl) {
             label = labelEl.textContent?.trim();
           }
@@ -600,16 +606,16 @@ export class AgentBrowserClient {
               ? 'select'
               : input.tagName === 'TEXTAREA'
               ? 'textarea'
-              : (input as HTMLInputElement).type || 'text',
+              : input.type || 'text',
             label,
-            placeholder: (input as HTMLInputElement).placeholder || undefined,
+            placeholder: input.placeholder || undefined,
             required: input.required,
           };
 
           // Get select options
           if (input.tagName === 'SELECT') {
-            fieldData.options = Array.from((input as HTMLSelectElement).options).map(
-              (opt) => opt.text
+            fieldData.options = Array.from(input.options).map(
+              (opt: any) => opt.text
             );
           }
 
@@ -628,7 +634,11 @@ export class AgentBrowserClient {
   }
 
   private async extractStyles(): Promise<ExtractedStyles> {
-    return this.page!.evaluate(() => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    return this.manager!.evaluate(() => {
+      const g = globalThis as any;
+      const d = g.document;
+      const w = g.window;
       const styles: {
         cssVariables: Record<string, string>;
         colors: string[];
@@ -642,21 +652,20 @@ export class AgentBrowserClient {
       };
 
       // Extract CSS custom properties from :root
-      const rootStyles = getComputedStyle(document.documentElement);
-      for (const prop of Array.from(document.styleSheets)) {
+      for (const prop of Array.from(d.styleSheets) as any[]) {
         try {
-          const sheet = prop as CSSStyleSheet;
-          for (const rule of Array.from(sheet.cssRules || [])) {
-            if (rule instanceof CSSStyleRule && rule.selectorText === ':root') {
-              for (const styleProp of Array.from(rule.style)) {
+          const sheet = prop;
+          for (const rule of Array.from(sheet.cssRules || []) as any[]) {
+            if (rule.type === 1 && rule.selectorText === ':root') { // CSSStyleRule.STYLE_RULE = 1
+              for (const styleProp of Array.from(rule.style) as string[]) {
                 if (styleProp.startsWith('--')) {
                   styles.cssVariables[styleProp] = rule.style.getPropertyValue(styleProp).trim();
                 }
               }
             }
             // Extract media query breakpoints
-            if (rule instanceof CSSMediaRule) {
-              const match = rule.conditionText.match(/\((?:min|max)-width:\s*(\d+)px\)/);
+            if (rule.type === 4) { // CSSMediaRule.MEDIA_RULE = 4
+              const match = rule.conditionText?.match(/\((?:min|max)-width:\s*(\d+)px\)/);
               if (match && !styles.breakpoints.includes(match[1])) {
                 styles.breakpoints.push(match[1]);
               }
@@ -671,8 +680,8 @@ export class AgentBrowserClient {
       const colorSet = new Set<string>();
       const fontSet = new Set<string>();
 
-      document.querySelectorAll('*').forEach((el) => {
-        const computed = getComputedStyle(el);
+      d.querySelectorAll('*').forEach((el: any) => {
+        const computed = w.getComputedStyle(el);
 
         // Colors
         const color = computed.color;
@@ -683,7 +692,7 @@ export class AgentBrowserClient {
         // Fonts
         const font = computed.fontFamily;
         if (font) {
-          font.split(',').forEach((f) => {
+          font.split(',').forEach((f: string) => {
             const cleaned = f.trim().replace(/["']/g, '');
             if (cleaned) fontSet.add(cleaned);
           });
@@ -699,16 +708,18 @@ export class AgentBrowserClient {
   }
 
   private async extractMetadata(): Promise<ExtractedMetadata> {
-    return this.page!.evaluate(() => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    return this.manager!.evaluate(() => {
+      const d = (globalThis as any).document;
       const getMeta = (name: string): string | undefined => {
         const el =
-          document.querySelector(`meta[name="${name}"]`) ||
-          document.querySelector(`meta[property="${name}"]`);
+          d.querySelector(`meta[name="${name}"]`) ||
+          d.querySelector(`meta[property="${name}"]`);
         return el?.getAttribute('content') || undefined;
       };
 
       return {
-        title: document.title,
+        title: d.title,
         description: getMeta('description'),
         openGraph: {
           title: getMeta('og:title'),
@@ -723,10 +734,10 @@ export class AgentBrowserClient {
           image: getMeta('twitter:image'),
         },
         favicon:
-          document.querySelector<HTMLLinkElement>('link[rel="icon"]')?.href ||
-          document.querySelector<HTMLLinkElement>('link[rel="shortcut icon"]')?.href,
-        canonical: document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href,
-        language: document.documentElement.lang || undefined,
+          d.querySelector('link[rel="icon"]')?.href ||
+          d.querySelector('link[rel="shortcut icon"]')?.href,
+        canonical: d.querySelector('link[rel="canonical"]')?.href,
+        language: d.documentElement.lang || undefined,
       };
     });
   }
