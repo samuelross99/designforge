@@ -1,14 +1,16 @@
 /**
  * DesignForge Link Crawler
  *
- * Playwright-based crawler that discovers pages by crawling a running website.
+ * Browser-based crawler that discovers pages by crawling a running website.
  * Emits real-time events as links are discovered for live UI updates.
+ *
+ * Uses Playwright for crawling as it requires page.evaluate() for comprehensive
+ * link extraction, which agent-browser's CLI doesn't fully support.
  *
  * @module designforge/lib/crawl/link-crawler
  */
 
 import type { Browser, BrowserContext, Page } from 'playwright';
-import { chromium } from 'playwright';
 import { StabilityController, DEFAULT_STABILITY_OPTIONS } from '../capture/stability';
 import { eventEmitter } from '../server/event-emitter';
 import { getResolver, type DynamicRouteResolver } from './dynamic-route-resolver';
@@ -102,7 +104,7 @@ export interface CrawlResult {
 // Default Configuration
 // =============================================================================
 
-const DEFAULT_CONFIG: Required<Omit<LinkCrawlerConfig, 'baseUrl' | 'runId' | 'abortController'>> = {
+const DEFAULT_CONFIG: Required<Omit<LinkCrawlerConfig, 'baseUrl' | 'runId' | 'abortController' | 'resolver'>> = {
   maxDepth: 3,
   maxPages: 50,
   concurrency: 3,
@@ -117,6 +119,7 @@ const DEFAULT_CONFIG: Required<Omit<LinkCrawlerConfig, 'baseUrl' | 'runId' | 'ab
   ],
   includePatterns: [],
   timeout: 30000,
+  resolveDynamicRoutes: true,
 };
 
 // =============================================================================
@@ -147,6 +150,14 @@ export class LinkCrawler {
     this.config = {
       ...DEFAULT_CONFIG,
       ...config,
+      // Ensure excludePatterns is always an array
+      excludePatterns: Array.isArray(config.excludePatterns)
+        ? config.excludePatterns
+        : DEFAULT_CONFIG.excludePatterns,
+      // Ensure includePatterns is always an array
+      includePatterns: Array.isArray(config.includePatterns)
+        ? config.includePatterns
+        : DEFAULT_CONFIG.includePatterns,
       resolveDynamicRoutes: config.resolveDynamicRoutes ?? true,
     };
     this.baseOrigin = new URL(config.baseUrl).origin;
@@ -169,7 +180,8 @@ export class LinkCrawler {
     let cancelled = false;
 
     try {
-      // Launch browser
+      // Launch browser (dynamic import to avoid bundling issues)
+      const { chromium } = await import('playwright');
       this.browser = await chromium.launch({
         headless: true,
         args: ['--no-sandbox', '--disable-setuid-sandbox'],
@@ -456,9 +468,13 @@ export class LinkCrawler {
     const normalizedUrl = `${absoluteUrl.origin}${absoluteUrl.pathname}${absoluteUrl.search}`;
 
     // Check exclude patterns against normalized URL (not including hash)
-    for (const pattern of this.config.excludePatterns) {
-      if (pattern.test(normalizedUrl)) {
-        return false;
+    // Defensive check: ensure excludePatterns is an array
+    const patterns = this.config.excludePatterns;
+    if (Array.isArray(patterns)) {
+      for (const pattern of patterns) {
+        if (pattern.test(normalizedUrl)) {
+          return false;
+        }
       }
     }
 

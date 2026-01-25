@@ -6,9 +6,14 @@
  * @module designforge/lib/clone/generators/page-generator
  */
 
-import type { ExtractedPage } from '../../types/clone';
+import type { ExtractedPage, ContentProcessingLimits, AssetManifest } from '../../types/clone';
 import type { PageExtractionResult, HTMLContentResult } from '../extractors';
 import type { ComponentPattern } from './component-extractor';
+import type { PageContent } from '../../types/section-content';
+import type { StyleTokens } from '../../types/style-tokens';
+import { getContentLimits } from '../utils/limits';
+import { PageContentBuilder } from './page-content-builder';
+import { AssetPathResolver } from './asset-path-resolver';
 
 // =============================================================================
 // Types
@@ -43,6 +48,12 @@ export interface PageGeneratorOptions {
   includeMetadata?: boolean;
   /** Available component patterns */
   componentPatterns?: ComponentPattern[];
+  /** Content processing limits */
+  contentLimits?: ContentProcessingLimits;
+  /** Asset manifest for resolving image paths */
+  assetManifest?: AssetManifest;
+  /** Style tokens for pixel-perfect typography */
+  styleTokens?: StyleTokens;
 }
 
 // =============================================================================
@@ -139,8 +150,10 @@ const SECTION_TEMPLATES: Record<string, string> = {
 // =============================================================================
 
 export class PageGenerator {
-  private options: Required<PageGeneratorOptions>;
+  private options: Required<Omit<PageGeneratorOptions, 'contentLimits' | 'assetManifest' | 'styleTokens'>> & { contentLimits?: ContentProcessingLimits; assetManifest?: AssetManifest; styleTokens?: StyleTokens };
   private componentMap: Map<string, ComponentPattern>;
+  private limits: Required<ContentProcessingLimits>;
+  private contentBuilder: PageContentBuilder;
 
   constructor(options?: PageGeneratorOptions) {
     this.options = {
@@ -148,12 +161,26 @@ export class PageGenerator {
       appRouter: true,
       includeMetadata: true,
       componentPatterns: [],
+      contentLimits: options?.contentLimits,
+      assetManifest: options?.assetManifest,
+      styleTokens: options?.styleTokens,
       ...options,
     };
+
+    this.limits = getContentLimits(options?.contentLimits);
 
     this.componentMap = new Map(
       this.options.componentPatterns.map(p => [p.type, p])
     );
+
+    // Create content builder with asset resolver and style tokens
+    const assetResolver = new AssetPathResolver(this.options.assetManifest);
+    this.contentBuilder = new PageContentBuilder(assetResolver, {
+      indent: '      ',
+      useTailwind: true,
+      includeComments: true,
+      styleTokens: this.options.styleTokens,
+    });
   }
 
   /**
@@ -162,6 +189,7 @@ export class PageGenerator {
   generate(result: PageExtractionResult): GeneratedPage {
     const htmlContent = result.htmlContent?.data;
     const metadata = result.metadata?.data;
+    const sectionContent = result.sectionContent?.data as PageContent | undefined;
 
     // Generate file path
     const filePath = this.generateFilePath(result.path);
@@ -173,12 +201,19 @@ export class PageGenerator {
     const imports: string[] = [];
     const componentsUsed: string[] = [];
 
-    // Generate page content
-    const content = this.generatePageContent(
-      htmlContent,
-      imports,
-      componentsUsed
-    );
+    // Generate page content - prefer structured section content
+    let content: string;
+    if (sectionContent && sectionContent.sections && sectionContent.sections.length > 0) {
+      // Use the new PageContentBuilder with structured sections
+      content = this.contentBuilder.buildPageContent(sectionContent);
+    } else {
+      // Fall back to legacy HTML content generation
+      content = this.generatePageContent(
+        htmlContent,
+        imports,
+        componentsUsed
+      );
+    }
 
     // Generate metadata
     let metadataBlock = '';
@@ -368,7 +403,7 @@ export class PageGenerator {
   private generateFeaturesSection(htmlContent: HTMLContentResult): string {
     const featureBlocks = htmlContent.copyBlocks?.filter(b =>
       b.type === 'paragraph' || b.type === 'heading'
-    ).slice(0, 6) || [];
+    ).slice(0, this.limits.maxFeaturesPerSection) || [];
 
     const items = [];
     for (let i = 0; i < Math.min(3, Math.ceil(featureBlocks.length / 2)); i++) {
@@ -434,7 +469,7 @@ export class PageGenerator {
   private generateFromCopyBlocks(copyBlocks: Array<{ type: string; content: string }>): string {
     const elements: string[] = [];
 
-    for (const block of copyBlocks.slice(0, 10)) {
+    for (const block of copyBlocks.slice(0, this.limits.maxCopyBlocksPerPage)) {
       const content = this.escapeJsx(block.content);
 
       switch (block.type) {

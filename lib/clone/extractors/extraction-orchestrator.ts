@@ -37,6 +37,18 @@ import {
   type MetadataExtractorOptions,
   toExtractedPageMetadata,
 } from './metadata-extractor';
+import {
+  NavigationExtractor,
+  type NavigationExtractionResult,
+  type NavigationExtractorOptions,
+} from './navigation-extractor';
+import {
+  SectionContentExtractor,
+  type SectionContentOptions,
+  type PageContent,
+} from './section-content-extractor';
+import type { ExtractedNavigation } from '../../types/clone';
+import type { SectionExtractionResult } from '../../types/section-content';
 
 // =============================================================================
 // Types
@@ -57,6 +69,8 @@ export interface PageExtractionResult {
   css?: ExtractionResult<CSSExtractionResult>;
   /** Metadata extraction result */
   metadata?: ExtractionResult<MetadataExtractionResult>;
+  /** Structured section content extraction result */
+  sectionContent?: ExtractionResult<PageContent>;
   /** Error if failed */
   error?: string;
   /** Total extraction time in ms */
@@ -76,6 +90,8 @@ export interface SiteExtractionResult {
   pages: PageExtractionResult[];
   /** Extracted brand */
   brand?: BrandExtractionResult;
+  /** Extracted navigation structure */
+  navigation?: NavigationExtractionResult;
   /** Combined CSS from all pages */
   combinedCSS?: CSSExtractionResult;
   /** All discovered URLs */
@@ -108,6 +124,16 @@ export interface ExtractionOrchestratorConfig {
   brandOptions?: BrandExtractorOptions;
   /** Metadata extractor options */
   metadataOptions?: MetadataExtractorOptions;
+  /** Navigation extractor options */
+  navigationOptions?: NavigationExtractorOptions;
+  /** Section content extractor options */
+  sectionContentOptions?: SectionContentOptions;
+  /** Max retry attempts for failed pages (default: 3) */
+  maxRetries?: number;
+  /** Initial retry delay in ms (default: 1000) */
+  retryDelayMs?: number;
+  /** Backoff multiplier (default: 2) */
+  backoffMultiplier?: number;
 }
 
 export type ExtractionEventType =
@@ -142,6 +168,7 @@ export class ExtractionOrchestrator {
   private baseUrl: string;
   private outputDir: string;
   private cloneConfig: CloneConfig;
+  private config: ExtractionOrchestratorConfig;
   private client: AgentBrowserClient | null = null;
   private ownsBrowser: boolean = false;
 
@@ -149,6 +176,8 @@ export class ExtractionOrchestrator {
   private cssExtractor: CSSExtractor;
   private brandExtractor: BrandExtractor;
   private metadataExtractor: MetadataExtractor;
+  private navigationExtractor: NavigationExtractor;
+  private sectionContentExtractor: SectionContentExtractor;
 
   private eventHandlers: ExtractionEventHandler[] = [];
   private discoveredUrls: Set<string> = new Set();
@@ -158,6 +187,7 @@ export class ExtractionOrchestrator {
     this.baseUrl = config.baseUrl;
     this.outputDir = config.outputDir;
     this.cloneConfig = config.cloneConfig;
+    this.config = config;
     this.client = config.client || null;
     this.ownsBrowser = !config.client;
 
@@ -173,6 +203,12 @@ export class ExtractionOrchestrator {
     });
     this.metadataExtractor = new MetadataExtractor({
       extractOptions: config.metadataOptions,
+    });
+    this.navigationExtractor = new NavigationExtractor({
+      extractOptions: config.navigationOptions,
+    });
+    this.sectionContentExtractor = new SectionContentExtractor({
+      extractOptions: config.sectionContentOptions,
     });
   }
 
@@ -261,6 +297,10 @@ export class ExtractionOrchestrator {
       };
 
       // Run extractors
+      // Extract section content separately to ensure it's not lost in Promise.all
+      const sectionContent = await this.sectionContentExtractor.extract(context);
+
+      // Run other extractors in parallel
       const [htmlContent, css, metadata] = await Promise.all([
         this.cloneConfig.extractCopy
           ? this.htmlExtractor.extract(context)
@@ -291,6 +331,7 @@ export class ExtractionOrchestrator {
         htmlContent,
         css,
         metadata,
+        sectionContent,
         durationMs: Date.now() - startTime,
       };
 
@@ -322,6 +363,77 @@ export class ExtractionOrchestrator {
         durationMs: Date.now() - startTime,
       };
     }
+  }
+
+  /**
+   * Extract a page with retry logic.
+   * Uses exponential backoff for transient errors.
+   */
+  private async extractPageWithRetry(url: string): Promise<PageExtractionResult> {
+    const maxRetries = this.config.maxRetries ?? 3;
+    const baseDelay = this.config.retryDelayMs ?? 1000;
+    const backoff = this.config.backoffMultiplier ?? 2;
+
+    let lastError: Error | undefined;
+
+    for (let attempt = 0; attempt <= maxRetries; attempt++) {
+      try {
+        const result = await this.extractPage(url);
+
+        // If successful or non-retryable error, return
+        if (result.success || !this.isRetryableError(result.error)) {
+          return result;
+        }
+
+        lastError = new Error(result.error);
+      } catch (error) {
+        lastError = error instanceof Error ? error : new Error(String(error));
+      }
+
+      // Don't delay after last attempt
+      if (attempt < maxRetries) {
+        const delay = baseDelay * Math.pow(backoff, attempt);
+        console.log(
+          `[ExtractionOrchestrator] Retrying ${url} in ${delay}ms (attempt ${attempt + 1}/${maxRetries})`
+        );
+        await new Promise(resolve => setTimeout(resolve, delay));
+      }
+    }
+
+    // All retries exhausted
+    const path = normalizePath(new URL(url).pathname);
+    const pageId = generatePageId(path);
+
+    return {
+      pageId,
+      url,
+      path,
+      success: false,
+      error: `Failed after ${maxRetries + 1} attempts: ${lastError?.message}`,
+      durationMs: 0,
+    };
+  }
+
+  /**
+   * Check if an error is retryable (transient network/browser issue).
+   */
+  private isRetryableError(error?: string): boolean {
+    if (!error) return false;
+    const retryablePatterns = [
+      'timeout',
+      'ETIMEDOUT',
+      'ECONNRESET',
+      'ECONNREFUSED',
+      'net::ERR_',
+      'Navigation timeout',
+      'Target closed',
+      'Protocol error',
+      'Session closed',
+    ];
+    const lowerError = error.toLowerCase();
+    return retryablePatterns.some(pattern =>
+      lowerError.includes(pattern.toLowerCase())
+    );
   }
 
   /**
@@ -362,6 +474,50 @@ export class ExtractionOrchestrator {
   }
 
   /**
+   * Extract navigation from the homepage.
+   */
+  async extractNavigation(): Promise<NavigationExtractionResult | undefined> {
+    try {
+      // Navigate to homepage (may already be there from brand extraction)
+      await this.client!.navigate(this.baseUrl, { waitUntil: 'networkidle' });
+
+      const context: ExtractionContext = {
+        client: this.client!,
+        url: this.baseUrl,
+        path: '/',
+        pageId: 'root',
+        cloneId: this.cloneId,
+        baseUrl: this.baseUrl,
+        outputDir: this.outputDir,
+      };
+
+      const result = await this.navigationExtractor.extract(context);
+
+      console.log('[ExtractionOrchestrator] Navigation extraction result:', {
+        success: result.success,
+        hasData: !!result.data,
+        error: result.error,
+        warnings: result.warnings,
+        mainNavCount: result.data?.mainNav?.length,
+      });
+
+      if (result.success && result.data) {
+        // Save navigation extraction
+        const navPath = join(this.outputDir, 'navigation.json');
+        await writeFile(navPath, JSON.stringify(result.data, null, 2));
+
+        return result.data;
+      }
+
+      console.log('[ExtractionOrchestrator] Navigation extraction failed or empty');
+      return undefined;
+    } catch (error) {
+      console.error('[ExtractionOrchestrator] Navigation extraction failed:', error);
+      return undefined;
+    }
+  }
+
+  /**
    * Extract multiple pages.
    */
   async extractPages(urls: string[]): Promise<SiteExtractionResult> {
@@ -372,8 +528,9 @@ export class ExtractionOrchestrator {
     const pages: PageExtractionResult[] = [];
     let combinedCSS: CSSExtractionResult | undefined;
 
-    // Extract brand first (from homepage)
+    // Extract brand and navigation first (from homepage)
     const brand = await this.extractBrand();
+    const navigation = await this.extractNavigation();
 
     // Extract each page
     for (let i = 0; i < urls.length; i++) {
@@ -384,7 +541,7 @@ export class ExtractionOrchestrator {
         progress: Math.round((i / urls.length) * 100),
       });
 
-      const result = await this.extractPage(url);
+      const result = await this.extractPageWithRetry(url);
       pages.push(result);
 
       // Merge CSS results
@@ -437,6 +594,7 @@ export class ExtractionOrchestrator {
       siteName: brand?.siteName,
       pages,
       brand,
+      navigation,
       combinedCSS,
       discoveredUrls: Array.from(this.discoveredUrls),
       stats,
@@ -484,6 +642,13 @@ export class ExtractionOrchestrator {
       await writeFile(
         join(pageDir, 'metadata.json'),
         JSON.stringify(result.metadata.data, null, 2)
+      );
+    }
+
+    if (result.sectionContent?.data) {
+      await writeFile(
+        join(pageDir, 'section-content.json'),
+        JSON.stringify(result.sectionContent.data, null, 2)
       );
     }
   }

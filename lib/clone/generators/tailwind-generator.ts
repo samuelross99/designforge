@@ -8,6 +8,7 @@
 
 import type { CSSExtractionResult } from '../extractors';
 import type { ExtractedBrand } from '../../types/clone';
+import type { TailwindExtensions } from '../../types/style-tokens';
 
 // =============================================================================
 // Types
@@ -17,7 +18,7 @@ export interface TailwindConfig {
   /** Theme extensions */
   theme: {
     extend: {
-      colors?: Record<string, Record<string, string>>;
+      colors?: Record<string, Record<string, string> | string>;
       fontFamily?: Record<string, string[]>;
       fontSize?: Record<string, [string, { lineHeight?: string; letterSpacing?: string }]>;
       spacing?: Record<string, string>;
@@ -334,9 +335,15 @@ export class TailwindGenerator {
    */
   generateConfigFile(
     cssResult?: CSSExtractionResult,
-    brand?: ExtractedBrand
+    brand?: ExtractedBrand,
+    styleExtensions?: TailwindExtensions
   ): string {
     const config = this.generate(cssResult, brand);
+
+    // Merge style token extensions
+    if (styleExtensions) {
+      this.mergeExtensions(config.theme.extend, styleExtensions);
+    }
 
     return `import type { Config } from 'tailwindcss';
 
@@ -350,6 +357,30 @@ const config: Config = {
 
 export default config;
 `;
+  }
+
+  /**
+   * Merge style token extensions into config.
+   */
+  private mergeExtensions(
+    extend: TailwindConfig['theme']['extend'],
+    styleExtensions: TailwindExtensions
+  ): void {
+    // Merge font sizes
+    if (styleExtensions.fontSize) {
+      extend.fontSize = {
+        ...extend.fontSize,
+        ...styleExtensions.fontSize,
+      };
+    }
+
+    // Merge spacing
+    if (styleExtensions.spacing) {
+      extend.spacing = {
+        ...extend.spacing,
+        ...styleExtensions.spacing,
+      };
+    }
   }
 
   /**
