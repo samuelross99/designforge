@@ -377,6 +377,26 @@ export class BrandExtractor extends BaseExtractor<BrandExtractionResult> {
       colors[key] = [...new Set(colors[key])];
     }
 
+    // Fallback: If keyword matching found no primary colors, use RGB analysis
+    // This handles sites like WordPress that use descriptive color names
+    // (e.g., --wp--preset--color--luminous-vivid-orange)
+    if (colors.primary.length === 0 && Object.keys(cssVariables).length > 0) {
+      console.log('[BrandExtractor] Keyword matching found no primary colors, using RGB analysis');
+      const rgbCategorized = this.categorizeByRGBAnalysis(cssVariables);
+
+      // Merge results (only fill empty categories)
+      if (colors.primary.length === 0) colors.primary = rgbCategorized.primary;
+      if (colors.accent.length === 0) colors.accent = rgbCategorized.accent;
+      if (colors.neutral.length === 0) colors.neutral = rgbCategorized.neutral;
+      if (colors.background.length === 0) colors.background = rgbCategorized.background;
+      if (colors.text.length === 0) colors.text = rgbCategorized.text;
+
+      console.log('[BrandExtractor] RGB analysis results:', {
+        primary: colors.primary,
+        accent: colors.accent,
+      });
+    }
+
     return colors;
   }
 
@@ -436,6 +456,157 @@ export class BrandExtractor extends BaseExtractor<BrandExtractionResult> {
     }
 
     return typography;
+  }
+
+  // =============================================================================
+  // RGB Analysis for Brand Color Categorization
+  // =============================================================================
+
+  /**
+   * Parse hex color to RGB components (0-1 range).
+   */
+  private hexToRGB(hex: string): { r: number; g: number; b: number } | null {
+    // Normalize to 6-digit hex
+    let normalized = hex.toLowerCase();
+    if (normalized.startsWith('#')) {
+      normalized = normalized.slice(1);
+    }
+    if (normalized.length === 3) {
+      normalized = normalized[0] + normalized[0] + normalized[1] + normalized[1] + normalized[2] + normalized[2];
+    }
+    if (normalized.length !== 6 || !/^[0-9a-f]{6}$/.test(normalized)) {
+      return null;
+    }
+    return {
+      r: parseInt(normalized.slice(0, 2), 16) / 255,
+      g: parseInt(normalized.slice(2, 4), 16) / 255,
+      b: parseInt(normalized.slice(4, 6), 16) / 255,
+    };
+  }
+
+  /**
+   * Calculate luminance (perceived brightness) of an RGB color.
+   */
+  private getLuminance(rgb: { r: number; g: number; b: number }): number {
+    return 0.299 * rgb.r + 0.587 * rgb.g + 0.114 * rgb.b;
+  }
+
+  /**
+   * Calculate saturation of an RGB color.
+   */
+  private getSaturation(rgb: { r: number; g: number; b: number }): number {
+    const max = Math.max(rgb.r, rgb.g, rgb.b);
+    const min = Math.min(rgb.r, rgb.g, rgb.b);
+    if (max === 0) return 0;
+    return (max - min) / max;
+  }
+
+  /**
+   * Normalize a color value to hex format.
+   */
+  private normalizeToHex(value: string): string | null {
+    const trimmed = value.trim();
+
+    // Handle hex
+    if (trimmed.startsWith('#')) {
+      if (trimmed.length === 4) {
+        // #RGB -> #RRGGBB
+        return `#${trimmed[1]}${trimmed[1]}${trimmed[2]}${trimmed[2]}${trimmed[3]}${trimmed[3]}`.toLowerCase();
+      }
+      if (trimmed.length === 7) {
+        return trimmed.toLowerCase();
+      }
+      return null;
+    }
+
+    // Handle rgb/rgba
+    const rgbMatch = trimmed.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);
+    if (rgbMatch) {
+      const r = Math.min(255, parseInt(rgbMatch[1])).toString(16).padStart(2, '0');
+      const g = Math.min(255, parseInt(rgbMatch[2])).toString(16).padStart(2, '0');
+      const b = Math.min(255, parseInt(rgbMatch[3])).toString(16).padStart(2, '0');
+      return `#${r}${g}${b}`;
+    }
+
+    return null;
+  }
+
+  /**
+   * Categorize colors by RGB analysis when keyword matching fails.
+   * Uses saturation and luminance to determine color roles.
+   */
+  private categorizeByRGBAnalysis(cssVariables: Record<string, string>): {
+    primary: string[];
+    accent: string[];
+    neutral: string[];
+    background: string[];
+    text: string[];
+  } {
+    const result = {
+      primary: [] as string[],
+      accent: [] as string[],
+      neutral: [] as string[],
+      background: [] as string[],
+      text: [] as string[],
+    };
+
+    const colorEntries: Array<{
+      hex: string;
+      luminance: number;
+      saturation: number;
+    }> = [];
+
+    // Collect all valid colors
+    for (const value of Object.values(cssVariables)) {
+      const hex = this.normalizeToHex(value);
+      if (!hex) continue;
+
+      const rgb = this.hexToRGB(hex);
+      if (!rgb) continue;
+
+      // Avoid duplicates
+      if (colorEntries.some(e => e.hex === hex)) continue;
+
+      colorEntries.push({
+        hex,
+        luminance: this.getLuminance(rgb),
+        saturation: this.getSaturation(rgb),
+      });
+    }
+
+    // Sort by saturation (most saturated first = likely brand colors)
+    colorEntries.sort((a, b) => b.saturation - a.saturation);
+
+    for (const { hex, luminance, saturation } of colorEntries) {
+      // High saturation = brand/accent colors (vibrant colors)
+      if (saturation > 0.5) {
+        if (result.primary.length === 0) {
+          result.primary.push(hex);
+        } else if (result.accent.length < 2) {
+          result.accent.push(hex);
+        }
+      }
+      // Low saturation, high luminance = background (near white)
+      else if (saturation < 0.15 && luminance > 0.85) {
+        if (!result.background.includes(hex)) {
+          result.background.push(hex);
+        }
+      }
+      // Low saturation, low luminance = text (near black/dark gray)
+      else if (saturation < 0.15 && luminance < 0.3) {
+        if (!result.text.includes(hex)) {
+          result.text.push(hex);
+        }
+      }
+      // Medium saturation/luminance = neutral (grays, muted colors)
+      else {
+        if (!result.neutral.includes(hex)) {
+          result.neutral.push(hex);
+        }
+      }
+    }
+
+    return result;
   }
 
   /**

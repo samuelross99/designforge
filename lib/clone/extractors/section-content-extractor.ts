@@ -23,6 +23,7 @@ import type {
   TestimonialsSection,
   FooterSection,
   CTASection,
+  ContentSection,
   GenericSection,
   SectionCTA,
   SectionImage,
@@ -121,6 +122,14 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
       } catch (error) {
         warnings.push(`Failed to extract features sections: ${error}`);
       }
+    }
+
+    // Extract content sections (text-heavy sections like "About", "Our Approach")
+    try {
+      const contentSections = await this.extractContentSections(client, baseUrl);
+      sections.push(...contentSections);
+    } catch (error) {
+      warnings.push(`Failed to extract content sections: ${error}`);
     }
 
     // Extract testimonials section
@@ -252,29 +261,141 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
 
       if (!title) return null;
 
-      // Extract subtitle (usually p or h2 near h1)
+      // Extract subtitle using multiple strategies
       let subtitle = '';
-      const subtitleSelectors = [
-        'h1 + p', 'h1 + h2', 'h1 + div > p',
-        '.subtitle', '[class*="subtitle"]', '[class*="tagline"]',
-        '[class*="description"]:not(meta)', '[class*="subheading"]',
-        // Page builder specific
-        '.elementor-heading-title + .elementor-widget-text-editor',
-        '.elementor-widget-heading + .elementor-widget-text-editor p',
+
+      // Helper to detect navigation-like text
+      const isNavigationText = (text: string): boolean => {
+        const lower = text.toLowerCase();
+        // Common nav keywords
+        const navKeywords = ['home', 'about', 'contact', 'services', 'products', 'blog', 'news', 'careers', 'team', 'portfolio', 'faq', 'menu'];
+        const navWordCount = navKeywords.filter(kw => lower.includes(kw)).length;
+        // If text contains 3+ nav keywords, it's likely navigation
+        if (navWordCount >= 3) return true;
+        // If text is very short with multiple capitalized words (like "ABOUT DIVISIONS PROJECTS")
+        const words = text.split(/\s+/);
+        const capsWords = words.filter(w => w === w.toUpperCase() && w.length > 2);
+        if (capsWords.length >= 3 && words.length <= 8) return true;
+        return false;
+      };
+
+      // Strategy 1: Immediate siblings (most reliable)
+      const siblingSelectors = [
+        'h1 + p', 'h1 + h2', 'h1 + div > p', 'h1 + span',
+        'h1 + div > span', 'h1 ~ p:first-of-type',
       ];
-      for (const selector of subtitleSelectors) {
+      for (const selector of siblingSelectors) {
         try {
-          const subtitleEl = heroEl.querySelector(selector);
-          if (subtitleEl) {
-            const text = normalizeText((subtitleEl as HTMLElement).innerText || '');
-            // Subtitle should be reasonable length and not be the title
-            if (text && text.length > 10 && text.length < 300 && text !== title) {
+          const el = heroEl.querySelector(selector);
+          if (el) {
+            const text = normalizeText((el as HTMLElement).innerText || '');
+            if (text && text.length > 15 && text.length < 250 && text !== title && !isNavigationText(text)) {
               subtitle = text;
               break;
             }
           }
         } catch (e) {
           // Invalid selector
+        }
+      }
+
+      // Strategy 2: Class-based search (expanded for page builders)
+      if (!subtitle) {
+        const classSelectors = [
+          '.subtitle', '[class*="subtitle"]', '[class*="tagline"]',
+          '[class*="hero-text"]', '[class*="hero__text"]', '[class*="hero-description"]',
+          '[class*="description"]:not(meta)', '[class*="subheading"]',
+          '.hero p', '.hero-content p', '.hero-section p',
+          // Elementor/page builders
+          '.elementor-heading-title + .elementor-widget-text-editor',
+          '.elementor-widget-heading + .elementor-widget-text-editor p',
+          '[class*="elementor-heading"]', '[class*="elementor-text"]',
+          // WordPress
+          '.wp-block-paragraph', '.entry-content p:first-of-type',
+        ];
+        for (const selector of classSelectors) {
+          try {
+            const el = heroEl.querySelector(selector);
+            if (el && el !== h1) {
+              const text = normalizeText((el as HTMLElement).innerText || '');
+              if (text && text.length > 15 && text.length < 250 && text !== title && !isNavigationText(text)) {
+                subtitle = text;
+                break;
+              }
+            }
+          } catch (e) {
+            // Invalid selector
+          }
+        }
+      }
+
+      // Strategy 3: Parent container search (NEW - for complex DOM structures)
+      if (!subtitle && h1) {
+        const parent = h1.parentElement;
+        if (parent) {
+          // Look for text in sibling elements of h1
+          for (const child of Array.from(parent.children)) {
+            if (child === h1) continue;
+            const text = normalizeText((child as HTMLElement).innerText || '');
+            if (text && text.length > 15 && text.length < 250 && text !== title && !isNavigationText(text)) {
+              // Skip if it looks like navigation, button, or CTA
+              if (child.closest('nav, button')) continue;
+              if (child.tagName === 'A' || child.tagName === 'BUTTON') continue;
+              if (child.className.toLowerCase().includes('btn') ||
+                  child.className.toLowerCase().includes('button') ||
+                  child.className.toLowerCase().includes('cta')) continue;
+              subtitle = text;
+              break;
+            }
+          }
+        }
+
+        // Also check grandparent for deeper nesting
+        if (!subtitle) {
+          const grandparent = h1.parentElement?.parentElement;
+          if (grandparent && grandparent !== heroEl) {
+            for (const child of Array.from(grandparent.children)) {
+              if (child.contains(h1)) continue;
+              const text = normalizeText((child as HTMLElement).innerText || '');
+              if (text && text.length > 20 && text.length < 200 && text !== title && !isNavigationText(text)) {
+                if (child.closest('nav, button, a')) continue;
+                if (child.tagName === 'A' || child.tagName === 'BUTTON') continue;
+                subtitle = text;
+                break;
+              }
+            }
+          }
+        }
+      }
+
+      // Strategy 4: Any prominent text in hero after h1 (NEW - last resort)
+      if (!subtitle) {
+        const allTextEls = heroEl.querySelectorAll('p, h2, h3, span, div');
+        let foundH1 = false;
+        for (const el of Array.from(allTextEls)) {
+          if (el === h1 || el.contains(h1) || (h1 && h1.contains(el))) {
+            foundH1 = true;
+            continue;
+          }
+          if (!foundH1) continue; // Only look after h1
+
+          const text = normalizeText((el as HTMLElement).innerText || '');
+          if (text && text.length > 20 && text.length < 200 && text !== title && !isNavigationText(text)) {
+            // Skip buttons/links/CTAs
+            if (el.closest('a, button') || el.tagName === 'A' || el.tagName === 'BUTTON') continue;
+            const classes = el.className.toLowerCase();
+            if (classes.includes('btn') || classes.includes('button') || classes.includes('cta')) continue;
+            // Skip if nested too deep (more than 3 levels from hero)
+            let depth = 0;
+            let parent: Element | null = el;
+            while (parent && parent !== heroEl && depth < 4) {
+              parent = parent.parentElement;
+              depth++;
+            }
+            if (depth >= 4) continue;
+            subtitle = text;
+            break;
+          }
         }
       }
 
@@ -867,6 +988,192 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
   }
 
   /**
+   * Extract content sections from the page.
+   * Looks for text-heavy sections with headings and paragraphs (like "About" or "Our Approach").
+   * These are distinct from feature grids - they're primarily prose content.
+   */
+  private async extractContentSections(
+    client: any,
+    baseUrl: string
+  ): Promise<ContentSection[]> {
+    const result = await client.evaluate(() => {
+      const normalizeText = (text: string): string => {
+        return text.replace(/\s+/g, ' ').trim();
+      };
+
+      const sections: Array<{
+        title: string;
+        content: Array<{
+          type: 'paragraph' | 'heading' | 'list' | 'quote';
+          text?: string;
+          items?: string[];
+        }>;
+        backgroundColor?: string;
+      }> = [];
+
+      // Find all potential content sections (exclude hero, features, testimonials)
+      // Note: Avoiding :has() for broader browser compatibility
+      const sectionSelectors = [
+        'section:not([class*="hero"]):not([class*="testimonial"]):not([class*="feature"])',
+        '[class*="section"]:not([class*="hero"]):not([class*="testimonial"]):not([class*="feature"])',
+        '[class*="content-block"]',
+        '[class*="about"]',
+        '[class*="approach"]',
+        '[class*="story"]',
+        '[class*="mission"]',
+        '[class*="vision"]',
+        '[class*="values"]',
+        // WordPress blocks - cover blocks often contain important content sections
+        '.wp-block-cover',
+        '.wp-block-group',
+        '.wp-block-media-text',
+        // Elementor/page builder
+        '.elementor-section:not([class*="hero"])',
+        '[data-elementor-type="section"]',
+      ];
+
+      const sectionEls = document.querySelectorAll(sectionSelectors.join(', '));
+      const processedTitles = new Set<string>();
+
+      for (const section of Array.from(sectionEls)) {
+        // Skip header/footer/nav
+        if (section.closest('header, footer, nav, [role="navigation"]')) continue;
+
+        // Skip sections that contain h1 (likely hero sections)
+        if (section.querySelector('h1')) continue;
+
+        // Skip if it looks like a testimonials or features section
+        const sectionClasses = section.className.toLowerCase();
+        if (sectionClasses.includes('testimonial') ||
+            sectionClasses.includes('feature') ||
+            sectionClasses.includes('stat') ||
+            sectionClasses.includes('counter') ||
+            sectionClasses.includes('team') ||
+            sectionClasses.includes('client') ||
+            sectionClasses.includes('logo')) {
+          continue;
+        }
+
+        // Look for section heading (h2 or h3)
+        const heading = section.querySelector('h2, h3');
+        if (!heading) continue;
+
+        const headingText = normalizeText(heading.textContent || '');
+        if (!headingText || headingText.length < 5) continue;
+
+        // Skip duplicates
+        if (processedTitles.has(headingText.toLowerCase())) continue;
+
+        // Skip generic headings that are likely navigation or footer
+        const genericHeadings = ['menu', 'navigation', 'links', 'footer', 'copyright'];
+        if (genericHeadings.some(g => headingText.toLowerCase().includes(g))) continue;
+
+        // Gather content blocks
+        const contentBlocks: Array<{
+          type: 'paragraph' | 'heading' | 'list' | 'quote';
+          text?: string;
+          items?: string[];
+        }> = [];
+
+        let totalTextLength = 0;
+        let hasSubheading = false;
+
+        // Check for secondary headings (h2 after the first, h3, h4)
+        // These are often important content even without paragraphs
+        const allHeadings = section.querySelectorAll('h2, h3, h4');
+        let isFirst = true;
+        for (const h of Array.from(allHeadings)) {
+          if (isFirst) {
+            isFirst = false;
+            continue; // Skip the section title
+          }
+          const text = normalizeText(h.textContent || '');
+          // Capture meaningful headings (like "Nothing is impossible...")
+          if (text && text.length > 20 && text.length < 200 && text !== headingText) {
+            contentBlocks.push({
+              type: 'heading',
+              text,
+            });
+            totalTextLength += text.length;
+            hasSubheading = true;
+          }
+        }
+
+        // Gather paragraph content
+        const paragraphs = section.querySelectorAll('p');
+        for (const p of Array.from(paragraphs)) {
+          const text = normalizeText(p.textContent || '');
+          // Minimum length to avoid nav items, short captions
+          if (text && text.length > 40) {
+            contentBlocks.push({
+              type: 'paragraph',
+              text,
+            });
+            totalTextLength += text.length;
+          }
+        }
+
+        // Also check for lists
+        const lists = section.querySelectorAll('ul:not([class*="nav"]):not([class*="menu"]), ol');
+        for (const list of Array.from(lists)) {
+          const items: string[] = [];
+          const listItems = list.querySelectorAll('li');
+          for (const li of Array.from(listItems)) {
+            const text = normalizeText(li.textContent || '');
+            if (text && text.length > 10 && text.length < 200) {
+              items.push(text);
+            }
+          }
+          if (items.length >= 2) {
+            contentBlocks.push({
+              type: 'list',
+              items,
+            });
+            totalTextLength += items.join(' ').length;
+          }
+        }
+
+        // Check for blockquotes
+        const quotes = section.querySelectorAll('blockquote');
+        for (const quote of Array.from(quotes)) {
+          const text = normalizeText(quote.textContent || '');
+          if (text && text.length > 20) {
+            contentBlocks.push({
+              type: 'quote',
+              text,
+            });
+            totalTextLength += text.length;
+          }
+        }
+
+        // Include if has meaningful content:
+        // - At least 100 chars of prose content, OR
+        // - Has a meaningful subheading (even short titles like "The Corica Way to mine")
+        if ((contentBlocks.length > 0 && totalTextLength >= 100) ||
+            (hasSubheading && totalTextLength >= 15)) {
+          processedTitles.add(headingText.toLowerCase());
+
+          const bgColor = window.getComputedStyle(section).backgroundColor;
+          sections.push({
+            title: headingText,
+            content: contentBlocks,
+            backgroundColor: bgColor !== 'rgba(0, 0, 0, 0)' ? bgColor : undefined,
+          });
+        }
+      }
+
+      return sections.slice(0, 5); // Max 5 content sections
+    });
+
+    // Map to ContentSection type
+    return result.map((section: any): ContentSection => ({
+      type: 'content',
+      title: section.title,
+      content: section.content,
+    }));
+  }
+
+  /**
    * Extract testimonials section from the page.
    * Looks for quotes with attribution, often in carousels.
    * More strict detection to avoid false positives.
@@ -1231,10 +1538,15 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
         copyright = (copyrightEl as HTMLElement).innerText?.trim() || '';
       }
 
-      // Extract contact info
+      // Extract contact info - uses both semantic HTML and pattern matching
       const contact: { address?: string; phone?: string; email?: string } = {};
 
-      const addressEl = footer.querySelector('address, [class*="address"]');
+      // Get footer text and HTML for pattern matching
+      const footerText = (footer as HTMLElement).innerText || '';
+      const footerHtml = footer.innerHTML || '';
+
+      // Strategy 1: Semantic HTML (existing)
+      const addressEl = footer.querySelector('address, [class*="address"], [class*="location"]');
       if (addressEl) {
         contact.address = (addressEl as HTMLElement).innerText?.trim();
       }
@@ -1247,6 +1559,110 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
       const emailLink = footer.querySelector('a[href^="mailto:"]');
       if (emailLink) {
         contact.email = emailLink.textContent?.trim() || emailLink.getAttribute('href')?.replace('mailto:', '');
+      }
+
+      // Strategy 2: Pattern matching for plain text (NEW)
+
+      // Email - check text and mailto links in HTML
+      if (!contact.email) {
+        const emailPattern = /[\w.-]+@[\w.-]+\.[a-z]{2,}/gi;
+        const mailtoMatch = footerHtml.match(/mailto:([\w.-]+@[\w.-]+\.[a-z]{2,})/i);
+        const textEmailMatch = footerText.match(emailPattern);
+        if (mailtoMatch) {
+          contact.email = mailtoMatch[1];
+        } else if (textEmailMatch) {
+          contact.email = textEmailMatch[0];
+        }
+      }
+
+      // Phone - various international formats
+      if (!contact.phone) {
+        const phonePatterns = [
+          // US/Canada: (123) 456-7890 or 123-456-7890 or +1 123 456 7890
+          /(?:\+?1[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}/,
+          // International with country code: +XX XXX XXX XXXX
+          /\+\d{1,3}[-.\s]?\d{2,4}[-.\s]?\d{2,4}[-.\s]?\d{2,4}/,
+          // Generic: XXXX XXX XXX or similar patterns
+          /\d{4}[-.\s]\d{3}[-.\s]\d{3}/,
+        ];
+        for (const pattern of phonePatterns) {
+          const match = footerText.match(pattern);
+          if (match) {
+            contact.phone = match[0].trim();
+            break;
+          }
+        }
+      }
+
+      // Location - pattern matching for common location patterns
+      if (!contact.address) {
+        const locationPatterns = [
+          // "Located in City" or "Based in City, Country"
+          /(?:located?\s+(?:in|at)|based\s+in|headquarters?:?|office:?|location:?)\s*([^.\n,]{3,50}(?:,\s*[^.\n]{2,30})?)/i,
+          // "City, Country" with comma
+          /(?:^|[•\-\n])\s*([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?,\s*[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)/m,
+          // "City Country" without comma (like "Abidjan Côte d'Ivoire")
+          // Match city name followed by known country patterns
+          /\b([A-Z][a-z]+(?:\s+[A-Z][a-zÀ-ÿ']+)*)\b/gm,
+        ];
+
+        // First try structured patterns
+        for (let i = 0; i < locationPatterns.length - 1; i++) {
+          const match = footerText.match(locationPatterns[i]);
+          if (match && match[1]) {
+            const location = match[1].trim();
+            if (location.length >= 5 && location.length <= 80) {
+              contact.address = location;
+              break;
+            }
+          }
+        }
+
+        // Fallback: Look for lines that look like locations
+        // Check for patterns like "City Country" or "City\nCountry" in footer
+        if (!contact.address) {
+          // Split by line breaks and look for location-like lines
+          const lines = footerText.split(/[\n\r]+/).map(l => l.trim()).filter(l => l);
+
+          // Common country/region indicators
+          const locationIndicators = [
+            'd\'ivoire', 'côte', 'africa', 'ghana', 'nigeria', 'kenya', 'south africa',
+            'australia', 'usa', 'uk', 'canada', 'france', 'germany', 'spain', 'italy',
+            'netherlands', 'belgium', 'switzerland', 'austria', 'singapore', 'dubai',
+            'emirates', 'india', 'china', 'japan', 'brazil', 'mexico'
+          ];
+
+          for (const line of lines) {
+            const lower = line.toLowerCase();
+            // Skip lines that are clearly not locations
+            if (lower.includes('©') || lower.includes('copyright') ||
+                lower.includes('privacy') || lower.includes('terms') ||
+                lower.includes('designed by') || lower.length < 5 || lower.length > 80) {
+              continue;
+            }
+
+            // Check if line contains location indicator
+            if (locationIndicators.some(ind => lower.includes(ind))) {
+              contact.address = line;
+              break;
+            }
+          }
+        }
+      }
+
+      // Copyright - enhanced pattern matching
+      if (!copyright) {
+        const copyrightPatterns = [
+          /(?:©|\(c\)|copyright)\s*(\d{4})?\s*([^.\n]*(?:all\s+rights\s+reserved)?)/i,
+          /(\d{4})\s*[-–]\s*(\d{4})?\s*([^.\n]*)/i,  // 2020-2024 Company Name
+        ];
+        for (const pattern of copyrightPatterns) {
+          const match = footerText.match(pattern);
+          if (match) {
+            copyright = match[0].trim();
+            break;
+          }
+        }
       }
 
       return {
