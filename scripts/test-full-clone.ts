@@ -48,10 +48,10 @@ async function main() {
     console.log('\n=== CHECKING GENERATED FILES ===');
 
     const filesToCheck = [
-      'nextjs/app/page.tsx',
-      'nextjs/app/globals.css',
-      'nextjs/tailwind.config.ts',
-      'nextjs/app/layout.tsx',
+      'generated/nextjs/app/page.tsx',
+      'generated/nextjs/app/globals.css',
+      'generated/nextjs/tailwind.config.ts',
+      'generated/nextjs/app/layout.tsx',
     ];
 
     for (const file of filesToCheck) {
@@ -72,7 +72,7 @@ async function main() {
     // List all generated files
     console.log('\n=== ALL GENERATED FILES ===');
     try {
-      const generatedDir = path.join(cloneDir, 'nextjs');
+      const generatedDir = path.join(cloneDir, 'generated', 'nextjs');
       const listFiles = async (dir: string, prefix = '') => {
         const entries = await fs.readdir(dir, { withFileTypes: true });
         for (const entry of entries) {

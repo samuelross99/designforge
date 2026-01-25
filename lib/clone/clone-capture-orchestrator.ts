@@ -43,6 +43,10 @@ import {
   type NavigationExtractionResult,
 } from './extractors/navigation-extractor';
 import {
+  SectionContentExtractor,
+  type PageContent,
+} from './extractors/section-content-extractor';
+import {
   type ExtractionContext,
   type ExtractionResult,
   generatePageId,
@@ -143,6 +147,7 @@ export class CloneCaptureOrchestrator {
   private brandExtractor: BrandExtractor;
   private metadataExtractor: MetadataExtractor;
   private navigationExtractor: NavigationExtractor;
+  private sectionContentExtractor: SectionContentExtractor;
 
   // State
   private discoveredUrls: string[] = [];
@@ -173,6 +178,7 @@ export class CloneCaptureOrchestrator {
     this.brandExtractor = new BrandExtractor();
     this.metadataExtractor = new MetadataExtractor();
     this.navigationExtractor = new NavigationExtractor();
+    this.sectionContentExtractor = new SectionContentExtractor();
   }
 
   /**
@@ -491,7 +497,7 @@ export class CloneCaptureOrchestrator {
       };
 
       // Run extractors in parallel
-      const [htmlResult, cssResult, metadataResult] = await Promise.all([
+      const [htmlResult, cssResult, metadataResult, sectionContentResult] = await Promise.all([
         this.config.cloneConfig.extractCopy
           ? this.htmlExtractor.extract(extractionContext)
           : Promise.resolve(undefined),
@@ -501,6 +507,8 @@ export class CloneCaptureOrchestrator {
         this.config.cloneConfig.extractMetadata
           ? this.metadataExtractor.extract(extractionContext)
           : Promise.resolve(undefined),
+        // Always extract section content for page generation
+        this.sectionContentExtractor.extract(extractionContext),
       ]);
 
       // Take screenshots at configured breakpoints
@@ -524,6 +532,7 @@ export class CloneCaptureOrchestrator {
         htmlContent: htmlResult,
         css: cssResult,
         metadata: metadataResult,
+        sectionContent: sectionContentResult,
         durationMs: Date.now() - startTime,
       };
 

@@ -23,6 +23,7 @@ import type {
   TemplateSelectionResult,
   FeatureCompositionResult,
 } from '../../types/template';
+import type { StyleTokens } from '../../types/style-tokens';
 import {
   TailwindGenerator,
 } from './tailwind-generator';
@@ -33,6 +34,10 @@ import {
 import {
   PageGenerator,
 } from './page-generator';
+import {
+  StyleTokenMapper,
+  createStyleTokenMapper,
+} from './style-token-mapper';
 import {
   loadTemplate,
   loadTemplateWithSmartSelection,
@@ -134,18 +139,51 @@ export class NextJSGenerator {
   private templateSelection?: TemplateSelectionResult;
   private featureComposition?: FeatureCompositionResult;
 
+  // Style token support
+  private styleTokenMapper: StyleTokenMapper;
+  private cachedStyleTokens?: StyleTokens;
+
   constructor(config: NextJSGeneratorConfig) {
     this.config = config;
     this.projectDir = join(config.outputDir, 'nextjs');
 
     this.tailwindGenerator = new TailwindGenerator();
     this.componentExtractor = new ComponentExtractor();
+    this.styleTokenMapper = createStyleTokenMapper({
+      preferCustomClasses: true,
+      includeRawValues: config.verbose,
+    });
+
+    // Build style tokens from CSS extraction
+    const styleTokens = this.buildStyleTokens();
+
     this.pageGenerator = new PageGenerator({
       typescript: config.cloneConfig.typescript,
       appRouter: true,
       includeMetadata: true,
       assetManifest: config.assetManifest,
+      styleTokens,
     });
+  }
+
+  /**
+   * Build style tokens from CSS extraction data.
+   */
+  private buildStyleTokens(): StyleTokens | undefined {
+    const cssResult = this.config.siteExtraction.combinedCSS;
+    if (!cssResult) {
+      this.log('No CSS extraction data available for style tokens');
+      return undefined;
+    }
+
+    try {
+      this.cachedStyleTokens = this.styleTokenMapper.mapToTokens(cssResult);
+      this.log(`Built style tokens with ${this.cachedStyleTokens.customClasses.length} custom classes`);
+      return this.cachedStyleTokens;
+    } catch (error) {
+      this.log(`Failed to build style tokens: ${error}`);
+      return undefined;
+    }
   }
 
   /**
@@ -520,13 +558,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     const result = this.componentExtractor.extract(this.config.siteExtraction.pages);
     this.componentPatterns = result.patterns;
 
-    // Update page generator with patterns and asset manifest
+    // Update page generator with patterns, asset manifest, and style tokens
     this.pageGenerator = new PageGenerator({
       typescript: this.config.cloneConfig.typescript,
       appRouter: true,
       includeMetadata: true,
       componentPatterns: this.componentPatterns,
       assetManifest: this.config.assetManifest,
+      styleTokens: this.cachedStyleTokens,
     });
   }
 

@@ -168,6 +168,15 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
   }
 
   /**
+   * Normalize text by collapsing whitespace and newlines.
+   */
+  private normalizeText(text: string): string {
+    return text
+      .replace(/\s+/g, ' ')  // Collapse all whitespace to single spaces
+      .trim();
+  }
+
+  /**
    * Extract the hero section from the page.
    * Looks for the first large section with h1, background image/video, and CTA buttons.
    */
@@ -176,74 +185,169 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
     baseUrl: string
   ): Promise<HeroSection | null> {
     const result = await client.evaluate(() => {
-      // Common hero section selectors
+      // Helper to normalize text inside the evaluate
+      const normalizeText = (text: string): string => {
+        return text.replace(/\s+/g, ' ').trim();
+      };
+
+      // Common hero section selectors - expanded for page builders
       const heroSelectors = [
         'section[class*="hero"]',
         'div[class*="hero"]',
-        '[class*="banner"]',
+        '[class*="banner"]:not(header [class*="banner"])',
+        // Elementor
         '.elementor-section:first-of-type',
+        '.elementor-top-section:first-of-type',
+        '[data-elementor-type="wp-page"] > .elementor-section:first-child',
+        // WordPress page builders
+        '.wp-block-cover:first-of-type',
+        '.fl-builder-content > .fl-row:first-child',
+        // Generic
         'header + section',
+        'header + div[class*="section"]',
         'main > section:first-of-type',
+        'main > div[class*="section"]:first-of-type',
         '[data-section="hero"]',
+        // Full-width sections that might be heroes
+        '[class*="full-width"]:first-of-type',
+        '[class*="fullwidth"]:first-of-type',
       ];
 
       let heroEl: Element | null = null;
 
       // Try each selector
       for (const selector of heroSelectors) {
-        const el = document.querySelector(selector);
-        if (el) {
-          heroEl = el;
-          break;
+        try {
+          const el = document.querySelector(selector);
+          if (el) {
+            // Verify it's actually a hero-like section (has h1 or large text)
+            const hasH1 = el.querySelector('h1');
+            const hasLargeHeading = el.querySelector('[class*="heading"], [class*="title"]');
+            const isLargeSection = el.getBoundingClientRect().height > 300;
+
+            if (hasH1 || (hasLargeHeading && isLargeSection)) {
+              heroEl = el;
+              break;
+            }
+          }
+        } catch (e) {
+          // Invalid selector, continue
         }
       }
 
       // Fallback: find section containing h1
       if (!heroEl) {
-        const h1 = document.querySelector('main h1, article h1');
+        const h1 = document.querySelector('main h1, article h1, body h1');
         if (h1) {
-          heroEl = h1.closest('section') || h1.parentElement?.closest('div[class]');
+          heroEl = h1.closest('section') || h1.closest('[class*="section"]') || h1.parentElement?.closest('div[class]');
         }
       }
 
       if (!heroEl) return null;
 
-      // Extract title (h1)
-      const h1 = heroEl.querySelector('h1');
-      const title = h1?.innerText?.trim() || '';
+      // Extract title (h1 or first large heading)
+      const h1 = heroEl.querySelector('h1') || heroEl.querySelector('[class*="heading"]:first-of-type, [class*="title"]:first-of-type');
+      const rawTitle = (h1 as HTMLElement)?.innerText || '';
+      const title = normalizeText(rawTitle);
 
       if (!title) return null;
 
       // Extract subtitle (usually p or h2 near h1)
       let subtitle = '';
-      const subtitleEl = heroEl.querySelector('h1 + p, h1 + h2, .subtitle, [class*="subtitle"], [class*="tagline"]');
-      if (subtitleEl) {
-        subtitle = (subtitleEl as HTMLElement).innerText?.trim() || '';
+      const subtitleSelectors = [
+        'h1 + p', 'h1 + h2', 'h1 + div > p',
+        '.subtitle', '[class*="subtitle"]', '[class*="tagline"]',
+        '[class*="description"]:not(meta)', '[class*="subheading"]',
+        // Page builder specific
+        '.elementor-heading-title + .elementor-widget-text-editor',
+        '.elementor-widget-heading + .elementor-widget-text-editor p',
+      ];
+      for (const selector of subtitleSelectors) {
+        try {
+          const subtitleEl = heroEl.querySelector(selector);
+          if (subtitleEl) {
+            const text = normalizeText((subtitleEl as HTMLElement).innerText || '');
+            // Subtitle should be reasonable length and not be the title
+            if (text && text.length > 10 && text.length < 300 && text !== title) {
+              subtitle = text;
+              break;
+            }
+          }
+        } catch (e) {
+          // Invalid selector
+        }
       }
 
-      // Extract CTAs (buttons/links)
-      const ctaElements = heroEl.querySelectorAll('a[class*="btn"], a[class*="button"], button, a[class*="cta"]');
+      // Extract CTAs (buttons/links) - expanded for page builders
+      const ctaSelectors = [
+        'a[class*="btn"]', 'a[class*="button"]', 'button',
+        'a[class*="cta"]', 'a[class*="action"]',
+        // Elementor
+        '.elementor-button', '.elementor-widget-button a',
+        // WordPress
+        '.wp-block-button a', '.wp-block-button__link',
+        // Generic styled links
+        'a[class*="link"][class*="primary"]',
+        'a[class*="link"][class*="secondary"]',
+      ];
+      const ctaElements = heroEl.querySelectorAll(ctaSelectors.join(', '));
       const ctas: Array<{ text: string; href: string; variant: string }> = [];
 
+      const seenCtas = new Set<string>();
       ctaElements.forEach((el, i) => {
-        const text = (el as HTMLElement).innerText?.trim();
+        const text = normalizeText((el as HTMLElement).innerText || '');
         const href = el.getAttribute('href') || '#';
-        if (text && text.length < 50) {
-          ctas.push({
-            text,
-            href,
-            variant: i === 0 ? 'primary' : 'secondary',
-          });
-        }
+        // Skip if already seen, empty, too long, or navigation-like
+        if (!text || text.length > 50 || seenCtas.has(text.toLowerCase())) return;
+        if (['home', 'about', 'contact', 'menu'].includes(text.toLowerCase())) return;
+
+        seenCtas.add(text.toLowerCase());
+        ctas.push({
+          text,
+          href,
+          variant: ctas.length === 0 ? 'primary' : 'secondary',
+        });
       });
 
-      // Extract background image
+      // Extract background image - check multiple elements for page builders
       let backgroundImage: { src: string; alt: string } | null = null;
+
+      // Check the hero element itself
       const bgStyle = getComputedStyle(heroEl).backgroundImage;
       if (bgStyle && bgStyle !== 'none') {
         const match = bgStyle.match(/url\(['"]?([^'"]+)['"]?\)/);
         if (match) {
           backgroundImage = { src: match[1], alt: 'Hero background' };
+        }
+      }
+
+      // Check child elements for background images (common in page builders)
+      if (!backgroundImage) {
+        const bgContainers = heroEl.querySelectorAll(
+          '[class*="background"], [class*="bg-"], [data-bg], .elementor-background-overlay'
+        );
+        for (const container of Array.from(bgContainers)) {
+          const style = getComputedStyle(container);
+          if (style.backgroundImage && style.backgroundImage !== 'none') {
+            const match = style.backgroundImage.match(/url\(['"]?([^'"]+)['"]?\)/);
+            if (match) {
+              backgroundImage = { src: match[1], alt: 'Hero background' };
+              break;
+            }
+          }
+        }
+      }
+
+      // Check for data attributes used by lazy loaders
+      if (!backgroundImage) {
+        const lazyBgEl = heroEl.querySelector('[data-bg], [data-background], [data-src]');
+        if (lazyBgEl) {
+          const bgUrl = lazyBgEl.getAttribute('data-bg') ||
+                        lazyBgEl.getAttribute('data-background') ||
+                        lazyBgEl.getAttribute('data-src');
+          if (bgUrl) {
+            backgroundImage = { src: bgUrl, alt: 'Hero background' };
+          }
         }
       }
 
@@ -471,6 +575,11 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
     baseUrl: string
   ): Promise<FeaturesSection[]> {
     const result = await client.evaluate(() => {
+      // Helper to normalize text
+      const normalizeText = (text: string): string => {
+        return text.replace(/\s+/g, ' ').trim();
+      };
+
       const sections: Array<{
         title?: string;
         subtitle?: string;
@@ -484,27 +593,67 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
         layout: string;
       }> = [];
 
-      // Find feature-like sections
-      const featureSelectors = [
-        'section[class*="feature"]',
-        'section[class*="service"]',
-        'div[class*="feature"]',
-        '[class*="card-grid"]',
-        '.elementor-section[class*="feature"]',
+      // Extended card selectors for page builders
+      const cardSelectors = [
+        // Generic
+        '[class*="card"]', '[class*="feature"]', '[class*="service"]',
+        '[class*="item"]:not(li)', '[class*="box"]:not(input)',
+        // Division/department showcases (common in corporate sites)
+        '[class*="division"]', '[class*="department"]', '[class*="sector"]',
+        '[class*="brand"]', '[class*="company"]', '[class*="business-unit"]',
+        // Elementor
+        '.elementor-widget-icon-box', '.elementor-widget-image-box',
+        '.elementor-widget-flip-box', '.elementor-column',
+        // WordPress
+        '.wp-block-column', '.fl-col',
+        // Grid items
+        '[class*="grid"] > div', '[class*="grid"] > article',
+        '[class*="col-"]', '[class*="column"]',
+        // Slider/carousel items
+        '.swiper-slide', '.slick-slide', '.owl-item',
+        '[class*="slider"] > div', '[class*="carousel"] > div',
+        '[class*="slide"]:not([class*="slider"])',
+        '.glide__slide', '.flickity-cell',
+        // Link blocks (common for division links)
+        'a[class*="block"]', 'a[class*="card"]', 'a[class*="link-box"]',
+      ].join(', ');
+
+      // Find all potential section containers (skip header/footer)
+      const sectionSelectors = [
+        'main section', 'main > div[class*="section"]',
+        'article section', '#content section',
+        // Elementor sections (not the first one which is likely hero)
+        '.elementor-section:not(:first-child)',
+        '.elementor-top-section:not(:first-child)',
+        // Slider/carousel containers
+        '[class*="slider-section"]', '[class*="carousel-section"]',
+        '.swiper-container', '.swiper', '.slick-slider', '.owl-carousel',
+        '[class*="slider"]:not([class*="slide"]):not(input)',
+        '[class*="carousel"]:not([class*="item"])',
+        // Division/showcase sections
+        '[class*="divisions"]', '[class*="brands"]', '[class*="companies"]',
+        '[class*="services-section"]', '[class*="showcase"]',
+        // Generic sections
+        'section:not(header section):not(footer section)',
+        'div[class*="section"]:not(header *):not(footer *)',
       ];
 
-      const potentialSections = document.querySelectorAll(featureSelectors.join(', '));
-
-      // Also check for sections with multiple similar child elements
-      const allSections = document.querySelectorAll('section, div[class*="section"]');
+      const allSections = document.querySelectorAll(sectionSelectors.join(', '));
 
       for (const section of Array.from(allSections)) {
-        // Look for repeated card-like structures
-        const cards = section.querySelectorAll(
-          '[class*="card"], [class*="feature"], [class*="service"], [class*="item"], .elementor-widget-icon-box'
-        );
+        // Skip if this looks like header, footer, or nav
+        const classes = section.className.toLowerCase();
+        if (classes.includes('header') || classes.includes('footer') ||
+            classes.includes('nav') || classes.includes('menu') ||
+            classes.includes('hero')) {
+          continue;
+        }
 
-        if (cards.length >= 3) {
+        // Look for repeated card-like structures
+        const cards = section.querySelectorAll(cardSelectors);
+
+        // Need at least 2 similar items (reduced from 3 for better detection)
+        if (cards.length >= 2) {
           const items: Array<{
             title: string;
             description: string;
@@ -514,14 +663,83 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
           }> = [];
 
           cards.forEach((card) => {
-            const titleEl = card.querySelector('h3, h4, [class*="title"], [class*="heading"]');
-            const descEl = card.querySelector('p, [class*="desc"], [class*="content"]');
-            const iconEl = card.querySelector('i, svg, [class*="icon"]');
-            const imgEl = card.querySelector('img');
-            const linkEl = card.querySelector('a[href]');
+            // Skip if card is too small (likely not a real content card)
+            const rect = card.getBoundingClientRect();
+            if (rect.width < 100 || rect.height < 50) return;
 
-            const title = titleEl?.textContent?.trim() || '';
-            const description = descEl?.textContent?.trim() || '';
+            // Check if card itself is an anchor element
+            const isAnchorCard = card.tagName.toLowerCase() === 'a';
+
+            // Find title - try multiple selectors
+            const titleSelectors = [
+              'h2', 'h3', 'h4', 'h5', 'h6',
+              '[class*="title"]', '[class*="heading"]', '[class*="name"]',
+              '.elementor-heading-title', '.elementor-icon-box-title',
+              // Overlay text (common in slider cards)
+              '[class*="overlay"] span', '[class*="overlay"] div',
+              '[class*="caption"]', '[class*="label"]',
+              'strong:first-child', 'b:first-child',
+              // Spans with specific styling
+              'span[class*="text"]', 'span[class*="name"]',
+            ];
+            let titleEl: Element | null = null;
+            for (const sel of titleSelectors) {
+              titleEl = card.querySelector(sel);
+              if (titleEl && titleEl.textContent?.trim()) break;
+              titleEl = null;
+            }
+
+            // Find description
+            const descSelectors = [
+              'p:not([class*="title"])', '[class*="desc"]', '[class*="content"]',
+              '[class*="text"]:not([class*="title"])', '[class*="excerpt"]',
+              '.elementor-icon-box-description', '.elementor-widget-text-editor',
+              '[class*="subtitle"]', '[class*="tagline"]',
+            ];
+            let descEl: Element | null = null;
+            for (const sel of descSelectors) {
+              descEl = card.querySelector(sel);
+              if (descEl && descEl !== titleEl && descEl.textContent?.trim()) break;
+              descEl = null;
+            }
+
+            const iconEl = card.querySelector('i, svg, [class*="icon"], .elementor-icon');
+            const imgEl = card.querySelector('img:not([class*="icon"])');
+
+            // For anchor cards, the card itself is the link
+            const linkEl = isAnchorCard ? card : card.querySelector('a[href]');
+
+            let title = normalizeText(titleEl?.textContent || '');
+            const description = normalizeText(descEl?.textContent || '');
+
+            // Fallback: try to get title from image alt text
+            if (!title && imgEl) {
+              const altText = imgEl.getAttribute('alt');
+              if (altText && altText.length > 2 && altText.length < 50) {
+                title = normalizeText(altText);
+              }
+            }
+
+            // Fallback: try to get title from link text or aria-label
+            if (!title && linkEl) {
+              const ariaLabel = linkEl.getAttribute('aria-label');
+              const linkTitle = linkEl.getAttribute('title');
+              if (ariaLabel && ariaLabel.length > 2 && ariaLabel.length < 50) {
+                title = normalizeText(ariaLabel);
+              } else if (linkTitle && linkTitle.length > 2 && linkTitle.length < 50) {
+                title = normalizeText(linkTitle);
+              } else if (isAnchorCard) {
+                // For anchor cards, try direct text content (excluding nested elements)
+                const directText = Array.from(card.childNodes)
+                  .filter(node => node.nodeType === Node.TEXT_NODE)
+                  .map(node => node.textContent?.trim())
+                  .filter(Boolean)
+                  .join(' ');
+                if (directText && directText.length > 2 && directText.length < 50) {
+                  title = normalizeText(directText);
+                }
+              }
+            }
 
             if (title || description) {
               const item: any = {
@@ -548,16 +766,67 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
             }
           });
 
-          if (items.length >= 3) {
-            // Extract section title
-            const titleEl = section.querySelector(':scope > h2, :scope > [class*="title"] > h2, :scope > div > h2');
-            const subtitleEl = section.querySelector(':scope > p, :scope > [class*="subtitle"]');
+          // Deduplicate items within this section (sliders often have cloned slides)
+          const seenItemKeys = new Set<string>();
+          const uniqueItems = items.filter((item) => {
+            // Create a key from title + href for uniqueness
+            const key = `${item.title}|${item.href || ''}`;
+            if (seenItemKeys.has(key)) {
+              return false;
+            }
+            seenItemKeys.add(key);
+            return true;
+          });
+
+          if (uniqueItems.length >= 2) {
+            // Extract section title with expanded selectors
+            const titleSelectors = [
+              ':scope > h2', ':scope > [class*="title"] h2', ':scope > div > h2',
+              ':scope > header h2', ':scope h2:first-of-type',
+              '.elementor-heading-title', '[class*="section-title"]',
+            ];
+            let sectionTitle = '';
+            for (const sel of titleSelectors) {
+              try {
+                const titleEl = section.querySelector(sel);
+                if (titleEl) {
+                  sectionTitle = normalizeText(titleEl.textContent || '');
+                  // Make sure it's not one of the item titles
+                  if (!uniqueItems.some(item => item.title === sectionTitle)) {
+                    break;
+                  }
+                  sectionTitle = '';
+                }
+              } catch (e) {
+                // Invalid selector
+              }
+            }
+
+            const subtitleSelectors = [
+              ':scope > p', ':scope > [class*="subtitle"]', ':scope > [class*="description"]',
+              ':scope > div > p:first-of-type', '.section-subtitle',
+            ];
+            let sectionSubtitle = '';
+            for (const sel of subtitleSelectors) {
+              try {
+                const subtitleEl = section.querySelector(sel);
+                if (subtitleEl) {
+                  sectionSubtitle = normalizeText(subtitleEl.textContent || '');
+                  if (sectionSubtitle && sectionSubtitle !== sectionTitle && sectionSubtitle.length < 200) {
+                    break;
+                  }
+                  sectionSubtitle = '';
+                }
+              } catch (e) {
+                // Invalid selector
+              }
+            }
 
             sections.push({
-              title: titleEl?.textContent?.trim(),
-              subtitle: subtitleEl?.textContent?.trim(),
-              items,
-              layout: cards.length <= 3 ? 'icons' : 'grid',
+              title: sectionTitle || undefined,
+              subtitle: sectionSubtitle || undefined,
+              items: uniqueItems,
+              layout: uniqueItems.length <= 3 ? 'icons' : 'grid',
             });
           }
         }
@@ -568,14 +837,15 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
       const seenItems = new Set<string>();
 
       for (const section of sections) {
-        const key = section.items.map(i => i.title).join('|');
-        if (!seenItems.has(key)) {
+        // Create key from sorted item titles for better deduplication
+        const key = section.items.map(i => i.title).sort().join('|');
+        if (!seenItems.has(key) && section.items.length > 0) {
           seenItems.add(key);
           unique.push(section);
         }
       }
 
-      return unique.slice(0, 3); // Max 3 feature sections
+      return unique.slice(0, 5); // Max 5 feature sections
     });
 
     return result.map((section: any): FeaturesSection => ({
@@ -599,38 +869,51 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
   /**
    * Extract testimonials section from the page.
    * Looks for quotes with attribution, often in carousels.
+   * More strict detection to avoid false positives.
    */
   private async extractTestimonialsSection(
     client: any,
     baseUrl: string
   ): Promise<TestimonialsSection | null> {
     const result = await client.evaluate(() => {
-      // Find testimonial sections
-      const selectors = [
+      const normalizeText = (text: string): string => {
+        return text.replace(/\s+/g, ' ').trim();
+      };
+
+      // Find testimonial sections - more specific selectors
+      const sectionSelectors = [
         'section[class*="testimonial"]',
-        '[class*="testimonial"]',
-        '[class*="review"]',
-        '[class*="quote"]',
-        '.owl-carousel',
-        '.slick-slider',
-        '[class*="carousel"]',
+        'div[class*="testimonial"]:not([class*="item"])',
+        'section[class*="review"]',
+        'section[class*="quote"]',
+        '[class*="testimonials-section"]',
+        '[class*="reviews-section"]',
+        '[data-section="testimonials"]',
       ];
 
       let section: Element | null = null;
 
-      for (const selector of selectors) {
-        const el = document.querySelector(selector);
-        if (el) {
-          // Verify it contains quotes
-          const hasQuotes = el.querySelector('blockquote, [class*="quote"], q');
-          const hasText = (el.textContent?.length || 0) > 50;
-          if (hasQuotes || hasText) {
-            section = el;
-            break;
+      for (const selector of sectionSelectors) {
+        try {
+          const el = document.querySelector(selector);
+          if (el) {
+            // Verify it looks like testimonials (has blockquote or multiple similar items with text)
+            const hasBlockquote = el.querySelector('blockquote');
+            const hasQuoteClass = el.querySelector('[class*="quote-text"], [class*="testimonial-text"]');
+            const hasQuoteIcon = el.querySelector('[class*="quote-icon"], .fa-quote');
+
+            if (hasBlockquote || hasQuoteClass || hasQuoteIcon) {
+              section = el;
+              break;
+            }
           }
+        } catch (e) {
+          // Invalid selector
         }
       }
 
+      // If no explicit testimonial section found, don't try to guess
+      // (reduces false positives)
       if (!section) return null;
 
       const items: Array<{
@@ -641,57 +924,127 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
         avatar?: { src: string; alt: string };
       }> = [];
 
-      // Find individual testimonial items
-      const testimonialItems = section.querySelectorAll(
-        '[class*="testimonial"], [class*="review"], [class*="item"], .owl-item, .slick-slide'
-      );
+      // Find individual testimonial items - more specific selectors
+      const itemSelectors = [
+        '[class*="testimonial-item"]', '[class*="testimonial-card"]',
+        '[class*="review-item"]', '[class*="review-card"]',
+        '.testimonial', '.review',
+        '[class*="slide"]:has(blockquote)', '.owl-item', '.slick-slide',
+        // Elementor
+        '.elementor-testimonial', '.elementor-widget-testimonial-carousel',
+      ].join(', ');
+
+      const testimonialItems = section.querySelectorAll(itemSelectors);
+
+      // Fallback: if no items found, check for blockquotes directly
+      const itemsToProcess = testimonialItems.length > 0
+        ? testimonialItems
+        : section.querySelectorAll('blockquote');
 
       const processedQuotes = new Set<string>();
 
-      testimonialItems.forEach((item) => {
-        const quoteEl = item.querySelector('blockquote, [class*="quote"], p, [class*="content"]');
-        const authorEl = item.querySelector('[class*="author"], [class*="name"], cite, strong');
-        const roleEl = item.querySelector('[class*="role"], [class*="title"], [class*="position"]');
-        const companyEl = item.querySelector('[class*="company"], [class*="org"]');
-        const avatarEl = item.querySelector('img');
+      itemsToProcess.forEach((item) => {
+        // Find quote text - prioritize blockquote
+        const quoteSelectors = [
+          'blockquote', '[class*="quote-text"]', '[class*="testimonial-text"]',
+          '[class*="content"]:not([class*="meta"])', 'q',
+        ];
+        let quoteEl: Element | null = null;
+        for (const sel of quoteSelectors) {
+          quoteEl = item.querySelector(sel);
+          if (quoteEl) break;
+        }
+        // If item itself is blockquote
+        if (!quoteEl && item.tagName.toLowerCase() === 'blockquote') {
+          quoteEl = item;
+        }
 
-        const quote = quoteEl?.textContent?.trim() || '';
-        const author = authorEl?.textContent?.trim() || '';
+        // Find author
+        const authorSelectors = [
+          '[class*="author"]', '[class*="name"]:not([class*="company"])',
+          'cite', '.testimonial-name', 'strong:last-of-type',
+        ];
+        let authorEl: Element | null = null;
+        for (const sel of authorSelectors) {
+          authorEl = item.querySelector(sel);
+          if (authorEl) break;
+        }
 
-        // Skip if no quote or already processed
-        if (!quote || quote.length < 20 || processedQuotes.has(quote)) return;
+        const roleEl = item.querySelector('[class*="role"], [class*="title"], [class*="position"], [class*="job"]');
+        const companyEl = item.querySelector('[class*="company"], [class*="org"], [class*="business"]');
+        const avatarEl = item.querySelector('img[class*="avatar"], img[class*="photo"], img[class*="profile"]');
+
+        const quote = normalizeText(quoteEl?.textContent || '');
+        const author = normalizeText(authorEl?.textContent || '');
+
+        // Stricter validation for testimonials:
+        // 1. Quote must be at least 30 chars (short quotes are usually not testimonials)
+        // 2. Quote must be under 500 chars (too long suggests it's not a testimonial)
+        // 3. Must not be already processed
+        // 4. Should look like natural language (has spaces, not just a title)
+        const wordCount = quote.split(' ').length;
+        if (!quote || quote.length < 30 || quote.length > 500 ||
+            processedQuotes.has(quote) || wordCount < 5) {
+          return;
+        }
+
         processedQuotes.add(quote);
 
         const testimonial: any = {
           quote,
-          author: author || 'Anonymous',
+          author: author || 'Customer',
         };
 
         if (roleEl) {
-          testimonial.role = roleEl.textContent?.trim();
+          const role = normalizeText(roleEl.textContent || '');
+          if (role && role !== author && role.length < 100) {
+            testimonial.role = role;
+          }
         }
 
         if (companyEl) {
-          testimonial.company = companyEl.textContent?.trim();
+          const company = normalizeText(companyEl.textContent || '');
+          if (company && company !== author && company.length < 100) {
+            testimonial.company = company;
+          }
         }
 
         if (avatarEl) {
-          testimonial.avatar = {
-            src: avatarEl.getAttribute('src') || '',
-            alt: avatarEl.getAttribute('alt') || author,
-          };
+          const src = avatarEl.getAttribute('src') || '';
+          if (src && !src.includes('placeholder')) {
+            testimonial.avatar = {
+              src,
+              alt: avatarEl.getAttribute('alt') || author,
+            };
+          }
         }
 
         items.push(testimonial);
       });
 
+      // Only return if we found actual testimonials
       if (items.length === 0) return null;
 
-      // Extract section title
-      const titleEl = section.querySelector('h2, [class*="title"]');
+      // Extract section title - look for h2 that's not inside testimonial items
+      const titleSelectors = [
+        ':scope > h2', ':scope > div > h2', ':scope > header h2',
+        ':scope > [class*="title"] h2', 'h2:first-of-type',
+      ];
+      let sectionTitle = '';
+      for (const sel of titleSelectors) {
+        try {
+          const titleEl = section.querySelector(sel);
+          if (titleEl) {
+            sectionTitle = normalizeText(titleEl.textContent || '');
+            break;
+          }
+        } catch (e) {
+          // Invalid selector
+        }
+      }
 
       return {
-        title: titleEl?.textContent?.trim(),
+        title: sectionTitle || undefined,
         items,
       };
     });

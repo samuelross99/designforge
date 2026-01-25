@@ -291,7 +291,7 @@ export class TemplateLoader {
    */
   private buildFontImports(): { imports: string; variableClasses: string } {
     const fonts = this.config.siteExtraction.combinedCSS?.typography?.fonts || [];
-    const brand = this.config.brand;
+    const cssTypography = this.config.siteExtraction.combinedCSS?.typography;
 
     if (fonts.length === 0) {
       return { imports: '', variableClasses: '' };
@@ -300,52 +300,66 @@ export class TemplateLoader {
     const imports: string[] = [];
     const variableClasses: string[] = [];
 
-    // Get heading and body fonts
-    let headingFont: string | undefined;
-    let bodyFont: string | undefined;
+    // Get heading and body font families from CSS extraction
+    const headingFontFamily = cssTypography?.headings?.h1?.fontFamily;
+    const bodyFontFamily = cssTypography?.body?.fontFamily;
 
-    // Try to identify from brand typography
-    if (brand?.typography?.headings?.h1?.fontFamily) {
-      headingFont = brand.typography.headings.h1.fontFamily.split(',')[0].trim().replace(/['"]/g, '');
-    }
-    if (brand?.typography?.body?.fontFamily) {
-      bodyFont = brand.typography.body.fontFamily.split(',')[0].trim().replace(/['"]/g, '');
-    }
+    const headingFontName = headingFontFamily
+      ? headingFontFamily.split(',')[0].trim().replace(/['"]/g, '')
+      : fonts[0]?.family;
+    const bodyFontName = bodyFontFamily
+      ? bodyFontFamily.split(',')[0].trim().replace(/['"]/g, '')
+      : (fonts[1]?.family || headingFontName);
 
-    // Fall back to first fonts
-    if (!headingFont && fonts.length > 0) {
-      headingFont = fonts[0].family;
-    }
-    if (!bodyFont && fonts.length > 1) {
-      bodyFont = fonts[1].family;
-    } else if (!bodyFont) {
-      bodyFont = headingFont;
-    }
+    // Find and process heading font
+    const headingFont = fonts.find(f => f.family === headingFontName);
+    if (headingFont && this.isGoogleFont(headingFont.family)) {
+      const importName = this.fontToImportName(headingFont.family);
+      const varName = this.fontToVarName(headingFont.family);
 
-    // Generate imports for Google fonts
-    const googleFonts = fonts.filter(f => f.source === 'google');
-    for (const font of googleFonts) {
-      const varName = this.fontToVarName(font.family);
-      const weights = font.weights.length > 0 ? font.weights : [400, 700];
+      // Use extracted weights or sensible defaults for headings
+      const weights = headingFont.weights.length > 0
+        ? headingFont.weights.map(w => String(w))
+        : ['400', '700'];
 
-      // Determine if this is heading or body font
-      const isHeading = font.family === headingFont;
-      const isBody = font.family === bodyFont;
-      const cssVariable = isHeading ? '--font-heading' : isBody ? '--font-body' : `--font-${varName}`;
-
-      imports.push(`import { ${this.fontToImportName(font.family)} } from 'next/font/google';`);
+      imports.push(`import { ${importName} } from 'next/font/google';`);
       imports.push('');
-      imports.push(`const ${varName} = ${this.fontToImportName(font.family)}({`);
+      imports.push(`const ${varName} = ${importName}({`);
       imports.push(`  subsets: ['latin'],`);
       imports.push(`  weight: [${weights.map(w => `'${w}'`).join(', ')}],`);
-      imports.push(`  variable: '${cssVariable}',`);
+      imports.push(`  variable: '--font-heading',`);
+      imports.push(`  display: 'swap',`);
       imports.push(`});`);
 
       variableClasses.push(`\${${varName}.variable}`);
     }
 
-    // If no Google fonts, use system fonts
-    if (googleFonts.length === 0) {
+    // Find and process body font (if different from heading)
+    const bodyFont = fonts.find(f => f.family === bodyFontName);
+    if (bodyFont && bodyFont.family !== headingFontName && this.isGoogleFont(bodyFont.family)) {
+      const importName = this.fontToImportName(bodyFont.family);
+      const varName = this.fontToVarName(bodyFont.family);
+
+      // Use extracted weights or sensible defaults for body text
+      const weights = bodyFont.weights.length > 0
+        ? bodyFont.weights.map(w => String(w))
+        : ['300', '400', '500'];
+
+      imports.push('');
+      imports.push(`import { ${importName} } from 'next/font/google';`);
+      imports.push('');
+      imports.push(`const ${varName} = ${importName}({`);
+      imports.push(`  subsets: ['latin'],`);
+      imports.push(`  weight: [${weights.map(w => `'${w}'`).join(', ')}],`);
+      imports.push(`  variable: '--font-body',`);
+      imports.push(`  display: 'swap',`);
+      imports.push(`});`);
+
+      variableClasses.push(`\${${varName}.variable}`);
+    }
+
+    // If no Google fonts were processed, return empty
+    if (variableClasses.length === 0) {
       return { imports: '', variableClasses: '' };
     }
 
@@ -353,6 +367,33 @@ export class TemplateLoader {
       imports: imports.join('\n'),
       variableClasses: variableClasses.join(' '),
     };
+  }
+
+  /**
+   * Check if a font family is a known Google Font.
+   */
+  private isGoogleFont(family: string): boolean {
+    const googleFonts = [
+      // Popular sans-serif fonts
+      'Inter', 'Open Sans', 'Lato', 'Montserrat', 'Poppins',
+      'Source Sans Pro', 'Source Sans 3', 'Nunito', 'Raleway', 'Ubuntu',
+      'Roboto', 'Oswald', 'Quicksand', 'Work Sans', 'Fira Sans',
+      'PT Sans', 'Karla', 'Josefin Sans', 'Barlow', 'DM Sans',
+      'Manrope', 'Plus Jakarta Sans', 'Space Grotesk', 'Sora', 'Outfit',
+      'Lexend', 'Mulish', 'Nunito Sans', 'Rubik', 'Cabin',
+      // Popular serif fonts
+      'Playfair Display', 'Merriweather', 'Libre Baskerville',
+      'Crimson Text', 'Lora', 'PT Serif', 'Roboto Slab', 'Source Serif Pro',
+      'EB Garamond', 'Bitter', 'Noto Serif', 'Spectral', 'Cormorant',
+      // Display fonts
+      'Bebas Neue', 'Archivo Black', 'Anton', 'Righteous',
+    ];
+
+    // Normalize comparison: lowercase and remove non-alphanumeric
+    const normalizedFamily = family.toLowerCase().replace(/[^a-z0-9]/g, '');
+    return googleFonts.some(gf =>
+      gf.toLowerCase().replace(/[^a-z0-9]/g, '') === normalizedFamily
+    );
   }
 
   /**

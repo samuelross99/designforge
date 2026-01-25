@@ -10,6 +10,7 @@ import type { ExtractedPage, ContentProcessingLimits, AssetManifest } from '../.
 import type { PageExtractionResult, HTMLContentResult } from '../extractors';
 import type { ComponentPattern } from './component-extractor';
 import type { PageContent } from '../../types/section-content';
+import type { StyleTokens } from '../../types/style-tokens';
 import { getContentLimits } from '../utils/limits';
 import { PageContentBuilder } from './page-content-builder';
 import { AssetPathResolver } from './asset-path-resolver';
@@ -51,6 +52,8 @@ export interface PageGeneratorOptions {
   contentLimits?: ContentProcessingLimits;
   /** Asset manifest for resolving image paths */
   assetManifest?: AssetManifest;
+  /** Style tokens for pixel-perfect typography */
+  styleTokens?: StyleTokens;
 }
 
 // =============================================================================
@@ -147,7 +150,7 @@ const SECTION_TEMPLATES: Record<string, string> = {
 // =============================================================================
 
 export class PageGenerator {
-  private options: Required<Omit<PageGeneratorOptions, 'contentLimits' | 'assetManifest'>> & { contentLimits?: ContentProcessingLimits; assetManifest?: AssetManifest };
+  private options: Required<Omit<PageGeneratorOptions, 'contentLimits' | 'assetManifest' | 'styleTokens'>> & { contentLimits?: ContentProcessingLimits; assetManifest?: AssetManifest; styleTokens?: StyleTokens };
   private componentMap: Map<string, ComponentPattern>;
   private limits: Required<ContentProcessingLimits>;
   private contentBuilder: PageContentBuilder;
@@ -160,6 +163,7 @@ export class PageGenerator {
       componentPatterns: [],
       contentLimits: options?.contentLimits,
       assetManifest: options?.assetManifest,
+      styleTokens: options?.styleTokens,
       ...options,
     };
 
@@ -169,12 +173,13 @@ export class PageGenerator {
       this.options.componentPatterns.map(p => [p.type, p])
     );
 
-    // Create content builder with asset resolver
+    // Create content builder with asset resolver and style tokens
     const assetResolver = new AssetPathResolver(this.options.assetManifest);
     this.contentBuilder = new PageContentBuilder(assetResolver, {
       indent: '      ',
       useTailwind: true,
       includeComments: true,
+      styleTokens: this.options.styleTokens,
     });
   }
 
