@@ -54,6 +54,7 @@ export class AgentBrowserManager {
   private commandId = 0;
   private currentUrl = '';
   private sessionId: string;
+  private helperInjected = false;
 
   constructor(config: AgentBrowserManagerConfig = {}) {
     this.config = { ...DEFAULT_CONFIG, ...config };
@@ -81,6 +82,17 @@ export class AgentBrowserManager {
         viewport: this.config.viewport,
         userAgent: this.config.userAgent || undefined,
       });
+
+      // Add init script to define __name helper for esbuild compatibility
+      // Use string to avoid esbuild adding __name to this script itself
+      const page = this.browserManager.getPage();
+      if (page) {
+        await page.addInitScript(`
+          if (typeof globalThis.__name === 'undefined') {
+            globalThis.__name = function(fn) { return fn; };
+          }
+        `);
+      }
     } catch (error) {
       // If agent-browser fails, fall back to direct Playwright
       if (this.config.fallbackToPlaywright) {
@@ -110,6 +122,15 @@ export class AgentBrowserManager {
     });
 
     this.playwrightFallback.page = await this.playwrightFallback.context.newPage();
+
+    // Add init script to define __name helper (used by esbuild for function name preservation)
+    // Without this, page.evaluate() fails with "__name is not defined"
+    // Use string to avoid esbuild adding __name to this script itself
+    await this.playwrightFallback.page.addInitScript(`
+      if (typeof globalThis.__name === 'undefined') {
+        globalThis.__name = function(fn) { return fn; };
+      }
+    `);
   }
 
   /**
@@ -183,6 +204,9 @@ export class AgentBrowserManager {
     options: { waitUntil?: 'load' | 'domcontentloaded' | 'networkidle' } = {}
   ): Promise<{ url: string; title: string }> {
     await this.ensureLaunched();
+
+    // Reset helper flag since page context refreshes on navigation
+    this.helperInjected = false;
 
     if (this.browserManager) {
       const { executeCommand } = await import('agent-browser/dist/actions.js');
@@ -383,6 +407,18 @@ export class AgentBrowserManager {
     const page = this.getPlaywrightPage();
     if (!page) {
       throw new Error('No page available for evaluate');
+    }
+
+    // Ensure __name helper is defined (esbuild adds this to serialized functions)
+    // This must be done before the actual evaluate to avoid "__name is not defined" errors
+    // Use string-based evaluation to avoid the helper being needed in this call itself
+    if (!this.helperInjected) {
+      await page.evaluate(`
+        if (typeof globalThis.__name === 'undefined') {
+          globalThis.__name = function(fn) { return fn; };
+        }
+      `);
+      this.helperInjected = true;
     }
 
     return page.evaluate(fn as any, ...(args as any));
