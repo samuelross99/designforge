@@ -18,11 +18,14 @@ import type {
   TemplateSelectionResult,
   FeatureCompositionResult,
 } from '../types/template';
+import type { StyleTokens, CustomCSSClass } from '../types/style-tokens';
 import { SiteTypeAnalyzer, createSiteTypeAnalyzer } from './site-type-analyzer';
 import { TemplateSelector, createTemplateSelector } from './template-selector';
 import { FeatureComposer, createFeatureComposer } from './generators/feature-composer';
 import { PageContentBuilder } from './generators/page-content-builder';
 import { AssetPathResolver } from './generators/asset-path-resolver';
+import { StyleTokenMapper, createStyleTokenMapper } from './generators/style-token-mapper';
+import { TailwindGenerator, createTailwindGenerator } from './generators/tailwind-generator';
 import type { PageContent, FooterSection } from '../types/section-content';
 
 // =============================================================================
@@ -113,9 +116,12 @@ export interface TemplateVariables {
   // Dynamic content
   CUSTOM_CSS_VARIABLES: string;
   CUSTOM_STYLES: string;
+  CUSTOM_TYPOGRAPHY_CLASSES: string;
   EXTEND_THEME: string;
   METADATA_EXTENSIONS: string;
   FONT_LINKS: string;
+  FONT_IMPORTS: string;
+  FONT_VARIABLE_CLASSES: string;
   BRAND_SECTION: string;
   PAGE_IMPORTS: string;
   PAGE_CONTENT: string;
@@ -228,6 +234,11 @@ export class TemplateLoader {
   private selector: TemplateSelector;
   private composer: FeatureComposer;
 
+  // Style token components
+  private styleTokenMapper: StyleTokenMapper;
+  private tailwindGenerator: TailwindGenerator;
+  private cachedStyleTokens?: StyleTokens;
+
   constructor(config: TemplateConfig) {
     this.config = config;
     // Template is in project root /templates/nextjs-clone
@@ -237,6 +248,13 @@ export class TemplateLoader {
     this.analyzer = createSiteTypeAnalyzer({ verbose: config.verbose });
     this.selector = createTemplateSelector();
     this.composer = createFeatureComposer({ verbose: config.verbose });
+
+    // Initialize style token components
+    this.styleTokenMapper = createStyleTokenMapper({
+      preferCustomClasses: true,
+      includeRawValues: config.verbose,
+    });
+    this.tailwindGenerator = createTailwindGenerator();
   }
 
   /**
@@ -246,6 +264,174 @@ export class TemplateLoader {
     if (this.config.verbose) {
       console.log(`[TemplateLoader] ${message}`);
     }
+  }
+
+  /**
+   * Build style tokens from CSS extraction data.
+   */
+  private buildStyleTokens(): StyleTokens | undefined {
+    const cssResult = this.config.siteExtraction.combinedCSS;
+    if (!cssResult) {
+      this.log('No CSS extraction data available for style tokens');
+      return undefined;
+    }
+
+    try {
+      this.cachedStyleTokens = this.styleTokenMapper.mapToTokens(cssResult);
+      this.log(`Built style tokens with ${this.cachedStyleTokens.customClasses.length} custom classes`);
+      return this.cachedStyleTokens;
+    } catch (error) {
+      this.log(`Failed to build style tokens: ${error}`);
+      return undefined;
+    }
+  }
+
+  /**
+   * Build next/font imports for extracted fonts.
+   */
+  private buildFontImports(): { imports: string; variableClasses: string } {
+    const fonts = this.config.siteExtraction.combinedCSS?.typography?.fonts || [];
+    const brand = this.config.brand;
+
+    if (fonts.length === 0) {
+      return { imports: '', variableClasses: '' };
+    }
+
+    const imports: string[] = [];
+    const variableClasses: string[] = [];
+
+    // Get heading and body fonts
+    let headingFont: string | undefined;
+    let bodyFont: string | undefined;
+
+    // Try to identify from brand typography
+    if (brand?.typography?.headings?.h1?.fontFamily) {
+      headingFont = brand.typography.headings.h1.fontFamily.split(',')[0].trim().replace(/['"]/g, '');
+    }
+    if (brand?.typography?.body?.fontFamily) {
+      bodyFont = brand.typography.body.fontFamily.split(',')[0].trim().replace(/['"]/g, '');
+    }
+
+    // Fall back to first fonts
+    if (!headingFont && fonts.length > 0) {
+      headingFont = fonts[0].family;
+    }
+    if (!bodyFont && fonts.length > 1) {
+      bodyFont = fonts[1].family;
+    } else if (!bodyFont) {
+      bodyFont = headingFont;
+    }
+
+    // Generate imports for Google fonts
+    const googleFonts = fonts.filter(f => f.source === 'google');
+    for (const font of googleFonts) {
+      const varName = this.fontToVarName(font.family);
+      const weights = font.weights.length > 0 ? font.weights : [400, 700];
+
+      // Determine if this is heading or body font
+      const isHeading = font.family === headingFont;
+      const isBody = font.family === bodyFont;
+      const cssVariable = isHeading ? '--font-heading' : isBody ? '--font-body' : `--font-${varName}`;
+
+      imports.push(`import { ${this.fontToImportName(font.family)} } from 'next/font/google';`);
+      imports.push('');
+      imports.push(`const ${varName} = ${this.fontToImportName(font.family)}({`);
+      imports.push(`  subsets: ['latin'],`);
+      imports.push(`  weight: [${weights.map(w => `'${w}'`).join(', ')}],`);
+      imports.push(`  variable: '${cssVariable}',`);
+      imports.push(`});`);
+
+      variableClasses.push(`\${${varName}.variable}`);
+    }
+
+    // If no Google fonts, use system fonts
+    if (googleFonts.length === 0) {
+      return { imports: '', variableClasses: '' };
+    }
+
+    return {
+      imports: imports.join('\n'),
+      variableClasses: variableClasses.join(' '),
+    };
+  }
+
+  /**
+   * Convert font family name to a valid JS variable name.
+   */
+  private fontToVarName(fontFamily: string): string {
+    return fontFamily
+      .replace(/[^a-zA-Z0-9]/g, '')
+      .replace(/^(\d)/, '_$1')
+      .toLowerCase();
+  }
+
+  /**
+   * Convert font family name to next/font/google import name.
+   */
+  private fontToImportName(fontFamily: string): string {
+    // Common Google Fonts import names
+    const mappings: Record<string, string> = {
+      'Inter': 'Inter',
+      'Open Sans': 'Open_Sans',
+      'Lato': 'Lato',
+      'Montserrat': 'Montserrat',
+      'Poppins': 'Poppins',
+      'Source Sans Pro': 'Source_Sans_3',
+      'Source Sans 3': 'Source_Sans_3',
+      'Nunito': 'Nunito',
+      'Raleway': 'Raleway',
+      'Ubuntu': 'Ubuntu',
+      'Playfair Display': 'Playfair_Display',
+      'Merriweather': 'Merriweather',
+      'Roboto': 'Roboto',
+      'Roboto Slab': 'Roboto_Slab',
+      'Work Sans': 'Work_Sans',
+      'DM Sans': 'DM_Sans',
+      'Space Grotesk': 'Space_Grotesk',
+      'Outfit': 'Outfit',
+      'Plus Jakarta Sans': 'Plus_Jakarta_Sans',
+    };
+
+    return mappings[fontFamily] || fontFamily.replace(/\s+/g, '_');
+  }
+
+  /**
+   * Build custom typography CSS from style tokens.
+   */
+  private buildCustomTypographyCSS(styleTokens?: StyleTokens): string {
+    if (!styleTokens?.customClasses || styleTokens.customClasses.length === 0) {
+      return '/* No custom typography classes generated */';
+    }
+
+    const lines: string[] = [];
+
+    // Group by category
+    const typography = styleTokens.customClasses.filter(c => c.category === 'typography');
+    const other = styleTokens.customClasses.filter(c => c.category !== 'typography');
+
+    if (typography.length > 0) {
+      lines.push('@layer components {');
+      for (const cls of typography) {
+        lines.push(`  .${cls.name} {`);
+        lines.push(`    ${cls.css}`);
+        lines.push('  }');
+        lines.push('');
+      }
+      lines.push('}');
+    }
+
+    if (other.length > 0) {
+      lines.push('');
+      lines.push('/* Other custom classes */');
+      for (const cls of other) {
+        lines.push(`.${cls.name} {`);
+        lines.push(`  ${cls.css}`);
+        lines.push('}');
+        lines.push('');
+      }
+    }
+
+    return lines.join('\n');
   }
 
   /**
@@ -428,7 +614,7 @@ export class TemplateLoader {
       }
     }
 
-    // Build font links
+    // Build font links (legacy <link> approach, kept for fallback)
     const fontLinks: string[] = [];
     if (brand?.typography?.fonts) {
       const googleFonts = brand.typography.fonts.filter(f => f.source === 'google');
@@ -442,6 +628,9 @@ export class TemplateLoader {
         fontLinks.push(`<link href="https://fonts.googleapis.com/css2?${families}&display=swap" rel="stylesheet" />`);
       }
     }
+
+    // Build next/font imports
+    const fontConfig = this.buildFontImports();
 
     // Build brand section for README
     const brandSection = this.buildBrandSection();
@@ -500,9 +689,12 @@ export class TemplateLoader {
 
       CUSTOM_CSS_VARIABLES: customCssVars.join('\n'),
       CUSTOM_STYLES: '',
+      CUSTOM_TYPOGRAPHY_CLASSES: this.buildCustomTypographyCSS(this.buildStyleTokens()),
       EXTEND_THEME: '',
       METADATA_EXTENSIONS: '',
       FONT_LINKS: fontLinks.join('\n        '),
+      FONT_IMPORTS: fontConfig.imports,
+      FONT_VARIABLE_CLASSES: fontConfig.variableClasses,
       BRAND_SECTION: brandSection,
       PAGE_IMPORTS: '',
       PAGE_CONTENT: this.buildPageContent(),
@@ -666,11 +858,15 @@ export class TemplateLoader {
     // Create asset resolver from manifest
     const assetResolver = new AssetPathResolver(this.config.assetManifest);
 
-    // Create page content builder
+    // Get or build style tokens
+    const styleTokens = this.cachedStyleTokens || this.buildStyleTokens();
+
+    // Create page content builder with style tokens
     const builder = new PageContentBuilder(assetResolver, {
       indent: '      ',
       useTailwind: true,
       includeComments: true,
+      styleTokens,
     });
 
     // Build JSX content

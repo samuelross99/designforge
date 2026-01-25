@@ -3,6 +3,7 @@ import './globals.css';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { siteConfig } from '../lib/site-config';
+{{FONT_IMPORTS}}
 
 export const metadata: Metadata = {
   title: '{{SITE_NAME}}',
@@ -16,11 +17,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className="{{FONT_VARIABLE_CLASSES}}">
       <head>
         {/* {{FONT_LINKS}} */}
       </head>
-      <body className="min-h-screen bg-background text-foreground antialiased">
+      <body className="min-h-screen bg-background text-foreground antialiased font-body">
         <Header
           logo={siteConfig.logo}
           links={siteConfig.navigation}

@@ -20,6 +20,13 @@ import type {
   SectionImage,
 } from '../../types/section-content';
 import type { AssetPathResolver } from './asset-path-resolver';
+import type {
+  StyleTokens,
+  ElementStyleToken,
+  SectionStyleToken,
+  TypographyTokens,
+} from '../../types/style-tokens';
+import { FALLBACK_TYPOGRAPHY, FALLBACK_SECTIONS } from '../../types/style-tokens';
 
 // =============================================================================
 // Types
@@ -32,6 +39,8 @@ export interface PageContentBuilderOptions {
   useTailwind?: boolean;
   /** Include section comments */
   includeComments?: boolean;
+  /** Style tokens for pixel-perfect styling */
+  styleTokens?: StyleTokens;
 }
 
 // =============================================================================
@@ -39,7 +48,7 @@ export interface PageContentBuilderOptions {
 // =============================================================================
 
 export class PageContentBuilder {
-  private options: Required<PageContentBuilderOptions>;
+  private options: Required<Omit<PageContentBuilderOptions, 'styleTokens'>> & { styleTokens?: StyleTokens };
   private assetResolver?: AssetPathResolver;
 
   constructor(
@@ -51,8 +60,34 @@ export class PageContentBuilder {
       indent: '      ',
       useTailwind: true,
       includeComments: true,
+      styleTokens: options?.styleTokens,
       ...options,
     };
+  }
+
+  /**
+   * Get typography token for an element.
+   */
+  private getTypographyToken(element: keyof TypographyTokens): ElementStyleToken {
+    const tokens = this.options.styleTokens?.typography;
+    const token = tokens?.[element];
+    if (token && token.className) {
+      return token;
+    }
+    // Fall back to FALLBACK_TYPOGRAPHY, with empty token as final fallback
+    const fallback = FALLBACK_TYPOGRAPHY[element as keyof typeof FALLBACK_TYPOGRAPHY];
+    return fallback ?? { className: '' };
+  }
+
+  /**
+   * Get section token for a section type.
+   */
+  private getSectionToken(sectionType: string): SectionStyleToken | undefined {
+    const sections = this.options.styleTokens?.sections;
+    if (sections && sectionType in sections) {
+      return sections[sectionType as keyof typeof sections];
+    }
+    return FALLBACK_SECTIONS[sectionType as keyof typeof FALLBACK_SECTIONS];
   }
 
   /**
@@ -138,14 +173,16 @@ export class PageContentBuilder {
     jsx += `${indent}  <div className="container-page relative z-10">\n`;
     jsx += `${indent}    <div className="max-w-3xl${bgImage || section.backgroundVideo ? ' text-white' : ''}">\n`;
 
-    // Title
-    jsx += `${indent}      <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">\n`;
+    // Title - use style tokens if available
+    const h1Token = this.getTypographyToken('h1');
+    jsx += `${indent}      <h1 className="${h1Token.className || 'text-4xl md:text-5xl lg:text-6xl font-bold'} mb-6">\n`;
     jsx += `${indent}        ${this.escapeJsx(section.title)}\n`;
     jsx += `${indent}      </h1>\n`;
 
-    // Subtitle
+    // Subtitle - use body or lead token
     if (section.subtitle) {
-      jsx += `${indent}      <p className="text-xl md:text-2xl mb-8 opacity-90">\n`;
+      const leadToken = this.options.styleTokens?.typography?.lead || { className: 'text-xl md:text-2xl' };
+      jsx += `${indent}      <p className="${leadToken.className || 'text-xl md:text-2xl'} mb-8 opacity-90">\n`;
       jsx += `${indent}        ${this.escapeJsx(section.subtitle)}\n`;
       jsx += `${indent}      </p>\n`;
     }
@@ -191,9 +228,10 @@ export class PageContentBuilder {
     let jsx = `${indent}<section className="py-16 bg-gray-50">\n`;
     jsx += `${indent}  <div className="container-page">\n`;
 
-    // Title
+    // Title - use style tokens if available
     if (section.title) {
-      jsx += `${indent}    <h2 className="text-3xl font-bold text-center mb-12">\n`;
+      const h2Token = this.getTypographyToken('h2');
+      jsx += `${indent}    <h2 className="${h2Token.className || 'text-3xl font-bold'} text-center mb-12">\n`;
       jsx += `${indent}      ${this.escapeJsx(section.title)}\n`;
       jsx += `${indent}    </h2>\n`;
     }
@@ -230,16 +268,18 @@ export class PageContentBuilder {
     let jsx = `${indent}<section className="py-16 md:py-24">\n`;
     jsx += `${indent}  <div className="container-page">\n`;
 
-    // Header
+    // Header - use style tokens if available
     if (section.title || section.subtitle) {
       jsx += `${indent}    <div className="text-center mb-12">\n`;
       if (section.title) {
-        jsx += `${indent}      <h2 className="text-3xl md:text-4xl font-bold mb-4">\n`;
+        const h2Token = this.getTypographyToken('h2');
+        jsx += `${indent}      <h2 className="${h2Token.className || 'text-3xl md:text-4xl font-bold'} mb-4">\n`;
         jsx += `${indent}        ${this.escapeJsx(section.title)}\n`;
         jsx += `${indent}      </h2>\n`;
       }
       if (section.subtitle) {
-        jsx += `${indent}      <p className="text-xl text-gray-600 max-w-2xl mx-auto">\n`;
+        const bodyToken = this.getTypographyToken('body');
+        jsx += `${indent}      <p className="${bodyToken.className || 'text-xl'} text-gray-600 max-w-2xl mx-auto">\n`;
         jsx += `${indent}        ${this.escapeJsx(section.subtitle)}\n`;
         jsx += `${indent}      </p>\n`;
       }
@@ -266,14 +306,16 @@ export class PageContentBuilder {
         jsx += `${indent}        </div>\n`;
       }
 
-      // Title
-      jsx += `${indent}        <h3 className="text-xl font-semibold mb-2">\n`;
+      // Title - use style tokens if available
+      const h3Token = this.getTypographyToken('h3');
+      jsx += `${indent}        <h3 className="${h3Token.className || 'text-xl font-semibold'} mb-2">\n`;
       jsx += `${indent}          ${this.escapeJsx(item.title)}\n`;
       jsx += `${indent}        </h3>\n`;
 
-      // Description
+      // Description - use body token
       if (item.description) {
-        jsx += `${indent}        <p className="text-gray-600">\n`;
+        const bodyToken = this.getTypographyToken('body');
+        jsx += `${indent}        <p className="${bodyToken.className || 'text-base'} text-gray-600">\n`;
         jsx += `${indent}          ${this.escapeJsx(item.description)}\n`;
         jsx += `${indent}        </p>\n`;
       }
@@ -304,9 +346,10 @@ export class PageContentBuilder {
     let jsx = `${indent}<section className="py-16 md:py-24 bg-gray-50">\n`;
     jsx += `${indent}  <div className="container-page">\n`;
 
-    // Title
+    // Title - use style tokens if available
     if (section.title) {
-      jsx += `${indent}    <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">\n`;
+      const h2Token = this.getTypographyToken('h2');
+      jsx += `${indent}    <h2 className="${h2Token.className || 'text-3xl md:text-4xl font-bold'} text-center mb-12">\n`;
       jsx += `${indent}      ${this.escapeJsx(section.title)}\n`;
       jsx += `${indent}    </h2>\n`;
     }
@@ -361,14 +404,16 @@ export class PageContentBuilder {
     let jsx = `${indent}<section className="py-16 md:py-24 bg-primary-600 text-white">\n`;
     jsx += `${indent}  <div className="container-page text-center">\n`;
 
-    // Title
-    jsx += `${indent}    <h2 className="text-3xl md:text-4xl font-bold mb-4">\n`;
+    // Title - use style tokens if available
+    const h2Token = this.getTypographyToken('h2');
+    jsx += `${indent}    <h2 className="${h2Token.className || 'text-3xl md:text-4xl font-bold'} mb-4">\n`;
     jsx += `${indent}      ${this.escapeJsx(section.title)}\n`;
     jsx += `${indent}    </h2>\n`;
 
-    // Subtitle
+    // Subtitle - use body token
     if (section.subtitle) {
-      jsx += `${indent}    <p className="text-xl opacity-90 mb-8 max-w-2xl mx-auto">\n`;
+      const bodyToken = this.getTypographyToken('body');
+      jsx += `${indent}    <p className="${bodyToken.className || 'text-xl'} opacity-90 mb-8 max-w-2xl mx-auto">\n`;
       jsx += `${indent}      ${this.escapeJsx(section.subtitle)}\n`;
       jsx += `${indent}    </p>\n`;
     }
@@ -401,7 +446,8 @@ export class PageContentBuilder {
     jsx += `${indent}  <div className="container-page">\n`;
 
     if (section.title) {
-      jsx += `${indent}    <h2 className="text-3xl font-bold mb-6">\n`;
+      const h2Token = this.getTypographyToken('h2');
+      jsx += `${indent}    <h2 className="${h2Token.className || 'text-3xl font-bold'} mb-6">\n`;
       jsx += `${indent}      ${this.escapeJsx(section.title)}\n`;
       jsx += `${indent}    </h2>\n`;
     }
