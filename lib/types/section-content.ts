@@ -57,6 +57,43 @@ export const SectionImageSchema = z.object({
 export type SectionImage = z.infer<typeof SectionImageSchema>;
 
 // =============================================================================
+// Section Visual Properties
+// =============================================================================
+
+/**
+ * Overlay configuration for sections with background images/colors.
+ */
+export const SectionOverlaySchema = z.object({
+  /** Overlay color (e.g., 'rgb(0, 0, 0)' or '#000000') */
+  color: z.string(),
+  /** Overlay opacity (0-1) */
+  opacity: z.number().min(0).max(1),
+});
+export type SectionOverlay = z.infer<typeof SectionOverlaySchema>;
+
+/**
+ * Visual properties common to all section types.
+ * Enables pixel-perfect cloning by preserving backgrounds, overlays, and text colors.
+ */
+export const SectionVisualPropertiesSchema = z.object({
+  /** Background image for the section */
+  backgroundImage: SectionImageSchema.optional(),
+  /** Background color (CSS color value) */
+  backgroundColor: z.string().optional(),
+  /** Background gradient (CSS gradient value) */
+  backgroundGradient: z.string().optional(),
+  /** Overlay on top of background */
+  overlay: SectionOverlaySchema.optional(),
+  /** Text color mode based on background - 'light' for dark backgrounds, 'dark' for light backgrounds */
+  textColor: z.enum(['light', 'dark']).optional(),
+  /** Custom text color (CSS color value) if not light/dark */
+  customTextColor: z.string().optional(),
+  /** Whether the section has a full-bleed (edge-to-edge) background */
+  fullBleed: z.boolean().optional(),
+});
+export type SectionVisualProperties = z.infer<typeof SectionVisualPropertiesSchema>;
+
+// =============================================================================
 // Hero Section
 // =============================================================================
 
@@ -76,7 +113,7 @@ export const HeroSectionSchema = z.object({
   backgroundVideo: z.string().optional(),
   /** Foreground/hero image */
   heroImage: SectionImageSchema.optional(),
-});
+}).merge(SectionVisualPropertiesSchema.partial());
 export type HeroSection = z.infer<typeof HeroSectionSchema>;
 
 // =============================================================================
@@ -99,7 +136,7 @@ export const StatsSectionSchema = z.object({
   title: z.string().optional(),
   /** Stat items */
   items: z.array(StatItemSchema),
-});
+}).merge(SectionVisualPropertiesSchema.partial());
 export type StatsSection = z.infer<typeof StatsSectionSchema>;
 
 // =============================================================================
@@ -130,7 +167,7 @@ export const FeaturesSectionSchema = z.object({
   items: z.array(FeatureItemSchema),
   /** Layout style */
   layout: z.enum(['grid', 'list', 'cards', 'icons']).optional(),
-});
+}).merge(SectionVisualPropertiesSchema.partial());
 export type FeaturesSection = z.infer<typeof FeaturesSectionSchema>;
 
 // =============================================================================
@@ -161,7 +198,7 @@ export const TestimonialsSectionSchema = z.object({
   items: z.array(TestimonialItemSchema),
   /** Display style */
   style: z.enum(['carousel', 'grid', 'featured']).optional(),
-});
+}).merge(SectionVisualPropertiesSchema.partial());
 export type TestimonialsSection = z.infer<typeof TestimonialsSectionSchema>;
 
 // =============================================================================
@@ -178,9 +215,9 @@ export const CTASectionSchema = z.object({
   cta: SectionCTASchema,
   /** Secondary CTA button */
   secondaryCta: SectionCTASchema.optional(),
-  /** Background color or style */
+  /** Background color or style (deprecated, use backgroundColor) */
   background: z.string().optional(),
-});
+}).merge(SectionVisualPropertiesSchema.partial());
 export type CTASection = z.infer<typeof CTASectionSchema>;
 
 // =============================================================================
@@ -198,7 +235,7 @@ export const ContentSectionSchema = z.object({
     items: z.array(z.string()).optional(),
     image: SectionImageSchema.optional(),
   })),
-});
+}).merge(SectionVisualPropertiesSchema.partial());
 export type ContentSection = z.infer<typeof ContentSectionSchema>;
 
 // =============================================================================
@@ -230,7 +267,7 @@ export const TeamSectionSchema = z.object({
   subtitle: z.string().optional(),
   /** Team members */
   members: z.array(TeamMemberSchema),
-});
+}).merge(SectionVisualPropertiesSchema.partial());
 export type TeamSection = z.infer<typeof TeamSectionSchema>;
 
 // =============================================================================
@@ -259,7 +296,7 @@ export const ProjectsSectionSchema = z.object({
   subtitle: z.string().optional(),
   /** Project items */
   items: z.array(ProjectItemSchema),
-});
+}).merge(SectionVisualPropertiesSchema.partial());
 export type ProjectsSection = z.infer<typeof ProjectsSectionSchema>;
 
 // =============================================================================
@@ -282,7 +319,7 @@ export const ClientsSectionSchema = z.object({
   title: z.string().optional(),
   /** Client items */
   items: z.array(ClientItemSchema),
-});
+}).merge(SectionVisualPropertiesSchema.partial());
 export type ClientsSection = z.infer<typeof ClientsSectionSchema>;
 
 // =============================================================================
@@ -333,7 +370,7 @@ export const FooterSectionSchema = z.object({
     phone: z.string().optional(),
     email: z.string().optional(),
   }).optional(),
-});
+}).merge(SectionVisualPropertiesSchema.partial());
 export type FooterSection = z.infer<typeof FooterSectionSchema>;
 
 // =============================================================================
@@ -350,7 +387,7 @@ export const GenericSectionSchema = z.object({
   text: z.string().optional(),
   /** Original selector */
   selector: z.string().optional(),
-});
+}).merge(SectionVisualPropertiesSchema.partial());
 export type GenericSection = z.infer<typeof GenericSectionSchema>;
 
 // =============================================================================

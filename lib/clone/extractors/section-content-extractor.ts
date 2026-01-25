@@ -32,7 +32,14 @@ import type {
   TestimonialItem,
   FooterColumn,
   SocialLink,
+  SectionVisualProperties,
+  SectionOverlay,
 } from '../../types/section-content';
+import {
+  getLuminanceFromColor,
+  isDarkLuminance,
+  parseColor,
+} from './theme-detector';
 
 // =============================================================================
 // Types
@@ -54,6 +61,107 @@ export interface SectionContentOptions {
   /** Maximum sections to extract */
   maxSections?: number;
 }
+
+/**
+ * Raw visual properties extracted from the page (before URL resolution).
+ */
+export interface RawVisualProperties {
+  backgroundImage?: { src: string; alt: string };
+  backgroundColor?: string;
+  backgroundGradient?: string;
+  overlay?: { color: string; opacity: number };
+  textColor?: 'light' | 'dark';
+  customTextColor?: string;
+  fullBleed?: boolean;
+}
+
+/**
+ * Helper code to extract visual properties from an element.
+ * This code runs in the browser context via evaluate().
+ */
+export const EXTRACT_VISUAL_PROPERTIES_CODE = `
+function extractVisualProperties(element) {
+  const computed = window.getComputedStyle(element);
+  const result = {};
+
+  // Extract background image
+  const bgImage = computed.backgroundImage;
+  if (bgImage && bgImage !== 'none') {
+    const urlMatch = bgImage.match(/url\\(["']?([^"')]+)["']?\\)/);
+    if (urlMatch && urlMatch[1]) {
+      result.backgroundImage = { src: urlMatch[1], alt: '' };
+    }
+  }
+
+  // Extract background color
+  const bgColor = computed.backgroundColor;
+  if (bgColor && bgColor !== 'rgba(0, 0, 0, 0)' && bgColor !== 'transparent') {
+    result.backgroundColor = bgColor;
+  }
+
+  // Extract background gradient (linear-gradient, radial-gradient)
+  if (bgImage && (bgImage.includes('linear-gradient') || bgImage.includes('radial-gradient'))) {
+    result.backgroundGradient = bgImage;
+  }
+
+  // Detect overlay elements
+  const overlaySelectors = [
+    ':scope > [class*="overlay"]',
+    ':scope > div[class*="bg-black"]',
+    ':scope > div[class*="bg-opacity"]',
+    ':scope::before',
+    ':scope > .absolute.inset-0',
+  ];
+
+  for (const sel of overlaySelectors) {
+    try {
+      const overlayEl = element.querySelector(sel.replace(':scope', ''));
+      if (overlayEl) {
+        const overlayBg = window.getComputedStyle(overlayEl).backgroundColor;
+        const rgba = overlayBg.match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)(?:,\\s*([\\d.]+))?\\)/);
+        if (rgba) {
+          const opacity = rgba[4] ? parseFloat(rgba[4]) : 1;
+          // Only consider it an overlay if it has some transparency
+          if (opacity < 1) {
+            result.overlay = {
+              color: 'rgb(' + rgba[1] + ',' + rgba[2] + ',' + rgba[3] + ')',
+              opacity: opacity
+            };
+            break;
+          }
+        }
+      }
+    } catch (e) {
+      // Invalid selector or pseudo-element not accessible
+    }
+  }
+
+  // Determine text color based on background luminance
+  if (result.backgroundColor || result.backgroundImage) {
+    // Check text color directly
+    const textEl = element.querySelector('h1, h2, h3, p, span');
+    if (textEl) {
+      const textColor = window.getComputedStyle(textEl).color;
+      const rgba = textColor.match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)/);
+      if (rgba) {
+        const r = parseInt(rgba[1]);
+        const g = parseInt(rgba[2]);
+        const b = parseInt(rgba[3]);
+        const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+        result.textColor = luminance > 0.6 ? 'light' : 'dark';
+        result.customTextColor = textColor;
+      }
+    }
+  }
+
+  // Check if section is full-bleed (edge-to-edge)
+  const rect = element.getBoundingClientRect();
+  const viewportWidth = window.innerWidth;
+  result.fullBleed = Math.abs(rect.left) < 5 && Math.abs(rect.width - viewportWidth) < 10;
+
+  return result;
+}
+`;
 
 // Re-export PageContent for convenience
 export type { PageContent } from '../../types/section-content';
@@ -147,7 +255,7 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
     // Extract CTA sections
     if (this.extractOptions.extractCTA) {
       try {
-        const ctaSections = await this.extractCTASections(client);
+        const ctaSections = await this.extractCTASections(client, baseUrl);
         sections.push(...ctaSections);
       } catch (error) {
         warnings.push(`Failed to extract CTA sections: ${error}`);
@@ -161,6 +269,24 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
         footer = await this.extractFooterSection(client, baseUrl);
       } catch (error) {
         warnings.push(`Failed to extract footer section: ${error}`);
+      }
+    }
+
+    // Extract contact info from header/topbar (WordPress pattern - email often in header)
+    // Merge with footer contact if footer doesn't have email
+    if (footer && (!footer.contact?.email || !footer.contact?.phone)) {
+      try {
+        const headerContact = await this.extractHeaderContact(client);
+        if (headerContact) {
+          footer.contact = {
+            ...footer.contact,
+            email: footer.contact?.email || headerContact.email,
+            phone: footer.contact?.phone || headerContact.phone,
+            address: footer.contact?.address || headerContact.location,
+          };
+        }
+      } catch (error) {
+        warnings.push(`Failed to extract header contact: ${error}`);
       }
     }
 
@@ -183,6 +309,68 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
     return text
       .replace(/\s+/g, ' ')  // Collapse all whitespace to single spaces
       .trim();
+  }
+
+  /**
+   * Process raw visual properties into typed SectionVisualProperties.
+   * Resolves image URLs and validates values.
+   */
+  private processVisualProperties(
+    raw: RawVisualProperties | undefined,
+    baseUrl: string
+  ): Partial<SectionVisualProperties> {
+    if (!raw) return {};
+
+    const result: Partial<SectionVisualProperties> = {};
+
+    // Process background image
+    if (raw.backgroundImage?.src) {
+      result.backgroundImage = {
+        src: resolveUrl(raw.backgroundImage.src, baseUrl),
+        alt: raw.backgroundImage.alt || '',
+      };
+    }
+
+    // Process background color
+    if (raw.backgroundColor) {
+      result.backgroundColor = raw.backgroundColor;
+
+      // Determine text color if not already set
+      if (!raw.textColor) {
+        const luminance = getLuminanceFromColor(raw.backgroundColor);
+        result.textColor = isDarkLuminance(luminance) ? 'light' : 'dark';
+      }
+    }
+
+    // Process gradient
+    if (raw.backgroundGradient) {
+      result.backgroundGradient = raw.backgroundGradient;
+    }
+
+    // Process overlay
+    if (raw.overlay && raw.overlay.opacity > 0) {
+      result.overlay = {
+        color: raw.overlay.color,
+        opacity: raw.overlay.opacity,
+      };
+    }
+
+    // Process text color
+    if (raw.textColor) {
+      result.textColor = raw.textColor;
+    }
+
+    // Process custom text color
+    if (raw.customTextColor) {
+      result.customTextColor = raw.customTextColor;
+    }
+
+    // Process full bleed
+    if (raw.fullBleed) {
+      result.fullBleed = raw.fullBleed;
+    }
+
+    return result;
   }
 
   /**
@@ -248,7 +436,7 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
       if (!heroEl) {
         const h1 = document.querySelector('main h1, article h1, body h1');
         if (h1) {
-          heroEl = h1.closest('section') || h1.closest('[class*="section"]') || h1.parentElement?.closest('div[class]');
+          heroEl = h1.closest('section') || h1.closest('[class*="section"]') || h1.parentElement?.closest('div[class]') || null;
         }
       }
 
@@ -399,6 +587,56 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
         }
       }
 
+      // Strategy 5: Check adjacent cover/content blocks (WordPress pattern)
+      // WordPress often puts hero subtitle in a separate cover block sibling
+      if (!subtitle) {
+        const heroParent = heroEl.parentElement;
+        if (heroParent) {
+          const siblings = Array.from(heroParent.children);
+          const heroIndex = siblings.indexOf(heroEl);
+
+          // Check next 1-2 siblings for subtitle-like content
+          for (let i = heroIndex + 1; i < Math.min(heroIndex + 3, siblings.length); i++) {
+            const sibling = siblings[i] as HTMLElement;
+            if (!sibling) continue;
+
+            // Skip if it's navigation, footer, or has multiple cards (features section)
+            if (sibling.closest('nav, footer')) continue;
+            if (sibling.querySelectorAll('[class*="card"], [class*="feature"], [class*="slide"]').length >= 2) continue;
+
+            // Look for prominent text in cover blocks or simple sections
+            const coverSelectors = [
+              '.wp-block-cover__inner-container h2',
+              '.wp-block-cover__inner-container p',
+              '.wp-block-group h2',
+              '.wp-block-group p',
+              '[class*="cover"] h2',
+              '[class*="cover"] p',
+              '[class*="banner"] h2',
+              '[class*="banner"] p',
+              'h2:first-of-type',
+              'p:first-of-type',
+            ];
+
+            for (const sel of coverSelectors) {
+              try {
+                const el = sibling.querySelector(sel);
+                if (el) {
+                  const text = normalizeText((el as HTMLElement).innerText || '');
+                  if (text && text.length > 20 && text.length < 300 && text !== title && !isNavigationText(text)) {
+                    subtitle = text;
+                    break;
+                  }
+                }
+              } catch (e) {
+                // Invalid selector
+              }
+            }
+            if (subtitle) break;
+          }
+        }
+      }
+
       // Extract CTAs (buttons/links) - expanded for page builders
       const ctaSelectors = [
         'a[class*="btn"]', 'a[class*="button"]', 'button',
@@ -510,6 +748,63 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
         }
       }
 
+      // Extract visual properties for theme-aware rendering
+      const visualProps: any = {};
+
+      // Background color
+      const heroBgColor = getComputedStyle(heroEl).backgroundColor;
+      if (heroBgColor && heroBgColor !== 'rgba(0, 0, 0, 0)' && heroBgColor !== 'transparent') {
+        visualProps.backgroundColor = heroBgColor;
+      }
+
+      // Detect overlay
+      const overlaySelectors = [
+        '[class*="overlay"]',
+        'div[class*="bg-black"]',
+        '.absolute.inset-0',
+      ];
+      for (const sel of overlaySelectors) {
+        try {
+          const overlayEl = heroEl.querySelector(sel);
+          if (overlayEl) {
+            const overlayBg = getComputedStyle(overlayEl).backgroundColor;
+            const rgba = overlayBg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+            if (rgba) {
+              const opacity = rgba[4] ? parseFloat(rgba[4]) : 1;
+              if (opacity < 1 && opacity > 0) {
+                visualProps.overlay = {
+                  color: `rgb(${rgba[1]},${rgba[2]},${rgba[3]})`,
+                  opacity: opacity
+                };
+                break;
+              }
+            }
+          }
+        } catch (e) {
+          // Invalid selector
+        }
+      }
+
+      // Determine text color based on actual text or background
+      const textEl = heroEl.querySelector('h1, h2, p');
+      if (textEl) {
+        const textColor = getComputedStyle(textEl).color;
+        const rgba = textColor.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+        if (rgba) {
+          const r = parseInt(rgba[1]);
+          const g = parseInt(rgba[2]);
+          const b = parseInt(rgba[3]);
+          const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+          visualProps.textColor = luminance > 0.6 ? 'light' : 'dark';
+          visualProps.customTextColor = textColor;
+        }
+      }
+
+      // Check if full-bleed
+      const rect = heroEl.getBoundingClientRect();
+      const viewportWidth = window.innerWidth;
+      visualProps.fullBleed = Math.abs(rect.left) < 5 && Math.abs(rect.width - viewportWidth) < 10;
+
       return {
         title,
         subtitle,
@@ -517,6 +812,7 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
         backgroundImage,
         backgroundVideo,
         heroImage,
+        visualProps,
       };
     });
 
@@ -563,6 +859,26 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
         src: resolveUrl(result.heroImage.src, baseUrl),
         alt: result.heroImage.alt,
       };
+    }
+
+    // Add visual properties for theme-aware rendering
+    if (result.visualProps) {
+      const vp = result.visualProps;
+      if (vp.backgroundColor) {
+        section.backgroundColor = vp.backgroundColor;
+      }
+      if (vp.overlay) {
+        section.overlay = vp.overlay;
+      }
+      if (vp.textColor) {
+        section.textColor = vp.textColor;
+      }
+      if (vp.customTextColor) {
+        section.customTextColor = vp.customTextColor;
+      }
+      if (vp.fullBleed) {
+        section.fullBleed = vp.fullBleed;
+      }
     }
 
     return section;
@@ -666,7 +982,29 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
       const titleEl = statsSection.querySelector('h2, h3, [class*="title"]');
       const title = titleEl?.textContent?.trim();
 
-      return { title, items };
+      // Extract visual properties
+      const visualProps: any = {};
+      const bgColor = getComputedStyle(statsSection).backgroundColor;
+      if (bgColor && bgColor !== 'rgba(0, 0, 0, 0)' && bgColor !== 'transparent') {
+        visualProps.backgroundColor = bgColor;
+      }
+
+      // Determine text color
+      const firstText = statsSection.querySelector('h2, h3, p, [class*="label"]');
+      if (firstText) {
+        const textColor = getComputedStyle(firstText).color;
+        const rgba = textColor.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+        if (rgba) {
+          const r = parseInt(rgba[1]);
+          const g = parseInt(rgba[2]);
+          const b = parseInt(rgba[3]);
+          const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+          visualProps.textColor = luminance > 0.6 ? 'light' : 'dark';
+          visualProps.customTextColor = textColor;
+        }
+      }
+
+      return { title, items, visualProps };
     });
 
     if (!result || result.items.length < 2) return null;
@@ -682,6 +1020,20 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
 
     if (result.title) {
       section.title = result.title;
+    }
+
+    // Add visual properties
+    if (result.visualProps) {
+      const vp = result.visualProps;
+      if (vp.backgroundColor) {
+        section.backgroundColor = vp.backgroundColor;
+      }
+      if (vp.textColor) {
+        section.textColor = vp.textColor;
+      }
+      if (vp.customTextColor) {
+        section.customTextColor = vp.customTextColor;
+      }
     }
 
     return section;
@@ -712,6 +1064,12 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
           href?: string;
         }>;
         layout: string;
+        visualProps?: {
+          backgroundColor?: string;
+          backgroundImage?: { src: string; alt: string };
+          textColor?: 'light' | 'dark';
+          customTextColor?: string;
+        };
       }> = [];
 
       // Extended card selectors for page builders
@@ -735,6 +1093,8 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
         '[class*="slider"] > div', '[class*="carousel"] > div',
         '[class*="slide"]:not([class*="slider"])',
         '.glide__slide', '.flickity-cell',
+        // Smart Slider / SA Slider items (WordPress)
+        '.sa_hover_container', '[class*="sa_slide"]', '[class*="smart-slider"]',
         // Link blocks (common for division links)
         'a[class*="block"]', 'a[class*="card"]', 'a[class*="link-box"]',
       ].join(', ');
@@ -831,7 +1191,7 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
             const linkEl = isAnchorCard ? card : card.querySelector('a[href]');
 
             let title = normalizeText(titleEl?.textContent || '');
-            const description = normalizeText(descEl?.textContent || '');
+            let description = normalizeText(descEl?.textContent || '');
 
             // Fallback: try to get title from image alt text
             if (!title && imgEl) {
@@ -859,6 +1219,57 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
                 if (directText && directText.length > 2 && directText.length < 50) {
                   title = normalizeText(directText);
                 }
+              }
+            }
+
+            // Semantic swap: if title looks like a tagline and description looks like a brand name, swap
+            // This fixes cases where taglines are in title position and company names in description
+            if (title && description) {
+              const titleWords = title.split(/\s+/).length;
+              const descWords = description.split(/\s+/).length;
+              const titleLower = title.toLowerCase();
+              const descTrimmed = description.trim();
+
+              // Check if description looks like a brand/company name:
+              // - 1-4 words
+              // - Contains proper nouns (capitalized/all-caps words)
+              // - Common company name patterns
+              const isPascalCase = /^[A-Z][a-zA-Z]*(\s+[A-Z][a-zA-Z]*)*$/.test(descTrimmed);
+              const hasAllCapsWord = /\b[A-Z]{2,}\b/.test(descTrimmed); // Words like "SFTP", "ESSE"
+              const endsWithCompanySuffix = /\b(Services|Solutions|Group|Corp|Inc|Ltd|Underground|Civils)\b/i.test(descTrimmed);
+              const isBrandNamePattern = descWords <= 4 && (isPascalCase || hasAllCapsWord || endsWithCompanySuffix);
+
+              // Check if title looks like a tagline (descriptive phrase)
+              const titleIsTagline =
+                // Long taglines with helper words
+                (titleWords >= 5 && (
+                  titleLower.includes('helping') ||
+                  titleLower.includes('we\'re') ||
+                  titleLower.includes('we are') ||
+                  titleLower.includes('your') ||
+                  titleLower.includes('the best')
+                )) ||
+                // Short taglines with common tagline words
+                (titleWords <= 4 && (
+                  titleLower.includes('everything') ||
+                  titleLower.includes('brilliantly') ||
+                  titleLower.includes('reliable') ||
+                  titleLower.includes('trusted') ||
+                  titleLower.includes('leading') ||
+                  titleLower.includes('premier') ||
+                  titleLower.includes('excellence')
+                )) ||
+                // Title is all lowercase words (common for taglines)
+                (titleWords >= 2 && title === title.toLowerCase().replace(/^\w/, c => c.toUpperCase()));
+
+              // Swap if description is clearly a brand name or title is clearly a tagline
+              const shouldSwap = isBrandNamePattern && (titleIsTagline || titleWords > descWords);
+
+              if (shouldSwap) {
+                // Swap: description becomes title, title becomes description
+                const temp = title;
+                title = description;
+                description = temp;
               }
             }
 
@@ -912,8 +1323,11 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
                 const titleEl = section.querySelector(sel);
                 if (titleEl) {
                   sectionTitle = normalizeText(titleEl.textContent || '');
-                  // Make sure it's not one of the item titles
-                  if (!uniqueItems.some(item => item.title === sectionTitle)) {
+                  // Make sure it's not one of the item titles or descriptions (swapped content)
+                  const isItemContent = uniqueItems.some(item =>
+                    item.title === sectionTitle || item.description === sectionTitle
+                  );
+                  if (!isItemContent) {
                     break;
                   }
                   sectionTitle = '';
@@ -943,11 +1357,43 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
               }
             }
 
+            // Extract visual properties
+            const visualProps: any = {};
+            const sectionBgColor = getComputedStyle(section).backgroundColor;
+            if (sectionBgColor && sectionBgColor !== 'rgba(0, 0, 0, 0)' && sectionBgColor !== 'transparent') {
+              visualProps.backgroundColor = sectionBgColor;
+            }
+
+            // Check for background image
+            const sectionBgImage = getComputedStyle(section).backgroundImage;
+            if (sectionBgImage && sectionBgImage !== 'none' && !sectionBgImage.includes('gradient')) {
+              const match = sectionBgImage.match(/url\(['"]?([^'"]+)['"]?\)/);
+              if (match) {
+                visualProps.backgroundImage = { src: match[1], alt: '' };
+              }
+            }
+
+            // Determine text color
+            const firstTextEl = section.querySelector('h2, h3, p');
+            if (firstTextEl) {
+              const textColor = getComputedStyle(firstTextEl).color;
+              const rgba = textColor.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+              if (rgba) {
+                const r = parseInt(rgba[1]);
+                const g = parseInt(rgba[2]);
+                const b = parseInt(rgba[3]);
+                const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+                visualProps.textColor = luminance > 0.6 ? 'light' : 'dark';
+                visualProps.customTextColor = textColor;
+              }
+            }
+
             sections.push({
               title: sectionTitle || undefined,
               subtitle: sectionSubtitle || undefined,
               items: uniqueItems,
               layout: uniqueItems.length <= 3 ? 'icons' : 'grid',
+              visualProps,
             });
           }
         }
@@ -969,22 +1415,46 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
       return unique.slice(0, 5); // Max 5 feature sections
     });
 
-    return result.map((section: any): FeaturesSection => ({
-      type: 'features',
-      title: section.title,
-      subtitle: section.subtitle,
-      items: section.items.map((item: any): FeatureItem => ({
-        title: item.title,
-        description: item.description,
-        icon: item.icon,
-        image: item.image ? {
-          src: resolveUrl(item.image.src, baseUrl),
-          alt: item.image.alt,
-        } : undefined,
-        href: item.href ? resolveUrl(item.href, baseUrl) : undefined,
-      })),
-      layout: section.layout as FeaturesSection['layout'],
-    }));
+    return result.map((section: any): FeaturesSection => {
+      const featuresSection: FeaturesSection = {
+        type: 'features',
+        title: section.title,
+        subtitle: section.subtitle,
+        items: section.items.map((item: any): FeatureItem => ({
+          title: item.title,
+          description: item.description,
+          icon: item.icon,
+          image: item.image ? {
+            src: resolveUrl(item.image.src, baseUrl),
+            alt: item.image.alt,
+          } : undefined,
+          href: item.href ? resolveUrl(item.href, baseUrl) : undefined,
+        })),
+        layout: section.layout as FeaturesSection['layout'],
+      };
+
+      // Add visual properties
+      if (section.visualProps) {
+        const vp = section.visualProps;
+        if (vp.backgroundColor) {
+          featuresSection.backgroundColor = vp.backgroundColor;
+        }
+        if (vp.backgroundImage?.src) {
+          featuresSection.backgroundImage = {
+            src: resolveUrl(vp.backgroundImage.src, baseUrl),
+            alt: vp.backgroundImage.alt || '',
+          };
+        }
+        if (vp.textColor) {
+          featuresSection.textColor = vp.textColor;
+        }
+        if (vp.customTextColor) {
+          featuresSection.customTextColor = vp.customTextColor;
+        }
+      }
+
+      return featuresSection;
+    });
   }
 
   /**
@@ -1009,6 +1479,12 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
           items?: string[];
         }>;
         backgroundColor?: string;
+        visualProps?: {
+          backgroundColor?: string;
+          backgroundImage?: { src: string; alt: string };
+          textColor?: 'light' | 'dark';
+          customTextColor?: string;
+        };
       }> = [];
 
       // Find all potential content sections (exclude hero, features, testimonials)
@@ -1153,11 +1629,42 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
             (hasSubheading && totalTextLength >= 15)) {
           processedTitles.add(headingText.toLowerCase());
 
+          // Extract visual properties
           const bgColor = window.getComputedStyle(section).backgroundColor;
+          const visualProps: any = {};
+
+          if (bgColor && bgColor !== 'rgba(0, 0, 0, 0)' && bgColor !== 'transparent') {
+            visualProps.backgroundColor = bgColor;
+          }
+
+          // Check for background image
+          const bgImage = getComputedStyle(section).backgroundImage;
+          if (bgImage && bgImage !== 'none' && !bgImage.includes('gradient')) {
+            const match = bgImage.match(/url\(['"]?([^'"]+)['"]?\)/);
+            if (match) {
+              visualProps.backgroundImage = { src: match[1], alt: '' };
+            }
+          }
+
+          // Determine text color
+          const firstText = section.querySelector('h2, h3, p');
+          if (firstText) {
+            const textColor = getComputedStyle(firstText).color;
+            const rgba = textColor.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+            if (rgba) {
+              const r = parseInt(rgba[1]);
+              const g = parseInt(rgba[2]);
+              const b = parseInt(rgba[3]);
+              const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+              visualProps.textColor = luminance > 0.6 ? 'light' : 'dark';
+              visualProps.customTextColor = textColor;
+            }
+          }
+
           sections.push({
             title: headingText,
             content: contentBlocks,
-            backgroundColor: bgColor !== 'rgba(0, 0, 0, 0)' ? bgColor : undefined,
+            visualProps,
           });
         }
       }
@@ -1166,11 +1673,35 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
     });
 
     // Map to ContentSection type
-    return result.map((section: any): ContentSection => ({
-      type: 'content',
-      title: section.title,
-      content: section.content,
-    }));
+    return result.map((section: any): ContentSection => {
+      const contentSection: ContentSection = {
+        type: 'content',
+        title: section.title,
+        content: section.content,
+      };
+
+      // Add visual properties
+      if (section.visualProps) {
+        const vp = section.visualProps;
+        if (vp.backgroundColor) {
+          contentSection.backgroundColor = vp.backgroundColor;
+        }
+        if (vp.backgroundImage?.src) {
+          contentSection.backgroundImage = {
+            src: resolveUrl(vp.backgroundImage.src, baseUrl),
+            alt: vp.backgroundImage.alt || '',
+          };
+        }
+        if (vp.textColor) {
+          contentSection.textColor = vp.textColor;
+        }
+        if (vp.customTextColor) {
+          contentSection.customTextColor = vp.customTextColor;
+        }
+      }
+
+      return contentSection;
+    });
   }
 
   /**
@@ -1350,15 +1881,38 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
         }
       }
 
+      // Extract visual properties
+      const visualProps: any = {};
+      const bgColor = getComputedStyle(section).backgroundColor;
+      if (bgColor && bgColor !== 'rgba(0, 0, 0, 0)' && bgColor !== 'transparent') {
+        visualProps.backgroundColor = bgColor;
+      }
+
+      // Determine text color
+      const firstText = section.querySelector('h2, h3, p, blockquote');
+      if (firstText) {
+        const textColor = getComputedStyle(firstText).color;
+        const rgba = textColor.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+        if (rgba) {
+          const r = parseInt(rgba[1]);
+          const g = parseInt(rgba[2]);
+          const b = parseInt(rgba[3]);
+          const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+          visualProps.textColor = luminance > 0.6 ? 'light' : 'dark';
+          visualProps.customTextColor = textColor;
+        }
+      }
+
       return {
         title: sectionTitle || undefined,
         items,
+        visualProps,
       };
     });
 
     if (!result || result.items.length === 0) return null;
 
-    return {
+    const testimonialsSection: TestimonialsSection = {
       type: 'testimonials',
       title: result.title,
       items: result.items.map((item: any): TestimonialItem => ({
@@ -1372,13 +1926,29 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
         } : undefined,
       })),
     };
+
+    // Add visual properties
+    if (result.visualProps) {
+      const vp = result.visualProps;
+      if (vp.backgroundColor) {
+        testimonialsSection.backgroundColor = vp.backgroundColor;
+      }
+      if (vp.textColor) {
+        testimonialsSection.textColor = vp.textColor;
+      }
+      if (vp.customTextColor) {
+        testimonialsSection.customTextColor = vp.customTextColor;
+      }
+    }
+
+    return testimonialsSection;
   }
 
   /**
    * Extract CTA sections from the page.
    * Looks for call-to-action banners/sections.
    */
-  private async extractCTASections(client: any): Promise<CTASection[]> {
+  private async extractCTASections(client: any, baseUrl: string): Promise<CTASection[]> {
     const result = await client.evaluate(() => {
       const sections: Array<{
         title: string;
@@ -1386,6 +1956,12 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
         cta: { text: string; href: string };
         secondaryCta?: { text: string; href: string };
         background?: string;
+        visualProps?: {
+          backgroundColor?: string;
+          backgroundImage?: { src: string; alt: string };
+          textColor?: 'light' | 'dark';
+          customTextColor?: string;
+        };
       }> = [];
 
       // Find CTA-like sections
@@ -1413,36 +1989,89 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
 
         if (ctas.length === 0) return;
 
+        // Extract visual properties
+        const visualProps: any = {};
         const bgColor = getComputedStyle(section).backgroundColor;
+        if (bgColor && bgColor !== 'rgba(0, 0, 0, 0)' && bgColor !== 'transparent') {
+          visualProps.backgroundColor = bgColor;
+        }
+
+        // Check for background image
+        const bgImage = getComputedStyle(section).backgroundImage;
+        if (bgImage && bgImage !== 'none' && !bgImage.includes('gradient')) {
+          const match = bgImage.match(/url\(['"]?([^'"]+)['"]?\)/);
+          if (match) {
+            visualProps.backgroundImage = { src: match[1], alt: '' };
+          }
+        }
+
+        // Determine text color
+        if (titleEl) {
+          const textColor = getComputedStyle(titleEl).color;
+          const rgba = textColor.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+          if (rgba) {
+            const r = parseInt(rgba[1]);
+            const g = parseInt(rgba[2]);
+            const b = parseInt(rgba[3]);
+            const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+            visualProps.textColor = luminance > 0.6 ? 'light' : 'dark';
+            visualProps.customTextColor = textColor;
+          }
+        }
 
         sections.push({
           title,
           subtitle: subtitleEl?.textContent?.trim(),
           cta: ctas[0],
           secondaryCta: ctas[1],
-          background: bgColor !== 'rgba(0, 0, 0, 0)' ? bgColor : undefined,
+          visualProps,
         });
       });
 
       return sections.slice(0, 2); // Max 2 CTA sections
     });
 
-    return result.map((section: any): CTASection => ({
-      type: 'cta',
-      title: section.title,
-      subtitle: section.subtitle,
-      cta: {
-        text: section.cta.text,
-        href: section.cta.href,
-        variant: 'primary',
-      },
-      secondaryCta: section.secondaryCta ? {
-        text: section.secondaryCta.text,
-        href: section.secondaryCta.href,
-        variant: 'secondary',
-      } : undefined,
-      background: section.background,
-    }));
+    return result.map((section: any): CTASection => {
+      const ctaSection: CTASection = {
+        type: 'cta',
+        title: section.title,
+        subtitle: section.subtitle,
+        cta: {
+          text: section.cta.text,
+          href: section.cta.href,
+          variant: 'primary',
+        },
+        secondaryCta: section.secondaryCta ? {
+          text: section.secondaryCta.text,
+          href: section.secondaryCta.href,
+          variant: 'secondary',
+        } : undefined,
+      };
+
+      // Add visual properties
+      if (section.visualProps) {
+        const vp = section.visualProps;
+        if (vp.backgroundColor) {
+          ctaSection.backgroundColor = vp.backgroundColor;
+          // Also set the legacy background field for backwards compatibility
+          ctaSection.background = vp.backgroundColor;
+        }
+        if (vp.backgroundImage?.src) {
+          ctaSection.backgroundImage = {
+            src: resolveUrl(vp.backgroundImage.src, baseUrl),
+            alt: vp.backgroundImage.alt || '',
+          };
+        }
+        if (vp.textColor) {
+          ctaSection.textColor = vp.textColor;
+        }
+        if (vp.customTextColor) {
+          ctaSection.customTextColor = vp.customTextColor;
+        }
+      }
+
+      return ctaSection;
+    });
   }
 
   /**
@@ -1454,17 +2083,79 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
     baseUrl: string
   ): Promise<FooterSection | undefined> {
     const result = await client.evaluate(() => {
-      const footer = document.querySelector('footer, [role="contentinfo"], [class*="footer"]');
+      // Find footer element with expanded selectors for WordPress/theme builders
+      let footer = document.querySelector('footer, [role="contentinfo"], [class*="footer"]');
+
+      // Fallback: look for common WordPress footer patterns
+      if (!footer) {
+        footer = document.querySelector('[class*="site-info"], [class*="colophon"], #colophon, #footer-wrapper');
+      }
+
+      // Last resort: find the last major section of the page
+      if (!footer) {
+        const allSections = document.querySelectorAll('body > div, body > section');
+        if (allSections.length > 0) {
+          footer = allSections[allSections.length - 1];
+        }
+      }
+
       if (!footer) return null;
 
-      // Extract logo
+      // For logo extraction, also check parent/sibling containers
+      // Sometimes the logo is in a wrapper that contains the footer
+      const footerWrapper = footer.parentElement;
+      const logoSearchArea = footerWrapper && footerWrapper !== document.body ? footerWrapper : footer;
+
+      // Extract logo - prioritize company logo, skip only obvious design credit logos
       let logo: { src: string; alt: string } | null = null;
-      const logoImg = footer.querySelector('img[class*="logo"], a img, .logo img');
-      if (logoImg) {
-        logo = {
-          src: logoImg.getAttribute('src') || '',
-          alt: logoImg.getAttribute('alt') || 'Logo',
-        };
+
+      // Simple check: skip only images that clearly link to design agencies
+      const isDesignCreditImage = (img: Element): boolean => {
+        const parentAnchor = img.closest('a');
+        if (!parentAnchor) return false;
+
+        const href = (parentAnchor.getAttribute('href') || '').toLowerCase();
+        // Skip if linking to known design agency domains
+        return href.includes('brandideology') ||
+               href.includes('agency.') ||
+               href.includes('webdesign') ||
+               (href.includes('design') && !href.startsWith('/') && !href.includes(window.location.hostname));
+      };
+
+      // Strategy 1: Look for explicit logo image (class or src contains "logo")
+      const explicitLogos = logoSearchArea.querySelectorAll('img[class*="logo"], img[src*="logo"], .logo img, [class*="logo"] img');
+      for (const img of Array.from(explicitLogos)) {
+        if (isDesignCreditImage(img)) continue;
+        const src = img.getAttribute('src');
+        if (src) {
+          logo = { src, alt: img.getAttribute('alt') || 'Logo' };
+          break;
+        }
+      }
+
+      // Strategy 2: Look for SVG logos (often company logos)
+      if (!logo) {
+        const allImages = logoSearchArea.querySelectorAll('img');
+        for (const img of Array.from(allImages)) {
+          const src = img.getAttribute('src') || '';
+          if (!src.toLowerCase().endsWith('.svg')) continue;
+          if (isDesignCreditImage(img)) continue;
+          logo = { src, alt: img.getAttribute('alt') || 'Logo' };
+          break;
+        }
+      }
+
+      // Strategy 3: First valid non-credit image (fallback)
+      if (!logo) {
+        const footerImages = logoSearchArea.querySelectorAll('img');
+        for (const img of Array.from(footerImages)) {
+          if (isDesignCreditImage(img)) continue;
+          const src = img.getAttribute('src');
+          if (src) {
+            logo = { src, alt: img.getAttribute('alt') || 'Logo' };
+            break;
+          }
+        }
       }
 
       // Extract tagline
@@ -1665,6 +2356,28 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
         }
       }
 
+      // Extract visual properties
+      const visualProps: any = {};
+      const bgColor = getComputedStyle(footer).backgroundColor;
+      if (bgColor && bgColor !== 'rgba(0, 0, 0, 0)' && bgColor !== 'transparent') {
+        visualProps.backgroundColor = bgColor;
+      }
+
+      // Determine text color
+      const firstText = footer.querySelector('h2, h3, p, a');
+      if (firstText) {
+        const textColor = getComputedStyle(firstText).color;
+        const rgba = textColor.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+        if (rgba) {
+          const r = parseInt(rgba[1]);
+          const g = parseInt(rgba[2]);
+          const b = parseInt(rgba[3]);
+          const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+          visualProps.textColor = luminance > 0.6 ? 'light' : 'dark';
+          visualProps.customTextColor = textColor;
+        }
+      }
+
       return {
         logo,
         tagline,
@@ -1672,6 +2385,7 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
         social,
         copyright,
         contact: Object.keys(contact).length > 0 ? contact : undefined,
+        visualProps,
       };
     });
 
@@ -1723,7 +2437,99 @@ export class SectionContentExtractor extends BaseExtractor<PageContent> {
       footer.contact = result.contact;
     }
 
+    // Add visual properties
+    if (result.visualProps) {
+      const vp = result.visualProps;
+      if (vp.backgroundColor) {
+        footer.backgroundColor = vp.backgroundColor;
+      }
+      if (vp.textColor) {
+        footer.textColor = vp.textColor;
+      }
+      if (vp.customTextColor) {
+        footer.customTextColor = vp.customTextColor;
+      }
+    }
+
     return footer;
+  }
+
+  /**
+   * Extract contact info from header/topbar.
+   * WordPress sites often put contact info in header bar, not footer.
+   */
+  private async extractHeaderContact(
+    client: any
+  ): Promise<{ email?: string; phone?: string; location?: string } | null> {
+    const result = await client.evaluate(() => {
+      const contact: { email?: string; phone?: string; location?: string } = {};
+
+      // Search in multiple locations: header, topbar, contact elements, and mobile menu
+      const searchAreas = [
+        document.querySelector('header'),
+        document.querySelector('[class*="header"]'),
+        document.querySelector('[class*="topbar"]'),
+        document.querySelector('[class*="top-bar"]'),
+        document.querySelector('.pop-contact'),
+        document.querySelector('[class*="contact-info"]'),
+        document.querySelector('[class*="site-info"]'),
+      ].filter(Boolean) as Element[];
+
+      // If no specific areas found, search the whole page but exclude footer
+      if (searchAreas.length === 0) {
+        const body = document.body;
+        if (body) searchAreas.push(body);
+      }
+
+      for (const area of searchAreas) {
+        const text = area.textContent || '';
+        const html = area.innerHTML || '';
+
+        // Email - check mailto links first, then text patterns
+        if (!contact.email) {
+          const mailtoLink = area.querySelector('a[href^="mailto:"]');
+          if (mailtoLink) {
+            contact.email = mailtoLink.getAttribute('href')?.replace('mailto:', '') ||
+                            mailtoLink.textContent?.trim();
+          } else {
+            const emailMatch = text.match(/[\w.-]+@[\w.-]+\.[a-z]{2,}/i) ||
+                               html.match(/mailto:([\w.-]+@[\w.-]+\.[a-z]{2,})/i);
+            if (emailMatch) {
+              contact.email = emailMatch[1] || emailMatch[0];
+            }
+          }
+        }
+
+        // Phone - check tel links first
+        if (!contact.phone) {
+          const phoneLink = area.querySelector('a[href^="tel:"]');
+          if (phoneLink) {
+            contact.phone = phoneLink.getAttribute('href')?.replace('tel:', '') ||
+                            phoneLink.textContent?.trim();
+          } else {
+            const phoneMatch = text.match(/(?:\+?\d{1,3}[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}/);
+            if (phoneMatch) {
+              contact.phone = phoneMatch[0];
+            }
+          }
+        }
+
+        // Location - look for location elements
+        if (!contact.location) {
+          const locationEl = area.querySelector('[class*="location"], [class*="address"]');
+          if (locationEl) {
+            contact.location = locationEl.textContent?.trim();
+          }
+        }
+
+        // Stop if we found everything
+        if (contact.email && contact.phone && contact.location) break;
+      }
+
+      return Object.keys(contact).length > 0 ? contact : null;
+    });
+
+    return result;
   }
 }
 

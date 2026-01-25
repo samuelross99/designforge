@@ -144,6 +144,8 @@ export const CloneConfigSchema = z.object({
   verificationThreshold: z.number().min(0).max(100).default(85),
   /** Enable visual verification */
   enableVerification: z.boolean().default(true),
+  /** Use enhanced visual validation with CloneVisualValidator (saves diff images) */
+  useEnhancedVerification: z.boolean().default(false),
 
   // Content processing
   /** Content processing limits */

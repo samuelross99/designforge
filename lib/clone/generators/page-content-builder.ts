@@ -14,10 +14,13 @@ import type {
   FeaturesSection,
   TestimonialsSection,
   CTASection,
+  ContentSection,
   FooterSection,
   GenericSection,
   SectionCTA,
   SectionImage,
+  SectionVisualProperties,
+  SectionOverlay,
 } from '../../types/section-content';
 import type { AssetPathResolver } from './asset-path-resolver';
 import type {
@@ -27,6 +30,7 @@ import type {
   TypographyTokens,
 } from '../../types/style-tokens';
 import { FALLBACK_TYPOGRAPHY, FALLBACK_SECTIONS } from '../../types/style-tokens';
+import type { UrlConverter } from '../utils/url-converter';
 
 // =============================================================================
 // Types
@@ -41,6 +45,10 @@ export interface PageContentBuilderOptions {
   includeComments?: boolean;
   /** Style tokens for pixel-perfect styling */
   styleTokens?: StyleTokens;
+  /** URL converter for converting absolute URLs to relative paths */
+  urlConverter?: UrlConverter;
+  /** Whether the original site uses a dark theme (affects default styling) */
+  isDarkTheme?: boolean;
 }
 
 // =============================================================================
@@ -48,19 +56,23 @@ export interface PageContentBuilderOptions {
 // =============================================================================
 
 export class PageContentBuilder {
-  private options: Required<Omit<PageContentBuilderOptions, 'styleTokens'>> & { styleTokens?: StyleTokens };
+  private options: Required<Omit<PageContentBuilderOptions, 'styleTokens' | 'urlConverter' | 'isDarkTheme'>> & { styleTokens?: StyleTokens; urlConverter?: UrlConverter; isDarkTheme: boolean };
   private assetResolver?: AssetPathResolver;
+  private urlConverter?: UrlConverter;
 
   constructor(
     assetResolver?: AssetPathResolver,
     options?: PageContentBuilderOptions
   ) {
     this.assetResolver = assetResolver;
+    this.urlConverter = options?.urlConverter;
     this.options = {
       indent: '      ',
       useTailwind: true,
       includeComments: true,
       styleTokens: options?.styleTokens,
+      urlConverter: options?.urlConverter,
+      isDarkTheme: options?.isDarkTheme ?? false,
       ...options,
     };
   }
@@ -88,6 +100,75 @@ export class PageContentBuilder {
       return sections[sectionType as keyof typeof sections];
     }
     return FALLBACK_SECTIONS[sectionType as keyof typeof FALLBACK_SECTIONS];
+  }
+
+  /**
+   * Build inline style attribute for section backgrounds.
+   * Uses extracted visual properties when available.
+   */
+  private buildBackgroundStyle(section: SectionVisualProperties): string {
+    // Background image takes priority
+    if (section.backgroundImage?.src) {
+      const imgSrc = this.resolveImagePath(section.backgroundImage);
+      return ` style={{ backgroundImage: 'url(${this.escapeJsx(imgSrc)})', backgroundSize: 'cover', backgroundPosition: 'center' }}`;
+    }
+    // Then background gradient
+    if (section.backgroundGradient) {
+      return ` style={{ background: '${this.escapeJsx(section.backgroundGradient)}' }}`;
+    }
+    // Then background color
+    if (section.backgroundColor) {
+      return ` style={{ backgroundColor: '${this.escapeJsx(section.backgroundColor)}' }}`;
+    }
+    return '';
+  }
+
+  /**
+   * Build overlay JSX for sections with dark overlays on images.
+   */
+  private buildOverlayJsx(overlay: SectionOverlay | undefined, indent: string): string {
+    if (!overlay) return '';
+    return `${indent}<div className="absolute inset-0" style={{ backgroundColor: '${this.escapeJsx(overlay.color)}', opacity: ${overlay.opacity} }} />\n`;
+  }
+
+  /**
+   * Determine text color classes based on section visual properties.
+   * Returns appropriate text color class for light/dark backgrounds.
+   */
+  private getTextColorClass(section: SectionVisualProperties, defaultClass: string = ''): string {
+    // Use extracted textColor if available
+    if (section.textColor === 'light') {
+      return 'text-white';
+    }
+    if (section.textColor === 'dark') {
+      return ''; // Use default/inherited color
+    }
+    // Use custom text color if specified
+    if (section.customTextColor) {
+      return ''; // Will be handled via inline style
+    }
+    // Fallback based on theme
+    if (this.options.isDarkTheme && !section.backgroundColor) {
+      return 'text-white';
+    }
+    return defaultClass;
+  }
+
+  /**
+   * Build text color inline style if customTextColor is specified.
+   */
+  private getTextColorStyle(section: SectionVisualProperties): string {
+    if (section.customTextColor) {
+      return ` style={{ color: '${this.escapeJsx(section.customTextColor)}' }}`;
+    }
+    return '';
+  }
+
+  /**
+   * Determine if section needs relative positioning (for overlays).
+   */
+  private needsRelativePosition(section: SectionVisualProperties): boolean {
+    return !!(section.backgroundImage || section.overlay);
   }
 
   /**
@@ -126,6 +207,8 @@ export class PageContentBuilder {
         return comment + this.buildTestimonialsSection(section);
       case 'cta':
         return comment + this.buildCTASection(section);
+      case 'content':
+        return comment + this.buildContentSection(section);
       case 'generic':
         return comment + this.buildGenericSection(section);
       default:
@@ -138,24 +221,39 @@ export class PageContentBuilder {
    */
   private buildHeroSection(section: HeroSection): string {
     const indent = this.options.indent;
-    const bgImage = section.backgroundImage
-      ? this.resolveImagePath(section.backgroundImage)
-      : null;
 
-    const bgStyle = bgImage
-      ? ` style={{ backgroundImage: 'url(${this.escapeJsx(bgImage)})', backgroundSize: 'cover', backgroundPosition: 'center' }}`
-      : '';
+    // Use extracted visual properties
+    const hasBackgroundImage = !!section.backgroundImage?.src;
+    const hasBackgroundVideo = !!section.backgroundVideo;
+    const hasVisualBackground = hasBackgroundImage || hasBackgroundVideo || section.backgroundColor || section.backgroundGradient;
 
-    const bgClass = section.backgroundVideo
-      ? 'relative overflow-hidden'
-      : bgImage
-        ? 'relative bg-gray-900'
-        : 'bg-primary-600';
+    // Build background style from visual properties
+    const bgStyle = this.buildBackgroundStyle(section);
 
-    let jsx = `${indent}<section className="${bgClass} py-20 md:py-32"${bgStyle}>\n`;
+    // Determine section classes based on visual properties
+    const baseClasses = ['py-20', 'md:py-32'];
+    if (hasVisualBackground || this.needsRelativePosition(section)) {
+      baseClasses.push('relative');
+    }
+    if (hasBackgroundVideo) {
+      baseClasses.push('overflow-hidden');
+    }
+
+    // Use extracted text color or determine from background
+    const textColorClass = this.getTextColorClass(section);
+    if (textColorClass) {
+      baseClasses.push(textColorClass);
+    }
+
+    // Fallback background class if no extracted visual properties
+    if (!hasVisualBackground && !this.options.isDarkTheme) {
+      baseClasses.push('bg-primary-600');
+    }
+
+    let jsx = `${indent}<section className="${baseClasses.join(' ')}"${bgStyle}>\n`;
 
     // Background video
-    if (section.backgroundVideo) {
+    if (hasBackgroundVideo) {
       jsx += `${indent}  <video\n`;
       jsx += `${indent}    autoPlay\n`;
       jsx += `${indent}    loop\n`;
@@ -163,15 +261,31 @@ export class PageContentBuilder {
       jsx += `${indent}    playsInline\n`;
       jsx += `${indent}    className="absolute inset-0 w-full h-full object-cover"\n`;
       jsx += `${indent}  >\n`;
-      jsx += `${indent}    <source src="${this.escapeJsx(section.backgroundVideo)}" type="video/mp4" />\n`;
+      jsx += `${indent}    <source src="${this.escapeJsx(section.backgroundVideo!)}" type="video/mp4" />\n`;
       jsx += `${indent}  </video>\n`;
-      jsx += `${indent}  <div className="absolute inset-0 bg-black/50" />\n`;
-    } else if (bgImage) {
-      jsx += `${indent}  <div className="absolute inset-0 bg-black/40" />\n`;
+      // Use extracted overlay or default dark overlay for video
+      if (section.overlay) {
+        jsx += this.buildOverlayJsx(section.overlay, indent + '  ');
+      } else {
+        jsx += `${indent}  <div className="absolute inset-0 bg-black/50" />\n`;
+      }
+    } else if (hasBackgroundImage) {
+      // Use extracted overlay or default dark overlay for image
+      if (section.overlay) {
+        jsx += this.buildOverlayJsx(section.overlay, indent + '  ');
+      } else {
+        jsx += `${indent}  <div className="absolute inset-0 bg-black/40" />\n`;
+      }
     }
 
-    jsx += `${indent}  <div className="container-page relative z-10">\n`;
-    jsx += `${indent}    <div className="max-w-3xl${bgImage || section.backgroundVideo ? ' text-white' : ''}">\n`;
+    jsx += `${indent}  <div className="container-page${this.needsRelativePosition(section) ? ' relative z-10' : ''}">\n`;
+
+    // Determine content text color
+    const contentTextClass = (hasBackgroundImage || hasBackgroundVideo || section.textColor === 'light')
+      ? 'text-white'
+      : textColorClass;
+    const maxWidthClass = `max-w-3xl${contentTextClass ? ` ${contentTextClass}` : ''}`;
+    jsx += `${indent}    <div className="${maxWidthClass}">\n`;
 
     // Title - use style tokens if available
     const h1Token = this.getTypographyToken('h1');
@@ -225,8 +339,35 @@ export class PageContentBuilder {
   private buildStatsSection(section: StatsSection): string {
     const indent = this.options.indent;
 
-    let jsx = `${indent}<section className="py-16 bg-gray-50">\n`;
-    jsx += `${indent}  <div className="container-page">\n`;
+    // Use extracted visual properties
+    const bgStyle = this.buildBackgroundStyle(section);
+    const hasVisualBackground = !!(section.backgroundColor || section.backgroundImage || section.backgroundGradient);
+
+    // Build section classes
+    const baseClasses = ['py-16'];
+    if (this.needsRelativePosition(section)) {
+      baseClasses.push('relative');
+    }
+
+    // Use extracted text color
+    const textColorClass = this.getTextColorClass(section);
+    if (textColorClass) {
+      baseClasses.push(textColorClass);
+    }
+
+    // Fallback background if no extracted visual properties
+    if (!hasVisualBackground && !this.options.isDarkTheme) {
+      baseClasses.push('bg-gray-50');
+    }
+
+    let jsx = `${indent}<section className="${baseClasses.join(' ')}"${bgStyle}>\n`;
+
+    // Overlay if present
+    if (section.overlay) {
+      jsx += this.buildOverlayJsx(section.overlay, indent + '  ');
+    }
+
+    jsx += `${indent}  <div className="container-page${section.overlay ? ' relative z-10' : ''}">\n`;
 
     // Title - use style tokens if available
     if (section.title) {
@@ -240,12 +381,20 @@ export class PageContentBuilder {
     const cols = section.items.length <= 3 ? section.items.length : 4;
     jsx += `${indent}    <div className="grid grid-cols-2 md:grid-cols-${cols} gap-8 text-center">\n`;
 
+    // Determine stat value color based on theme/visual properties
+    const statValueClass = section.textColor === 'light' || this.options.isDarkTheme
+      ? 'text-white'
+      : 'text-primary-600';
+    const statLabelClass = section.textColor === 'light' || this.options.isDarkTheme
+      ? 'text-white/80'
+      : 'text-gray-600';
+
     for (const item of section.items) {
       jsx += `${indent}      <div>\n`;
-      jsx += `${indent}        <div className="text-4xl md:text-5xl font-bold text-primary-600 mb-2">\n`;
+      jsx += `${indent}        <div className="text-4xl md:text-5xl font-bold ${statValueClass} mb-2">\n`;
       jsx += `${indent}          ${this.escapeJsx(item.value)}${item.suffix ? this.escapeJsx(item.suffix) : ''}\n`;
       jsx += `${indent}        </div>\n`;
-      jsx += `${indent}        <div className="text-gray-600">\n`;
+      jsx += `${indent}        <div className="${statLabelClass}">\n`;
       jsx += `${indent}          ${this.escapeJsx(item.label)}\n`;
       jsx += `${indent}        </div>\n`;
       jsx += `${indent}      </div>\n`;
@@ -265,8 +414,30 @@ export class PageContentBuilder {
     const indent = this.options.indent;
     const cols = section.items.length <= 3 ? section.items.length : 3;
 
-    let jsx = `${indent}<section className="py-16 md:py-24">\n`;
-    jsx += `${indent}  <div className="container-page">\n`;
+    // Use extracted visual properties
+    const bgStyle = this.buildBackgroundStyle(section);
+    const hasVisualBackground = !!(section.backgroundColor || section.backgroundImage || section.backgroundGradient);
+
+    // Build section classes
+    const baseClasses = ['py-16', 'md:py-24'];
+    if (this.needsRelativePosition(section)) {
+      baseClasses.push('relative');
+    }
+
+    // Use extracted text color
+    const textColorClass = this.getTextColorClass(section);
+    if (textColorClass) {
+      baseClasses.push(textColorClass);
+    }
+
+    let jsx = `${indent}<section className="${baseClasses.join(' ')}"${bgStyle}>\n`;
+
+    // Overlay if present
+    if (section.overlay) {
+      jsx += this.buildOverlayJsx(section.overlay, indent + '  ');
+    }
+
+    jsx += `${indent}  <div className="container-page${section.overlay ? ' relative z-10' : ''}">\n`;
 
     // Header - use style tokens if available
     if (section.title || section.subtitle) {
@@ -279,7 +450,10 @@ export class PageContentBuilder {
       }
       if (section.subtitle) {
         const bodyToken = this.getTypographyToken('body');
-        jsx += `${indent}      <p className="${bodyToken.className || 'text-xl'} text-gray-600 max-w-2xl mx-auto">\n`;
+        const subtitleClass = section.textColor === 'light' || this.options.isDarkTheme
+          ? 'text-white/80'
+          : 'text-gray-600';
+        jsx += `${indent}      <p className="${bodyToken.className || 'text-xl'} ${subtitleClass} max-w-2xl mx-auto">\n`;
         jsx += `${indent}        ${this.escapeJsx(section.subtitle)}\n`;
         jsx += `${indent}      </p>\n`;
       }
@@ -289,8 +463,16 @@ export class PageContentBuilder {
     // Features grid
     jsx += `${indent}    <div className="grid md:grid-cols-${cols} gap-8">\n`;
 
+    // Determine card styling based on theme
+    const isDark = section.textColor === 'light' || this.options.isDarkTheme;
+    const cardClasses = isDark
+      ? 'p-6 rounded-lg bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-colors'
+      : 'p-6 rounded-lg border border-gray-100 hover:shadow-lg transition-shadow';
+    const descClass = isDark ? 'text-white/80' : 'text-gray-600';
+    const linkClass = isDark ? 'text-white font-medium' : 'text-primary-600 font-medium';
+
     for (const item of section.items) {
-      jsx += `${indent}      <div className="p-6 rounded-lg border border-gray-100 hover:shadow-lg transition-shadow">\n`;
+      jsx += `${indent}      <div className="${cardClasses}">\n`;
 
       // Icon or image
       if (item.image) {
@@ -301,7 +483,8 @@ export class PageContentBuilder {
         jsx += `${indent}          className="w-16 h-16 object-contain mb-4"\n`;
         jsx += `${indent}        />\n`;
       } else if (item.icon) {
-        jsx += `${indent}        <div className="w-12 h-12 bg-primary-100 text-primary-600 rounded-lg flex items-center justify-center mb-4">\n`;
+        const iconBgClass = isDark ? 'bg-white/20 text-white' : 'bg-primary-100 text-primary-600';
+        jsx += `${indent}        <div className="w-12 h-12 ${iconBgClass} rounded-lg flex items-center justify-center mb-4">\n`;
         jsx += `${indent}          <span className="text-2xl">*</span>\n`;
         jsx += `${indent}        </div>\n`;
       }
@@ -315,14 +498,17 @@ export class PageContentBuilder {
       // Description - use body token
       if (item.description) {
         const bodyToken = this.getTypographyToken('body');
-        jsx += `${indent}        <p className="${bodyToken.className || 'text-base'} text-gray-600">\n`;
+        jsx += `${indent}        <p className="${bodyToken.className || 'text-base'} ${descClass}">\n`;
         jsx += `${indent}          ${this.escapeJsx(item.description)}\n`;
         jsx += `${indent}        </p>\n`;
       }
 
-      // Link
+      // Link - convert to relative path if internal
       if (item.href) {
-        jsx += `${indent}        <a href="${this.escapeJsx(item.href)}" className="text-primary-600 font-medium mt-4 inline-block hover:underline">\n`;
+        const href = this.urlConverter
+          ? this.urlConverter.toRelative(item.href)
+          : item.href;
+        jsx += `${indent}        <a href="${this.escapeJsx(href)}" className="${linkClass} mt-4 inline-block hover:underline">\n`;
         jsx += `${indent}          Learn more &rarr;\n`;
         jsx += `${indent}        </a>\n`;
       }
@@ -343,8 +529,35 @@ export class PageContentBuilder {
   private buildTestimonialsSection(section: TestimonialsSection): string {
     const indent = this.options.indent;
 
-    let jsx = `${indent}<section className="py-16 md:py-24 bg-gray-50">\n`;
-    jsx += `${indent}  <div className="container-page">\n`;
+    // Use extracted visual properties
+    const bgStyle = this.buildBackgroundStyle(section);
+    const hasVisualBackground = !!(section.backgroundColor || section.backgroundImage || section.backgroundGradient);
+
+    // Build section classes
+    const baseClasses = ['py-16', 'md:py-24'];
+    if (this.needsRelativePosition(section)) {
+      baseClasses.push('relative');
+    }
+
+    // Use extracted text color
+    const textColorClass = this.getTextColorClass(section);
+    if (textColorClass) {
+      baseClasses.push(textColorClass);
+    }
+
+    // Fallback background if no extracted visual properties
+    if (!hasVisualBackground && !this.options.isDarkTheme) {
+      baseClasses.push('bg-gray-50');
+    }
+
+    let jsx = `${indent}<section className="${baseClasses.join(' ')}"${bgStyle}>\n`;
+
+    // Overlay if present
+    if (section.overlay) {
+      jsx += this.buildOverlayJsx(section.overlay, indent + '  ');
+    }
+
+    jsx += `${indent}  <div className="container-page${section.overlay ? ' relative z-10' : ''}">\n`;
 
     // Title - use style tokens if available
     if (section.title) {
@@ -358,11 +571,19 @@ export class PageContentBuilder {
     const cols = section.items.length === 1 ? 1 : section.items.length === 2 ? 2 : 3;
     jsx += `${indent}    <div className="grid md:grid-cols-${cols} gap-8">\n`;
 
+    // Determine card styling based on theme
+    const isDark = section.textColor === 'light' || this.options.isDarkTheme;
+    const cardClasses = isDark
+      ? 'bg-white/10 backdrop-blur-sm p-8 rounded-xl'
+      : 'bg-white p-8 rounded-xl shadow-sm';
+    const quoteClass = isDark ? 'text-white/90' : 'text-gray-700';
+    const roleClass = isDark ? 'text-white/60' : 'text-gray-500';
+
     for (const item of section.items) {
-      jsx += `${indent}      <div className="bg-white p-8 rounded-xl shadow-sm">\n`;
+      jsx += `${indent}      <div className="${cardClasses}">\n`;
 
       // Quote
-      jsx += `${indent}        <blockquote className="text-gray-700 mb-6">\n`;
+      jsx += `${indent}        <blockquote className="${quoteClass} mb-6">\n`;
       jsx += `${indent}          &ldquo;${this.escapeJsx(item.quote)}&rdquo;\n`;
       jsx += `${indent}        </blockquote>\n`;
 
@@ -380,7 +601,7 @@ export class PageContentBuilder {
       jsx += `${indent}            <div className="font-semibold">${this.escapeJsx(item.author)}</div>\n`;
       if (item.role || item.company) {
         const roleText = [item.role, item.company].filter(Boolean).join(', ');
-        jsx += `${indent}            <div className="text-sm text-gray-500">${this.escapeJsx(roleText)}</div>\n`;
+        jsx += `${indent}            <div className="text-sm ${roleClass}">${this.escapeJsx(roleText)}</div>\n`;
       }
       jsx += `${indent}          </div>\n`;
       jsx += `${indent}        </div>\n`;
@@ -401,8 +622,38 @@ export class PageContentBuilder {
   private buildCTASection(section: CTASection): string {
     const indent = this.options.indent;
 
-    let jsx = `${indent}<section className="py-16 md:py-24 bg-primary-600 text-white">\n`;
-    jsx += `${indent}  <div className="container-page text-center">\n`;
+    // Use extracted visual properties
+    const bgStyle = this.buildBackgroundStyle(section);
+    const hasVisualBackground = !!(section.backgroundColor || section.backgroundImage || section.backgroundGradient);
+
+    // Build section classes
+    const baseClasses = ['py-16', 'md:py-24'];
+    if (this.needsRelativePosition(section)) {
+      baseClasses.push('relative');
+    }
+
+    // Use extracted text color or default to white for CTA sections
+    const textColorClass = this.getTextColorClass(section, 'text-white');
+    if (textColorClass) {
+      baseClasses.push(textColorClass);
+    } else if (!hasVisualBackground) {
+      // Default CTA section has white text on primary background
+      baseClasses.push('text-white');
+    }
+
+    // Fallback background if no extracted visual properties
+    if (!hasVisualBackground && !this.options.isDarkTheme) {
+      baseClasses.push('bg-primary-600');
+    }
+
+    let jsx = `${indent}<section className="${baseClasses.join(' ')}"${bgStyle}>\n`;
+
+    // Overlay if present
+    if (section.overlay) {
+      jsx += this.buildOverlayJsx(section.overlay, indent + '  ');
+    }
+
+    jsx += `${indent}  <div className="container-page text-center${section.overlay ? ' relative z-10' : ''}">\n`;
 
     // Title - use style tokens if available
     const h2Token = this.getTypographyToken('h2');
@@ -433,6 +684,103 @@ export class PageContentBuilder {
   }
 
   /**
+   * Build content section JSX.
+   */
+  private buildContentSection(section: ContentSection): string {
+    const indent = this.options.indent;
+    const sectionToken = this.getSectionToken('content');
+
+    // Use extracted visual properties
+    const bgStyle = this.buildBackgroundStyle(section);
+    const hasVisualBackground = !!(section.backgroundColor || section.backgroundImage || section.backgroundGradient);
+
+    // Build section classes
+    const baseClasses = [sectionToken?.container || 'py-16 md:py-24'];
+    if (this.needsRelativePosition(section)) {
+      baseClasses.push('relative');
+    }
+
+    // Use extracted text color
+    const textColorClass = this.getTextColorClass(section);
+    if (textColorClass) {
+      baseClasses.push(textColorClass);
+    }
+
+    let jsx = `${indent}<section className="${baseClasses.join(' ')}"${bgStyle}>\n`;
+
+    // Overlay if present
+    if (section.overlay) {
+      jsx += this.buildOverlayJsx(section.overlay, indent + '  ');
+    }
+
+    jsx += `${indent}  <div className="container-page${section.overlay ? ' relative z-10' : ''}">\n`;
+
+    // Title
+    if (section.title) {
+      const h2Token = this.getTypographyToken('h2');
+      jsx += `${indent}    <h2 className="${h2Token.className || 'text-3xl md:text-4xl font-bold'} mb-6">\n`;
+      jsx += `${indent}      ${this.escapeJsx(section.title)}\n`;
+      jsx += `${indent}    </h2>\n`;
+    }
+
+    // Content blocks
+    if (section.content && section.content.length > 0) {
+      // Determine prose styling based on theme
+      const isDark = section.textColor === 'light' || this.options.isDarkTheme;
+      const proseClasses = isDark
+        ? 'prose prose-lg prose-invert max-w-none'
+        : 'prose prose-lg max-w-none';
+
+      jsx += `${indent}    <div className="${proseClasses}">\n`;
+
+      for (const block of section.content) {
+        switch (block.type) {
+          case 'paragraph':
+            if (block.text) {
+              const bodyToken = this.getTypographyToken('body');
+              jsx += `${indent}      <p className="${bodyToken.className || 'text-lg'} mb-4">${this.escapeJsx(block.text)}</p>\n`;
+            }
+            break;
+          case 'heading':
+            if (block.text) {
+              const h3Token = this.getTypographyToken('h3');
+              jsx += `${indent}      <h3 className="${h3Token.className || 'text-2xl font-semibold'} mb-4">${this.escapeJsx(block.text)}</h3>\n`;
+            }
+            break;
+          case 'list':
+            if (block.items && block.items.length > 0) {
+              jsx += `${indent}      <ul className="list-disc list-inside mb-4">\n`;
+              for (const item of block.items) {
+                jsx += `${indent}        <li>${this.escapeJsx(item)}</li>\n`;
+              }
+              jsx += `${indent}      </ul>\n`;
+            }
+            break;
+          case 'quote':
+            if (block.text) {
+              const borderClass = isDark ? 'border-white/50' : 'border-primary-500';
+              jsx += `${indent}      <blockquote className="border-l-4 ${borderClass} pl-4 italic my-4">${this.escapeJsx(block.text)}</blockquote>\n`;
+            }
+            break;
+          case 'image':
+            if (block.image) {
+              const src = this.resolveImagePath(block.image);
+              jsx += `${indent}      <img src="${this.escapeJsx(src)}" alt="${this.escapeJsx(block.image.alt)}" className="rounded-lg my-4" />\n`;
+            }
+            break;
+        }
+      }
+
+      jsx += `${indent}    </div>\n`;
+    }
+
+    jsx += `${indent}  </div>\n`;
+    jsx += `${indent}</section>`;
+
+    return jsx;
+  }
+
+  /**
    * Build generic section JSX (fallback).
    */
   private buildGenericSection(section: GenericSection): string {
@@ -442,8 +790,29 @@ export class PageContentBuilder {
       return '';
     }
 
-    let jsx = `${indent}<section className="py-16">\n`;
-    jsx += `${indent}  <div className="container-page">\n`;
+    // Use extracted visual properties
+    const bgStyle = this.buildBackgroundStyle(section);
+
+    // Build section classes
+    const baseClasses = ['py-16'];
+    if (this.needsRelativePosition(section)) {
+      baseClasses.push('relative');
+    }
+
+    // Use extracted text color
+    const textColorClass = this.getTextColorClass(section);
+    if (textColorClass) {
+      baseClasses.push(textColorClass);
+    }
+
+    let jsx = `${indent}<section className="${baseClasses.join(' ')}"${bgStyle}>\n`;
+
+    // Overlay if present
+    if (section.overlay) {
+      jsx += this.buildOverlayJsx(section.overlay, indent + '  ');
+    }
+
+    jsx += `${indent}  <div className="container-page${section.overlay ? ' relative z-10' : ''}">\n`;
 
     if (section.title) {
       const h2Token = this.getTypographyToken('h2');
@@ -453,7 +822,10 @@ export class PageContentBuilder {
     }
 
     if (section.text) {
-      jsx += `${indent}    <div className="prose max-w-none">\n`;
+      // Determine prose styling based on theme
+      const isDark = section.textColor === 'light' || this.options.isDarkTheme;
+      const proseClasses = isDark ? 'prose prose-invert max-w-none' : 'prose max-w-none';
+      jsx += `${indent}    <div className="${proseClasses}">\n`;
       jsx += `${indent}      <p>${this.escapeJsx(section.text)}</p>\n`;
       jsx += `${indent}    </div>\n`;
     }
@@ -466,6 +838,7 @@ export class PageContentBuilder {
 
   /**
    * Build a CTA button.
+   * Converts href to relative path if internal.
    */
   private buildCTAButton(
     cta: SectionCTA,
@@ -481,7 +854,12 @@ export class PageContentBuilder {
 
     const className = `inline-block px-6 py-3 rounded-lg font-semibold transition-colors ${classes[variant] || classes['primary']}`;
 
-    return `${indent}<a href="${this.escapeJsx(cta.href)}" className="${className}">\n` +
+    // Convert href to relative path if URL converter is available
+    const href = this.urlConverter
+      ? this.urlConverter.toRelative(cta.href)
+      : cta.href;
+
+    return `${indent}<a href="${this.escapeJsx(href)}" className="${className}">\n` +
       `${indent}  ${this.escapeJsx(cta.text)}\n` +
       `${indent}</a>\n`;
   }
