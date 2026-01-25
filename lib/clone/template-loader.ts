@@ -435,6 +435,44 @@ export class TemplateLoader {
   }
 
   /**
+   * Build Tailwind theme extensions from style tokens.
+   * This generates fontSize, spacing, etc. for custom values.
+   */
+  private buildThemeExtensions(styleTokens?: StyleTokens): string {
+    if (!styleTokens?.tailwindExtensions) {
+      return '';
+    }
+
+    const { fontSize, spacing } = styleTokens.tailwindExtensions;
+    const parts: string[] = [];
+
+    // Add custom font sizes
+    if (fontSize && Object.keys(fontSize).length > 0) {
+      const fontSizeEntries = Object.entries(fontSize)
+        .map(([name, config]) => {
+          if (Array.isArray(config)) {
+            const [size, options] = config;
+            const lineHeight = options?.lineHeight || '1.2';
+            return `        ${name}: ['${size}', { lineHeight: '${lineHeight}' }],`;
+          }
+          return `        ${name}: '${config}',`;
+        })
+        .join('\n');
+      parts.push(`      fontSize: {\n${fontSizeEntries}\n      },`);
+    }
+
+    // Add custom spacing
+    if (spacing && Object.keys(spacing).length > 0) {
+      const spacingEntries = Object.entries(spacing)
+        .map(([name, value]) => `        ${name}: '${value}',`)
+        .join('\n');
+      parts.push(`      spacing: {\n${spacingEntries}\n      },`);
+    }
+
+    return parts.join('\n');
+  }
+
+  /**
    * Analyze site and select template features.
    * This can be called separately before load() if you want to inspect the analysis.
    */
@@ -590,15 +628,27 @@ export class TemplateLoader {
     const backgroundColor = brand?.colors?.background?.[0] || '#ffffff';
     const foregroundColor = brand?.colors?.text?.[0] || '#1a1a1a';
 
-    // Typography
-    const headingFont = brand?.typography?.fonts?.find(f =>
-      f.family.toLowerCase().includes('heading') ||
-      brand?.typography?.headings?.h1?.fontFamily?.includes(f.family)
-    )?.family || brand?.typography?.fonts?.[0]?.family || 'system-ui';
+    // Typography - prefer CSS extraction data over brand data
+    const cssTypography = siteExtraction.combinedCSS?.typography;
+    const fonts = cssTypography?.fonts || brand?.typography?.fonts || [];
 
-    const bodyFont = brand?.typography?.fonts?.find(f =>
-      !f.family.toLowerCase().includes('heading')
-    )?.family || headingFont;
+    // Find heading font from CSS h1 style or font list
+    const h1FontFamily = cssTypography?.headings?.h1?.fontFamily;
+    const headingFont = h1FontFamily
+      ? h1FontFamily.split(',')[0].trim().replace(/['"]/g, '')
+      : fonts.find(f =>
+          f.family.toLowerCase().includes('heading') ||
+          f.source !== 'system'
+        )?.family || 'system-ui';
+
+    // Find body font from CSS body style or fallback to heading
+    const bodyFontFamily = cssTypography?.body?.fontFamily;
+    const bodyFont = bodyFontFamily
+      ? bodyFontFamily.split(',')[0].trim().replace(/['"]/g, '')
+      : fonts.find(f => !f.family.toLowerCase().includes('heading'))?.family || headingFont;
+
+    // Cache style tokens early for use in placeholders
+    this.buildStyleTokens();
 
     // Site info
     const siteName = siteExtraction.siteName || projectName;
@@ -689,8 +739,8 @@ export class TemplateLoader {
 
       CUSTOM_CSS_VARIABLES: customCssVars.join('\n'),
       CUSTOM_STYLES: '',
-      CUSTOM_TYPOGRAPHY_CLASSES: this.buildCustomTypographyCSS(this.buildStyleTokens()),
-      EXTEND_THEME: '',
+      CUSTOM_TYPOGRAPHY_CLASSES: this.buildCustomTypographyCSS(this.cachedStyleTokens),
+      EXTEND_THEME: this.buildThemeExtensions(this.cachedStyleTokens),
       METADATA_EXTENSIONS: '',
       FONT_LINKS: fontLinks.join('\n        '),
       FONT_IMPORTS: fontConfig.imports,

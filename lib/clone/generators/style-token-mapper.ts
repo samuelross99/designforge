@@ -364,10 +364,11 @@ export class StyleTokenMapper {
       return { className: '', needsCustom: false };
     }
 
-    // Try to find a close Tailwind class
-    const match = findClosestFontSize(px, this.options.matchThreshold);
-    if (match) {
-      return { className: match.className, needsCustom: false };
+    // For pixel-perfect cloning, only use Tailwind classes for EXACT matches
+    // Close matches (within threshold) aren't good enough for visual accuracy
+    const exactMatch = findClosestFontSize(px, 0);
+    if (exactMatch?.exact) {
+      return { className: exactMatch.className, needsCustom: false };
     }
 
     // Create a custom font size name based on the element

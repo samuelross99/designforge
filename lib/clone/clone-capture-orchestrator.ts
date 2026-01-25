@@ -319,6 +319,13 @@ export class CloneCaptureOrchestrator {
       });
       page = await context.newPage();
 
+      // Inject __name polyfill to avoid esbuild serialization issues
+      await page.addInitScript(`
+        if (typeof globalThis.__name === 'undefined') {
+          globalThis.__name = function(fn) { return fn; };
+        }
+      `);
+
       // Navigate to homepage
       await page.goto(this.config.baseUrl, {
         waitUntil: 'networkidle',
@@ -423,6 +430,13 @@ export class CloneCaptureOrchestrator {
         viewport: { width: 1280, height: 720 },
       });
       page = await context.newPage();
+
+      // Inject __name polyfill to avoid esbuild serialization issues
+      await page.addInitScript(`
+        if (typeof globalThis.__name === 'undefined') {
+          globalThis.__name = function(fn) { return fn; };
+        }
+      `);
 
       // Navigate with retry
       let navigationSuccess = false;
